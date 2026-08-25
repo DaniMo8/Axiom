@@ -2,8 +2,11 @@ import { copyImportedAssetSource, findDuplicateAssetSources, importAssetSource, 
 type AssetImportManager, type AssetImportRequest, type AssetImportResult, type AssetImportValidator } from "../assets/asset-import-manager.ts";
 import { deleteImportedAsset, previewImportedAssetDeletion, repairImportedAssetDependency, type AssetDeletionPreview } from "../assets/asset-import-manager.ts";
 import type { AssetSha256Adapter } from "../assets/asset-source-store.ts";
+import type { AssetCatalogRecord } from "../assets/asset-catalog.ts";
 import { readEmbeddedAxiomAssetId, validateGlbAssetBytes } from "../assets/glb-validation.ts";
 import { matchAssetReimportFiles } from "../assets/asset-reimport-matching.ts";
+import { describeAssetSourceImport } from "../assets/asset-source-import.ts";
+import { createAssetSupplementalMetadata, type AssetSupplementalMetadata } from "../assets/asset-supplemental-metadata.ts";
 import { commitAssetValidationEvidence,
 copyAssetValidationEvidence, createAssetValidationEvidenceAuthority, decodeAssetValidationEvidence, destroyAssetValidationEvidenceAuthority,
 encodeAssetValidationEvidence, replaceAssetValidationEvidence, resolveCurrentAssetValidationEvidence, type AssetValidationEvidenceAuthority,
@@ -224,6 +227,12 @@ interface AssetLibraryState {
     readonly trashButton: HTMLButtonElement;
     readonly showTrash: HTMLInputElement;
     readonly dependencies: HTMLOutputElement;
+    readonly importStatus: HTMLOutputElement;
+    readonly recipe: HTMLOutputElement;
+    readonly provenance: HTMLOutputElement;
+    readonly usages: HTMLOutputElement;
+    readonly problems: HTMLOutputElement;
+    readonly metadataSummary: HTMLOutputElement;
     readonly identityName: HTMLElement;
     readonly identityType: HTMLElement;
     readonly identityValidation: HTMLElement;
@@ -243,6 +252,10 @@ interface AssetLibraryState {
     readonly status: HTMLOutputElement;
     readonly thumbnailCanvas: HTMLCanvasElement;
     readonly thumbnailContext: CanvasRenderingContext2D;
+    readonly imagePreview: HTMLImageElement;
+    readonly audioPreview: HTMLAudioElement;
+    mediaPreviewAssetId: string;
+    mediaPreviewUrl: string;
     residency: AssetResidencyManager;
     readonly thumbnails: Map<string, AssetThumbnail>;
     readonly idProvider: AssetIdProvider;
@@ -278,6 +291,7 @@ interface AssetLibraryState {
     readonly compression: HTMLSelectElement;
     aliases: Map<string, string>;
     readonly sourceStatuses: Map<string, "clean" | "modified" | "conflict">;
+    readonly supplemental: Map<string, AssetSupplementalMetadata>;
     readonly smartCollections: AssetSmartCollectionAuthority;
     organizationRevision: number;
     previewOperation: number;
@@ -290,7 +304,6 @@ interface AssetLibraryState {
 }
 const libraryStates = new WeakMap<AssetLibraryUi, AssetLibraryState>();
 const ASSET_ID_PATTERN = /^[0-9a-f]{32}$/u;
-const GLB_RECIPE_HASH = "bd8244e4a2c09227539ab170ff7b56c20b8790b24627fe82326a08b480186da3";
 function requireAssetLibraryUi(ui: AssetLibraryUi): AssetLibraryState {
     const state = libraryStates.get(ui);
     if (state === undefined || !Object.isFrozen(ui) || state.closed)
@@ -308,6 +321,20 @@ function drawAssetLibraryThumbnail(state: AssetLibraryState): void {
     const image = state.thumbnailContext.createImageData(thumbnail.width, thumbnail.height);
     image.data.set(copyAssetThumbnailPixels(thumbnail));
     state.thumbnailContext.putImageData(image, 0, 0);
+}
+function updateNativeMediaPreview(state: AssetLibraryState, selected: AssetCatalogRecord | undefined): void {
+    if (selected?.assetId === state.mediaPreviewAssetId) return;
+    if (state.mediaPreviewUrl !== "") URL.revokeObjectURL(state.mediaPreviewUrl);
+    state.mediaPreviewAssetId = selected?.assetId ?? ""; state.mediaPreviewUrl = "";
+    state.imagePreview.hidden = true; state.audioPreview.hidden = true;
+    state.imagePreview.src = ""; state.audioPreview.src = "";
+    if (selected === undefined || selected.kind !== "image" && selected.kind !== "audio") return;
+    const sourceName = state.sourceNames.get(selected.assetId) ?? "", extension = sourceName.split(".").pop()?.toLowerCase(), mime = selected.kind
+        === "image" ? extension === "png" ? "image/png" : extension === "webp" ? "image/webp" : "image/jpeg"
+            : extension === "ogg" ? "audio/ogg" : extension === "wav" ? "audio/wav" : "audio/mpeg";
+    state.mediaPreviewUrl = URL.createObjectURL(new Blob([copyImportedAssetSource(state.manager, selected.assetId).slice().buffer], { type: mime }));
+    if (selected.kind === "image") { state.imagePreview.src = state.mediaPreviewUrl; state.imagePreview.hidden = false; }
+    else { state.audioPreview.src = state.mediaPreviewUrl; state.audioPreview.hidden = false; }
 }
 function currentAssetSmartCollectionQuery(state: AssetLibraryState): AssetSmartCollectionQuery {
     return Object.freeze({ search: state.search.value.trim().toLocaleLowerCase(),
@@ -540,6 +567,7 @@ function refreshAssetLibraryUi(state: AssetLibraryState): void {
     state.cancelButton.disabled = !state.busy;
     drawAssetLibraryThumbnail(state);
     const selected = snapshot.records.find(record => record.assetId === state.selectedAssetId);
+    updateNativeMediaPreview(state, selected);
     state.identityName.textContent = selected === undefined ? "Asset library"
         : state.aliases.get(selected.assetId) ?? selected.displayName;
     state.identityType.textContent = selected === undefined ? "No asset selected" : `${selected.kind} asset`;
@@ -562,6 +590,22 @@ function refreshAssetLibraryUi(state: AssetLibraryState): void {
     state.trashButton.textContent = selected !== undefined && state.trashed.has(selected.assetId) ? "Restore" : "Move to trash";
     state.dependencies.textContent = selected === undefined ? "No asset selected." : selected.dependencyIds.length === 0
         ? "No dependencies." : `${selected.dependencyIds.length} dependencies · ${selected.dependencyIds.join(", ")}`;
+    state.importStatus.textContent = selected === undefined ? "No asset selected."
+        : `${state.sourceStatuses.get(selected.assetId) ?? "clean"} · source ${selected.sourceHash.slice(0, 12)}…`
+            + ` · artifact ${selected.artifactKey.slice(0, 12)}…`;
+    state.provenance.textContent = selected === undefined ? "No asset selected."
+        : "Not recorded · add origin and license details before redistribution.";
+    state.recipe.textContent = selected === undefined ? "No asset selected." : selected.recipeHash;
+    state.problems.textContent = selected === undefined ? "No asset selected." : selectedValidation.label === "Valid"
+        ? "No current validation problems." : `${selectedValidation.label} · review validation before Build.`;
+    state.metadataSummary.textContent = selected === undefined ? "No asset selected."
+        : `${selected.kind} · Asset ID ${selected.assetId} · source ${state.sourceNames.get(selected.assetId) ?? "embedded source"}`;
+    if (selected === undefined) state.usages.textContent = "No asset selected.";
+    else {
+        const consumers = snapshot.records.filter(record => record.dependencyIds.includes(selected.assetId));
+        state.usages.textContent = consumers.length === 0 ? "No Asset dependencies. Scene usages are checked during delete review."
+            : `${consumers.length} Asset usages · ${consumers.map(record => `${record.displayName} (${record.assetId})`).join(", ")}`;
+    }
 }
 /** AX-APP-048 */
 export function initializeAssetLibraryUi(documentValue: Document, manager: AssetImportManager, idProvider:
@@ -617,7 +661,14 @@ AssetIdProvider, digest: AssetSha256Adapter, activate: AssetActivationCallback, 
         favoriteButton = documentValue.querySelector<HTMLButtonElement>("#asset-library-favorite"), trashButton = documentValue
         .querySelector<HTMLButtonElement>("#asset-library-trash"),
         showTrash = documentValue.querySelector<HTMLInputElement>("#asset-library-show-trash"),
-        dependencies = documentValue.querySelector<HTMLOutputElement>("#asset-library-dependencies"), identityName = documentValue
+        dependencies = documentValue.querySelector<HTMLOutputElement>("#asset-library-dependencies"),
+        importStatus = documentValue.querySelector<HTMLOutputElement>("#asset-library-import-status") ?? documentValue.createElement("output"),
+        recipe = documentValue.querySelector<HTMLOutputElement>("#asset-library-recipe") ?? documentValue.createElement("output"),
+        provenance = documentValue.querySelector<HTMLOutputElement>("#asset-library-provenance") ?? documentValue.createElement("output"),
+        usages = documentValue.querySelector<HTMLOutputElement>("#asset-library-usages") ?? documentValue.createElement("output"),
+        problems = documentValue.querySelector<HTMLOutputElement>("#asset-library-problems") ?? documentValue.createElement("output"),
+        metadataSummary = documentValue.querySelector<HTMLOutputElement>("#asset-library-metadata-summary")
+            ?? documentValue.createElement("output"), identityName = documentValue
         .querySelector<HTMLElement>("#asset-library-name"), identityType = documentValue.querySelector<HTMLElement>("#asset-library-type"),
         identityValidation = documentValue.querySelector<HTMLElement>("#asset-library-validation"), identityId = documentValue
         .querySelector<HTMLElement>("#asset-library-id"), identitySource = documentValue.querySelector<HTMLOutputElement>("#asset-library-source"),
@@ -634,6 +685,8 @@ AssetIdProvider, digest: AssetSha256Adapter, activate: AssetActivationCallback, 
     deleteCommitButton = documentValue.querySelector<HTMLButtonElement>("#asset-delete-commit");
     const status = documentValue.querySelector<HTMLOutputElement>("#asset-status");
     const thumbnailCanvas = documentValue.querySelector<HTMLCanvasElement>("#asset-thumbnail");
+    const imagePreview = documentValue.querySelector<HTMLImageElement>("#asset-image-preview") ?? documentValue.createElement("img");
+    const audioPreview = documentValue.querySelector<HTMLAudioElement>("#asset-audio-preview") ?? documentValue.createElement("audio");
     const columnInputs = new Map<string, HTMLInputElement>();
     for (const name of ["name", "type", "id", "folder", "tags", "source", "validation"]) {
         const control = documentValue.querySelector<HTMLInputElement>(`#asset-column-${name}`);
@@ -712,15 +765,17 @@ AssetIdProvider, digest: AssetSha256Adapter, activate: AssetActivationCallback, 
         selectionAllMatching, selectionVisible, bulkReview, bulkReviewTitle, bulkReviewSummary, bulkReviewDetails,
         bulkReviewApply, bulkReviewCancel,
         tagInput, tagButton, folderInput, folderButton,
-        favoriteButton, trashButton, showTrash, dependencies, identityName, identityType, identityValidation, identityId,
+        favoriteButton, trashButton, showTrash, dependencies, importStatus, recipe, provenance, usages, problems, metadataSummary,
+        identityName, identityType, identityValidation, identityId,
         identitySource, copyIdButton,
         dependencyOld, dependencyNew, dependencyRepairButton, progress, cancelButton, allowDuplicate,
         loadButton, reimportButton, deletePreviewButton, deleteCommitButton, status, thumbnailCanvas, thumbnailContext,
+        imagePreview, audioPreview, mediaPreviewAssetId: "", mediaPreviewUrl: "",
         residency, thumbnails: new Map(), idProvider, digest, activate, importer,
         listeners, selectedAssetId: "", selectedAssetIds: new Set(), selectionAnchor: "", selectionMode: "explicit",
         selectionQueryDigest: "", selectionCatalogGeneration: -1, reimportIntent: false,
         operation: 0, busy: false, closed: false,
-        selectionPublisher: null, tags: new Map(), sourceNames: new Map(), folders: new Map(), favorites: new Set(),
+        selectionPublisher: null, tags: new Map(), sourceNames: new Map(), folders: new Map(), favorites: new Set(), supplemental: new Map(),
         trashed: new Set(), batchCanceled: false, deletionPreview: null,
         cache: createAssetDerivedCache(268435456), validationEvidence: createAssetValidationEvidenceAuthority(), platform, compression,
         aliases: new Map(), sourceStatuses: new Map(), smartCollections: createAssetSmartCollectionAuthority(),
@@ -1286,14 +1341,38 @@ export function setAssetLibrarySelectionPublisher(ui: AssetLibraryUi, publisher:
         throw new TypeError("asset selection publisher is invalid");
     state.selectionPublisher = publisher;
 }
+/** AX-APP-590 */
+export function setAssetLibrarySupplementalMetadata(ui: AssetLibraryUi, input: AssetSupplementalMetadata): void {
+    const state = requireAssetLibraryUi(ui), record = createAssetSupplementalMetadata(input);
+    if (!readAssetImportSnapshot(state.manager).records.some(asset => asset.assetId === record.assetId))
+        throw new RangeError("Supplemental metadata Asset ID is missing");
+    state.supplemental.set(record.assetId, record);
+    refreshAssetLibraryUi(state);
+}
+/** AX-APP-591 */
+export function copyAssetLibrarySupplementalMetadata(ui: AssetLibraryUi): readonly AssetSupplementalMetadata[] {
+    const state = requireAssetLibraryUi(ui);
+    return Object.freeze([...state.supplemental.values()].sort((a, b) => a.assetId.localeCompare(b.assetId)));
+}
+/** AX-APP-592 */
+export function replaceAssetLibrarySupplementalMetadata(ui: AssetLibraryUi,
+input: readonly AssetSupplementalMetadata[]): void {
+    const state = requireAssetLibraryUi(ui), assets = new Set(readAssetImportSnapshot(state.manager).records.map(value => value.assetId));
+    if (!Array.isArray(input) || !Object.isFrozen(input)) throw new RangeError("Supplemental metadata replacement is invalid");
+    const records = input.map(createAssetSupplementalMetadata);
+    if (records.some(record => !assets.has(record.assetId)) || new Set(records.map(record => record.assetId)).size !== records.length)
+        throw new RangeError("Supplemental metadata references a missing Asset");
+    state.supplemental.clear();
+    for (const record of records) state.supplemental.set(record.assetId, record);
+    refreshAssetLibraryUi(state);
+}
 /** AX-APP-050 */
 export async function importAssetLibraryFile(ui: AssetLibraryUi, file: File, reimportSelected: boolean): Promise<AssetLibraryImportReceipt> {
     const state = requireAssetLibraryUi(ui);
     if (state.busy || typeof reimportSelected !== "boolean")
         throw new TypeError("asset library is busy or import mode is invalid");
-    if (!(file instanceof File) || file.name.length < 5 || file.name.length > 255 || !file.name.toLowerCase().endsWith(".glb")
-        || !Number.isInteger(file.size) || file.size < 20 || file.size > 268435456
-        || file.type !== "" && file.type !== "model/gltf-binary" && file.type !== "application/octet-stream") {
+    if (!(file instanceof File) || file.name.length < 5 || file.name.length > 255
+        || !Number.isInteger(file.size) || file.size < 4 || file.size > 268435456) {
         throw new TypeError("asset library file is invalid");
     }
     const selected = state.selectedAssetId;
@@ -1302,7 +1381,6 @@ export async function importAssetLibraryFile(ui: AssetLibraryUi, file: File, rei
     const assetId = reimportSelected ? selected : state.idProvider();
     if (typeof assetId !== "string" || !ASSET_ID_PATTERN.test(assetId))
         throw new RangeError("asset ID provider returned invalid identity");
-    const displayName = file.name.slice(0, -4).normalize("NFC").trim().slice(0, 128);
     state.busy = true;
     state.progress.value = 1;
     refreshAssetLibraryUi(state);
@@ -1313,15 +1391,24 @@ export async function importAssetLibraryFile(ui: AssetLibraryUi, file: File, rei
         if (buffer.byteLength !== file.size)
             throw new RangeError("asset file length changed while reading");
         const bytes = new Uint8Array(buffer);
+        const description = describeAssetSourceImport(file.name, file.type, bytes), displayName = description.displayName;
+        if (reimportSelected) {
+            const prior = readAssetImportSnapshot(state.manager).records.find(record => record.assetId === assetId);
+            if (prior === undefined || prior.kind !== description.kind)
+                throw new TypeError("Reimport source type must match the selected Asset");
+        }
         state.progress.value = 2;
         if (!reimportSelected) {
             const duplicates = await findDuplicateAssetSources(state.manager, bytes, state.digest);
             if (duplicates.length > 0 && !state.allowDuplicate.checked)
                 throw new Error(`Duplicate source matches ${duplicates.join(", ")}; enable Allow duplicate to import intentionally`);
         }
-        const request = Object.freeze({ assetId, displayName, kind: "model" as const, recipeHash: GLB_RECIPE_HASH,
+        const request = Object.freeze({ assetId, displayName, kind: description.kind, recipeHash: description.recipeHash,
             dependencyIds: Object.freeze([]) });
-        const validator: AssetImportValidator = async (candidate) => { validateGlbAssetBytes(candidate); };
+        const validator: AssetImportValidator = async (candidate) => {
+            describeAssetSourceImport(file.name, file.type, candidate);
+            if (description.format === "glb") validateGlbAssetBytes(candidate);
+        };
         if (state.importer === null)
             await importAssetSource(state.manager, state.manager.generation, request, bytes, state.digest, validator);
         else
@@ -1334,11 +1421,13 @@ export async function importAssetLibraryFile(ui: AssetLibraryUi, file: File, rei
         const recipe = compileAssetVariantRecipe(state.platform.value as "safe" | "balanced" | "showcase", state.compression.value as "none" | "rle");
         const cacheReceipt = putAssetDerivedCache(state.cache, record.sourceHash, recipe, bytes);
         refreshAssetLibraryUi(state);
-        await state.activate(copyImportedAssetSource(state.manager, assetId), displayName, assetId);
+        if (description.preview === "model-runtime")
+            await state.activate(copyImportedAssetSource(state.manager, assetId), displayName, assetId);
         state.progress.value = 3;
         if (!state.closed && operation === state.operation)
             state.status.textContent = `${displayName} imported · ${cacheReceipt.recipe.platform}/${cacheReceipt.recipe.compression} `
-                + `${cacheReceipt.artifactBytes} derived bytes.`;
+                + `${cacheReceipt.artifactBytes} derived bytes · ${description.preview === "model-runtime"
+                    ? "3D preview ready" : "source stored; specialized preview unavailable"}.`;
     }
     catch (error) {
         if (!state.closed && operation === state.operation)
@@ -1353,7 +1442,8 @@ export async function importAssetLibraryFile(ui: AssetLibraryUi, file: File, rei
             refreshAssetLibraryUi(state);
         }
     }
-    return Object.freeze({ operation, assetId, displayName, sourceByteLength: file.size, reimported: reimportSelected });
+    return Object.freeze({ operation, assetId, displayName: file.name.slice(0, file.name.lastIndexOf(".")).normalize("NFC").trim().slice(0, 128),
+        sourceByteLength: file.size, reimported: reimportSelected });
 }
 /** AX-APP-341 */
 export async function importAssetLibraryFiles(ui: AssetLibraryUi, files: readonly File[], reimportSelected: boolean): Promise<readonly Readonly<{
@@ -1605,6 +1695,7 @@ export function replaceAssetLibraryImportManager(ui: AssetLibraryUi, replacement
     state.trashed.clear();
     state.aliases.clear();
     state.sourceStatuses.clear();
+    state.supplemental.clear();
     state.selectionPreviews.clear();
     state.exportPlans.clear();
     state.activePreviewId = "";
@@ -2106,5 +2197,7 @@ export function destroyAssetLibraryUi(ui: AssetLibraryUi): void {
     state.selectedAssetIds.clear();
     state.selectionAnchor = "";
     state.busy = false;
+    if (state.mediaPreviewUrl !== "") URL.revokeObjectURL(state.mediaPreviewUrl);
+    state.mediaPreviewUrl = ""; state.mediaPreviewAssetId = "";
     state.thumbnailContext.clearRect(0, 0, state.thumbnailCanvas.width, state.thumbnailCanvas.height);
 }

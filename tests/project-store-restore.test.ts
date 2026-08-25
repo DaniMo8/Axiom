@@ -61,9 +61,11 @@ test("AX-PRJ-025 propagates abort and rejects closed storage", async () => {
 test("AX-PRJ-170 restores matching v2 context and falls back with its generation", async () => {
     const factory = new FakeIndexedDbFactory(), store = await openIndexedDbProjectStore(factory as unknown as IDBFactory,
     "Restore V2", 1), zero = createNewProjectEnvelope(projectId, sceneId, "V2"), prepare = async (project: ProjectEnvelopeV1) => {
-        const plan = await createProjectV1MigrationPlan(project, sha), context = await createProjectV2PersistenceContext(project, 0, Object.freeze(plan
-            .documents.map(document => document.id)), Object.freeze([]), Object.freeze({ target: "web" as const, entryGameId: null, startSceneId: null,
-            capabilityLock: Object.freeze([]), quality: "high" as const, offline: true }), sha);
+        const plan = await createProjectV1MigrationPlan(project, sha), game = plan.documents.find(document => document.id.kind === "game-document")!.id,
+            scene = plan.documents.find(document => document.id.kind === "scene")!.id, context = await createProjectV2PersistenceContext(project, 0,
+            Object.freeze(plan.documents.map(document => document.id)), Object.freeze([Object.freeze({ source: game, target: scene,
+                fieldPath: "/startSceneId" })]), Object.freeze({ target: "web" as const, entryGameId: game.value, startSceneId: scene.value,
+                capabilityLock: Object.freeze([]), quality: "high" as const, offline: true }), sha);
         return prepareProjectV2PersistenceSnapshot(project, 0, context, sha);
     }, zeroSnapshot = await prepare(zero), session
     = await createProjectSessionV2(zero, zeroSnapshot, store, "aa".repeat(16), 0, 1000, sha), one = revision(zero, 1), oneSnapshot = await prepare(one);

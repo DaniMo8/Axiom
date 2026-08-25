@@ -64,5 +64,5 @@ test("viewport controls expose real shared translate/rotate/scale drag paths", a
     assert.match(gizmo, /previewSceneNodeLocalMatrix\(engine\(\), shell\.selectedNode, state\.startMatrix\)/u);
     assert.match(main, /commitWorldSelectionTransformAxisDelta/u);
     assert.match(main, /entityIds: Object\.freeze\(\[\.\.\.selection\]\), revision: worldSceneSession\.revision/u);
-    assert.match(todo, /Implement viewport transform, snap, pivot, camera, shading/u);
+    assert.match(todo, /\[x\] Edit transforms with numeric fields and viewport gizmos/u);
 });

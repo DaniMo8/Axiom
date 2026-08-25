@@ -1,0 +1,5 @@
+Summit Rush reference project
+
+assets/workbench/summit_rush.glb
+License: Axiom project asset
+Provenance: Existing Axiom Summit Rush vertical-slice GLB

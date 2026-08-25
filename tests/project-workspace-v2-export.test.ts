@@ -10,18 +10,26 @@ import { closeIndexedDbProjectStore, openIndexedDbProjectStore } from "../src/pl
 import { FakeIndexedDbFactory } from "./support/fake-indexeddb.ts";
 const hash = async (bytes: Uint8Array): Promise<Uint8Array> => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.slice().buffer as ArrayBuffer));
 const entropy = (bytes: Uint8Array) => bytes.fill(7);
+function topology(plan: Awaited<ReturnType<typeof createProjectV1MigrationPlan>>, quality: "low" | "balanced" | "high") {
+    const game = plan.documents.find(document => document.id.kind === "game-document")!.id;
+    const scene = plan.documents.find(document => document.id.kind === "scene")!.id;
+    return Object.freeze({
+        edges: Object.freeze([Object.freeze({ source: game, target: scene, fieldPath: "/startSceneId" })]),
+        buildSettings: Object.freeze({ target: "web" as const, entryGameId: game.value, startSceneId: scene.value,
+            capabilityLock: Object.freeze([]), quality, offline: true }),
+    });
+}
 test("AX-PRJ-154 exports the live workspace through reviewed v2 authorities without changing Save", async () => {
     const workspace = await createProjectWorkspace(null, null, "aa".repeat(16), 1000, 5000, hash, createProjectIdGenerator(),
     entropy, "V2 Candidate"), plan = await createProjectV1MigrationPlan(workspace.project, hash), resources = Object.freeze(plan
         .documents.map(document => Object.freeze({ id: document.id, revision: 0 }))), closure = await createProjectReferenceClosure(Object.freeze({
         game: 0, scene: 0, asset: 0, data: 0
-    }), resources, Object.freeze([]), hash), candidate = await exportWorkspaceProjectV2Candidate(workspace,
-    closure, Object.freeze({ target: "web", entryGameId: null, startSceneId: null, capabilityLock: Object.freeze([]),
-        quality: "balanced", offline: true })), reopened = await readProjectDocumentDual(candidate.bytes, hash);
+    }), resources, topology(plan, "balanced").edges, hash), candidate = await exportWorkspaceProjectV2Candidate(workspace,
+    closure, topology(plan, "balanced").buildSettings), reopened = await readProjectDocumentDual(candidate.bytes, hash);
     assert.equal(candidate.fileName, "V2 Candidate.axiom2");
     assert.equal(reopened.sourceSchemaVersion, 2);
     assert.equal(reopened.projectId, workspace.projectId);
-    assert.equal(reopened.documents.length, 1);
+    assert.equal(reopened.documents.length, 4);
     const replacement = await createProjectWorkspace(null, null, "bb".repeat(16),
     1001, 5000, hash, createProjectIdGenerator(), entropy, "Replacement"), opened = await openWorkspaceProject(replacement, candidate.bytes, 1002);
     assert.deepEqual(opened, workspace.project);
@@ -45,9 +53,9 @@ test("AX-PRJ-165/166 install reviewed authority and make v2 the portable Save pa
     assert.equal(workspace.v2PersistenceReady, false);
     await assert.rejects(saveWorkspaceProjectV2(workspace), /requires reviewed/u);
     const plan = await createProjectV1MigrationPlan(workspace.project, hash), ids = Object.freeze(plan.documents.map(document => document.id));
+    const reviewed = topology(plan, "high");
     const context = await configureWorkspaceProjectV2Persistence(workspace,
-    ids, Object.freeze([]), Object.freeze({ target: "web", entryGameId: null, startSceneId: null, capabilityLock: Object.freeze([]),
-        quality: "high", offline: true }));
+    ids, reviewed.edges, reviewed.buildSettings);
     assert.equal(workspace.v2PersistenceReady, true);
     const saved = await saveWorkspaceProjectV2(workspace),
     replacement = await createProjectWorkspace(null, null, "bb".repeat(16), 1001, 5000, hash, createProjectIdGenerator(), entropy, "Replacement");
@@ -57,8 +65,7 @@ test("AX-PRJ-165/166 install reviewed authority and make v2 the portable Save pa
     const repeated = await saveWorkspaceProjectV2(replacement);
     assert.deepEqual(repeated.bytes, saved.bytes);
     assert.equal(repeated.checkpointHash, saved.checkpointHash);
-    assert.deepEqual(context.buildSettings, Object.freeze({ target: "web", entryGameId: null, startSceneId: null,
-        capabilityLock: Object.freeze([]), quality: "high", offline: true }));
+    assert.deepEqual(context.buildSettings, reviewed.buildSettings);
     closeProjectWorkspace(replacement);
     closeProjectWorkspace(workspace);
 });
@@ -66,8 +73,7 @@ test("AX-PRJ-168/170 reopen a v2 workspace from durable checkpoint with Save aut
     const source = await createProjectWorkspace(null, null, "aa"
         .repeat(16), 1000, 5000, hash, createProjectIdGenerator(), entropy, "Durable V2"), plan = await createProjectV1MigrationPlan(source.project, hash);
     await configureWorkspaceProjectV2Persistence(source, Object
-        .freeze(plan.documents.map(document => document.id)), Object.freeze([]), Object.freeze({ target: "web", entryGameId: null, startSceneId: null,
-        capabilityLock: Object.freeze([]), quality: "balanced", offline: true }));
+        .freeze(plan.documents.map(document => document.id)), topology(plan, "balanced").edges, topology(plan, "balanced").buildSettings);
     const portable = await saveWorkspaceProjectV2(source),
     factory = new FakeIndexedDbFactory(), store = await openIndexedDbProjectStore(factory as unknown as IDBFactory, "Workspace V2 Recovery",
     1), durable = await createProjectWorkspace(store, null, "bb".repeat(16), 1001, 5000, hash, createProjectIdGenerator(), entropy, "Temporary");

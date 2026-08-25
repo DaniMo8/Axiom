@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { buildStandaloneGameHtml } from "../src/project/standalone-game-html.ts";
 import { canonicalizeProjectValue } from "../src/project/project-canonical.ts";
@@ -23,4 +24,33 @@ test("AX-PRJ-161 emits deterministic offline HTML without editor or network depe
     assert.equal(/src\/app|project-workspace|indexeddb/u.test(text), false);
     assert.match(text, /__AX_GAME_READY__/u);
     assert.equal(first.fileName, `${ir.projectId}.html`);
+});
+test("AX-PRJ-161 embeds a deterministic playable runtime closure and reachable blobs", async () => {
+    const gameplayPath = decodeURIComponent(new URL("../dist/src/gameplay/summit-rush.js", import.meta.url).pathname.replace(/^\//u, ""));
+    const gameplaySource = await readFile(gameplayPath, "utf8");
+    const runtime = Object.freeze({ format: "AXRUNTIMEBUNDLE1" as const, projectId: ir.projectId,
+        entryModuleId: "summit/main.js", modules: Object.freeze([
+            Object.freeze({ id: "summit/gameplay.js", source: gameplaySource }),
+            Object.freeze({ id: "summit/main.js", source:
+                "import{createSummitRushState,advanceSummitRush}from'summit/gameplay.js';"
+                + "export function start({document,blobs}){let state=createSummitRushState();const b=document.createElement('button');"
+                + "b.id='drop-in';b.textContent='DROP IN';b.onclick=()=>{state=advanceSummitRush(state,Object.freeze({steer:0,tuck:true,"
+                + "brake:false,jump:false,trick:false,restart:false}),1/60);b.dataset.distance=String(state.z)};document.body.append(b);"
+                + "if(!blobs['" + "d".repeat(64) + "'])throw new Error('course missing')}" })]),
+        blobs: Object.freeze([Object.freeze({ id: "d".repeat(64), mime: "model/gltf-binary", bytes: new Uint8Array([1, 2, 3, 4]) })]) });
+    const first = await buildStandaloneGameHtml(ir, hash, runtime), second = await buildStandaloneGameHtml(ir, hash, runtime);
+    const text = new TextDecoder().decode(first.bytes);
+    assert.deepEqual(first, second);
+    assert.match(text, /type="importmap"/u);
+    assert.match(text, /__AX_GAME_RUNNING__/u);
+    assert.match(text, /DROP%20IN/u);
+    assert.match(text, /advanceSummitRush/u);
+    assert.match(text, /data:model\/gltf-binary;base64,AQIDBA==/u);
+    assert.equal(/src\/app\/main|project-workspace|indexeddb|https?:/u.test(text), false);
+    assert.match(text, /connect-src 'none'/u);
+});
+test("AX-PRJ-161 rejects a runtime closure for another Project", async () => {
+    const runtime = Object.freeze({ format: "AXRUNTIMEBUNDLE1" as const, projectId: "other", entryModuleId: "runtime/main.js",
+        modules: Object.freeze([Object.freeze({ id: "runtime/main.js", source: "export function start(){}" })]), blobs: Object.freeze([]) });
+    await assert.rejects(buildStandaloneGameHtml(ir, hash, runtime), /Project authority/u);
 });

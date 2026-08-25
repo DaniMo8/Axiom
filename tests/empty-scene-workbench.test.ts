@@ -24,5 +24,6 @@ test("new project presentation is neutral and desktop menus occupy separate colu
     assert.match(runtime, /event\.movementX \* 1\.5/u);
     assert.match(runtime, /Math\.min\(300, engine\.distance/u);
     assert.match(styles, /min-width:1025px[^}]+control-panel\{left:296px\}/u);
-    assert.match(todo, /R5 — Scene workspace/u);
+    assert.match(todo, /# Phase 1 — minimal functioning engine/u);
+    assert.match(todo, /## 4\. Scene workspace/u);
 });

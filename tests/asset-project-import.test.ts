@@ -16,7 +16,8 @@ test("AX-APP-071 publishes matching catalog, project manifest, and owned source"
     const bytes = new Uint8Array([1, 4, 9, 16]), assetId = "1".repeat(32);
     const result = await coordinateAssetProjectImport(manager, workspace, 0, request(assetId), bytes, "model/gltf-binary",
     "01890f72-7b2c-7cc8-98c4-dc0c0c07398f", "01890f73-7b2c-7cc8-98c4-dc0c0c07398f", digest, async (candidate) => { candidate[0] = 0; });
-    const record = readAssetImportSnapshot(manager).records[0]!, payload = workspace.project.assets[0]!.payload as Record<string, unknown>;
+    const record = readAssetImportSnapshot(manager).records[0]!, payload = workspace.project.assets
+        .find(entry => entry.id === "01890f72-7b2c-7cc8-98c4-dc0c0c07398f")!.payload as Record<string, unknown>;
     assert.equal(result.sourceHash, record.sourceHash);
     assert.equal(payload["sourceHash"], record.sourceHash);
     assert.deepEqual(copyImportedAssetSource(manager, assetId), bytes);
@@ -39,7 +40,7 @@ test("AX-APP-071/072 publish and rebuild canonical baked texture assets", async 
         recipeHash: "5".repeat(64), dependencyIds: Object.freeze([]) });
     await coordinateAssetProjectImport(manager, workspace, 0, imageRequest, bytes,
     "application/vnd.axiom.texture", "01890f77-7b2c-7cc8-98c4-dc0c0c07398f", "01890f78-7b2c-7cc8-98c4-dc0c0c07398f", digest, async () => undefined);
-    assert.equal(workspace.project.assets[0]!.kind, "texture.axiom");
+    assert.equal(workspace.project.assets.find(entry => entry.id === "01890f77-7b2c-7cc8-98c4-dc0c0c07398f")!.kind, "texture.axiom");
     const rebuilt = await createProjectAssetImportManager(workspace, 4, 4, 5, 4096, digest, async () => undefined);
     assert.deepEqual(copyImportedAssetSource(rebuilt, assetId), bytes);
     destroyAssetImportManager(rebuilt);

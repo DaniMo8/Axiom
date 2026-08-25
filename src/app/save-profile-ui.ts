@@ -67,7 +67,7 @@ function render(state: State): void {
     clearSlotListeners(state);
     const rows = listProfileSlots(state.authority!).map(slot => {
         const row = document.createElement("div"), label = document.createElement("span");
-        label.textContent = `${slot.id} · revision ${slot.revision} · ${slot.byteLength} bytes`;
+        label.textContent = `${slot.id} · save version ${slot.schemaVersion} · revision ${slot.revision} · ${slot.byteLength} bytes`;
         const load = button(state, "Load", async () => {
             const value = await loadProfileSlot(state.authority!, slot.id, state.migrations!());
             state.publish!(value);

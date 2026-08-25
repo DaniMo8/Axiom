@@ -12,7 +12,7 @@ class Element extends EventTarget {
     append(...items: Element[]): void { this.children.push(...items); }
     replaceChildren(...items: Element[]): void { this.children = items; }
 }
-test("Data Runtime Watch UI renders bindings, filters and releases", () => {
+test("Data Runtime Watch UI renders bindings and history through inspection-only controls", () => {
     const priorDocument = globalThis.document;
     Object.defineProperty(globalThis, "document", {
         value: { createElement: () => new Element() }, configurable: true,
@@ -38,14 +38,17 @@ test("Data Runtime Watch UI renders bindings, filters and releases", () => {
             })]);
         let health = 9;
         const ui = initializeDataRuntimeWatchUi(root as unknown as HTMLElement, bindings, () => Object.freeze({ "health.current": health }), watch);
-        assert.equal(root.children[6]!.children[0]!.children[1]!.textContent, "HP 9");
-        assert.equal(root.children[7]!.children.length, 1);
+        assert.equal(root.children.length, 5);
+        assert.deepEqual(root.children.map(child => child.constructor.name), Array(5).fill("Element"));
+        assert.equal(root.children[2]!.textContent, "Inspection only · authored Data cannot be changed here.");
+        assert.equal(root.children[3]!.children[0]!.children[1]!.textContent, "HP 9");
+        assert.equal(root.children[4]!.children.length, 1);
         health = 5;
         refreshDataRuntimeWatchUi(ui);
-        assert.equal(root.children[6]!.children[0]!.children[1]!.textContent, "HP 5");
+        assert.equal(root.children[3]!.children[0]!.children[1]!.textContent, "HP 5");
         root.children[0]!.value = "npc.stats";
         root.children[0]!.dispatchEvent(new Event("input"));
-        assert.equal(root.children[7]!.children.length, 0);
+        assert.equal(root.children[4]!.children.length, 0);
         destroyDataRuntimeWatchUi(ui);
         assert.equal(ui.closed, true);
         assert.throws(() => refreshDataRuntimeWatchUi(ui));

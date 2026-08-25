@@ -6,6 +6,7 @@ class FakeInput extends EventTarget {
     disabled = false;
     files = null;
     click(): void { this.dispatchEvent(new Event("click")); }
+    replaceChildren(..._values: unknown[]): void { }
 }
 class FakeButton extends EventTarget {
     disabled = false;
@@ -33,14 +34,18 @@ class MemoryStorage {
     setItem(key: string, value: string): void { this.values.set(key, value); }
 }
 Object.assign(globalThis, { HTMLInputElement: FakeInput, HTMLButtonElement: FakeButton, HTMLOutputElement: FakeOutput,
+    HTMLSelectElement: FakeInput, Option: class { constructor(_text: string, _value: string) { } },
     localStorage: new MemoryStorage(), sessionStorage: new MemoryStorage() });
 function fixture() {
     const document = new FakeDocument(), name = new FakeInput(),
-    file = new FakeInput(), status = new FakeOutput(), newButton = new FakeButton(), openButton = new FakeButton(), saveButton = new FakeButton();
+    file = new FakeInput(), status = new FakeOutput(), newButton = new FakeButton(), openButton = new FakeButton(), saveButton = new FakeButton(),
+    saveAsButton = new FakeButton();
+    const recent = new FakeInput(), openRecent = new FakeButton();
     for (const [selector, value] of [["#project-name", name], ["#new-project", newButton], ["#open-project", openButton],
-        ["#save-project", saveButton], ["#project-open-input", file], ["#project-status", status]] as const)
+        ["#save-project", saveButton], ["#save-project-as", saveAsButton], ["#recent-project", recent],
+        ["#open-recent-project", openRecent], ["#project-open-input", file], ["#project-status", status]] as const)
         document.elements.set(selector, value);
-    return { document, status, saveButton };
+    return { document, status, saveButton, saveAsButton };
 }
 async function settle(button: FakeButton): Promise<void> {
     for (let attempt = 0; attempt < 200 && button.disabled; attempt += 1)
@@ -65,6 +70,30 @@ test("AX-APP-023 writes portable Save through explicit chosen-location authority
         assert.match(String(pickerOptions["suggestedName"]), /\.axiom2$/u);
         assert.deepEqual(new Uint8Array(await savedBlob.arrayBuffer()).slice(0, 8), new TextEncoder().encode("AXIOMPK2"));
         assert.match(view.status.textContent ?? "", /saved to chosen location/u);
+    }
+    finally {
+        destroyProjectUi(ui);
+        Reflect.deleteProperty(globalThis, "showSaveFilePicker");
+    }
+});
+test("AX-APP-023 keeps Save on the chosen file and Save As chooses a new file", async () => {
+    const view = fixture();
+    let pickerCalls = 0, writes = 0;
+    Object.assign(globalThis, { showSaveFilePicker: async () => {
+            pickerCalls += 1;
+            return { createWritable: async () => ({ write: async () => { writes += 1; }, close: async () => { } }) };
+        } });
+    const ui = await initializeProjectUi(view.document as unknown as Document);
+    try {
+        view.saveButton.click();
+        await settle(view.saveButton);
+        view.saveButton.click();
+        await settle(view.saveButton);
+        assert.equal(pickerCalls, 1);
+        view.saveAsButton.click();
+        await settle(view.saveAsButton);
+        assert.equal(pickerCalls, 2);
+        assert.equal(writes, 3);
     }
     finally {
         destroyProjectUi(ui);

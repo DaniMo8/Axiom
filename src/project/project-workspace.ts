@@ -22,6 +22,7 @@ import type { ProjectStableId } from "./project-domain-identity.ts";
 import { createProjectV2PersistenceContext, prepareProjectV2PersistenceSnapshot, type ProjectV2PersistenceContext } from "./project-v2-persistence-snapshot.ts";
 import { createProjectDomainMutationReceipt, type ProjectDomainMutationCommand, type ProjectDomainMutationReceipt } from "./project-domain-command.ts";
 import { canonicalizeProjectValue, decodeCanonicalProjectValue } from "./project-canonical.ts";
+import { validateGameAuthoringDocument, type GameAuthoringDocument } from "./game-document-authoring.ts";
 import { composeMultiSceneProjectCandidate, type MultiSceneProjectRequest } from "./multi-scene-authority.ts";
 import { decodeAuthoredDataSection,
 decodeAuthoredEventSection, encodeAuthoredDataSection, encodeAuthoredEventSection, decodeAuthoredNarrativeSection, encodeAuthoredNarrativeSection,
@@ -53,6 +54,8 @@ destroyLocalizedCaptionTrack, encodeLocalizedCaptionTrack, type LocalizedCaption
 import { applyProjectAssetImportEdit, createProjectAssetImportEdit,
 destroyProjectAssetImportEdit, readProjectAssetImportCommand, type ProjectAssetImportEdit } from "./project-asset-edit.ts";
 import { decodeAssetEditorMetadata, encodeAssetEditorMetadata, type AssetEditorMetadata } from "./asset-editor-metadata.ts";
+import { decodeAssetSupplementalMetadata, encodeAssetSupplementalMetadata,
+type AssetSupplementalMetadata } from "../assets/asset-supplemental-metadata.ts";
 import { decodeAssetSmartCollections, encodeAssetSmartCollections, type AssetSmartCollectionSnapshot } from "../assets/asset-smart-collections.ts";
 import { decodeAssetValidationEvidence, encodeAssetValidationEvidence, type AssetValidationEvidenceSnapshot } from "../assets/asset-validation-evidence.ts";
 import { decodePrefabTemplate, encodePrefabTemplate } from "../entity/prefab-persistence.ts";
@@ -231,15 +234,20 @@ nowMs: number, signal?: AbortSignal, context?: ProjectV2PersistenceContext, blob
 }
 async function createPristineWorkspaceV2Context(project:
 ProjectEnvelopeV1, blobGeneration: number, adapter: ProjectSha256Adapter): Promise<ProjectV2PersistenceContext> {
-    if (project.revision !== 0 || project.scenes.length !== 1)
+    if (project.revision !== 0 || project.scenes.length !== 1 || project.gameplay.length !== 1
+        || project.assets.length !== 1 || project.data.length !== 1)
         throw new Error("project v2 persistence requires reviewed build and reference settings");
     const expected = createNewProjectEnvelope(project.projectId,
     project.scenes[0]!.id, workspaceProjectName(project)), actualBytes = encodeProjectFile(project), expectedBytes = encodeProjectFile(expected);
     if (actualBytes.byteLength !== expectedBytes.byteLength || actualBytes.some((byte, index) => byte !== expectedBytes[index]))
         throw new Error("project v2 persistence requires reviewed build and reference settings");
     const plan = await createProjectV1MigrationPlan(project, adapter);
+    const gameId = project.gameplay[0]!.id, sceneId = project.scenes[0]!.id;
+    const gameRoot = plan.documents.find(document => document.id.kind === "game-document")!.id;
+    const sceneRoot = plan.documents.find(document => document.id.kind === "scene")!.id;
+    const edges = Object.freeze([Object.freeze({ source: gameRoot, target: sceneRoot, fieldPath: "/startSceneId" })]);
     return createProjectV2PersistenceContext(project, blobGeneration, Object.freeze(plan.documents.map(document =>
-    document.id)), Object.freeze([]), Object.freeze({ target: "web", entryGameId: null, startSceneId: null, capabilityLock: Object.freeze([]),
+    document.id)), edges, Object.freeze({ target: "web", entryGameId: gameId, startSceneId: sceneId, capabilityLock: Object.freeze([]),
         quality: "balanced", offline: true }), adapter);
 }
 async function commitWorkspaceCommandState(state: WorkspaceState, current: ProjectEnvelopeV1, session:
@@ -561,6 +569,45 @@ receiptId: ProjectStableId, gameDocumentId: string, nameValue: string, signal?: 
         readIds: Object.freeze([gameDocumentId]), writeIds: Object.freeze([gameDocumentId])
     });
     await commitWorkspaceProjectCommandV2UnchangedReferences(workspace, next, projectCommand, signal);
+    return receipt;
+}
+/** AX-PRJ-220 */
+export async function upsertWorkspaceGameDocumentV2(workspace: ProjectWorkspace, domainCommand: ProjectDomainMutationCommand,
+receiptId: ProjectStableId, gameDocumentId: string, nameValue: string, documentValue: GameAuthoringDocument,
+signal?: AbortSignal): Promise<ProjectDomainMutationReceipt> {
+    const state = requireProjectWorkspace(workspace), current = state.project, name = workspaceProjectName(nameValue),
+    document = validateGameAuthoringDocument(documentValue), scene = current.scenes.find(entry => entry.id === document.startSceneId);
+    if (scene === undefined || domainCommand.domain !== "game" || domainCommand.expectedRevision !== current.revision
+        || domainCommand.operation !== "game.document.upsert" || domainCommand.affectedIds.length !== 1
+        || domainCommand.affectedIds[0]!.kind !== "game-document" || domainCommand.affectedIds[0]!.value !== gameDocumentId
+        || canonicalizeProjectValue(domainCommand.payload, { maximumDepth: 32, maximumNodes: 300000, maximumStringCodeUnits: 1048576,
+            maximumOutputBytes: 16777216 }) !== canonicalizeProjectValue(Object.freeze({ gameDocumentId, name, document }),
+            { maximumDepth: 32, maximumNodes: 300000, maximumStringCodeUnits: 1048576, maximumOutputBytes: 16777216 }))
+        throw new Error("Game document command is stale, mismatched, or references a missing start Scene");
+    const receipt = await createProjectDomainMutationReceipt(domainCommand, receiptId, current.revision + 1,
+        domainCommand.affectedIds, Object.freeze([]), state.sha256Adapter!), existing = current.gameplay.find(entry => entry.id === gameDocumentId),
+        nextEntry = Object.freeze({ id: gameDocumentId, name, kind: "axiom.game-document", payload: document }), next
+        = validateProjectEnvelope({ ...current, revision: current.revision + 1, gameplay: existing === undefined
+            ? [...current.gameplay, nextEntry] : current.gameplay.map(entry => entry.id === gameDocumentId ? nextEntry : entry) }), plan
+        = await createProjectV1MigrationPlan(next, state.sha256Adapter!), gameDocuments = plan.documents.filter(item => item.id.kind === "game-document"),
+        sceneDocuments = new Map(plan.documents.filter(item => item.id.kind === "scene").map(item => [item.id.value, item.id])), edges
+        = Object.freeze(gameDocuments.map(item => Object.freeze({ source: item.id,
+            target: sceneDocuments.get((item.payload as { startSceneId?: string }).startSceneId ?? "")!, fieldPath: "/startSceneId" }))),
+        entryId = state.v2Context?.buildSettings.entryGameId ?? current.gameplay[0]?.id ?? gameDocumentId,
+        entry = next.gameplay.find(item => item.id === entryId)!;
+    if (edges.some(edge => edge.target === undefined) || entry === undefined)
+        throw new Error("Game document start Scene topology is invalid");
+    const previousHash = await sha256ProjectBytes(encodeProjectFile(current), state.sha256Adapter!),
+        resultHash = await sha256ProjectBytes(encodeProjectFile(next), state.sha256Adapter!), projectCommand: ProjectCommandRecord = Object.freeze({
+            id: domainCommand.commandId.value, baseRevision: current.revision, resultRevision: next.revision, previousHash, resultHash,
+            payload: Object.freeze({ operation: "upsert-game-document", gameDocumentId, domainCommandDigest: domainCommand.commandDigest }),
+            inverse: existing === undefined ? Object.freeze({ operation: "delete-game-document", gameDocumentId })
+                : Object.freeze({ operation: "restore-game-document", entry: existing }), checkpointBarrier: false,
+            readIds: Object.freeze([document.startSceneId]), writeIds: Object.freeze([gameDocumentId]) });
+    await commitWorkspaceProjectCommandV2(workspace, next, projectCommand, Object.freeze(plan.documents.map(item => item.id)), edges,
+        Object.freeze({ ...(state.v2Context?.buildSettings ?? { target: "web" as const, capabilityLock: Object.freeze([]),
+            quality: "balanced" as const, offline: true }), entryGameId: entryId,
+            startSceneId: (entry.payload as { startSceneId: string }).startSceneId }), signal);
     return receipt;
 }
 /** AX-PRJ-053 */
@@ -1780,6 +1827,44 @@ export function copyWorkspaceAssetEditorMetadata(workspace: ProjectWorkspace): R
     const bytes = new TextEncoder().encode(canonicalizeProjectValue(entry
         .payload, { maximumDepth: 8, maximumNodes: 262144, maximumStringCodeUnits: 1048576, maximumOutputBytes: 2097152 }));
     return Object.freeze({ entryId: entry.id, values: decodeAssetEditorMetadata(bytes) });
+}
+/** AX-PRJ-222 */
+export async function commitWorkspaceAssetSupplementalMetadata(workspace: ProjectWorkspace,
+values: readonly AssetSupplementalMetadata[], entryId: string, commandId: string,
+signal?: AbortSignal): Promise<ProjectCheckpointReceipt | null> {
+    const state = requireProjectWorkspace(workspace);
+    if (!uuidV7.test(entryId) || !uuidV7.test(commandId) || entryId === commandId)
+        throw new RangeError("workspace Asset supplemental identity is invalid");
+    const encoded = encodeAssetSupplementalMetadata(values), payload = new TextDecoder("utf-8", { fatal: true }).decode(encoded);
+    beginWorkspaceOperation(state);
+    const current = state.project, session = state.session;
+    try {
+        const existing = current.assets.find(value => value.kind === "axiom.asset-supplemental-metadata") ?? null;
+        if (existing !== null && existing.id !== entryId) throw new RangeError("workspace Asset supplemental identity changed");
+        const entry = Object.freeze({ id: entryId, name: "Asset Supplemental Metadata",
+            kind: "axiom.asset-supplemental-metadata", payload });
+        const assets = existing === null ? [...current.assets, entry]
+            : current.assets.map(value => value.id === existing.id ? entry : value);
+        const next = validateProjectEnvelope({ ...current, revision: current.revision + 1, assets });
+        const previousHash = await sha256ProjectBytes(encodeProjectFile(current), state.sha256Adapter!),
+            resultHash = await sha256ProjectBytes(encodeProjectFile(next), state.sha256Adapter!);
+        const command: ProjectCommandRecord = { id: commandId, baseRevision: current.revision, resultRevision: next.revision,
+            previousHash, resultHash, payload: { operation: "replace-asset-supplemental-metadata", entry },
+            inverse: { operation: "restore-asset-supplemental-metadata", entry: existing }, checkpointBarrier: false,
+            readIds: existing === null ? [] : [existing.id], writeIds: [entryId] };
+        return await commitWorkspaceCommandState(state, current, session, next, command, signal);
+    }
+    finally { state.busy = false; }
+}
+/** AX-PRJ-223 */
+export function copyWorkspaceAssetSupplementalMetadata(workspace: ProjectWorkspace): Readonly<{
+    entryId: string; values: readonly AssetSupplementalMetadata[];
+}> | null {
+    const entry = requireProjectWorkspace(workspace).project.assets
+        .find(value => value.kind === "axiom.asset-supplemental-metadata");
+    if (entry === undefined || typeof entry.payload !== "string") return null;
+    return Object.freeze({ entryId: entry.id,
+        values: decodeAssetSupplementalMetadata(new TextEncoder().encode(entry.payload)) });
 }
 /** AX-PRJ-115 */
 export async function commitWorkspaceAssetSmartCollections(workspace: ProjectWorkspace,

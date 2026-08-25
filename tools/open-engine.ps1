@@ -1,9 +1,32 @@
+param(
+    [switch]$CheckPrerequisitesOnly
+)
+
 $ErrorActionPreference = "Stop"
 $engineRoot = Split-Path -Parent $PSScriptRoot
 
+$nodeCommand = Get-Command -Name "node" -ErrorAction SilentlyContinue
+if ($null -eq $nodeCommand) {
+    Write-Host "Axiom needs Node.js before it can open." -ForegroundColor Yellow
+    Write-Host "Install the current Node.js LTS release from https://nodejs.org/, then reopen Axiom."
+    exit 1
+}
+
+$npmCommand = Get-Command -Name "npm" -ErrorAction SilentlyContinue
+if ($null -eq $npmCommand) {
+    Write-Host "Axiom found Node.js, but npm is unavailable." -ForegroundColor Yellow
+    Write-Host "Reinstall the current Node.js LTS release from https://nodejs.org/ and include npm, then reopen Axiom."
+    exit 1
+}
+
+if ($CheckPrerequisitesOnly) {
+    Write-Host "Axiom prerequisites are ready."
+    exit 0
+}
+
 Push-Location $engineRoot
 try {
-    & npm.cmd run build
+    & $npmCommand.Source run build
     if ($LASTEXITCODE -ne 0) {
         throw "The TypeScript build failed."
     }
@@ -17,7 +40,7 @@ try {
     }
 
     if (-not $serverReady) {
-        Start-Process -FilePath "node.exe" `
+        Start-Process -FilePath $nodeCommand.Source `
             -ArgumentList "tools/dev-server.mjs" `
             -WorkingDirectory $engineRoot `
             -WindowStyle Hidden

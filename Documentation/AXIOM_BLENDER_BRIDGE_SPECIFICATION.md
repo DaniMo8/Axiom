@@ -1,5 +1,13 @@
 # Axiom Blender bridge
 
+## Availability and connection
+
+Blender is optional. Axiom must not report it as connected merely because add-on files exist. Confirm Blender 4.3 or newer, install and enable the packaged extension, then use the authenticated bridge on port 9876. A connection failure, version mismatch, disabled add-on or rejected task is a visible Asset Problem and leaves the last accepted Asset generation unchanged.
+
+Every task binds one stable Asset ID, expected Asset generation, one-use task ID, requested operation and workspace-owned output path. Preview the returned receipt and GLB before adoption. Commit creates a new derived generation; it never replaces the Asset ID or silently mutates prior source bytes.
+
+Connected work covers mesh export, scene assembly, rigging, skinning and authored animation. If Blender is unavailable, use direct GLB/glTF import, Axiom primitives/blockouts, material overrides, collider generation, rig mapping and animation clip metadata. These fallbacks do not provide sculpting, weight painting, production rig creation or full keyframe authoring.
+
 The Axiom Workbench add-on at `tools/blender/axiom_workbench_addon.py` is the
 authoring boundary for `axiom.blender-scene/1`. Install it through Blender's
 Add-ons preferences or execute it through the connected Blender MCP server.

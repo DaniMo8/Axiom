@@ -13,4 +13,6 @@ test("AX-APP-202-204 use only journaled workspace edits and exact teardown", asy
     assert.match(source, /commitWorkspaceMultiSceneEdit/u);
     assert.match(source, /removeEventListener/u);
     assert.equal(/innerHTML|\b(?:demo|fps|rts|rpg|bowling)\b/iu.test(source), false);
+    assert.match(source, /Review delete:[\s\S]*authored resource\(s\) reference this Scene[\s\S]*Choose Delete again to confirm/u);
+    assert.match(source, /pendingDelete[\s\S]*project\.revision/u);
 });

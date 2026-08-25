@@ -39,6 +39,7 @@ import { destroyViewportSpatialAuthoringUi, initializeViewportSpatialAuthoringUi
 import { destroyProjectUi, materializeProjectUiProject, persistProjectUiMaterialization,
 requestProjectUiNew, requestProjectUiSave, setProjectUiChangePublisher, setProjectUiSavePublisher, setProjectUiExternalBusy } from "./project-ui.ts";
 import { destroyAnimationStateGraphUi, initializeAnimationStateGraphUi, replaceAnimationStateGraphUiDraft } from "./animation-state-graph-ui.ts";
+import { initializeGameDocumentAuthoringUi } from "./game-document-authoring-ui.ts";
 import { encodeAnimationStateGraph } from "../animation/state-graph-persistence.ts";
 import { commitWorkspaceAnimationStateGraph, copyWorkspaceAnimationStateGraph } from "../project/project-workspace.ts";
 import { commitWorkspaceAnimationAsset, copyWorkspaceAnimationAsset, commitWorkspaceAuthoredMediaAssets,
@@ -96,13 +97,16 @@ initializeAssetLibraryUi, publishAssetLibraryThumbnail, replaceAssetLibraryImpor
 import { copyAssetLibraryMetadata, encodeAssetLibraryDerivedCache, replaceAssetLibraryDerivedCache, copyAssetLibrarySmartCollections,
 encodeAssetLibraryOperations, replaceAssetLibraryMetadata, replaceAssetLibraryOperations, replaceAssetLibrarySmartCollections,
 copyAssetLibraryValidationEvidence, replaceAssetLibraryValidationEvidence, copyAssetLibrarySourceControl } from "./asset-library-ui.ts";
+import { copyAssetLibrarySupplementalMetadata, replaceAssetLibrarySupplementalMetadata } from "./asset-library-ui.ts";
 import { setAssetLibrarySelectionPublisher } from "./asset-library-ui.ts";
+import { destroyAssetSupplementalMetadataUi,
+initializeAssetSupplementalMetadataUi } from "./asset-supplemental-metadata-ui.ts";
 import { destroyAssetPackageImportUi, initializeAssetPackageImportUi } from "./asset-package-import-ui.ts";
 import { createAssetPackageImportDestinationAdapter } from "./asset-package-import-destination.ts";
 import { commitAssetPackageImport, prepareAssetPackageImport } from "./asset-package-import-transaction.ts";
 import { destroyBlenderPoolWorkbenchUi,
 initializeBlenderPoolWorkbenchUi, setBlenderPoolRacePublisher, setBlenderPoolWorkbenchPublisher } from "./blender-pool-workbench-ui.ts";
-import { initializeSummitRushUi, type SummitRushUi } from "./summit-rush-ui.ts";
+import { initializeCompiledSummitRushUi, type SummitRushUi } from "./summit-rush-compiled-runtime.ts";
 import { sampleSummitTerrain } from "../gameplay/summit-rush.ts";
 import { coordinateAssetProjectImport, createProjectAssetImportManager } from "./asset-project-import.ts";
 import { commitWorkspaceMultiSceneEdit,
@@ -115,6 +119,7 @@ import { applySceneStreamingPlan, createSceneStreamingRuntime, destroySceneStrea
 import { commitWorkspaceAssetEditorMetadata, copyWorkspaceAssetEditorMetadata } from "../project/project-workspace.ts";
 import { commitWorkspaceAssetSmartCollections, copyWorkspaceAssetSmartCollections } from "../project/project-workspace.ts";
 import { commitWorkspaceAssetValidationEvidence, copyWorkspaceAssetValidationEvidence } from "../project/project-workspace.ts";
+import { commitWorkspaceAssetSupplementalMetadata, copyWorkspaceAssetSupplementalMetadata } from "../project/project-workspace.ts";
 import { encodeAssetValidationEvidence } from "../assets/asset-validation-evidence.ts";
 import { commitWorkspaceProceduralTerrain,
 copyWorkspaceProceduralTerrain, commitWorkspaceTerrainMaterial, copyWorkspaceTerrainMaterial } from "../project/project-workspace.ts";
@@ -143,6 +148,8 @@ initializeCapabilityRequestsUi, confirmCapabilityLifecycleAction, renderCapabili
 renderCapabilityLifecycleReceipt, renderCapabilityLifecycleSession, replaceCapabilityRequestsUi, setCapabilityRequestsUiPublisher,
 type CapabilityEvidenceComparisonUi, type CapabilityLifecycleSessionUi, type CapabilityRequestUiRecord } from "./capability-requests-ui.ts";
 import { composeCapabilityReadinessProblems } from "./readiness-problems.ts";
+import { composeNativePlayReadinessProblems } from "./native-play-readiness.ts";
+import { SUMMIT_RUSH_PROJECT_ID } from "./summit-rush-compiled-runtime.ts";
 import { destroyFirstUseChecklistUi, initializeFirstUseChecklistUi } from "./first-use-checklist.ts";
 import { bindRuntimeDocumentPlayAuthorities, compileRuntimeDocumentLaunch, composeRuntimeDocumentPlayReceipt,
 composeRuntimeDocumentSelectedAuthorityChanges, composeRuntimeDocumentSelectedChanges, composeRuntimeDocumentSelectedGraphChanges,
@@ -160,7 +167,7 @@ import { destroyEnvironmentProfileUi,
 initializeEnvironmentProfileUi, readEnvironmentProfileUiDefinition, replaceEnvironmentProfileUiDefinition } from "./environment-profile-ui.ts";
 import { destroySceneLightUi, initializeSceneLightUi, readSceneLightUiDefinitions, replaceSceneLightUiDefinitions } from "./scene-light-ui.ts";
 import { destroyWorldWorkspace, initializeWorldWorkspace } from "./world-workspace.ts";
-import { destroyNavigationGridUi, initializeNavigationGridUi } from "./navigation-grid-ui.ts";
+import { destroyNavigationGridUi, initializeNavigationGridUi, refreshNavigationGridBakeStatus } from "./navigation-grid-ui.ts";
 import { destroyCameraRigUi, initializeCameraRigUi, setCameraRigPublisher, setCameraShotPublisher } from "./camera-rig-ui.ts";
 import { destroyPrefabPlacementUi, initializePrefabPlacementUi, requestPrefabPlacement } from "./prefab-placement-ui.ts";
 import { destroyComponentAssemblyUi, initializeComponentAssemblyUi } from "./component-assembly-ui.ts";
@@ -192,6 +199,7 @@ readSandHeightfieldSnapshot, relaxSandHeightfield, setSandActivity, type SandHei
 import { createGrassPopulation,
 destroyGrassPopulation, readGrassPopulationSnapshot, setGrassResponse, type GrassPopulation } from "../environment/grass-population.ts";
 import { createComponentSchemaRegistry, destroyComponentSchemaRegistry } from "../world/component-schema-registry.ts";
+import { CORE_SCENE_COMPONENT_SCHEMAS } from "../world/core-scene-components.ts";
 import { materializeInteractiveOpenStates, setInteractiveOpenState } from "../world/interactive-open-state.ts";
 import { createEngineCapabilityRegistry, destroyEngineCapabilityRegistry, replaceEngineCapabilityRegistry } from "../gameplay/engine-capability-registry.ts";
 import { destroyProjectTemplateUi, initializeProjectTemplateUi,
@@ -216,9 +224,9 @@ import { createRpgDataPlayOwner, destroyRpgDataPlayOwner, type RpgDataPlayOwner 
 import { createRpgFlowPlayOwner, destroyRpgFlowPlayOwner, type RpgFlowPlayOwner } from "../gameplay/rpg-flow-play-owner.ts";
 import { createAnimationStatePlayOwner, destroyAnimationStatePlayOwner, type AnimationStatePlayOwner } from "../gameplay/animation-state-play-owner.ts";
 import { createBowlingRoundPlayOwner, destroyBowlingRoundPlayOwner, type BowlingRoundPlayOwner } from "../gameplay/bowling-round-play-owner.ts";
-import { encodeWorldSceneDocument, validateWorldSceneDocument, type WorldSceneDocument } from "../world/world-scene-document.ts";
-import { migrateWorldSceneDocumentV1 } from "../world/world-scene-authority-v2.ts";
-void migrateWorldSceneDocumentV1;
+import { validateWorldSceneDocument, type WorldSceneDocument } from "../world/world-scene-document.ts";
+import { encodeWorldSceneAuthorityV2, migrateWorldSceneDocumentV1,
+validateWorldSceneAuthorityV2 } from "../world/world-scene-authority-v2.ts";
 import { decodeCanonicalProjectValue } from "../project/project-canonical.ts";
 import {
 commitWorldSelectionComponentFields, commitWorldSelectionTransformAxisDelta, createWorldEntities, createWorldSceneSession, destroyWorldSceneSession,
@@ -283,6 +291,7 @@ const mediaEmitterPlacementDefinition = createWorldMediaEmitterPlacementDefiniti
     createWorldEntities(session as WorldSceneSession, expectedRevision, entities);
 }));
 const componentSchemaRegistry = createComponentSchemaRegistry(Object.freeze([
+    ...CORE_SCENE_COMPONENT_SCHEMAS,
     Object.freeze({ kind: "world.identity", version: 1, displayName: "Identity", fields: Object.freeze([
             Object.freeze({ name: "enabled", type: "boolean" as const, required: true, defaultValue: true })
         ]) }),
@@ -683,6 +692,12 @@ const viewportSpatialAuthoringUi
 const viewportGizmo = initializeViewportTransformGizmo(document, canvas, editorShell, () => engine);
 const worldAuthoringUi = initializeWorldAuthoringUi(document, () => engine);
 const projectUi = await createProjectApplicationSession(document);
+const decodeWorkspaceSceneDocument = (payload: unknown): WorldSceneDocument => {
+    const format = typeof payload === "object" && payload !== null && !Array.isArray(payload)
+        ? (payload as Record<string, unknown>)["format"] : null;
+    return format === "AXIOM_WORLD_SCENE" ? validateWorldSceneAuthorityV2(componentSchemaRegistry, payload).document
+        : validateWorldSceneDocument(componentSchemaRegistry, payload);
+};
 const sceneStreamingRuntime = createSceneStreamingRuntime(async (entryId) => {
     const entry = projectUi.workspace.project.assets.find(asset => asset.id === entryId);
     if (entry === undefined)
@@ -704,7 +719,7 @@ const activateAuthoredScene = (sceneId: string, route?: SceneRouteEffect): void 
     if (worldSceneSession.undoCount > 0)
         throw new Error("Save the current scene before switching");
     const candidate = copyWorkspaceWorldScene(projectUi.workspace, sceneId);
-    replaceWorldSceneSessionDocument(worldSceneSession, validateWorldSceneDocument(componentSchemaRegistry, candidate.payload));
+    replaceWorldSceneSessionDocument(worldSceneSession, decodeWorkspaceSceneDocument(candidate.payload));
     activeSceneRoute = route ?? Object.freeze({
         sceneId,
         outcome: "scene.active",
@@ -721,6 +736,9 @@ projectUi.workspace, projectUi.workspace.project.scenes[0]!.id, () => generateWo
     await applySceneStreamingPlan(sceneStreamingRuntime, plan);
     activateAuthoredScene(sceneId);
 });
+const gameDocumentAuthoringUi = initializeGameDocumentAuthoringUi(document, projectUi.workspace,
+    () => generateWorkspaceProjectId(projectUi.workspace, Date.now()),
+    async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.slice().buffer as ArrayBuffer)));
 const defaultAnimationGraphBytes = encodeAnimationStateGraph(Object.freeze({ version: 1 as const, initialState: "idle",
     parameters: Object.freeze({}), states: Object.freeze([Object.freeze({ id: "idle",
             clipId: "00000000000000000000000000000000" })]), transitions: Object.freeze([]) }));
@@ -800,8 +818,10 @@ setGameDataUiChangePublisher(gameDataUi, (stat, value) => {
 });
 setProjectUiSavePublisher(projectUi, async () => {
     const now = Date.now();
+    const migratedScene = await migrateWorldSceneDocumentV1(projectUi.workspace.projectId, componentSchemaRegistry,
+    readWorldSceneSessionDocument(worldSceneSession), async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.slice().buffer)));
     const sceneBytes
-    = encodeWorldSceneDocument(readWorldSceneSessionDocument(worldSceneSession)), scenePayload = decodeCanonicalProjectValue(sceneBytes,
+    = encodeWorldSceneAuthorityV2(componentSchemaRegistry, migratedScene.authority), scenePayload = decodeCanonicalProjectValue(sceneBytes,
     { maximumDepth: 128, maximumNodes: 4000000, maximumStringCodeUnits: 1048576, maximumOutputBytes: 67108864 });
     await commitWorkspaceWorldScene(projectUi
         .workspace, projectUi.workspace.project.scenes[0]!.id, scenePayload, generateWorkspaceProjectId(projectUi.workspace, now));
@@ -829,6 +849,9 @@ setProjectUiSavePublisher(projectUi, async () => {
     const assetMetadata = copyWorkspaceAssetEditorMetadata(projectUi.workspace);
     await commitWorkspaceAssetEditorMetadata(projectUi.workspace, copyAssetLibraryMetadata(assetLibraryUi),
     assetMetadata?.entryId ?? generateWorkspaceProjectId(projectUi.workspace, now + 30), generateWorkspaceProjectId(projectUi.workspace, now + 31));
+    const supplemental = copyWorkspaceAssetSupplementalMetadata(projectUi.workspace);
+    await commitWorkspaceAssetSupplementalMetadata(projectUi.workspace, copyAssetLibrarySupplementalMetadata(assetLibraryUi),
+    supplemental?.entryId ?? generateWorkspaceProjectId(projectUi.workspace, now + 52), generateWorkspaceProjectId(projectUi.workspace, now + 53));
     const smartCollections = copyWorkspaceAssetSmartCollections(projectUi.workspace);
     await commitWorkspaceAssetSmartCollections(projectUi.workspace, copyAssetLibrarySmartCollections(assetLibraryUi),
     smartCollections?.entryId ?? generateWorkspaceProjectId(projectUi.workspace, now + 48), generateWorkspaceProjectId(projectUi.workspace, now + 49));
@@ -1048,7 +1071,7 @@ setProjectUiChangePublisher(projectUi, async () => {
     try {
         const projectScene = projectUi.workspace.project.scenes[0]!, sceneEntry = projectScene.kind === "axiom.scene-document"
             ? copyWorkspaceWorldScene(projectUi.workspace, projectScene.id) : null;
-        candidateWorldDocument = sceneEntry !== null ? validateWorldSceneDocument(componentSchemaRegistry, sceneEntry.payload)
+        candidateWorldDocument = sceneEntry !== null ? decodeWorkspaceSceneDocument(sceneEntry.payload)
             : validateWorldSceneDocument(componentSchemaRegistry, Object.freeze({ sceneId: projectScene.id, revision: 0, entities: Object.freeze([]) }));
         candidateWorldProjection = compileWorldRuntimeProjection(candidateWorldDocument);
         const authored = copyWorkspaceAuthoredAuthorities(projectUi.workspace);
@@ -1074,7 +1097,10 @@ setProjectUiChangePublisher(projectUi, async () => {
         destroyDataTableEditorUi(dataTableEditorUi);
         destroyDataTable(dataTable);
         dataTable = nextTable;
-        dataTableEditorUi = initializeDataTableEditorUi(document.querySelector<HTMLElement>("#data-table-editor-root")!, dataTable);
+        dataTableEditorUi = initializeDataTableEditorUi(document.querySelector<HTMLElement>("#data-table-editor-root")!, dataTable,
+            Object.freeze({ options: (kind: string) => Object.freeze((kind === "asset" ? projectUi.workspace.project.assets
+                : kind === "scene" ? projectUi.workspace.project.scenes : kind === "data" ? projectUi.workspace.project.data : [])
+                .map(value => Object.freeze({ id: value.id, label: value.name }))) }));
         const schemaEntry = copyWorkspaceGenericSchema(projectUi.workspace);
         replaceGenericSchemaEditorDefinition(genericSchemaEditorUi, schemaEntry?.definition ?? defaultGenericSchema);
         const scopeEntry = copyWorkspaceDeclaredScopes(projectUi.workspace);
@@ -1135,6 +1161,8 @@ setProjectUiChangePublisher(projectUi, async () => {
         activeOverrideAssetId = "bfc07ea4def2158201609c66121eb078";
         const priorManager = replaceAssetLibraryImportManager(assetLibraryUi, candidateManager);
         replaceAssetLibraryMetadata(assetLibraryUi, copyWorkspaceAssetEditorMetadata(projectUi.workspace)?.values ?? Object.freeze([]));
+        replaceAssetLibrarySupplementalMetadata(assetLibraryUi,
+        copyWorkspaceAssetSupplementalMetadata(projectUi.workspace)?.values ?? Object.freeze([]));
         replaceAssetLibrarySmartCollections(assetLibraryUi, copyWorkspaceAssetSmartCollections(projectUi.workspace)?.snapshot
             ?? Object.freeze({ revision: 0, collections: Object.freeze([]) }));
         const restoredValidation = copyWorkspaceAssetValidationEvidence(projectUi.workspace);
@@ -1267,6 +1295,7 @@ assetLibraryUi = initializeAssetLibraryUi(document, assetImportManager, () => {
     return coordinateAssetProjectImport(assetImportManager,
     projectUi.workspace, expectedGeneration, request, bytes, "model/gltf-binary", projectAssetId, commandId, assetDigest, validator);
 });
+const assetSupplementalMetadataUi = initializeAssetSupplementalMetadataUi(document, assetLibraryUi);
 const assetPackageImportUi
 = initializeAssetPackageImportUi(document, () => readAssetImportSnapshot(assetImportManager), assetDigest, async (packageBytes, rightsBytes, plan) => {
     const destination = createAssetPackageImportDestinationAdapter(Object.freeze({ manager: assetImportManager,
@@ -1377,7 +1406,7 @@ const launchSummitRush = async (): Promise<void> => {
         let trailCursor = 0, previousRaceTime = 0, lastLeftTrailZ = -1, lastRightTrailZ = -1, previousPoseKey = "", activeRiderClip = idleClip;
         document.querySelector<HTMLElement>("#axiom-hub")!.hidden = true;
         summitRushUi?.close();
-        summitRushUi = initializeSummitRushUi(document, state => {
+        summitRushUi = initializeCompiledSummitRushUi(document, state => {
             if (rider >= 0 && (Math.abs(state.carve) > .02 || state.brakeAmount > .02
                 || state.jumpPhase !== "neutral" || Math.abs(state.trickRotation) > 1)) {
                 const roll = state.edgeAngle + state.jumpPitch, spin = state.trickRotation * Math.PI / 180 + state.brakeYaw;
@@ -1500,6 +1529,86 @@ const completeFrontendHubNewRoute = (event: Event): void => {
 };
 hubNewProjectButton.addEventListener("click", completeFrontendHubNewRoute, { capture: true });
 const workbenchRouter = initializeWorkbenchRouter(document);
+const workbenchProjectName = document.querySelector<HTMLElement>("#workbench-project-name")!,
+workbenchProjectSaveState = document.querySelector<HTMLOutputElement>("#workbench-project-save-state")!,
+workbenchHeaderSave = document.querySelector<HTMLButtonElement>("#workbench-project-save")!,
+workbenchHeaderSaveAs = document.querySelector<HTMLButtonElement>("#workbench-project-save-as")!,
+workbenchHeaderPlay = document.querySelector<HTMLButtonElement>("#workbench-project-play")!,
+workbenchHeaderStop = document.querySelector<HTMLButtonElement>("#workbench-project-stop")!;
+const workbenchHeaderBuild = document.querySelector<HTMLButtonElement>("#workbench-project-build")!, workbenchHeaderBuildStatus
+    = document.querySelector<HTMLOutputElement>("#workbench-project-build-status")!;
+const workbenchResourceType = document.querySelector<HTMLElement>("#workbench-resource-type")!,
+workbenchResourceName = document.querySelector<HTMLElement>("#workbench-resource-name")!,
+workbenchResourceId = document.querySelector<HTMLElement>("#workbench-resource-id")!,
+workbenchResourceCopyId = document.querySelector<HTMLButtonElement>("#workbench-resource-copy-id")!,
+workbenchResourceCopyStatus = document.querySelector<HTMLOutputElement>("#workbench-resource-copy-status")!;
+const forwardWorkbenchProjectAction = (targetId: string) => (() => document
+    .querySelector<HTMLButtonElement>(`#${targetId}`)!.click()) as EventListener;
+const workbenchHeaderActions: readonly (readonly [HTMLButtonElement, EventListener])[] = Object.freeze([
+    Object.freeze([workbenchHeaderSave, forwardWorkbenchProjectAction("save-project")] as const),
+    Object.freeze([workbenchHeaderSaveAs, forwardWorkbenchProjectAction("save-project-as")] as const),
+    Object.freeze([workbenchHeaderPlay, forwardWorkbenchProjectAction("editor-play")] as const),
+    Object.freeze([workbenchHeaderStop, forwardWorkbenchProjectAction("editor-stop")] as const),
+]);
+for (const [button, listener] of workbenchHeaderActions)
+    button.addEventListener("click", listener);
+const buildNativeProject = (async () => {
+    if (projectUi.workspace.projectId !== SUMMIT_RUSH_PROJECT_ID) {
+        workbenchHeaderBuildStatus.textContent = "Build unavailable: this native Project has no approved compiled runtime entry yet.";
+        return;
+    }
+    workbenchHeaderBuild.disabled = true;
+    workbenchHeaderBuildStatus.textContent = "Building verified standalone…";
+    try {
+        const response = await fetch("./games/summit-rush/build/summit-rush.html", { cache: "no-store" });
+        if (!response.ok) throw new Error("verified Summit release is missing; run npm run standalone:summit");
+        const html = await response.text();
+        if (!html.includes("AXRUNTIMEBUNDLE1") || !html.includes("__AX_SUMMIT_GRAPHICS_READY__"))
+            throw new Error("verified Summit release is incomplete");
+        const url = URL.createObjectURL(new Blob([html], { type: "text/html" })), anchor = document.createElement("a");
+        anchor.href = url; anchor.download = "summit-rush.html"; anchor.hidden = true; document.body.append(anchor); anchor.click(); anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 0);
+        workbenchHeaderBuildStatus.textContent = "Build complete · summit-rush.html is standalone and editable from its .axiom2 Project.";
+    }
+    catch (error) {
+        workbenchHeaderBuildStatus.textContent = `Build failed · ${error instanceof Error ? error.message : "unknown error"}`;
+    }
+    finally { workbenchHeaderBuild.disabled = projectUi.workspace.projectId !== SUMMIT_RUSH_PROJECT_ID; }
+}) as EventListener;
+workbenchHeaderBuild.addEventListener("click", buildNativeProject);
+const refreshWorkbenchResourceHeader = () => {
+    const domain = document.querySelector<HTMLElement>("[data-workbench-domain][aria-selected=true]")?.dataset["workbenchDomain"] ?? "world";
+    let type = "Scene", id = activeSceneRoute.sceneId, name = projectUi.workspace.project.scenes.find(value => value.id === id)?.name ?? "Scene";
+    if (domain === "game") {
+        type = "Game";
+        id = document.querySelector<HTMLInputElement>("#game-document-id")!.value;
+        name = document.querySelector<HTMLInputElement>("#game-document-name")!.value || "Game";
+    }
+    else if (domain === "assets") {
+        type = "Asset";
+        id = assetLibraryUi.selectedAssetId;
+        name = document.querySelector<HTMLSelectElement>("#asset-library-select")!.selectedOptions[0]?.textContent ?? "Asset";
+    }
+    else if (domain === "data") {
+        const entry = projectUi.workspace.project.data[0];
+        type = "Data";
+        id = entry?.id ?? "";
+        name = entry?.name ?? "Data";
+    }
+    workbenchResourceType.textContent = type;
+    workbenchResourceName.textContent = name;
+    workbenchResourceId.textContent = id || "No resource selected";
+    workbenchResourceId.title = id;
+    workbenchResourceCopyId.disabled = id.length === 0;
+};
+const copyWorkbenchResourceId = (() => {
+    const id = workbenchResourceId.title;
+    if (!id)
+        return;
+    void navigator.clipboard.writeText(id).then(() => { workbenchResourceCopyStatus.value = `Copied ${workbenchResourceType.textContent} ID`; })
+        .catch(() => { workbenchResourceCopyStatus.value = "Copy failed. Select the ID text and copy it manually."; });
+}) as EventListener;
+workbenchResourceCopyId.addEventListener("click", copyWorkbenchResourceId);
 const accessibilityAuditBridge = installAccessibilityAuditBridge(document, navigator, () => matchMedia("(prefers-reduced-motion: reduce)").matches);
 try {
     restoreWorkbenchLayout(workbenchRouter, globalThis.localStorage);
@@ -1542,6 +1651,17 @@ setWorkbenchCapabilitySearch(workbenchQolUi, async (query, domain, limit) => {
 const publishWorkbenchAuthorityStatuses = () => {
     const checkpoint = projectUi.workspace.lastCheckpoint, projectDirty = checkpoint === null
         || checkpoint.revision !== projectUi.workspace.project.revision, recovery = checkpoint === null ? null : `checkpoint.${checkpoint.generation}`;
+    workbenchProjectName.textContent = projectUi.workspace.projectName;
+    workbenchProjectSaveState.textContent = projectDirty ? "Unsaved changes" : "Saved";
+    workbenchProjectSaveState.dataset["state"] = projectDirty ? "dirty" : "saved";
+    const saveUnavailable = document.querySelector<HTMLButtonElement>("#save-project")!.disabled;
+    workbenchHeaderSave.disabled = saveUnavailable;
+    workbenchHeaderSaveAs.disabled = saveUnavailable;
+    const playActive = !document.querySelector<HTMLButtonElement>("#editor-stop")!.disabled;
+    workbenchHeaderPlay.disabled = playActive;
+    workbenchHeaderStop.disabled = !playActive;
+    workbenchHeaderBuild.disabled = projectUi.workspace.projectId !== SUMMIT_RUSH_PROJECT_ID;
+    refreshWorkbenchResourceHeader();
     replaceWorkbenchAuthorityStatuses(workbenchQolUi, Object.freeze([
         Object.freeze({ domain: "assets", dirty: projectDirty, undoCount: 0, redoCount: 0, recovery }),
         Object.freeze({ domain: "data", dirty: projectDirty, undoCount: 0, redoCount: 0, recovery }),
@@ -1661,6 +1781,19 @@ const workbenchProblemsUi = initializeWorkbenchProblemsUi(document, workbenchPro
     if (domain === "world" || domain === "assets" || domain === "game" || domain === "data")
         selectWorkbenchDomain(workbenchRouter, domain);
 });
+const editorPlayButton = document.querySelector<HTMLButtonElement>("#editor-play")!;
+const nativePlayPreflight = ((event: Event) => {
+    const problems = composeNativePlayReadinessProblems(projectUi.workspace.project);
+    replaceWorkbenchProblems(workbenchProblems, problems);
+    refreshWorkbenchProblemsUi(workbenchProblemsUi);
+    if (problems.length > 0) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        document.querySelector<HTMLOutputElement>("#editor-play-review-status")!.textContent
+            = `Play blocked · ${problems.length} structural problem${problems.length === 1 ? "" : "s"}. Open Problems to repair them.`;
+    }
+}) as EventListener;
+editorPlayButton.addEventListener("click", nativePlayPreflight, { capture: true });
 const worldWorkspace = initializeWorldWorkspace(document);
 const worldPartitionUi = initializeWorldPartitionUi(document);
 const terrainBrushUi = initializeTerrainBrushUi(document);
@@ -1705,7 +1838,9 @@ setTerrainGraphPublisher(terrainBrushUi, async (terrain, biome) => {
     biome, existing?.entryId ?? generateWorkspaceProjectId(projectUi.workspace, now), generateWorkspaceProjectId(projectUi.workspace, now + 1));
     replaceOutdoorTerrainBiomeGraph(outdoorTerrainIntegration, biome);
 });
-const navigationGridUi = initializeNavigationGridUi(document);
+const navigationGridUi = initializeNavigationGridUi(document, Object.freeze({ projectId: () => projectUi.workspace.projectId,
+    sceneId: () => activeSceneRoute.sceneId, sceneRevision: () => projectUi.workspace.project.revision, storage: globalThis.localStorage }));
+const navigationBakeStatusTimer = globalThis.setInterval(() => refreshNavigationGridBakeStatus(navigationGridUi), 250);
 const cameraRigUi = initializeCameraRigUi(document);
 setCameraRigPublisher(cameraRigUi,
 (yaw, pitch, distance, targetX, targetY, targetZ) => setSceneOrbitCamera(engine, yaw, pitch, distance, targetX, targetY, targetZ));
@@ -2035,10 +2170,19 @@ const saveProfileAutosaveTimer = window.setInterval(() => {
 const defaultDerivedValues: readonly DerivedValueDefinition[] = Object.freeze([Object.freeze({ id: "score.total",
         expression: Object.freeze({ kind: "constant" as const, value: 0 }) })]);
 const derivedValueEditorUi = initializeDerivedValueEditorUi(document.querySelector<HTMLElement>("#derived-value-editor-root")!, defaultDerivedValues);
-const createDefaultDataTable = (): DataTable => createDataTable(Object.freeze([Object.freeze({ id: "record.name",
-        type: "string" as const, required: true }), Object.freeze({ id: "record.value", type: "number" as const, required: true })]), 100000);
+const createDefaultDataTable = (): DataTable => createDataTable(Object.freeze([
+    Object.freeze({ id: "record.name", label: "Name", type: "string" as const, required: true }),
+    Object.freeze({ id: "record.value", label: "Value", type: "number" as const, required: true }),
+    Object.freeze({ id: "record.enabled", label: "Enabled", type: "boolean" as const, required: true }),
+    Object.freeze({ id: "record.rarity", label: "Rarity", type: "enum" as const, required: true,
+        enumValues: Object.freeze(["common", "uncommon", "rare", "legendary"]) }),
+    Object.freeze({ id: "record.asset", label: "Asset", type: "reference" as const, required: false, referenceKind: "asset" }),
+]), 100000, Object.freeze({ schemaId: "game.custom", tableId: "records.main" }));
 let dataTable = createDefaultDataTable();
-let dataTableEditorUi = initializeDataTableEditorUi(document.querySelector<HTMLElement>("#data-table-editor-root")!, dataTable);
+let dataTableEditorUi = initializeDataTableEditorUi(document.querySelector<HTMLElement>("#data-table-editor-root")!, dataTable,
+    Object.freeze({ options: (kind: string) => Object.freeze((kind === "asset" ? projectUi.workspace.project.assets
+        : kind === "scene" ? projectUi.workspace.project.scenes : kind === "data" ? projectUi.workspace.project.data : [])
+        .map(value => Object.freeze({ id: value.id, label: value.name }))) }));
 const defaultGenericSchema: GenericSchemaDefinition = Object.freeze({ id: "game.custom", version: 1, migrations: Object.freeze([]),
     root: Object.freeze({ kind: "record" as const, docs: "Project custom data", fields: Object.freeze([]) }) });
 const genericSchemaEditorUi = initializeGenericSchemaEditorUi(document.querySelector<HTMLElement>("#generic-schema-editor-root")!, defaultGenericSchema);
@@ -2080,7 +2224,7 @@ const projectTemplateUi = initializeProjectTemplateUi(document, engineCapability
             .freeze(projectUi.workspace.project.scenes.map(scene => scene.id)), projectUi.workspace.project.scenes[0]!.id, Object.freeze({
             prepareWorld: Object.freeze(async (sceneId: string) => {
                 transitionPrior = readWorldSceneSessionDocument(worldSceneSession);
-                return validateWorldSceneDocument(componentSchemaRegistry, copyWorkspaceWorldScene(projectUi.workspace, sceneId).payload);
+                return decodeWorkspaceSceneDocument(copyWorkspaceWorldScene(projectUi.workspace, sceneId).payload);
             }),
             prepareRenderer: Object.freeze(async (sceneId: string) => sceneId),
             prepareResidency: Object.freeze(async (sceneId: string) => Object.freeze({ prior: priorResidencyPlan,
@@ -2885,10 +3029,13 @@ const destroyRuntime = () => {
     destroyEventDebugUi(eventDebugUi);
     destroyWorkbenchRouter(workbenchRouter);
     destroyWorkbenchProblemsUi(workbenchProblemsUi);
+    workbenchHeaderBuild.removeEventListener("click", buildNativeProject);
+    editorPlayButton.removeEventListener("click", nativePlayPreflight, { capture: true });
     destroyWorkbenchProblems(workbenchProblems);
     destroyCapabilityRequestsUi(capabilityRequestsUi);
     destroyWorkbenchQolUi(workbenchQolUi);
     globalThis.clearInterval(workbenchAuthorityStatusTimer);
+    globalThis.clearInterval(navigationBakeStatusTimer);
     destroyMultiSceneUi(multiSceneUi);
     destroySceneStreamingRuntime(sceneStreamingRuntime);
     enabledControl.removeEventListener("change", weatherChanged);
@@ -2930,11 +3077,13 @@ const destroyRuntime = () => {
     setBlenderPoolRacePublisher(blenderPoolWorkbenchUi, null);
     destroyBlenderPoolWorkbenchUi(blenderPoolWorkbenchUi);
     destroyAssetPackageImportUi(assetPackageImportUi);
+    destroyAssetSupplementalMetadataUi(assetSupplementalMetadataUi);
     destroyAssetLibraryUi(assetLibraryUi);
     destroyAssetImportManager(assetImportManager);
     destroyEditorShell(editorShell);
     setGameDataUiChangePublisher(gameDataUi!, null);
     destroyTriggerObjectiveUi(triggerObjectiveUi!);
+    gameDocumentAuthoringUi.destroy();
     destroyGameTriggerCoordinator(gameTriggerCoordinator!);
     destroyGameAiUi(gameAiUi!);
     destroyGameAiCoordinator(gameAiCoordinator!);
@@ -2990,6 +3139,9 @@ stopButton?.addEventListener("click", stopEngine);
 destroyButton?.addEventListener("click", destroyEngine);
 contextButton?.addEventListener("click", testContext);
 installRuntimePageLifecycle(globalThis, () => {
+    workbenchResourceCopyId.removeEventListener("click", copyWorkbenchResourceId);
+    for (const [button, listener] of workbenchHeaderActions)
+        button.removeEventListener("click", listener);
     clipSelect?.removeEventListener("change", clipChanged);
     playButton?.removeEventListener("click", playAnimation);
     pauseButton?.removeEventListener("click", pauseAnimation);

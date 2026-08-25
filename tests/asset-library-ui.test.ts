@@ -93,6 +93,24 @@ function fixture(): {
     return { document, status: document.elements.get("#asset-status")!, select: document.elements.get("#asset-library")! };
 }
 const digest: AssetSha256Adapter = async (bytes) => crypto.subtle.digest("SHA-256", bytes.slice().buffer as ArrayBuffer);
+test("AX-AST-144 composes image import without pretending a 3D preview exists", async () => {
+    const { document, status } = fixture(), manager = createAssetImportManager(4, 4, 5, 67108864);
+    let activations = 0, created = 0, revoked = 0;
+    const createUrl = URL.createObjectURL, revokeUrl = URL.revokeObjectURL;
+    URL.createObjectURL = () => `blob:test-${++created}`;
+    URL.revokeObjectURL = () => { revoked += 1; };
+    const ui = initializeAssetLibraryUi(document as unknown as Document, manager, () => "9".repeat(32), digest,
+        async () => { activations += 1; });
+    const png = new File([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])], "Tile.png", { type: "image/png" });
+    const receipt = await importAssetLibraryFile(ui, png, false);
+    assert.equal(receipt.assetId, "9".repeat(32));
+    assert.equal(manager.assetCount, 1);
+    assert.equal(activations, 0);
+    assert.match(status.textContent ?? "", /specialized preview unavailable/u);
+    destroyAssetLibraryUi(ui); destroyAssetImportManager(manager);
+    assert.deepEqual([created, revoked], [1, 1]);
+    URL.createObjectURL = createUrl; URL.revokeObjectURL = revokeUrl;
+});
 test("APP-048/050 import, reimport, load, and project stable native options", async () => {
     const { document, status, select } = fixture(), manager = createAssetImportManager(4, 4, 5, 67108864);
     const activations: Uint8Array[] = [], ids = ["1".repeat(32), "2".repeat(32)];

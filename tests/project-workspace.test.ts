@@ -152,8 +152,10 @@ test("AX-PRJ-058 rejects either hostile candidate without partial project public
     await assert.rejects(() => commitWorkspaceAuthoredAuthorities(workspace, Object.freeze(hostile) as typeof authoredData,
     authoredEvents, "01890f70-7b2c-7cc8-98c4-dc0c0c07398f", "01890f71-7b2c-7cc8-98c4-dc0c0c07398f", "01890f72-7b2c-7cc8-98c4-dc0c0c07398f"));
     assert.equal(workspace.project, retained);
-    assert.equal(workspace.project.data.length, 0);
-    assert.equal(workspace.project.gameplay.length, 0);
+    assert.deepEqual(workspace.project.data, retained.data);
+    assert.deepEqual(workspace.project.gameplay, retained.gameplay);
+    assert.equal(workspace.project.data[0]!.kind, "axiom.data-root");
+    assert.equal(workspace.project.gameplay[0]!.kind, "axiom.game-document");
     closeProjectWorkspace(workspace);
 });
 test("AX-PRJ-043–044 atomically own, export, open, copy, and replace project asset bytes", async () => {
@@ -232,7 +234,7 @@ test("AX-PRJ-049–050 restore exact game-data sidecars after IndexedDB reload",
     const id = workspace.projectId;
     closeProjectWorkspace(workspace);
     const restored = await createProjectWorkspace(store, id, "bb".repeat(16), 7000, 5000, sha, createProjectIdGenerator(), entropy, "Unused");
-    assert.equal(restored.project.data[0]?.id, entryId);
+    assert.equal(restored.project.data.find(entry => entry.kind === "axiom.game-data")?.id, entryId);
     assert.deepEqual(copyWorkspaceGameData(restored)?.bytes, bytes);
     closeProjectWorkspace(restored);
     closeIndexedDbProjectStore(store);
@@ -253,7 +255,7 @@ test("AX-PRJ-051–052 commit, replace, export, open, and independently copy AXT
     assert.deepEqual(copyWorkspaceTriggerState(reopened)?.bytes, first);
     const second = new TextEncoder().encode('{"format":"AXTRG1","generation":1,"intents":[],"lastTick":2,"objectives":[],"triggers":[]}');
     await commitWorkspaceTriggerState(reopened, second, entryId, "01890f72-7b2c-7cc8-98c4-dc0c0c07398f");
-    assert.equal(reopened.project.gameplay[0]?.id, entryId);
+    assert.equal(reopened.project.gameplay.find(entry => entry.kind === "axiom.trigger-state")?.id, entryId);
     assert.deepEqual(copyWorkspaceTriggerState(reopened)?.bytes, second);
     closeProjectWorkspace(reopened);
     closeProjectWorkspace(workspace);
@@ -281,7 +283,8 @@ test("AX-PRJ-045–046 restore exact imported source bytes after IndexedDB reloa
     const id = workspace.projectId;
     closeProjectWorkspace(workspace);
     const restored = await createProjectWorkspace(store, id, "bb".repeat(16), 7000, 5000, sha, createProjectIdGenerator(), entropy, "Unused");
-    assert.equal(restored.project.assets.length, 1);
+    assert.equal(restored.project.assets.filter(entry => entry.kind !== "axiom.asset-library").length, 1);
+    assert.equal(restored.project.assets[0]!.kind, "axiom.asset-library");
     assert.deepEqual(copyWorkspaceProjectBlob(restored, hash), bytes);
     closeProjectWorkspace(restored);
     closeIndexedDbProjectStore(store);
@@ -331,8 +334,11 @@ test("AX-PRJ-031 atomically adopts a validated command without persistence", asy
 test("AX-PRJ-172 atomically adopts a command with explicit refreshed v2 authority", async () => {
     const workspace = await createProjectWorkspace(null, null, "aa".repeat(16), 1000, 5000, sha, createProjectIdGenerator(),
     entropy, "V2 Command"), { next, command } = await workspaceCommand(workspace.project), plan = await createProjectV1MigrationPlan(next, sha);
+    const game = plan.documents.find(document => document.id.kind === "game-document")!.id;
+    const scene = plan.documents.find(document => document.id.kind === "scene")!.id;
     await commitWorkspaceProjectCommandV2(workspace, next, command, Object.freeze(plan.documents.map(document =>
-    document.id)), Object.freeze([]), Object.freeze({ target: "web", entryGameId: null, startSceneId: null, capabilityLock: Object.freeze([]),
+    document.id)), Object.freeze([Object.freeze({ source: game, target: scene, fieldPath: "/startSceneId" })]),
+    Object.freeze({ target: "web", entryGameId: game.value, startSceneId: scene.value, capabilityLock: Object.freeze([]),
         quality: "balanced", offline: true }));
     assert.equal(workspace.project.revision, 1);
     assert.equal(workspace.v2PersistenceReady, true);

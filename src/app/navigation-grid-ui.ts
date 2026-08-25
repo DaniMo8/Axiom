@@ -19,6 +19,12 @@ export interface NavigationGridDebugCell {
     readonly walkable: boolean;
     readonly traversalCost: number;
 }
+export interface NavigationGridBakeContext {
+    readonly projectId: () => string;
+    readonly sceneId: () => string;
+    readonly sceneRevision: () => number;
+    readonly storage: Pick<Storage, "getItem" | "setItem" | "key" | "length">;
+}
 interface State {
     columns: HTMLInputElement;
     rows: HTMLInputElement;
@@ -39,7 +45,25 @@ interface State {
     world: NavigationWorld | null;
     click: () => void;
     rebuildClick: () => void;
+    bake: NavigationGridBakeContext | null;
     closed: boolean;
+}
+const BAKE_PREFIX = "axiom.navigation-bake.v1:";
+function bakeKey(context: NavigationGridBakeContext): string {
+    return `${BAKE_PREFIX}${context.projectId()}:${context.sceneId()}:${context.sceneRevision()}`;
+}
+function persistBake(state: State): void {
+    if (state.bake === null) return;
+    state.bake.storage.setItem(bakeKey(state.bake), JSON.stringify({ columns: state.columns.valueAsNumber, rows: state.rows.valueAsNumber,
+        cellSize: state.cellSize.valueAsNumber, traversalCosts: [...state.traversalCosts], links: state.authoredLinks }));
+}
+function bakeStatus(state: State): "missing" | "ready" | "stale" {
+    if (state.bake === null) return "missing";
+    if (state.bake.storage.getItem(bakeKey(state.bake)) !== null) return "ready";
+    const prefix = `${BAKE_PREFIX}${state.bake.projectId()}:${state.bake.sceneId()}:`;
+    for (let index = 0; index < state.bake.storage.length; index += 1)
+        if (state.bake.storage.key(index)?.startsWith(prefix)) return "stale";
+    return "missing";
 }
 const states = new WeakMap<NavigationGridUi, State>();
 function input(root: Document, id: string, type: string): HTMLInputElement {
@@ -81,6 +105,7 @@ function compile(state: State, ui: NavigationGridUi): void {
                     bidirectional: match[2] === "<>" }));
             }
         const receipt = applyNavigationGridPreview(ui, columns, rows, cellSize, traversalCosts, Object.freeze(links));
+        persistBake(state);
         state.status.textContent = `Navigation ready · ${receipt.nodeCount.toLocaleString()} nodes · ${receipt.edgeCount.toLocaleString()} directed links`;
     }
     catch (error) {
@@ -88,7 +113,7 @@ function compile(state: State, ui: NavigationGridUi): void {
     }
 }
 /** AX-APP-230 */
-export function initializeNavigationGridUi(root: Document): NavigationGridUi {
+export function initializeNavigationGridUi(root: Document, bake: NavigationGridBakeContext | null = null): NavigationGridUi {
     const columns = input(root,
     "navigation-grid-columns", "number"), rows = input(root, "navigation-grid-rows", "number"), cellSize = input(root, "navigation-grid-cell-size",
     "number"), blocked = input(root, "navigation-grid-blocked", "text"), costs = input(root, "navigation-grid-costs", "text"), links = input(root,
@@ -116,11 +141,21 @@ export function initializeNavigationGridUi(root: Document): NavigationGridUi {
     };
     state = { columns, rows, cellSize, blocked, costs, links, dirty, build, rebuild, status, canvas, context,
         traversalCosts: new Float64Array(0), authoredLinks: Object.freeze([]), debugCells: Object.freeze([]), mesh: null, world: null,
-        click, rebuildClick, closed: false };
+        click, rebuildClick, bake, closed: false };
     states.set(facade, state);
     build.addEventListener("click", click);
     rebuild.addEventListener("click", rebuildClick);
+    refreshNavigationGridBakeStatus(facade);
     return facade;
+}
+/** AX-APP-585 */
+export function refreshNavigationGridBakeStatus(ui: NavigationGridUi): void {
+    const state = states.get(ui);
+    if (state === undefined || state.closed) throw new TypeError("Navigation bake status is unavailable");
+    const current = bakeStatus(state);
+    if (current === "stale") state.status.textContent = "Navigation bake is stale for this Scene revision · rebuild required";
+    else if (current === "ready" && state.mesh === null) state.status.textContent = "Navigation bake is current for this Scene revision";
+    else if (current === "missing" && state.bake !== null && state.mesh === null) state.status.textContent = "Navigation is not baked for this Scene revision";
 }
 /** AX-APP-430 */
 export function applyNavigationGridPreview(ui: NavigationGridUi,
@@ -169,6 +204,7 @@ export function rebuildNavigationGridDirtyCells(ui: NavigationGridUi, changes: r
     }
     const receipt
     = applyNavigationGridPreview(ui, state.columns.valueAsNumber, state.rows.valueAsNumber, state.cellSize.valueAsNumber, costs, state.authoredLinks);
+    persistBake(state);
     return Object.freeze({ ...receipt, dirtyCellCount: changes.length });
 }
 /** AX-APP-451 */

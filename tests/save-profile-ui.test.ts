@@ -33,6 +33,7 @@ test("AX-SPU-001–003 save, load, delete and release borrowed authority", async
         await settle();
         assert.equal(authority.count, 1);
         const row = root.children[2]!.children[0]!;
+        assert.match(row.children[0]!.textContent, /save version 1/u);
         row.children[1]!.dispatchEvent(new Event("click"));
         await settle();
         assert.deepEqual(loaded, { hp: 8, schemaVersion: 1 });

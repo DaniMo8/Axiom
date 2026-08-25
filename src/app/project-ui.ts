@@ -27,6 +27,9 @@ interface ProjectUiState {
     readonly newButton: HTMLButtonElement;
     readonly openButton: HTMLButtonElement;
     readonly saveButton: HTMLButtonElement;
+    readonly saveAsButton: HTMLButtonElement;
+    readonly recent: HTMLSelectElement;
+    readonly openRecentButton: HTMLButtonElement;
     readonly fileInput: HTMLInputElement;
     readonly status: HTMLOutputElement;
     readonly listeners: Array<readonly [
@@ -45,8 +48,12 @@ interface ProjectUiState {
     pending: Promise<ProjectUiOperationReceipt> | null;
     requestNew: ((name: string) => Promise<ProjectUiOperationReceipt>) | null;
     requestOpen: ((bytes: Uint8Array) => Promise<ProjectUiOperationReceipt>) | null;
-    requestSave: (() => Promise<ProjectUiOperationReceipt>) | null;
+    requestSave: ((chooseLocation: boolean) => Promise<ProjectUiOperationReceipt>) | null;
+    saveHandle: ProjectUiFileHandle | null;
     closed: boolean;
+}
+interface ProjectUiFileHandle {
+    createWritable(): Promise<{ write(data: Blob): Promise<void>; close(): Promise<void>; abort?(reason?: unknown): Promise<void> }>;
 }
 const projectUis = new WeakMap<ProjectUi, ProjectUiState>(), ACTIVE_KEY = "axiom.activeProjectId.v1";
 const OWNER_KEY = "axiom.writerOwner.v1", OWNER_TOKEN = /^[0-9a-f]{32}$/u;
@@ -76,27 +83,27 @@ function projectUiSync(state: ProjectUiState, message?: string): void {
     state.newButton.disabled = state.busy || state.externalBusy;
     state.openButton.disabled = state.busy || state.externalBusy;
     state.saveButton.disabled = state.busy || state.externalBusy;
+    state.saveAsButton.disabled = state.busy || state.externalBusy;
+    state.openRecentButton.disabled = state.busy || state.externalBusy || state.recent.value.length === 0;
     state.fileInput.disabled = state.busy || state.externalBusy;
     const mode = state.workspace.autosaveState === "saved" ? "Autosaved" : state.workspace.autosaveState === "read-only"
         ? "Read-only — another tab owns autosave" : "Autosave unavailable — portable Save still works";
     state.status.textContent = message ?? `${state.workspace.projectName} · ${mode}`;
 }
-async function projectUiSavePortable(bytes: Uint8Array, fileName: string, root: Document): Promise<"chosen-location" | "downloads"> {
+async function projectUiSavePortable(bytes: Uint8Array, fileName: string, root: Document, current: ProjectUiFileHandle | null,
+chooseLocation: boolean): Promise<readonly ["chosen-location" | "downloads", ProjectUiFileHandle | null]> {
     const picker = (globalThis as typeof globalThis & {
-        showSaveFilePicker?: (options: Readonly<Record<string, unknown>>) => Promise<{
-            createWritable(): Promise<{
-                write(data: Blob): Promise<void>;
-                close(): Promise<void>;
-                abort?(reason?: unknown): Promise<void>;
-            }>;
-        }>;
+        showSaveFilePicker?: (options: Readonly<Record<string, unknown>>) => Promise<ProjectUiFileHandle>;
     }).showSaveFilePicker;
     const blob = new Blob([bytes.slice().buffer], { type: "application/vnd.axiom.project-v2" });
-    if (typeof picker === "function") {
-        const handle = await picker.call(globalThis, Object.freeze({ id: "axiom-project", suggestedName: fileName,
+    if (current !== null || typeof picker === "function") {
+        const handle = current !== null && !chooseLocation ? current : await picker!.call(globalThis, Object.freeze({
+            id: "axiom-project", suggestedName: fileName,
             types: Object.freeze([Object.freeze({ description: "Axiom project", accept: Object.freeze({
-                        "application/vnd.axiom.project-v2": Object.freeze([".axiom2"])
-                    }) })]) })), writable = await handle.createWritable();
+                "application/vnd.axiom.project-v2": Object.freeze([".axiom2"])
+            }) })])
+        }));
+        const writable = await handle.createWritable();
         try {
             await writable.write(blob);
             await writable.close();
@@ -108,7 +115,7 @@ async function projectUiSavePortable(bytes: Uint8Array, fileName: string, root: 
             catch (_failure) { /* original write failure remains authoritative */ }
             throw error;
         }
-        return "chosen-location";
+        return Object.freeze(["chosen-location", handle] as const);
     }
     const url = URL.createObjectURL(blob);
     const anchor = root.createElement("a");
@@ -119,11 +126,16 @@ async function projectUiSavePortable(bytes: Uint8Array, fileName: string, root: 
     anchor.click();
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(url), 0);
-    return "downloads";
+    return Object.freeze(["downloads", null] as const);
 }
-function projectUiRemember(projectId: string): void {
+function projectUiRemember(projectId: string, projectName: string): void {
     try {
         globalThis.localStorage?.setItem(ACTIVE_KEY, projectId);
+        const key = "axiom.recentProjects.v1", parsed: unknown = JSON.parse(globalThis.localStorage?.getItem(key) ?? "[]");
+        const recent = (Array.isArray(parsed) ? parsed : []).filter(value => typeof value === "object" && value !== null
+            && (value as { projectId?: unknown }).projectId !== projectId).slice(0, 7);
+        recent.unshift({ projectId, projectName: projectName.slice(0, 128) });
+        globalThis.localStorage?.setItem(key, JSON.stringify(recent));
     }
     catch (_failure) { /* locator is advisory */ }
 }
@@ -153,12 +165,16 @@ export async function initializeProjectUi(root: Document): Promise<ProjectUi> {
     const newButton = projectUiElement(root, "#new-project", HTMLButtonElement);
     const openButton = projectUiElement(root, "#open-project", HTMLButtonElement);
     const saveButton = projectUiElement(root, "#save-project", HTMLButtonElement);
+    const saveAsButton = projectUiElement(root, "#save-project-as", HTMLButtonElement);
+    const recent = projectUiElement(root, "#recent-project", HTMLSelectElement);
+    const openRecentButton = projectUiElement(root, "#open-recent-project", HTMLButtonElement);
     const fileInput = projectUiElement(root, "#project-open-input", HTMLInputElement);
     const status = projectUiElement(root, "#project-status", HTMLOutputElement);
     const ownerToken = projectUiOwnerToken(), generator = createProjectIdGenerator();
     const entropy = (output: Uint8Array) => crypto.getRandomValues(output);
     const sha = async (bytes: Uint8Array) => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.slice().buffer));
     let store: IndexedDbProjectStore | null = null, activeProjectId: string | null = null, workspace: ProjectWorkspace;
+    let recoveryMessage: string | undefined;
     try {
         if (globalThis.indexedDB !== undefined)
             store = await openIndexedDbProjectStore(globalThis.indexedDB, "axiom-projects", 1);
@@ -175,10 +191,22 @@ export async function initializeProjectUi(root: Document): Promise<ProjectUi> {
             closeIndexedDbProjectStore(store);
         store = null;
         workspace = await createProjectWorkspace(null, null, ownerToken, projectUiNow(), 15000, sha, generator, entropy, "Untitled Project");
+        recoveryMessage = activeProjectId === null ? "Autosave storage is unavailable — portable Save still works"
+            : "The previous project could not be restored. A safe blank project was opened; stored data was not changed.";
     }
-    const state: ProjectUiState = { root, name, newButton, openButton, saveButton, fileInput, status, listeners: [],
+    try {
+        const parsed: unknown = JSON.parse(globalThis.localStorage?.getItem("axiom.recentProjects.v1") ?? "[]");
+        if (Array.isArray(parsed))
+            recent.replaceChildren(...parsed.slice(0, 8).flatMap(value => typeof value === "object" && value !== null
+                && typeof (value as { projectId?: unknown }).projectId === "string"
+                && typeof (value as { projectName?: unknown }).projectName === "string"
+                ? [new Option((value as { projectName: string }).projectName, (value as { projectId: string }).projectId)] : []));
+    }
+    catch (_failure) { recent.replaceChildren(); }
+    const state: ProjectUiState = { root, name, newButton, openButton, saveButton, saveAsButton, recent, openRecentButton,
+        fileInput, status, listeners: [],
         workspace, store, publisher: null, savePublisher: null, busy: false, externalBusy: false,
-        operation: 0, receipt: null, pending: null, requestNew: null,
+        operation: 0, receipt: null, pending: null, requestNew: null, saveHandle: null,
         requestOpen: null, requestSave: null, closed: false };
     const publishReceipt = (receipt: ProjectUiOperationReceipt): ProjectUiOperationReceipt => {
         state.receipt = receipt;
@@ -195,7 +223,7 @@ export async function initializeProjectUi(root: Document): Promise<ProjectUi> {
         try {
             await work();
             projectPublished = true;
-            projectUiRemember(state.workspace.projectId);
+            projectUiRemember(state.workspace.projectId, state.workspace.projectName);
             await publishProjectUiChange(state, kind);
             state.busy = false;
             if (!state.closed)
@@ -208,7 +236,7 @@ export async function initializeProjectUi(root: Document): Promise<ProjectUi> {
             if (projectPublished)
                 try {
                     await openWorkspaceProject(state.workspace, rollback, projectUiNow());
-                    projectUiRemember(state.workspace.projectId);
+                    projectUiRemember(state.workspace.projectId, state.workspace.projectName);
                     await publishProjectUiChange(state, "open");
                 }
                 catch (failure) {
@@ -217,7 +245,11 @@ export async function initializeProjectUi(root: Document): Promise<ProjectUi> {
             state.busy = false;
             if (!state.closed) {
                 const message = error instanceof Error ? error.message : "unknown error";
-                projectUiSync(state, projectPublished ? rollbackFailure === null
+                const openFailure = "Project not opened. It may be damaged or from a newer Axiom version. "
+                    + "Your current project was kept; choose another file or create a new project.";
+                projectUiSync(state, !projectPublished && kind === "open"
+                    ? openFailure
+                    : projectPublished ? rollbackFailure === null
                     ? `Project synchronization failed and was rolled back: ${message}`
                     : `Project synchronization failed: ${message}; rollback failed: ${rollbackFailure instanceof Error
                         ? rollbackFailure.message : "unknown error"}` : `Project operation failed: ${message}`);
@@ -232,13 +264,15 @@ export async function initializeProjectUi(root: Document): Promise<ProjectUi> {
     };
     state.requestNew = name => begin(operation(async () => {
         await newWorkspaceProject(state.workspace, name, projectUiNow());
+        state.saveHandle = null;
     }, () => "New project created", "new"));
     state.requestOpen = bytes => begin(operation(async () => {
         if (!(bytes instanceof Uint8Array) || bytes.byteLength < 2 || bytes.byteLength > 67108864)
             throw new RangeError("project file size is invalid");
         await openWorkspaceProject(state.workspace, bytes, projectUiNow());
+        state.saveHandle = null;
     }, () => "Project opened", "open"));
-    state.requestSave = () => begin((async () => {
+    state.requestSave = chooseLocation => begin((async () => {
         if (state.busy || state.externalBusy || state.closed)
             throw new Error("project Save request is unavailable");
         state.busy = true;
@@ -247,7 +281,9 @@ export async function initializeProjectUi(root: Document): Promise<ProjectUi> {
         try {
             await state.savePublisher?.();
             const exported = await saveWorkspaceProjectV2(state.workspace);
-            const destination = await projectUiSavePortable(exported.bytes, exported.fileName, state.root);
+            const [destination, handle] = await projectUiSavePortable(exported.bytes, exported.fileName, state.root,
+                state.saveHandle, chooseLocation);
+            state.saveHandle = handle;
             state.busy = false;
             projectUiSync(state, destination === "chosen-location"
                 ? "Portable project saved to chosen location" : "Portable project saved to Downloads");
@@ -281,15 +317,25 @@ export async function initializeProjectUi(root: Document): Promise<ProjectUi> {
         }, () => "Project opened", "open")).finally(() => { state.fileInput.value = ""; });
     }) as EventListener;
     const onSave = (() => {
-        void state.requestSave?.();
+        void state.requestSave?.(false);
+    }) as EventListener;
+    const onSaveAs = (() => {
+        void state.requestSave?.(true);
+    }) as EventListener;
+    const onRecent = (() => {
+        if (!state.busy && state.recent.value) {
+            globalThis.localStorage?.setItem(ACTIVE_KEY, state.recent.value);
+            state.root.defaultView?.location.reload();
+        }
     }) as EventListener;
     for (const [target, type, listener] of [[newButton, "click", onNew], [openButton, "click", onOpen],
-        [fileInput, "change", onFile], [saveButton, "click", onSave]] as const) {
+        [fileInput, "change", onFile], [saveButton, "click", onSave], [saveAsButton, "click", onSaveAs],
+        [recent, "change", (() => projectUiSync(state)) as EventListener], [openRecentButton, "click", onRecent]] as const) {
         target.addEventListener(type, listener);
         state.listeners.push([target, type, listener]);
     }
-    projectUiRemember(workspace.projectId);
-    projectUiSync(state);
+    projectUiRemember(workspace.projectId, workspace.projectName);
+    projectUiSync(state, recoveryMessage);
     const facade = Object.freeze(Object.defineProperties({}, { workspace: { enumerable: true, get: () => state.workspace },
         closed: { enumerable: true, get: () => state.closed } })) as ProjectUi;
     projectUis.set(facade, state);
@@ -355,7 +401,7 @@ export function requestProjectUiSave(ui: ProjectUi): Promise<ProjectUiOperationR
         return Promise.reject(new TypeError("project Save request is unavailable"));
     if (state.requestSave === null)
         return Promise.reject(new Error("project Save request is not initialized"));
-    return state.requestSave();
+    return state.requestSave(false);
 }
 /** AX-APP-320 */
 export function requestProjectUiNew(ui: ProjectUi, name: string): Promise<ProjectUiOperationReceipt> {
@@ -392,7 +438,7 @@ export async function materializeProjectUiProject(ui: ProjectUi, name: string, m
         await newWorkspaceProject(state.workspace, name, projectUiNow());
         await publishProjectUiChange(state, "new");
         await materialize();
-        projectUiRemember(state.workspace.projectId);
+        projectUiRemember(state.workspace.projectId, state.workspace.projectName);
         state.busy = false;
         projectUiSync(state, "Template project created");
     }

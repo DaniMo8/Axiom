@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { destroyProjectUi, initializeProjectUi, setProjectUiChangePublisher, type ProjectUiChange } from "../src/app/project-ui.ts";
+import { destroyProjectUi, initializeProjectUi, requestProjectUiOpen, setProjectUiChangePublisher, type ProjectUiChange } from "../src/app/project-ui.ts";
 import { exportWorkspaceProject } from "../src/project/project-workspace.ts";
 class FakeInput extends EventTarget {
     value = "";
@@ -11,6 +11,7 @@ class FakeInput extends EventTarget {
     }[] | null = null;
     click(): void { this.dispatchEvent(new Event("click")); }
     change(): void { this.dispatchEvent(new Event("change")); }
+    replaceChildren(..._values: unknown[]): void { }
 }
 class FakeButton extends EventTarget {
     disabled = false;
@@ -28,14 +29,17 @@ class MemoryStorage {
     getItem(key: string): string | null { return this.values.get(key) ?? null; }
     setItem(key: string, value: string): void { this.values.set(key, value); }
 }
-Object.assign(globalThis, { HTMLInputElement: FakeInput, HTMLButtonElement: FakeButton,
-    HTMLOutputElement: FakeOutput, localStorage: new MemoryStorage(), sessionStorage: new MemoryStorage() });
+Object.assign(globalThis, { HTMLInputElement: FakeInput, HTMLSelectElement: FakeInput, HTMLButtonElement: FakeButton,
+    HTMLOutputElement: FakeOutput, Option: class { constructor(_text: string, _value: string) { } },
+    localStorage: new MemoryStorage(), sessionStorage: new MemoryStorage() });
 function fixture() {
     const document = new FakeDocument(), name = new FakeInput(), file = new FakeInput(), status = new FakeOutput();
-    const newButton = new FakeButton(), openButton = new FakeButton(), saveButton = new FakeButton();
+    const newButton = new FakeButton(), openButton = new FakeButton(), saveButton = new FakeButton(), saveAsButton = new FakeButton();
+    const recent = new FakeInput(), openRecent = new FakeButton();
     name.value = "Publisher Project";
     for (const [selector, value] of [["#project-name", name], ["#new-project", newButton], ["#open-project", openButton],
-        ["#save-project", saveButton], ["#project-open-input", file], ["#project-status", status]] as const)
+        ["#save-project", saveButton], ["#save-project-as", saveAsButton], ["#recent-project", recent],
+        ["#open-recent-project", openRecent], ["#project-open-input", file], ["#project-status", status]] as const)
         document.elements.set(selector, value);
     return { document, name, file, status, newButton, openButton, saveButton };
 }
@@ -67,6 +71,14 @@ test("AX-APP-069 publishes exact successful New/Open changes and removal suppres
     destroyProjectUi(ui);
     assert.throws(() => setProjectUiChangePublisher(ui, null), /closed/u);
     assert.throws(() => setProjectUiChangePublisher(Object.freeze({}) as typeof ui, null), /foreign/u);
+});
+test("AX-APP-023 keeps the current project and offers safe choices for unreadable or newer files", async () => {
+    const view = fixture(), ui = await initializeProjectUi(view.document as unknown as Document), before = ui.workspace.projectId;
+    const receipt = await requestProjectUiOpen(ui, new Uint8Array([1, 2, 3]));
+    assert.equal(receipt.outcome, "failed");
+    assert.equal(ui.workspace.projectId, before);
+    assert.match(view.status.textContent ?? "", /current project was kept; choose another file or create a new project/u);
+    destroyProjectUi(ui);
 });
 test("AX-APP-069 retains the busy fence and restores project/runtime publication after rejection", async () => {
     const view = fixture(), ui = await initializeProjectUi(view.document as unknown as Document);

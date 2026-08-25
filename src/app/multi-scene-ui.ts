@@ -28,6 +28,7 @@ interface State {
     busy: boolean;
     idFactory: (() => string) | null;
     activate: MultiSceneActivationPublisher | null;
+    pendingDelete: Readonly<{ sceneId: string; revision: number }> | null;
     listeners: Array<readonly [
         EventTarget,
         string,
@@ -74,7 +75,7 @@ Document, workspace: ProjectWorkspace, activeSceneId: string, idFactory: () => s
         || typeof idFactory !== "function" || typeof activate !== "function")
         throw new Error("multi-scene UI inputs are invalid");
     const state: State = { root, workspace, list, name, actions, status, selected: activeSceneId, active: activeSceneId, busy: false, idFactory,
-        activate, listeners: [], closed: false };
+        activate, pendingDelete: null, listeners: [], closed: false };
     const facade = Object.freeze(Object.defineProperties({}, { activeSceneId: { enumerable: true,
             get: () => state.active }, closed: { enumerable: true, get: () => state.closed } })) as MultiSceneUi;
     states.set(facade, state);
@@ -85,6 +86,7 @@ Document, workspace: ProjectWorkspace, activeSceneId: string, idFactory: () => s
         const id = target.closest<HTMLElement>("[data-scene-id]")?.dataset["sceneId"];
         if (id !== undefined) {
             state.selected = id;
+            state.pendingDelete = null;
             publish(state, "Scene selected");
             if (event.type === "dblclick")
                 void requestMultiSceneActivation(facade, id).then(() => {
@@ -102,7 +104,16 @@ Document, workspace: ProjectWorkspace, activeSceneId: string, idFactory: () => s
         const command = target.closest<HTMLElement>("[data-scene-command]")?.dataset["sceneCommand"];
         if (command === undefined)
             return;
+        if (command === "delete" && (state.pendingDelete?.sceneId !== state.selected
+            || state.pendingDelete.revision !== state.workspace!.project.revision)) {
+            const references = [...state.workspace!.project.scenes, ...state.workspace!.project.gameplay]
+                .filter(entry => entry.id !== state.selected && JSON.stringify(entry.payload).includes(state.selected));
+            state.pendingDelete = Object.freeze({ sceneId: state.selected, revision: state.workspace!.project.revision });
+            state.status!.textContent = `Review delete: ${references.length} authored resource(s) reference this Scene. Choose Delete again to confirm.`;
+            return;
+        }
         void requestMultiSceneCommand(facade, command, state.name!.value.trim()).then(() => {
+            state.pendingDelete = null;
             publish(state, "Scene project updated");
         }).catch(error => {
             state.status!.textContent = error instanceof Error ? error.message : "Scene edit failed";

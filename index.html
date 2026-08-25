@@ -39,10 +39,31 @@
       <button type="button" role="tab" data-workbench-domain="data" aria-selected="false" tabindex="-1"><b>D</b><span>Data</span></button>
     </nav>
     <header class="workbench-bar" aria-label="Workbench">
-      <span class="workbench-wordmark">AXIOM</span><span class="workbench-breadcrumb">Untitled Project <i>/</i> Main Scene</span>
+      <span class="workbench-wordmark">AXIOM</span>
+      <div class="workbench-project" aria-label="Current project">
+        <strong id="workbench-project-name">Untitled Project</strong>
+        <output id="workbench-project-save-state" role="status" aria-live="polite">Loading…</output>
+      </div>
+      <section class="workbench-resource" aria-label="Current resource">
+        <span id="workbench-resource-type">Scene</span>
+        <strong id="workbench-resource-name">Main Scene</strong>
+        <code id="workbench-resource-id">Loading…</code>
+        <button id="workbench-resource-copy-id" type="button">Copy ID</button>
+        <output id="workbench-resource-copy-status" class="visually-hidden" role="status" aria-live="polite"></output>
+      </section>
+      <div class="workbench-project-actions" role="toolbar" aria-label="Project actions">
+        <button id="workbench-project-save" type="button">Save</button>
+        <button id="workbench-project-save-as" type="button" title="Choose a portable .axiom2 location">Save As</button>
+        <button id="workbench-project-play" type="button">Play</button>
+        <button id="workbench-project-stop" type="button" disabled>Stop</button>
+        <button id="workbench-project-build" type="button" disabled aria-describedby="workbench-project-build-help">Build</button>
+        <span id="workbench-project-build-help" class="visually-hidden">Build becomes available when standalone readiness passes.</span>
+        <output id="workbench-project-build-status" role="status" aria-live="polite">Build checks current project readiness.</output>
+      </div>
       <div class="command-search"><label class="visually-hidden" for="workbench-command-search">Search commands</label><input id="workbench-command-search" type="search" maxlength="128" placeholder="Search commands · Ctrl K" autocomplete="off"><div id="workbench-command-results" role="listbox" aria-label="Command results" hidden></div></div>
       <output id="workbench-route-status" role="status" aria-live="polite">Scene workspace</output>
       <output id="workbench-authority-status" role="status" aria-live="polite">Project status loading…</output>
+      <nav class="workbench-status-links" aria-label="Project status panels"><a href="#workbench-problems">Problems</a><a href="#workbench-tasks">Tasks</a><a href="#workbench-authority-history">History</a></nav>
       <div class="authority-actions"><button id="workbench-history-undo" type="button">Undo</button><button id="workbench-history-redo" type="button">Redo</button><button id="workbench-recovery-checkpoint" type="button">Checkpoint</button></div>
       <ol id="workbench-authority-history" aria-label="Authority history"></ol>
     </header>
@@ -336,7 +357,9 @@
           <button id="new-project" type="button">New</button>
           <button id="open-project" type="button">Open</button>
           <button id="save-project" type="button">Save</button>
+          <button id="save-project-as" type="button">Save As</button>
         </div>
+        <div class="control-row"><label for="recent-project">Recent projects</label><select id="recent-project" aria-label="Recent projects"></select><button id="open-recent-project" type="button">Open recent</button></div>
         <input id="project-open-input" class="visually-hidden" type="file" accept=".axiom,application/json,application/vnd.axiom.project+json" tabindex="-1" aria-label="Open project file">
         <output id="project-status" role="status" aria-live="polite" aria-atomic="true">Starting project workspace…</output>
       </section>
@@ -348,6 +371,24 @@
         <div class="project-actions"><button id="project-template-create" type="button">Create project</button><button id="project-template-play" type="button">Start Play</button></div>
         <ul id="project-template-findings" aria-label="Missing template dependencies"></ul>
         <output id="project-template-status" role="status" aria-live="polite">Choose a project template</output>
+      </details>
+      <details class="game-document-panel" data-domain-tool="game" open>
+        <summary>Game setup</summary>
+        <div class="control-row"><label for="game-document-select">Game</label><select id="game-document-select"></select><button id="game-document-add" type="button">New Game</button></div>
+        <label for="game-document-id">Game ID</label><input id="game-document-id" type="text" readonly aria-describedby="game-id-help"><small id="game-id-help" class="field-note">Stable ID for creator and agent communication.</small>
+        <div class="control-row"><label for="game-document-name">Name</label><input id="game-document-name" type="text" maxlength="256" required></div>
+        <div class="control-row"><label for="game-start-scene">Start Scene</label><select id="game-start-scene" required></select></div>
+        <label for="game-input-actions">Input actions</label><textarea id="game-input-actions" rows="3" aria-describedby="game-input-help"></textarea><small id="game-input-help" class="field-note">One per line: ID | label | comma-separated bindings</small>
+        <label for="game-objectives">Objectives and win</label><textarea id="game-objectives" rows="3" aria-describedby="game-objective-help"></textarea><small id="game-objective-help" class="field-note">One per line: ID | label. Completing an objective wins.</small>
+        <label for="game-lose-conditions">Lose conditions</label><textarea id="game-lose-conditions" rows="2" aria-describedby="game-lose-help"></textarea><small id="game-lose-help" class="field-note">One per line: ID | label. Failing the condition loses.</small>
+        <label for="game-scene-transitions">Scene transitions</label><textarea id="game-scene-transitions" rows="2" aria-describedby="game-transition-help"></textarea><small id="game-transition-help" class="field-note">One per line: ID | from Scene ID | typed event ID | to Scene ID</small>
+        <div class="control-row"><label for="game-hud-text">HUD text</label><input id="game-hud-text" type="text" maxlength="1024"></div>
+        <div class="control-row"><label for="game-hud-binding">HUD Data ID</label><input id="game-hud-binding" type="text" placeholder="Optional typed Data ID"></div>
+        <div class="control-row"><label for="game-music-asset">Music Asset ID</label><input id="game-music-asset" type="text" placeholder="Optional Asset ID"></div>
+        <label><input id="game-captions-enabled" type="checkbox" checked> Captions enabled</label>
+        <div class="control-row"><label for="game-caption-data">Caption Data ID</label><input id="game-caption-data" type="text" placeholder="Optional Data ID"></div>
+        <button id="game-document-save" class="primary" type="button">Save Game</button>
+        <output id="game-document-status" role="status" aria-live="polite" aria-atomic="true">Game editor ready.</output>
       </details>
       <details class="event-authoring-panel" data-domain-tool="game" open>
         <summary>Events</summary>
@@ -422,10 +463,10 @@
         <p class="field-note">Assign inventory-backed items to validated equipment slots. Loadouts are isolated per project.</p>
         <div id="equipment-inspector-root"></div>
       </details>
-      <details class="data-authoring-panel" data-domain-tool="data">
+      <details class="data-runtime-inspection-panel" data-domain-tool="data">
         <summary>Runtime Watch</summary>
-        <p class="field-note">Filter typed value history, causal changes, breakpoints, overrides, and replay evidence.</p>
-        <div id="data-runtime-watch-root"></div>
+        <p class="field-note">Inspection only. Filter live typed values and causal history without changing authored Data or runtime state.</p>
+        <div id="data-runtime-watch-root" aria-label="Read-only Runtime Watch"></div>
       </details>
       <details class="data-authoring-panel" data-domain-tool="data">
         <summary>Typed bindings</summary><p class="field-note">Bind Data to trigger, AI, UI, dialogue, quest, animation, audio, cinematic, or derived targets.</p>
@@ -603,7 +644,7 @@
           <div class="asset-identity-source"><span>Source</span><output id="asset-library-source">—</output></div>
           <div class="asset-place-action" aria-busy="false"><button id="asset-place-active-scene" type="button" aria-disabled="true" aria-describedby="asset-place-active-scene-status">Place in Active Scene</button><output id="asset-place-active-scene-status" role="status" aria-live="polite" aria-atomic="true">Select a Scene-placeable Asset.</output></div>
         </header>
-        <div class="control-row import-row"><label for="asset-import">Import GLB</label><input id="asset-import" type="file" accept=".glb,model/gltf-binary,application/octet-stream"></div>
+        <div class="control-row import-row"><label for="asset-import">Import Asset</label><input id="asset-import" type="file" accept=".glb,.gltf,.png,.jpg,.jpeg,.webp,.wav,.mp3,.ogg,model/gltf-binary,model/gltf+json,image/png,image/jpeg,image/webp,audio/wav,audio/mpeg,audio/ogg"></div>
         <div class="control-row"><label for="asset-library-search">Search</label><input id="asset-library-search" type="search" maxlength="128" placeholder="Name, ID, tag"></div>
         <div class="asset-smart-collections" aria-label="Saved asset searches">
           <label for="asset-smart-collection">My Collections</label><select id="asset-smart-collection"><option value="">Choose saved search</option></select>
@@ -677,12 +718,41 @@
         <div class="control-row"><label for="asset-library-tags">Tags</label><input id="asset-library-tags" type="text" maxlength="256" placeholder="character, environment"><button id="asset-library-tags-apply" type="button">Apply tags</button></div>
         <div class="control-row"><label for="asset-library-folder">Folder</label><input id="asset-library-folder" type="text" maxlength="255" placeholder="Characters/Heroes"><button id="asset-library-folder-apply" type="button">Move</button></div>
         <div class="project-actions"><button id="asset-library-favorite" type="button" aria-pressed="false">Favorite</button><button id="asset-library-trash" type="button" aria-pressed="false">Move to trash</button><label><input id="asset-library-show-trash" type="checkbox"> Show trash</label></div>
-        <output id="asset-library-dependencies" role="status">No asset selected.</output>
+        <section class="asset-detail-summary" aria-label="Selected asset details">
+          <h3>Asset details</h3>
+          <nav aria-label="Asset detail tabs"><a href="#asset-detail-overview">Overview</a><a href="#asset-detail-source">Source</a><a href="#asset-detail-materials">Materials</a><a href="#asset-detail-geometry">Geometry</a><a href="#asset-detail-rig">Rig</a><a href="#asset-detail-animation">Animation</a><a href="#asset-detail-physics">Physics</a><a href="#asset-detail-audio">Audio</a><a href="#asset-detail-vfx">VFX</a><a href="#asset-detail-dependencies">Dependencies</a><a href="#asset-detail-history">History</a></nav>
+          <details id="asset-detail-overview" open><summary>Overview</summary><output id="asset-library-metadata-summary">No asset selected.</output></details>
+          <details id="asset-detail-source"><summary>Source</summary><dl><div><dt>Status</dt><dd><output id="asset-library-import-status">No asset selected.</output></dd></div><div><dt>Recipe</dt><dd><output id="asset-library-recipe">No asset selected.</output></dd></div><div><dt>License &amp; provenance</dt><dd><output id="asset-library-provenance">No asset selected.</output></dd></div></dl></details>
+          <details id="asset-detail-materials"><summary>Materials</summary><p>Material overrides are available for loaded GLB models below. Other Asset types have no material preview.</p></details>
+          <details id="asset-detail-geometry"><summary>Geometry</summary><p>Model geometry preview is available for GLB sources. Stored glTF, image, and audio sources currently show metadata only.</p></details>
+          <details id="asset-detail-rig"><summary>Rig</summary><p>Rig mapping is available for loaded skinned GLB models below.</p></details>
+          <details id="asset-detail-animation"><summary>Animation</summary><p>Clip overrides are available when the selected model contains animation.</p></details>
+          <details id="asset-detail-physics"><summary>Physics</summary><p>Manual box, sphere, capsule, and convex shapes are available in the Physics editor below.</p></details>
+          <details id="asset-detail-audio"><summary>Audio</summary><p>Imported audio source is preserved. Waveform and trim preview are not available in this Phase 1 editor.</p></details>
+          <details id="asset-detail-vfx"><summary>VFX</summary><p>Authored particle documents are supported below. A visual effect graph is a later feature.</p></details>
+          <details id="asset-detail-dependencies" open><summary>Dependencies</summary><output id="asset-library-dependencies" role="status">No asset selected.</output></details>
+          <details id="asset-detail-used-by"><summary>Used By</summary><output id="asset-library-usages">No asset selected.</output></details>
+          <details id="asset-detail-problems"><summary>Problems</summary><output id="asset-library-problems">No asset selected.</output></details>
+          <details id="asset-detail-history"><summary>History</summary><p>Import and reimport receipts appear in project History. Per-Asset version browsing is not yet available.</p></details>
+        </section>
         <div class="asset-dependency-repair"><label for="asset-dependency-old">Replace dependency</label><input id="asset-dependency-old" type="text" maxlength="32" placeholder="Current asset ID"><label for="asset-dependency-new">With asset</label><input id="asset-dependency-new" type="text" maxlength="32" placeholder="Replacement asset ID"><button id="asset-dependency-repair" type="button">Repair dependency</button></div>
         <progress id="asset-import-progress" max="3" value="0" aria-label="Asset import progress"></progress><button id="asset-import-cancel" type="button" disabled>Cancel import</button>
         <label><input id="asset-import-allow-duplicate" type="checkbox"> Allow reviewed duplicate source</label>
         <div class="project-actions"><button id="asset-load" type="button">Load</button><button id="asset-reimport" type="button">Reimport</button><button id="asset-delete-preview" type="button">Review delete</button><button id="asset-delete-commit" type="button" disabled>Delete asset</button></div>
-        <figure class="asset-preview"><canvas id="asset-thumbnail" width="128" height="128" aria-label="Selected asset preview"></canvas><figcaption>Preview</figcaption></figure>
+        <figure class="asset-preview"><canvas id="asset-thumbnail" width="128" height="128" aria-label="Selected asset preview"></canvas><img id="asset-image-preview" alt="Selected image Asset preview" hidden><audio id="asset-audio-preview" controls hidden aria-label="Selected audio Asset preview"></audio><figcaption>Preview</figcaption></figure>
+        <details class="asset-supplemental-editor"><summary>Source rights &amp; blockout recipe</summary>
+          <label>Origin <select id="asset-supplemental-origin"><option value="created">Created here</option><option value="generated">Generated</option><option value="third-party">Third party</option></select></label>
+          <label>Creator <input id="asset-supplemental-creator" maxlength="256" value="Axiom creator"></label>
+          <label>Source URL or URN <input id="asset-supplemental-source-uri" maxlength="2048" placeholder="Optional https:// or urn:"></label>
+          <label>License <input id="asset-supplemental-license" maxlength="256" value="Proprietary"></label>
+          <label>Attribution <input id="asset-supplemental-attribution" maxlength="4096" placeholder="Optional attribution"></label>
+          <label>Primitive <select id="asset-supplemental-primitive"><option value="none">Imported source</option><option value="box">Box</option><option value="sphere">Sphere</option><option value="capsule">Capsule</option><option value="plane">Plane</option></select></label>
+          <label>Size XYZ <input id="asset-supplemental-size" value="1 1 1" inputmode="decimal"></label>
+          <label>Collider <select id="asset-supplemental-collider-mode"><option value="automatic">Automatic from bounds</option><option value="manual">Manual</option><option value="none">None</option></select></label>
+          <label>Manual shape <select id="asset-supplemental-collider-kind"><option value="box">Box</option><option value="sphere">Sphere</option><option value="capsule">Capsule</option></select></label>
+          <label>Collider parameters <input id="asset-supplemental-collider-parameters" value="1 1 1" inputmode="decimal"></label>
+          <button id="asset-supplemental-save" type="button">Save Asset details</button><output id="asset-supplemental-status" role="status" aria-live="polite">Select an Asset.</output>
+        </details>
         <output id="asset-status" role="status" aria-live="polite" aria-atomic="true">Starting asset library…</output>
         <details class="asset-overrides" data-layout-disclosure="assets.model-editors">
           <summary>Rig &amp; animation overrides</summary>
@@ -765,10 +835,13 @@
         <label>Scope <select id="workbench-problems-filter"><option value="all">All</option><option value="project">Project</option><option value="world">World</option><option value="assets">Assets</option><option value="game">Game</option><option value="data">Data</option><option value="runtime">Runtime</option></select></label>
         <div id="workbench-problems-list" role="list" aria-live="polite"></div>
       </details>
+      <details id="workbench-tasks" class="workbench-tasks"><summary>Tasks</summary>
+        <p role="status">No active background tasks. Asset imports, builds and Blender work report progress here when started.</p>
+      </details>
       <details id="first-use-checklist" class="first-use-checklist" open><summary>Getting started</summary>
         <ol id="first-use-checklist-list"></ol><button id="first-use-checklist-dismiss" type="button">Dismiss guide</button>
       </details>
-      <details><summary>Engine tools</summary><nav aria-label="Engine lifecycle tests"><button id="start-engine" type="button">Start renderer</button><button id="stop-engine" type="button">Stop renderer</button><button id="test-context" type="button">Recover context</button><button id="destroy-engine" class="danger" type="button">Destroy</button></nav></details>
+      <details class="developer-tools"><summary>Advanced diagnostics</summary><p class="field-note">Renderer recovery controls for engine development and troubleshooting.</p><nav aria-label="Engine diagnostics"><button id="start-engine" type="button">Start renderer</button><button id="stop-engine" type="button">Stop renderer</button><button id="test-context" type="button">Recover graphics context</button><button id="destroy-engine" class="danger" type="button">Destroy renderer</button></nav></details>
     </section>
     <div class="viewport-badge">WEBGL 2 <span>·</span> PBR TIER 2</div>
   </main>

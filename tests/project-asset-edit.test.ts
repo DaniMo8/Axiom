@@ -18,10 +18,10 @@ test("AX-PRJ-039–042 create exact add/reimport project asset transactions", as
     const add = await createProjectAssetImportEdit(base, record(firstHash, "3".repeat(64)), firstBlob, assetId, commandId, digest);
     const added = applyProjectAssetImportEdit(add, "forward"), inverse = applyProjectAssetImportEdit(add, "inverse");
     assert.equal(added.revision, 1);
-    assert.equal(added.assets.length, 1);
+    assert.equal(added.assets.length, base.assets.length + 1);
     assert.deepEqual(added.blobs, [firstBlob]);
     assert.deepEqual(encodeProjectFile(inverse), encodeProjectFile(base));
-    const entry = added.assets[0]!, payload = entry.payload as Record<string, unknown>;
+    const entry = added.assets.find(value => value.id === assetId)!, payload = entry.payload as Record<string, unknown>;
     assert.equal(entry.id, assetId);
     assert.equal(entry.kind, "model.gltf");
     assert.equal(payload["sourceKey"], sourceKey);
@@ -42,7 +42,7 @@ test("AX-PRJ-039–042 create exact add/reimport project asset transactions", as
     record(secondHash, "5".repeat(64)), secondBlob, assetId, "01890f42-7b2c-7cc8-98c4-dc0c0c07398f", digest);
     const replaced = applyProjectAssetImportEdit(replace, "forward");
     assert.equal(replaced.revision, 2);
-    assert.equal(replaced.assets.length, 1);
+    assert.equal(replaced.assets.length, base.assets.length + 1);
     assert.deepEqual(replaced.blobs, [secondBlob]);
     const replaceCommand = readProjectAssetImportCommand(replace);
     assert.deepEqual(replaceCommand.readIds, [assetId]);

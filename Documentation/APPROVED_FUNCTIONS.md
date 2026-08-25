@@ -2020,6 +2020,8 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-TBL-008 | `createDataTableFromBytes` | APPROVED | canonical schema/row-validated table restoration |
 | AX-TBL-009 | `commitDataTableRows` | APPROVED | bounded generation-checked atomic bulk row upsert |
 | AX-TBL-010 | `diffDataTableBytes` | APPROVED | stable added/removed/changed row identity diff against portable bytes |
+| AX-TBL-011 | `copyDataTableColumns` | APPROVED | immutable authored column schema projection for friendly record forms |
+| AX-TBL-012 | `exportDataTableCsv` | APPROVED | deterministic formula-safe UTF-8 CSV export with stable row and column order |
 | AX-TBE-001 | `initializeDataTableEditorUi` | APPROVED | bounded-window import/export table editor ownership |
 | AX-TBE-002 | `refreshDataTableEditorUi` | APPROVED | explicit current virtualized window republish |
 | AX-TBE-003 | `destroyDataTableEditorUi` | APPROVED | exact listeners and borrowed table release |
@@ -2213,6 +2215,12 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-SNO-003 | `advanceSummitRush` | APPROVED | bounded carving, jump, rail, combo, checkpoint and paired-edge deformation simulation |
 | AX-SNO-004 | `formatSummitTime` | APPROVED | stable downhill HUD race-clock formatting |
 | AX-APP-471 | `initializeSummitRushUi` | APPROVED | title-launched HUD and semantic input owner publishing into the Axiom SceneEngine world |
+| AX-APP-573 | `bindCompiledSummitRushRuntime` | APPROVED | exact four-domain compiled Summit Rush authority binding for shared editor and standalone runtime |
+| AX-APP-574 | `initializeCompiledSummitRushUi` | APPROVED | shared Summit Rush HUD/input runtime initializer used by editor-hosted and portable runtime hosts |
+| AX-PRJ-192 | `validateProjectRuntimeBundle` | APPROVED | immutable project-specific reachable runtime module and blob closure boundary |
+| AX-PRJ-193 | `start` | APPROVED | offline Summit Rush GLB, shared SceneEngine, gameplay UI and graphical-ready standalone entry |
+| AX-TOOL-BLD-004 | `buildProjectRuntimeClosure` | APPROVED | deterministic compiled production dependency closure rewriting with reachable runtime blobs |
+| AX-TOOL-BLD-005 | `buildSummitReferenceStandalone` | APPROVED | native Summit fixture compilation, graphical runtime closure and atomic standalone publication |
 | AX-TOOL-CAP-001 | `validateCapabilityRequest` | APPROVED | hostile-input validation and immutable canonicalization of AXCAPREQ1 agent capability proposals |
 | AX-TOOL-CAP-002 | `transitionCapabilityRequest` | APPROVED | permitted append-only capability lifecycle transition with independent approval and hashed evidence receipt |
 | AX-TOOL-CAP-003 | `loadValidatedCapabilityManifests` | APPROVED | strict explicit capability loading with registry parity, evidence freshness, facade, dependency, and cycle verification |
@@ -2384,4 +2392,27 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-TOOL-CAP-028 | `readCapabilityLifecycleOperation` | APPROVED | non-mutating missing, outcome-unknown, or complete operation lookup |
 | AX-TOOL-CAP-029 | `createProjectCapabilityAdoptionAuthorization` | APPROVED | Project-ID-bound portable adoption handoff from byte-verified published files and production evidence |
 | AX-AST-143 | `createTypedAssetPlacementCapability` | APPROVED | Generated from independently reviewed AX-REQ-20260824-ASPLACE01. |
+| AX-AST-144 | `describeAssetSourceImport` | APPROVED | bounded signature/MIME classification for self-contained glTF, image, and audio source imports |
+| AX-AST-145 | `deriveAutomaticAssetCollider` | APPROVED | deterministic box, sphere, or capsule collider recipe derived from reusable blockout bounds |
+| AX-AST-146 | `createAssetSupplementalMetadata` | APPROVED | stable-ID provenance, license, primitive recipe, and manual/automatic collider metadata authority |
+| AX-AST-147 | `encodeAssetSupplementalMetadata` | APPROVED | canonical portable supplemental Asset metadata encoding |
+| AX-AST-148 | `decodeAssetSupplementalMetadata` | APPROVED | bounded canonical supplemental Asset metadata restoration |
+| AX-APP-590 | `setAssetLibrarySupplementalMetadata` | APPROVED | stable-ID creator supplemental Asset metadata publication into the live library |
+| AX-APP-591 | `copyAssetLibrarySupplementalMetadata` | APPROVED | immutable supplemental Asset metadata projection for Project persistence |
+| AX-APP-592 | `replaceAssetLibrarySupplementalMetadata` | APPROVED | validated Project-open replacement of live supplemental Asset metadata |
+| AX-APP-593 | `initializeAssetSupplementalMetadataUi` | APPROVED | creator provenance, primitive, and automatic/manual collider form ownership |
+| AX-APP-594 | `destroyAssetSupplementalMetadataUi` | APPROVED | exact supplemental Asset form listener teardown |
+| AX-PRJ-222 | `commitWorkspaceAssetSupplementalMetadata` | APPROVED | dedicated Project v2 Asset entry publication for supplemental metadata |
+| AX-PRJ-223 | `copyWorkspaceAssetSupplementalMetadata` | APPROVED | canonical Project v2 supplemental Asset metadata restoration |
 | AX-WLD-068 | `createWorldMediaEmitterPlacementDefinition` | APPROVED | Generated from independently reviewed AX-REQ-20260824-MEDPLACE01. |
+| AX-APP-575 | `parseGameInputActionRows` | APPROVED | Compact keyboard-first semantic action rows with explicit bindings and immutable ownership. |
+| AX-APP-576 | `parseGameObjectiveRows` | APPROVED | Compact objective rows with explicit completion-as-win semantics and immutable ownership. |
+| AX-APP-577 | `initializeGameDocumentAuthoringUi` | APPROVED | Keyboard-operable stable-ID Game editor using the shared revision-fenced command and receipt boundary. |
+| AX-PRJ-220 | `upsertWorkspaceGameDocumentV2` | APPROVED | Atomic create, rename, or edit of a typed Game document with start-Scene topology and portable v2 checkpoint authority. |
+| AX-PRJ-221 | `validateGameAuthoringDocument` | APPROVED | Bounded canonical Game authoring authority for input, objectives, HUD, audio, captions, and start Scene. |
+| AX-WLD-070 | `createCoreSceneComponentRecord` | APPROVED | Validated durable Camera, Collider, Light, Model, and Spawn component records with stable Asset references. |
+| AX-APP-579 | `parseGameLoseConditionRows` | APPROVED | Compact keyboard-first lose-condition rows with explicit failure semantics and immutable ownership. |
+| AX-APP-580 | `parseGameSceneTransitionRows` | APPROVED | Compact typed-event Scene transition rows preserving stable Scene identities. |
+| AX-APP-583 | `evaluateSummitRushRuntimeFeedback` | APPROVED | Deterministic combined course-contact, typed finish-trigger, and accessible audio-denial feedback projection. |
+| AX-APP-584 | `composeNativePlayReadinessProblems` | APPROVED | Read-only native Game and Scene structural readiness projected as creator-facing production Problems before Play. |
+| AX-APP-585 | `refreshNavigationGridBakeStatus` | APPROVED | Read-only current, stale, or missing navigation bake status keyed to stable Project/Scene identity and Scene revision. |

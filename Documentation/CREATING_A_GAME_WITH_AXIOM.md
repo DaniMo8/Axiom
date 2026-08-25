@@ -55,6 +55,20 @@ This directory is a workspace projection, not a second portable format. Save, au
 
 ## 3. Work in creator order
 
+### Minimal native project checklist
+
+A Phase 1 game is one `.axiom2` authority with a stable Project ID and at least one root in each authored domain. Retain a Game ID, Scene ID, Asset ID and Data ID from the first save. Scene entities and components also keep stable typed IDs. Names are editable labels, never identity; rename and reimport preserve IDs.
+
+Copy IDs from resource headers and pass those exact IDs to agent commands. The UI and an agent invoke the same domain command and receive the same stable receipt. Never reproduce a UI edit by changing JSON, runtime state, generated HTML or a cache.
+
+The checked-in Summit Rush reference at `games/summit-rush/` demonstrates the four-domain package and embeds its reachable GLB. Build its real offline graphical standalone after `npm run build` with:
+
+```text
+npm run standalone:summit
+```
+
+The result is `games/summit-rush/build/summit-rush.html`. It is distinct from `axiom-standalone.html`, which packages the editor workbench.
+
 ### Game
 
 Set the start scene, player/controller, semantic input actions, game flow, objectives, events, HUD, audio policy, and build targets. Keep gameplay rules independent of editor DOM and presentation frame rate.
@@ -98,6 +112,16 @@ The target rewrite exporter compiles authored documents into a versioned runtime
 
 The current `axiom-standalone.html` packages the Axiom workbench; it is not evidence by itself that a user game has been exported independently. Do not describe project-specific standalone export as complete until the exporter has a project corpus, integrity manifest, offline launch test, and reopenable source package.
 
-## 7. Recover safely
+Use `npm run standalone:summit` for the native reference game's project-specific graphical build. Another project needs its own reachable runtime closure, offline launch test and reopenable `.axiom2` source before its standalone is complete.
+
+## 7. Improve Axiom while building a game
+
+Agents search the catalog in creator order—Game, Scene, Asset, Data—and compose approved functions first. When the exact outcome is absent, record one Project requirement and request a shared capability instead of hiding game-specific code.
+
+The lifecycle is **discover → research → contract → experiment → verify → validate → adopt**. Focused behavior, isolation, failure and representative performance tests are Phase 1 approval evidence. Exhaustive cryptographic evidence hardening is Phase 3 debt unless its absence creates immediate data loss, security exposure, broken standalone output or an unrecoverable project format.
+
+An approved release improves Axiom for later games, but must be explicitly adopted into each Project capability lock. Return to the originating requirement, refresh revisions and target IDs, preview again, and require the creator's reviewed resume. Approval and adoption never automatically retry an edit.
+
+## 8. Recover safely
 
 On failure, keep the last published project generation, surface a plain-language Problem with the affected domain and document, and retain the staged diagnostic. Never repair a game by directly editing a compiled cache or standalone file. Fix authored source through a validated command and rebuild.

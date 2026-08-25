@@ -15,6 +15,13 @@ test("AX-APP-333/334 Asset library QoL ports and callable contracts are present"
         "asset-library-selection-bar", "asset-library-selection-count", "asset-library-selection-copy",
         "asset-library-selection-tag",
         "asset-library-dependencies", "asset-import-progress", "asset-import-cancel", "asset-library-name",
+        "asset-library-import-status", "asset-library-recipe", "asset-library-provenance", "asset-library-usages",
+        "asset-library-problems", "asset-library-metadata-summary",
+        "asset-image-preview", "asset-audio-preview", "asset-supplemental-origin", "asset-supplemental-creator",
+        "asset-supplemental-source-uri", "asset-supplemental-license", "asset-supplemental-attribution",
+        "asset-supplemental-primitive", "asset-supplemental-size", "asset-supplemental-collider-mode",
+        "asset-supplemental-collider-kind", "asset-supplemental-collider-parameters", "asset-supplemental-save",
+        "asset-supplemental-status",
         "asset-library-type", "asset-library-validation", "asset-library-id", "asset-library-source", "asset-library-copy-id",
         "asset-library-browser"])
         assert.equal((html.match(new RegExp(`id="${id}"`, "gu")) ?? []).length, 1);
@@ -27,6 +34,13 @@ test("AX-APP-333/334 Asset library QoL ports and callable contracts are present"
     assert.match(source, /export async function importAssetLibraryFiles/u);
     assert.match(source, /files\.length > 64/u);
     assert.match(source, /Copied Asset ID/u);
+    assert.match(source, /Scene usages are checked during delete review/u);
+    assert.match(source, /add origin and license details before redistribution/u);
+    assert.match(source, /URL\.createObjectURL/u);
+    assert.match(source, /URL\.revokeObjectURL/u);
+    for (const detail of ["Overview", "Source", "Materials", "Geometry", "Rig", "Animation", "Physics", "Audio", "VFX",
+        "Dependencies", "History"])
+        assert.match(html, new RegExp(`>${detail}<`, "u"));
     assert.match(source, /export function requestAssetLibrarySmartCollection/u);
     assert.match(source, /export function copyAssetLibrarySmartCollections/u);
     assert.match(source, /export function createAssetLibraryQuerySelectionSnapshot/u);

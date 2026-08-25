@@ -19,6 +19,13 @@ function revision(project: ProjectEnvelopeV1, value: number): ProjectEnvelopeV1 
     source["revision"] = value;
     return validateProjectEnvelope(source);
 }
+function topology(plan: Awaited<ReturnType<typeof createProjectV1MigrationPlan>>, quality: "high") {
+    const game = plan.documents.find(document => document.id.kind === "game-document")!.id;
+    const scene = plan.documents.find(document => document.id.kind === "scene")!.id;
+    return Object.freeze({ edges: Object.freeze([Object.freeze({ source: game, target: scene, fieldPath: "/startSceneId" })]),
+        settings: Object.freeze({ target: "web" as const, entryGameId: game.value, startSceneId: scene.value,
+            capabilityLock: Object.freeze([]), quality, offline: true }) });
+}
 test("AX-PRJ-021/023 creates a writable checkpointed opaque session", async () => {
     const store = await openIndexedDbProjectStore(new FakeIndexedDbFactory() as unknown as IDBFactory, "Session Writable", 1);
     const project = createNewProjectEnvelope(projectId, sceneId, "Opening");
@@ -99,14 +106,14 @@ test("AX-PRJ-168/169 retain v2 authority across initial and later session checkp
     const store = await openIndexedDbProjectStore(new FakeIndexedDbFactory() as unknown as IDBFactory,
     "Session V2", 1), zero = createNewProjectEnvelope(projectId, sceneId, "V2"), zeroPlan = await createProjectV1MigrationPlan(zero,
     sha), zeroContext = await createProjectV2PersistenceContext(zero, 0, Object.freeze(zeroPlan.documents.map(document =>
-    document.id)), Object.freeze([]), Object.freeze({ target: "web", entryGameId: null, startSceneId: null, capabilityLock: Object.freeze([]),
-        quality: "high", offline: true }), sha), zeroSnapshot = await prepareProjectV2PersistenceSnapshot(zero,
+    document.id)), topology(zeroPlan, "high").edges, topology(zeroPlan, "high").settings, sha), zeroSnapshot = await prepareProjectV2PersistenceSnapshot(zero,
         0, zeroContext, sha), session = await createProjectSessionV2(zero, zeroSnapshot, store, ownerA, 0, 1000, sha);
     assert.equal(session.v2Context?.referenceClosure.digest, zeroContext.referenceClosure.digest);
     assert.deepEqual((await store.readGeneration(projectId, 0, 67108864))?.bytes, zeroSnapshot.checkpointBytes);
     const one = revision(zero, 1), onePlan = await createProjectV1MigrationPlan(one,
     sha), oneContext = await createProjectV2PersistenceContext(one, 0, Object.freeze(onePlan.documents.map(document => document
-        .id)), Object.freeze([]), zeroContext.buildSettings, sha), oneSnapshot = await prepareProjectV2PersistenceSnapshot(one, 0, oneContext, sha);
+        .id)), topology(onePlan, "high").edges, zeroContext.buildSettings, sha), oneSnapshot
+        = await prepareProjectV2PersistenceSnapshot(one, 0, oneContext, sha);
     await checkpointProjectSessionV2(session, one, oneSnapshot);
     const stored = await store.readGeneration(projectId, 1, 67108864);
     assert.equal((await decodeProjectPackageV2(stored!.bytes, sha)).manifest.projectRevision, 1);

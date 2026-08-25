@@ -5,7 +5,8 @@ test("asset reference workflow closure retains open, repair, deletion and cross-
     const [todo, html, library, sceneMap, authority] = await Promise.all([readFile("TODO.md", "utf8"),
         readFile("index.html", "utf8"), readFile("src/app/asset-library-ui.ts", "utf8"),
         readFile("src/app/multi-scene-ui.ts", "utf8"), readFile("src/app/world-scene-authority-ui.ts", "utf8")]);
-    assert.match(todo, /Status: ACTIVE — ground-up product migration/u);
+    assert.match(todo, /# Phase 1 — minimal functioning engine/u);
+    assert.match(todo, /Reimport while preserving Asset ID/u);
     for (const id of ["asset-load", "asset-delete-preview", "asset-delete-commit", "asset-dependency-repair"])
         assert.match(html, new RegExp(`id="${id}"`, "u"));
     for (const operation of ["copyImportedAssetSource", "previewAssetLibraryDeletion", "commitAssetLibraryDeletion",

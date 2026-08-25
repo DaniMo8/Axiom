@@ -1,5 +1,4 @@
-import { projectDataBinding, queryRuntimeWatch,
-applyRuntimeWatchOverride, setRuntimeWatchBreakpoint, type DataBindingDefinition, type RuntimeWatch, } from "../game-data/data-presentation.ts";
+import { projectDataBinding, queryRuntimeWatch, type DataBindingDefinition, type RuntimeWatch, } from "../game-data/data-presentation.ts";
 type DataValue = boolean | number | string | null;
 export interface DataRuntimeWatchUi {
     readonly closed: boolean;
@@ -13,9 +12,6 @@ interface UiState {
     key: HTMLInputElement;
     previews: HTMLElement;
     history: HTMLElement;
-    overrideValue: HTMLInputElement;
-    breakpoint: HTMLButtonElement;
-    override: HTMLButtonElement;
     status: HTMLOutputElement;
     listeners: readonly (() => void)[];
     closed: boolean;
@@ -74,31 +70,18 @@ HTMLElement, bindings: readonly DataBindingDefinition[], values: () => Readonly<
     const key = document.createElement("input");
     const previews = document.createElement("section");
     const history = document.createElement("ol");
-    const overrideValue = document.createElement("input"),
-    breakpoint = document.createElement("button"), override = document.createElement("button"), status = document.createElement("output");
+    const status = document.createElement("output");
     source.placeholder = "Filter source";
     key.placeholder = "Filter key";
-    overrideValue.placeholder = "Override JSON value";
-    breakpoint.textContent = "Break on change";
-    override.textContent = "Apply temporary override";
-    root.replaceChildren(source, key, overrideValue, breakpoint, override, status, previews, history);
-    const listeners = [() => render(state), () => render(state), () => {
-            const receipt = setRuntimeWatchBreakpoint(state.watch!, source.value.trim(), key.value.trim(), true);
-            status.textContent = `${receipt.action} · generation ${receipt.generation}`;
-        }, () => {
-            const receipt = applyRuntimeWatchOverride(state
-                .watch!, Date.now(), source.value.trim(), key.value.trim(), JSON.parse(overrideValue.value) as boolean | number | string | null);
-            status.textContent = `${receipt.action} · paused`;
-            render(state);
-        }] as const;
+    status.textContent = "Inspection only · authored Data cannot be changed here.";
+    root.replaceChildren(source, key, status, previews, history);
+    const listeners = [() => render(state), () => render(state)] as const;
     const state: UiState = {
-        root, bindings, values, watch, source, key, overrideValue, breakpoint, override, status, previews, history,
+        root, bindings, values, watch, source, key, status, previews, history,
         listeners, closed: false,
     };
     source.addEventListener("input", listeners[0]);
     key.addEventListener("input", listeners[1]);
-    breakpoint.addEventListener("click", listeners[2]);
-    override.addEventListener("click", listeners[3]);
     render(state);
     const facade = Object.freeze(Object.defineProperties({}, {
         closed: { enumerable: true, get: () => state.closed },
@@ -120,8 +103,6 @@ export function destroyDataRuntimeWatchUi(owner: DataRuntimeWatchUi): void {
         return;
     state.source.removeEventListener("input", state.listeners[0]!);
     state.key.removeEventListener("input", state.listeners[1]!);
-    state.breakpoint.removeEventListener("click", state.listeners[2]!);
-    state.override.removeEventListener("click", state.listeners[3]!);
     state.values = null;
     state.watch = null;
     state.closed = true;

@@ -7,7 +7,8 @@ test("general entity/component foundation closure retains authority and UI evide
         readFile("src/world/component-schema-registry.ts", "utf8"),
         readFile("src/world/world-scene-session.ts", "utf8"), readFile("src/app/editor-shell.ts", "utf8")
     ]);
-    assert.match(todo, /R1 — canonical project and domain contracts/u);
+    assert.match(todo, /Stable Project, Game, Scene, Asset and Data IDs are used from the start/u);
+    assert.match(todo, /\[x\] Create entities with stable Entity and component IDs/u);
     assert.match(binding, /createSceneEntityBinding/u);
     assert.match(binding, /resolveSceneNodeEntityHandle/u);
     assert.match(registry, /createComponentSchemaRegistry/u);

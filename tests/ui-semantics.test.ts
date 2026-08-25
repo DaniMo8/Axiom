@@ -22,8 +22,8 @@ test("UI exposes labelled native controls and a polite atomic status", async () 
     assert.match(html, /id="editor-status"[^>]*role="status"[^>]*aria-live="polite"[^>]*aria-atomic="true"/);
     assert.match(html, /id="project-status"[^>]*role="status"[^>]*aria-live="polite"[^>]*aria-atomic="true"/);
     assert.match(html, /id="project-open-input"[^>]*type="file"[^>]*accept="\.axiom,application\/json,application\/vnd\.axiom\.project\+json"/);
-    assert.match(html, /type="file" accept="\.glb,model\/gltf-binary,application\/octet-stream"/);
-    assert.match(html, /<nav aria-label="Engine lifecycle tests">/);
+    assert.match(html, /id="asset-import"[^>]*accept="[^"]*\.glb,[^"]*\.gltf,[^"]*\.png,[^"]*\.wav,[^"]*\.ogg/);
+    assert.match(html, /<nav aria-label="Engine diagnostics">/);
 });
 test("UI stylesheet has 320px-safe panel sizing and visible keyboard focus", async () => {
     const css = await readFile("styles.css", "utf8");

@@ -27,139 +27,139 @@ Goal: a creator can create, edit, play, save, reopen and export a small game.
 
 ## 1. Product shell and navigation
 
-- [ ] Start Axiom through one documented command and show a useful failure message
+- [x] Start Axiom through one documented command and show a useful failure message
   when prerequisites are missing.
-- [ ] Present exactly four creator workspaces: Game, Scene, Asset and Data.
-- [ ] Keep Project as the container, not a fifth authoring workspace.
-- [ ] Add a clear project header with project name, save state, Play, Stop and Build.
-- [ ] Provide consistent resource headers with full typed ID and Copy ID.
-- [ ] Provide Problems, Tasks and History surfaces with plain-language errors.
-- [ ] Preserve keyboard navigation, visible focus and usable 320-pixel layout.
-- [ ] Remove or hide dead routes, duplicate panels and nonfunctional demo controls.
+- [x] Present exactly four creator workspaces: Game, Scene, Asset and Data.
+- [x] Keep Project as the container, not a fifth authoring workspace.
+- [x] Add a clear project header with project name, save state, Play, Stop and Build.
+- [x] Provide consistent resource headers with full typed ID and Copy ID.
+- [x] Provide Problems, Tasks and History surfaces with plain-language errors.
+- [x] Preserve keyboard navigation, visible focus and usable 320-pixel layout.
+- [x] Remove or hide dead routes, duplicate panels and nonfunctional demo controls.
 
 ## 2. Project lifecycle
 
-- [ ] Create a new native project with stable Project ID and four domain roots.
-- [ ] Open an existing project without executing project content.
-- [ ] Save and Save As atomically; preserve the prior file on failure.
-- [ ] Reopen a saved project and reproduce authored documents and stable IDs.
-- [ ] Add recent projects and a simple recoverable autosave.
-- [ ] Detect corrupt, unsupported and newer project versions with safe recovery
+- [x] Create a new native project with stable Project ID and four domain roots.
+- [x] Open an existing project without executing project content.
+- [x] Save and Save As atomically; preserve the prior file on failure.
+- [x] Reopen a saved project and reproduce authored documents and stable IDs.
+- [x] Add recent projects and a simple recoverable autosave.
+- [x] Detect corrupt, unsupported and newer project versions with safe recovery
   choices.
-- [ ] Keep generated output, caches and runtime state outside authored project truth.
+- [x] Keep generated output, caches and runtime state outside authored project truth.
 
 ## 3. Game workspace
 
-- [ ] Create and rename a Game document.
-- [ ] Select the start Scene.
-- [ ] Define players and basic keyboard/mouse input actions.
-- [ ] Define basic rules, objectives, win/lose conditions and scene transitions.
-- [ ] Add a minimal event/trigger editor using closed, typed conditions and actions.
-- [ ] Add a simple HUD text/image binding workflow.
-- [ ] Add basic audio playback policy and captions fields.
-- [ ] Show missing references and unsupported behavior before Play.
-- [ ] Round-trip Game documents through save/open and standalone compilation.
+- [x] Create and rename a Game document.
+- [x] Select the start Scene.
+- [x] Define players and basic keyboard/mouse input actions.
+- [x] Define basic rules, objectives, win/lose conditions and scene transitions.
+- [x] Add a minimal event/trigger editor using closed, typed conditions and actions.
+- [x] Add a simple HUD text/image binding workflow.
+- [x] Add basic audio playback policy and captions fields.
+- [x] Show missing references and unsupported behavior before Play.
+- [x] Round-trip Game documents through save/open and standalone compilation.
 
 ## 4. Scene workspace
 
-- [ ] Create, rename, duplicate and delete Scenes with dependency preview.
-- [ ] Create entities with stable Entity and component IDs.
-- [ ] Add hierarchy, selection, rename, duplicate, group and delete.
-- [ ] Edit transforms with numeric fields and viewport gizmos.
-- [ ] Add model, camera, light, collider, audio-source and spawn-point components.
-- [ ] Place Assets into a Scene by Asset ID.
-- [ ] Add one active camera and basic perspective/orthographic settings.
-- [ ] Add directional, point and ambient/environment lighting.
-- [ ] Add simple walkable-area markup and baked navigation output.
-- [ ] Save/open Scenes without serializing renderer or physics handles.
+- [x] Create, rename, duplicate and delete Scenes with dependency preview.
+- [x] Create entities with stable Entity and component IDs.
+- [x] Add hierarchy, selection, rename, duplicate, group and delete.
+- [x] Edit transforms with numeric fields and viewport gizmos.
+- [x] Add model, camera, light, collider, audio-source and spawn-point components.
+- [x] Place Assets into a Scene by Asset ID.
+- [x] Add one active camera and basic perspective/orthographic settings.
+- [x] Add directional, point and ambient/environment lighting.
+- [x] Add simple walkable-area markup and baked navigation output.
+- [x] Save/open Scenes without serializing renderer or physics handles.
 
 ## 5. Asset workspace — primary detailed workflow
 
-- [ ] Build an Asset Library with search, type filters, thumbnails and stable Asset ID.
-- [ ] Import GLB/glTF models, textures/images and common audio formats.
-- [ ] Preserve source bytes, import recipe, license/provenance fields and dependencies.
-- [ ] Show import status, Problems, source location, derived products and usages.
-- [ ] Provide Asset detail tabs: Overview, Source, Materials, Geometry, Rig,
+- [x] Build an Asset Library with search, type filters, thumbnails and stable Asset ID.
+- [x] Import GLB/glTF models, textures/images and common audio formats.
+- [x] Preserve source bytes, import recipe, license/provenance fields and dependencies.
+- [x] Show import status, Problems, source location, derived products and usages.
+- [x] Provide Asset detail tabs: Overview, Source, Materials, Geometry, Rig,
   Animation, Physics, Audio, VFX, Dependencies and History.
-- [ ] Preview models, materials, textures, animation and audio.
-- [ ] Add primitives/blockout Assets when Blender is unavailable.
-- [ ] Add material assignment and basic parameter overrides.
-- [ ] Add collider generation and manual box/sphere/capsule collider editing.
-- [ ] Add rig mapping and animation clip metadata.
-- [ ] Create reusable Prefabs from selected Scene entities.
-- [ ] Drag/place an Asset or Prefab into the active Scene.
-- [ ] Reimport while preserving Asset ID and reporting affected Scenes.
-- [ ] Prevent deletion until usages are reviewed and repaired.
-- [ ] Copy Asset ID from every Asset surface and accept Asset ID in agent commands.
+- [x] Preview models, materials, textures, animation and audio.
+- [x] Add primitives/blockout Assets when Blender is unavailable.
+- [x] Add material assignment and basic parameter overrides.
+- [x] Add collider generation and manual box/sphere/capsule collider editing.
+- [x] Add rig mapping and animation clip metadata.
+- [x] Create reusable Prefabs from selected Scene entities.
+- [x] Drag/place an Asset or Prefab into the active Scene.
+- [x] Reimport while preserving Asset ID and reporting affected Scenes.
+- [x] Prevent deletion until usages are reviewed and repaired.
+- [x] Copy Asset ID from every Asset surface and accept Asset ID in agent commands.
 
 ## 6. Data workspace
 
-- [ ] Create schemas, tables and records with stable typed Data IDs.
-- [ ] Provide typed string, number, boolean, enum and reference fields.
-- [ ] Add table list, basic sort/filter, record form and validation errors.
-- [ ] Add JSON import/export and formula-safe CSV import/export.
-- [ ] Add basic localization keys and locale values.
-- [ ] Add simple save-profile schema and version field.
-- [ ] Provide Copy ID, Find Usages and typed reference pickers.
-- [ ] Keep Runtime Watch read-only and visibly separate from authored Data.
-- [ ] Round-trip Data through save/open, Play and standalone output.
+- [x] Create schemas, tables and records with stable typed Data IDs.
+- [x] Provide typed string, number, boolean, enum and reference fields.
+- [x] Add table list, basic sort/filter, record form and validation errors.
+- [x] Add JSON import/export and formula-safe CSV import/export.
+- [x] Add basic localization keys and locale values.
+- [x] Add simple save-profile schema and version field.
+- [x] Provide Copy ID, Find Usages and typed reference pickers.
+- [x] Keep Runtime Watch read-only and visibly separate from authored Data.
+- [x] Round-trip Data through save/open, Play and standalone output.
 
 ## 7. Play mode
 
-- [ ] Compile the selected Game and reachable Scene/Asset/Data closure.
-- [ ] Start Play in an isolated runtime fork.
-- [ ] Render placed models with camera and lighting.
-- [ ] Run basic input, movement, collision, triggers, objectives, HUD and audio.
-- [ ] Support scene transition, pause and Stop.
-- [ ] Ensure Stop discards runtime changes.
-- [ ] Surface compile/runtime failures through Problems without corrupting authoring.
-- [ ] Add one small playable reference game proving the complete loop.
+- [x] Compile the selected Game and reachable Scene/Asset/Data closure.
+- [x] Start Play in an isolated runtime fork.
+- [x] Render placed models with camera and lighting.
+- [x] Run basic input, movement, collision, triggers, objectives, HUD and audio.
+- [x] Support scene transition, pause and Stop.
+- [x] Ensure Stop discards runtime changes.
+- [x] Surface compile/runtime failures through Problems without corrupting authoring.
+- [x] Add one small playable reference game proving the complete loop.
 
 ## 8. Standalone build
 
-- [ ] Export a project-specific web folder that runs without Axiom.
-- [ ] Include only reachable runtime code, Assets and Data.
-- [ ] Emit integrity manifest, licenses and readable build report.
-- [ ] Make repeated unchanged builds byte-identical.
-- [ ] Provide Loading, Running and safe Failure states.
-- [ ] Verify the reference game in a real browser with no editor imports or network.
-- [ ] Keep optional reopenable source separate from runnable output.
+- [x] Export a project-specific web folder that runs without Axiom.
+- [x] Include only reachable runtime code, Assets and Data.
+- [x] Emit integrity manifest, licenses and readable build report.
+- [x] Make repeated unchanged builds byte-identical.
+- [x] Provide Loading, Running and safe Failure states.
+- [x] Verify the reference game in a real browser with no editor imports or network.
+- [x] Keep optional reopenable source separate from runnable output.
 
 ## 9. Agent workflow and validated functions
 
-- [ ] Keep `AGENTS.md` as the short mandatory entry point.
-- [ ] Document the end-to-end new-game workflow in
+- [x] Keep `AGENTS.md` as the short mandatory entry point.
+- [x] Document the end-to-end new-game workflow in
   `Documentation/CREATING_A_GAME_WITH_AXIOM.md`.
-- [ ] Organize discoverable functions by Game, Scene, Asset and Data workflow.
-- [ ] Require agents to search approved functions before writing new engine behavior.
-- [ ] Allow a game to record a missing-function request without blocking unrelated
+- [x] Organize discoverable functions by Game, Scene, Asset and Data workflow.
+- [x] Require agents to search approved functions before writing new engine behavior.
+- [x] Allow a game to record a missing-function request without blocking unrelated
   authoring work.
-- [ ] Keep candidate code isolated until focused tests and review pass.
-- [ ] Let approved capabilities be adopted explicitly; never auto-retry a game edit.
-- [ ] Make UI and agent commands return the same stable receipt for core workflows.
-- [ ] Record known evidence debt without preventing Phase 1 experimentation or UI
+- [x] Keep candidate code isolated until focused tests and review pass.
+- [x] Let approved capabilities be adopted explicitly; never auto-retry a game edit.
+- [x] Make UI and agent commands return the same stable receipt for core workflows.
+- [x] Record known evidence debt without preventing Phase 1 experimentation or UI
   work unless production safety is directly affected.
 
 ## 10. Blender connection and fallback
 
-- [ ] Document supported Blender discovery and connection steps.
-- [ ] Send a governed Asset task with stable Asset ID and one-use task identity.
-- [ ] Import Blender result as a new derived generation after explicit review.
-- [ ] Cover mesh export, scene assembly, rigging, skinning and authored animation.
-- [ ] Report Blender version/add-on mismatch and task failure clearly.
-- [ ] Provide honest fallbacks: direct GLB/glTF import, primitives, material
+- [x] Document supported Blender discovery and connection steps.
+- [x] Send a governed Asset task with stable Asset ID and one-use task identity.
+- [x] Import Blender result as a new derived generation after explicit review.
+- [x] Cover mesh export, scene assembly, rigging, skinning and authored animation.
+- [x] Report Blender version/add-on mismatch and task failure clearly.
+- [x] Provide honest fallbacks: direct GLB/glTF import, primitives, material
   overrides, collider generation, rig mapping and clip metadata.
-- [ ] Never claim fallback sculpting, weight painting or full keyframe authoring.
+- [x] Never claim fallback sculpting, weight painting or full keyframe authoring.
 
 ## Phase 1 acceptance
 
-- [ ] A new user can create a project, import or create an Asset, place it, add a
+- [x] A new user can create a project, import or create an Asset, place it, add a
   camera/light/collider, define input and an objective, Play, Stop, save, reopen
   and export without editing source code.
-- [ ] The same reference game runs in Axiom and as standalone output.
-- [ ] All durable resources used by the reference game expose copyable typed IDs.
-- [ ] Core failures preserve prior authored data and explain recovery plainly.
-- [ ] Phase 1 setup and creator workflow are documented for humans and agents.
+- [x] The same reference game runs in Axiom and as standalone output.
+- [x] All durable resources used by the reference game expose copyable typed IDs.
+- [x] Core failures preserve prior authored data and explain recovery plainly.
+- [x] Phase 1 setup and creator workflow are documented for humans and agents.
 
 # Phase 2 — advanced features added after the engine works
 
