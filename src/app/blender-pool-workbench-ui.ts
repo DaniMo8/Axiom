@@ -1,4 +1,7 @@
 import { parseGlb, parseGltfScene } from "../assets/glb-scene.ts";
+import { copyBlenderRoundtripHistory, createBlenderRoundtripQueue, destroyBlenderRoundtripQueue,
+enqueueBlenderRoundtripJobs, inspectBlenderCompatibility, type BlenderAssetOperation,
+type BlenderCompatibilityLane, type BlenderRoundtripQueue } from "../assets/blender-roundtrip-jobs.ts";
 import { POOL_CAMERA_BOUNDS, POOL_EXPORT_PROFILE, POOL_MOTION_ROLES, POOL_WORKBENCH_ASSET,
 advancePoolRace, createPoolRace, type PoolActor, type PoolRaceSnapshot, validatePoolAssetEvidence } from "../integration/blender-pool-workbench.ts";
 export type BlenderPoolWorkbenchUi = Readonly<{
@@ -9,6 +12,10 @@ export type BlenderPoolWorkbenchUi = Readonly<{
 type PoolUiState = {
     publisher: (() => Promise<void>) | null;
     racePublisher: ((value: PoolRaceSnapshot) => void) | null;
+    readonly queue: BlenderRoundtripQueue;
+    compatibility: BlenderCompatibilityLane;
+    readonly compatibilityOutput: HTMLOutputElement;
+    readonly history: HTMLOListElement;
 };
 const states = new WeakMap<BlenderPoolWorkbenchUi, PoolUiState>();
 function button(documentValue: Document, label: string): HTMLButtonElement {
@@ -42,7 +49,15 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
     "Load pool in Axiom"), advance = button(documentValue, "Advance presentation"), exportProfile = button(documentValue, "Copy export profile");
     const record = documentValue.createElement("pre");
     record.className = "blender-pool-inspector";
-    root.append(status, actor, inspect, load, advance, exportProfile, record);
+    const compatibilityOutput = documentValue.createElement("output"), assetIds = documentValue.createElement("textarea"),
+        operation = documentValue.createElement("select"), queueJobs = button(documentValue, "Queue Blender tasks"),
+        history = documentValue.createElement("ol");
+    compatibilityOutput.setAttribute("role", "status"); assetIds.placeholder = "Asset IDs, one per line";
+    assetIds.setAttribute("aria-label", "Stable Asset IDs for Blender batch"); history.setAttribute("aria-label", "Blender task history");
+    for (const value of ["export-mesh", "assemble-scene", "rig", "skin", "animate", "collision", "lod", "bake"] as const) {
+        const option = documentValue.createElement("option"); option.value = value; option.textContent = value; operation.append(option);
+    }
+    root.append(status, actor, inspect, load, advance, exportProfile, record, compatibilityOutput, assetIds, operation, queueJobs, history);
     host.append(root);
     let race: PoolRaceSnapshot = createPoolRace(1), destroyed = false;
     function showRace(): void {
@@ -100,11 +115,31 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
         await navigator.clipboard?.writeText(JSON.stringify(POOL_EXPORT_PROFILE, null, 2));
         status.textContent = "Pool export profile copied.";
     }
+    function showHistory(): void {
+        const value = states.get(facade); if (value === undefined) return;
+        history.replaceChildren(...copyBlenderRoundtripHistory(value.queue).map(job => {
+            const item = documentValue.createElement("li"); item.textContent = `${job.operation} · ${job.assetId} · ${job.status} · ${job.message}`;
+            return item;
+        }));
+    }
+    function enqueue(): void {
+        try {
+            const value = states.get(facade); if (value === undefined) throw new Error("Blender workbench is unavailable");
+            if (!value.compatibility.available) throw new Error(value.compatibility.message);
+            const ids = assetIds.value.split(/\s+/u).filter(Boolean), revision = value.queue.revision;
+            enqueueBlenderRoundtripJobs(value.queue, revision, Object.freeze(ids.map((assetId, index) => Object.freeze({
+                taskId: `task.${revision.toString(36)}.${index.toString(36).padStart(4, "0")}`, assetId,
+                expectedGeneration: 0, operation: operation.value as BlenderAssetOperation }))));
+            showHistory(); status.textContent = `${ids.length} Blender task(s) queued for reviewed candidate output.`;
+        }
+        catch (error) { status.textContent = error instanceof Error ? error.message : "Blender batch is invalid"; }
+    }
     actor.addEventListener("change", actorChanged);
     inspect.addEventListener("click", inspectAsset);
     load.addEventListener("click", loadPool);
     advance.addEventListener("click", advanceRace);
     exportProfile.addEventListener("click", copyProfile);
+    queueJobs.addEventListener("click", enqueue);
     showRace();
     void inspectAsset();
     const facade: BlenderPoolWorkbenchUi = Object.freeze({ root, status, destroy: () => {
@@ -116,10 +151,15 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
             load.removeEventListener("click", loadPool);
             advance.removeEventListener("click", advanceRace);
             exportProfile.removeEventListener("click", copyProfile);
+            queueJobs.removeEventListener("click", enqueue);
+            const value = states.get(facade); if (value !== undefined) destroyBlenderRoundtripQueue(value.queue);
             states.delete(facade);
             root.remove();
         } });
-    states.set(facade, { publisher: null, racePublisher: null });
+    const compatibility = inspectBlenderCompatibility(false, null);
+    compatibilityOutput.textContent = compatibility.message;
+    states.set(facade, { publisher: null, racePublisher: null, queue: createBlenderRoundtripQueue(), compatibility,
+        compatibilityOutput, history });
     return facade;
 }
 /** AX-APP-468 */
@@ -137,4 +177,15 @@ export function setBlenderPoolRacePublisher(owner: BlenderPoolWorkbenchUi, publi
     if (state === undefined)
         throw new Error("Blender pool workbench is unavailable");
     state.racePublisher = publisher;
+}
+/** AX-APP-595 */
+export function setBlenderWorkbenchCompatibility(owner: BlenderPoolWorkbenchUi, available: boolean, version: string | null): void {
+    const state = states.get(owner); if (state === undefined) throw new Error("Blender pool workbench is unavailable");
+    state.compatibility = inspectBlenderCompatibility(available, version);
+    state.compatibilityOutput.textContent = state.compatibility.message;
+}
+/** AX-APP-596 */
+export function copyBlenderWorkbenchTaskHistory(owner: BlenderPoolWorkbenchUi) {
+    const state = states.get(owner); if (state === undefined) throw new Error("Blender pool workbench is unavailable");
+    return copyBlenderRoundtripHistory(state.queue);
 }

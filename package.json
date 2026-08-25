@@ -107,6 +107,7 @@
     "browser:creator-flow": "node tools/verify-native-creator-flow.mjs",
     "standalone:verify": "node tools/build-standalone.mjs --verify",
     "standalone:summit": "node --experimental-strip-types tools/build-summit-reference-standalone.mjs",
+    "release:phase2": "node tools/build-phase2-release.mjs",
     "catalog:validated": "node tools/build-validated-catalog.mjs",
     "catalog:validated:verify": "node tools/build-validated-catalog.mjs --verify",
     "capability:request": "node tools/publish-capability-request.mjs",

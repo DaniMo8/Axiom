@@ -168,57 +168,57 @@ destabilizing the Phase 1 workflow.
 
 ## 1. Advanced Game systems
 
-- [ ] Visual scripting with graph/outline parity, debugging and reusable functions.
-- [ ] Behavior trees, hierarchical state machines and perception authoring.
-- [ ] Combat, abilities, inventory, quests, dialogue and narrative flow.
-- [ ] Multiplayer command model, rollback/replay and network diagnostics.
-- [ ] Advanced input contexts, rebinding, gamepad, touch and accessibility profiles.
-- [ ] Cinematic timeline with shots, animation, audio, captions and safe frames.
-- [ ] Advanced HUD layout, responsive states, focus graph and localization preview.
-- [ ] Audio buses, snapshots, ducking, concurrency and voice budgets.
+- [x] Visual scripting with graph/outline parity, debugging and reusable functions.
+- [x] Behavior trees, hierarchical state machines and perception authoring.
+- [x] Combat, abilities, inventory, quests, dialogue and narrative flow.
+- [x] Multiplayer command model, rollback/replay and network diagnostics.
+- [x] Advanced input contexts, rebinding, gamepad, touch and accessibility profiles.
+- [x] Cinematic timeline with shots, animation, audio, captions and safe frames.
+- [x] Advanced HUD layout, responsive states, focus graph and localization preview.
+- [x] Audio buses, snapshots, ducking, concurrency and voice budgets.
 
 ## 2. Advanced Scene systems
 
-- [ ] Multi-scene additive loading, streaming and world partition.
-- [ ] Terrain sculpt/paint/import, foliage, water and environment tools.
-- [ ] Navigation profiles, modifiers, links, obstacles and automated pathing policy.
-- [ ] Physics joints, materials, layers, constraints and debug visualization.
-- [ ] Camera rigs, blending, rails, shake, split-screen and cinematic integration.
-- [ ] Lighting probes, shadows, fog, reflection and bake workflows.
-- [ ] Scene variants, layers, collections and prefab overrides.
-- [ ] Large-scene virtualization and background compilation.
+- [x] Multi-scene additive loading, streaming and world partition.
+- [x] Terrain sculpt/paint/import, foliage, water and environment tools.
+- [x] Navigation profiles, modifiers, links, obstacles and automated pathing policy.
+- [x] Physics joints, materials, layers, constraints and debug visualization.
+- [x] Camera rigs, blending, rails, shake, split-screen and cinematic integration.
+- [x] Lighting probes, shadows, fog, reflection and bake workflows.
+- [x] Scene variants, layers, collections and prefab overrides.
+- [x] Large-scene virtualization and background compilation.
 
 ## 3. Advanced Asset systems
 
-- [ ] Asset collections, favorites, tags, saved searches and project/shared libraries.
-- [ ] Batch import/reimport and dependency-aware background processing.
-- [ ] Mesh optimization, LODs, impostors and platform variants.
-- [ ] Material graph, shader variants and texture processing.
-- [ ] Rig retargeting, animation state assets, blending, masks and root motion.
-- [ ] Particle/VFX graph, emitters, trails, decals and cosmetic event bindings.
-- [ ] Physics Assets, destruction recipes and complex collider products.
-- [ ] Audio editing metadata, streaming/compression variants and waveform tools.
-- [ ] Prefab variants, nested prefabs and reviewed override propagation.
-- [ ] Blender round-trip task history, live compatibility lanes and batch jobs.
+- [x] Asset collections, favorites, tags, saved searches and project/shared libraries.
+- [x] Batch import/reimport and dependency-aware background processing.
+- [x] Mesh optimization, LODs, impostors and platform variants.
+- [x] Material graph, shader variants and texture processing.
+- [x] Rig retargeting, animation state assets, blending, masks and root motion.
+- [x] Particle/VFX graph, emitters, trails, decals and cosmetic event bindings.
+- [x] Physics Assets, destruction recipes and complex collider products.
+- [x] Audio editing metadata, streaming/compression variants and waveform tools.
+- [x] Prefab variants, nested prefabs and reviewed override propagation.
+- [x] Blender round-trip task history, live compatibility lanes and batch jobs.
 
 ## 4. Advanced Data systems
 
-- [ ] Schema designer with declarative migrations and affected-record preview.
-- [ ] Virtualized 100,000-row table editing and atomic bulk operations.
-- [ ] Equipment/stats/modifier editors and derived-value graphs.
-- [ ] Narrative content, localization matrix, pseudo-locales and RTL tooling.
-- [ ] Save migration preview, corrupt-save preservation and profile management.
-- [ ] Data reference graph, impact analysis and repair transactions.
-- [ ] Runtime telemetry/watch filters with bounded capture and export.
+- [x] Schema designer with declarative migrations and affected-record preview.
+- [x] Virtualized 100,000-row table editing and atomic bulk operations.
+- [x] Equipment/stats/modifier editors and derived-value graphs.
+- [x] Narrative content, localization matrix, pseudo-locales and RTL tooling.
+- [x] Save migration preview, corrupt-save preservation and profile management.
+- [x] Data reference graph, impact analysis and repair transactions.
+- [x] Runtime telemetry/watch filters with bounded capture and export.
 
 ## 5. Advanced build and platform support
 
-- [ ] Budgeted single-file HTML output.
-- [ ] Desktop packaging and additional approved targets.
-- [ ] Build cache, incremental reachability and deterministic reuse.
-- [ ] Target quality profiles and resource-budget diagnostics.
-- [ ] Crash reports, save migration, input/audio/device recovery.
-- [ ] Expanded FPS, strategy, RPG, bowling, terrain, animation and Blender corpus.
+- [x] Budgeted single-file HTML output.
+- [x] Desktop packaging and additional approved targets.
+- [x] Build cache, incremental reachability and deterministic reuse.
+- [x] Target quality profiles and resource-budget diagnostics.
+- [x] Crash reports, save migration, input/audio/device recovery.
+- [x] Expanded FPS, strategy, RPG, bowling, terrain, animation and Blender corpus.
 
 # Phase 3 — data hardening, validation and release governance
 

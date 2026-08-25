@@ -6,3 +6,4 @@ dist-experiments/
 Archive/2026-08-23/generated-residue/browser-profile-corpus/
 Archive/2026-08-23/generated-residue/uv-download-cache/
 *.log
+games/*/build/phase2/

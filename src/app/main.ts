@@ -40,6 +40,9 @@ import { destroyProjectUi, materializeProjectUiProject, persistProjectUiMaterial
 requestProjectUiNew, requestProjectUiSave, setProjectUiChangePublisher, setProjectUiSavePublisher, setProjectUiExternalBusy } from "./project-ui.ts";
 import { destroyAnimationStateGraphUi, initializeAnimationStateGraphUi, replaceAnimationStateGraphUiDraft } from "./animation-state-graph-ui.ts";
 import { initializeGameDocumentAuthoringUi } from "./game-document-authoring-ui.ts";
+import { executeAdvancedJointStep } from "../physics/advanced-joint-runtime.ts";
+import { createBackgroundSceneCompileQueue, destroyBackgroundSceneCompileQueue,
+enqueueBackgroundSceneCompile } from "./background-scene-compile.ts";
 import { encodeAnimationStateGraph } from "../animation/state-graph-persistence.ts";
 import { commitWorkspaceAnimationStateGraph, copyWorkspaceAnimationStateGraph } from "../project/project-workspace.ts";
 import { commitWorkspaceAnimationAsset, copyWorkspaceAnimationAsset, commitWorkspaceAuthoredMediaAssets,
@@ -101,6 +104,8 @@ import { copyAssetLibrarySupplementalMetadata, replaceAssetLibrarySupplementalMe
 import { setAssetLibrarySelectionPublisher } from "./asset-library-ui.ts";
 import { destroyAssetSupplementalMetadataUi,
 initializeAssetSupplementalMetadataUi } from "./asset-supplemental-metadata-ui.ts";
+import { configureAdvancedAssetRecipesPublisher, copyAdvancedAssetRecipesUi, destroyAdvancedAssetRecipesUi,
+initializeAdvancedAssetRecipesUi, replaceAdvancedAssetRecipesUi } from "./advanced-asset-recipes-ui.ts";
 import { destroyAssetPackageImportUi, initializeAssetPackageImportUi } from "./asset-package-import-ui.ts";
 import { createAssetPackageImportDestinationAdapter } from "./asset-package-import-destination.ts";
 import { commitAssetPackageImport, prepareAssetPackageImport } from "./asset-package-import-transaction.ts";
@@ -120,6 +125,7 @@ import { commitWorkspaceAssetEditorMetadata, copyWorkspaceAssetEditorMetadata } 
 import { commitWorkspaceAssetSmartCollections, copyWorkspaceAssetSmartCollections } from "../project/project-workspace.ts";
 import { commitWorkspaceAssetValidationEvidence, copyWorkspaceAssetValidationEvidence } from "../project/project-workspace.ts";
 import { commitWorkspaceAssetSupplementalMetadata, copyWorkspaceAssetSupplementalMetadata } from "../project/project-workspace.ts";
+import { commitWorkspaceAdvancedAssetRecipes, copyWorkspaceAdvancedAssetRecipes } from "../project/project-workspace.ts";
 import { encodeAssetValidationEvidence } from "../assets/asset-validation-evidence.ts";
 import { commitWorkspaceProceduralTerrain,
 copyWorkspaceProceduralTerrain, commitWorkspaceTerrainMaterial, copyWorkspaceTerrainMaterial } from "../project/project-workspace.ts";
@@ -739,6 +745,23 @@ projectUi.workspace, projectUi.workspace.project.scenes[0]!.id, () => generateWo
 const gameDocumentAuthoringUi = initializeGameDocumentAuthoringUi(document, projectUi.workspace,
     () => generateWorkspaceProjectId(projectUi.workspace, Date.now()),
     async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.slice().buffer as ArrayBuffer)));
+const backgroundSceneCompileQueue = createBackgroundSceneCompileQueue(4), backgroundSceneCompileButton
+= document.querySelector<HTMLButtonElement>("#scene-background-compile")!, backgroundSceneCompileStatus
+= document.querySelector<HTMLOutputElement>("#scene-background-compile-status")!;
+void executeAdvancedJointStep;
+const compileActiveScene = () => {
+    const scene = projectUi.workspace.project.scenes.find(value => value.id === activeSceneRoute.sceneId);
+    if (scene === undefined) { backgroundSceneCompileStatus.value = "Choose an active Scene first."; return; }
+    const source = JSON.stringify(scene.payload), policy = source.match(/"workerBudget"\s*:\s*(\d+)[\s\S]*?"memoryBudgetMb"\s*:\s*(\d+)/u);
+    const workerBudget = policy === null ? 1 : Number(policy[1]), memoryBudgetMb = policy === null ? 512 : Number(policy[2]);
+    backgroundSceneCompileStatus.value = `Compiling ${scene.name} in the background…`;
+    void enqueueBackgroundSceneCompile(backgroundSceneCompileQueue, Object.freeze({ id: `compile.${scene.id.replaceAll("-", "")}`,
+        sceneId: scene.id, sceneRevision: projectUi.workspace.project.revision, source, workerBudget, memoryBudgetMb }))
+        .then(receipt => { backgroundSceneCompileStatus.value
+            = `${scene.name} compiled at revision ${receipt.sceneRevision} · ${receipt.sourceBytes} bytes · ${receipt.tokenCount} tokens.`; })
+        .catch(error => { backgroundSceneCompileStatus.value = error instanceof Error ? error.message : "Scene compile failed."; });
+};
+backgroundSceneCompileButton.addEventListener("click", compileActiveScene);
 const defaultAnimationGraphBytes = encodeAnimationStateGraph(Object.freeze({ version: 1 as const, initialState: "idle",
     parameters: Object.freeze({}), states: Object.freeze([Object.freeze({ id: "idle",
             clipId: "00000000000000000000000000000000" })]), transitions: Object.freeze([]) }));
@@ -852,6 +875,9 @@ setProjectUiSavePublisher(projectUi, async () => {
     const supplemental = copyWorkspaceAssetSupplementalMetadata(projectUi.workspace);
     await commitWorkspaceAssetSupplementalMetadata(projectUi.workspace, copyAssetLibrarySupplementalMetadata(assetLibraryUi),
     supplemental?.entryId ?? generateWorkspaceProjectId(projectUi.workspace, now + 52), generateWorkspaceProjectId(projectUi.workspace, now + 53));
+    const advancedAssets = copyWorkspaceAdvancedAssetRecipes(projectUi.workspace), advancedValues = copyAdvancedAssetRecipesUi(advancedAssetRecipesUi);
+    if (advancedValues.length > 0 || advancedAssets !== null) await commitWorkspaceAdvancedAssetRecipes(projectUi.workspace, advancedValues,
+    advancedAssets?.entryId ?? generateWorkspaceProjectId(projectUi.workspace, now + 54), generateWorkspaceProjectId(projectUi.workspace, now + 55));
     const smartCollections = copyWorkspaceAssetSmartCollections(projectUi.workspace);
     await commitWorkspaceAssetSmartCollections(projectUi.workspace, copyAssetLibrarySmartCollections(assetLibraryUi),
     smartCollections?.entryId ?? generateWorkspaceProjectId(projectUi.workspace, now + 48), generateWorkspaceProjectId(projectUi.workspace, now + 49));
@@ -1163,6 +1189,8 @@ setProjectUiChangePublisher(projectUi, async () => {
         replaceAssetLibraryMetadata(assetLibraryUi, copyWorkspaceAssetEditorMetadata(projectUi.workspace)?.values ?? Object.freeze([]));
         replaceAssetLibrarySupplementalMetadata(assetLibraryUi,
         copyWorkspaceAssetSupplementalMetadata(projectUi.workspace)?.values ?? Object.freeze([]));
+        replaceAdvancedAssetRecipesUi(advancedAssetRecipesUi,
+        copyWorkspaceAdvancedAssetRecipes(projectUi.workspace)?.values ?? Object.freeze([]));
         replaceAssetLibrarySmartCollections(assetLibraryUi, copyWorkspaceAssetSmartCollections(projectUi.workspace)?.snapshot
             ?? Object.freeze({ revision: 0, collections: Object.freeze([]) }));
         const restoredValidation = copyWorkspaceAssetValidationEvidence(projectUi.workspace);
@@ -1296,6 +1324,12 @@ assetLibraryUi = initializeAssetLibraryUi(document, assetImportManager, () => {
     projectUi.workspace, expectedGeneration, request, bytes, "model/gltf-binary", projectAssetId, commandId, assetDigest, validator);
 });
 const assetSupplementalMetadataUi = initializeAssetSupplementalMetadataUi(document, assetLibraryUi);
+const advancedAssetRecipesUi = initializeAdvancedAssetRecipesUi(document);
+configureAdvancedAssetRecipesPublisher(advancedAssetRecipesUi, async recipes => {
+    const now = Date.now(), existing = copyWorkspaceAdvancedAssetRecipes(projectUi.workspace);
+    await commitWorkspaceAdvancedAssetRecipes(projectUi.workspace, recipes,
+    existing?.entryId ?? generateWorkspaceProjectId(projectUi.workspace, now), generateWorkspaceProjectId(projectUi.workspace, now + 1));
+});
 const assetPackageImportUi
 = initializeAssetPackageImportUi(document, () => readAssetImportSnapshot(assetImportManager), assetDigest, async (packageBytes, rightsBytes, plan) => {
     const destination = createAssetPackageImportDestinationAdapter(Object.freeze({ manager: assetImportManager,
@@ -3078,12 +3112,16 @@ const destroyRuntime = () => {
     destroyBlenderPoolWorkbenchUi(blenderPoolWorkbenchUi);
     destroyAssetPackageImportUi(assetPackageImportUi);
     destroyAssetSupplementalMetadataUi(assetSupplementalMetadataUi);
+    configureAdvancedAssetRecipesPublisher(advancedAssetRecipesUi, null);
+    destroyAdvancedAssetRecipesUi(advancedAssetRecipesUi);
     destroyAssetLibraryUi(assetLibraryUi);
     destroyAssetImportManager(assetImportManager);
     destroyEditorShell(editorShell);
     setGameDataUiChangePublisher(gameDataUi!, null);
     destroyTriggerObjectiveUi(triggerObjectiveUi!);
     gameDocumentAuthoringUi.destroy();
+    backgroundSceneCompileButton.removeEventListener("click", compileActiveScene);
+    if (backgroundSceneCompileQueue.pending === 0) destroyBackgroundSceneCompileQueue(backgroundSceneCompileQueue);
     destroyGameTriggerCoordinator(gameTriggerCoordinator!);
     destroyGameAiUi(gameAiUi!);
     destroyGameAiCoordinator(gameAiCoordinator!);

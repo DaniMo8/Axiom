@@ -23,10 +23,11 @@ const baseSchemas = Object.freeze([
 ]);
 
 test("native Scene essentials retain component IDs and authored settings through v2 round-trip", async () => {
-    const registry = createComponentSchemaRegistry(baseSchemas), entityId = "01890f72-7b2c-7cc8-98c4-dc0c0c073991";
+    const registry = createComponentSchemaRegistry(baseSchemas), entityId = "01890f72-7b2c-7cc8-98c4-dc0c0c073991",
+    documentSceneId = "01890f72-7b2c-7cc8-98c4-dc0c0c073990";
     try {
         const documentValue = validateWorldSceneDocument(registry, Object.freeze({
-            sceneId: "01890f72-7b2c-7cc8-98c4-dc0c0c073990", revision: 4, entities: Object.freeze([Object.freeze({
+            sceneId: documentSceneId, revision: 4, entities: Object.freeze([Object.freeze({
                 id: entityId, name: "Player start", parentId: null, siblingOrder: 0, enabled: true, visible: true, locked: false,
                 components: Object.freeze([
                     Object.freeze({ kind: "world.identity", version: 1, payload: Object.freeze({ enabled: true }) }),
@@ -35,14 +36,21 @@ test("native Scene essentials retain component IDs and authored settings through
                     createCoreSceneComponentRecord("world.model", Object.freeze({ assetId: "a".repeat(32) })),
                     createCoreSceneComponentRecord("world.camera", Object.freeze({ active: true })),
                     createCoreSceneComponentRecord("world.light", Object.freeze({ active: true, intensity: 2 })),
-                    createCoreSceneComponentRecord("world.collider"), createCoreSceneComponentRecord("world.spawn"),
+                    createCoreSceneComponentRecord("world.collider"), createCoreSceneComponentRecord("world.physics-body",
+                    Object.freeze({ motion: "dynamic", layer: "player" })), createCoreSceneComponentRecord("world.physics-joint",
+                    Object.freeze({ connectedEntityId: entityId.replace(/1$/u, "2") })), createCoreSceneComponentRecord("world.spawn"),
+                    createCoreSceneComponentRecord("world.navigation-profile", Object.freeze({ profileId: "agent.player" })),
+                    createCoreSceneComponentRecord("world.navigation-modifier"), createCoreSceneComponentRecord("world.camera-rail",
+                    Object.freeze({ viewport: "left", playerIndex: 0 })), createCoreSceneComponentRecord("world.lighting-probe"),
+                    createCoreSceneComponentRecord("world.scene-variant", Object.freeze({ baseSceneId: documentSceneId })),
+                    createCoreSceneComponentRecord("world.background-compile"),
                 ]),
             })]),
         }));
         const digest = async (bytes: Uint8Array) => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.slice().buffer));
         const migrated = await migrateWorldSceneDocumentV1("01890f72-7b2c-7cc8-98c4-dc0c0c07398f", registry, documentValue, digest);
         const reopened = decodeWorldSceneAuthorityV2(registry, encodeWorldSceneAuthorityV2(registry, migrated.authority));
-        assert.equal(reopened.componentIdentities.length, 7);
+        assert.equal(reopened.componentIdentities.length, 15);
         for (const component of reopened.document.entities[0]!.components)
             assert.equal(queryWorldComponentIdentity(reopened, entityId, component.kind)?.kind, "component");
         const camera = reopened.document.entities[0]!.components.find(value => value.kind === "world.camera")!;

@@ -382,6 +382,20 @@
         <label for="game-objectives">Objectives and win</label><textarea id="game-objectives" rows="3" aria-describedby="game-objective-help"></textarea><small id="game-objective-help" class="field-note">One per line: ID | label. Completing an objective wins.</small>
         <label for="game-lose-conditions">Lose conditions</label><textarea id="game-lose-conditions" rows="2" aria-describedby="game-lose-help"></textarea><small id="game-lose-help" class="field-note">One per line: ID | label. Failing the condition loses.</small>
         <label for="game-scene-transitions">Scene transitions</label><textarea id="game-scene-transitions" rows="2" aria-describedby="game-transition-help"></textarea><small id="game-transition-help" class="field-note">One per line: ID | from Scene ID | typed event ID | to Scene ID</small>
+        <label for="game-input-contexts">Input contexts and accessibility</label><textarea id="game-input-contexts" rows="3" aria-describedby="game-context-help"></textarea><small id="game-context-help" class="field-note">One per line: ID | priority | keyboard, gamepad, touch | default, high-contrast, one-handed, or reduced-motion. Rebindings use Input actions above.</small>
+        <fieldset id="game-advanced-sections"><legend>Advanced Game systems</legend>
+          <p class="field-note">Review each system in plain language. Empty sections are safe and can be added later.</p>
+          <details><summary>Visual functions</summary><output id="game-advanced-visual-summary" role="status"></output></details>
+          <details><summary>AI behavior trees</summary><output id="game-advanced-behavior-summary" role="status"></output></details>
+          <details><summary>Abilities</summary><output id="game-advanced-ability-summary" role="status"></output></details>
+          <details><summary>Multiplayer, rollback and replay</summary><output id="game-advanced-multiplayer-summary" role="status"></output></details>
+          <details><summary>Cinematics</summary><output id="game-advanced-cinematic-summary" role="status"></output></details>
+          <details><summary>Responsive HUD and focus</summary><output id="game-advanced-hud-summary" role="status"></output></details>
+          <details><summary>Audio mix, ducking and voices</summary><output id="game-advanced-audio-summary" role="status"></output></details>
+          <button id="game-advanced-validate" type="button">Check advanced systems</button>
+          <output id="game-advanced-validation-status" role="status" aria-live="polite"></output>
+          <details><summary>Advanced JSON fallback</summary><label for="game-advanced-systems">Portable advanced data</label><textarea id="game-advanced-systems" rows="14" spellcheck="false" aria-describedby="game-advanced-help"></textarea><small id="game-advanced-help" class="field-note">Expert fallback for reusable visual functions, behavior trees, abilities, multiplayer/replay, cinematics, responsive HUD focus profiles, and audio mixes.</small></details>
+        </fieldset>
         <div class="control-row"><label for="game-hud-text">HUD text</label><input id="game-hud-text" type="text" maxlength="1024"></div>
         <div class="control-row"><label for="game-hud-binding">HUD Data ID</label><input id="game-hud-binding" type="text" placeholder="Optional typed Data ID"></div>
         <div class="control-row"><label for="game-music-asset">Music Asset ID</label><input id="game-music-asset" type="text" placeholder="Optional Asset ID"></div>
@@ -753,6 +767,12 @@
           <label>Collider parameters <input id="asset-supplemental-collider-parameters" value="1 1 1" inputmode="decimal"></label>
           <button id="asset-supplemental-save" type="button">Save Asset details</button><output id="asset-supplemental-status" role="status" aria-live="polite">Select an Asset.</output>
         </details>
+        <details class="advanced-asset-recipes"><summary>Advanced Asset recipes</summary>
+          <p class="field-note">Portable recipes for impostors, material graphs and variants, retarget baking, VFX/trails/decals, destruction, audio processing, and prefab propagation review.</p>
+          <textarea id="advanced-asset-recipes-source" rows="12" spellcheck="false">[]</textarea>
+          <button id="advanced-asset-recipes-apply" type="button">Validate &amp; save recipes</button>
+          <output id="advanced-asset-recipes-status" role="status" aria-live="polite">No advanced recipes.</output>
+        </details>
         <output id="asset-status" role="status" aria-live="polite" aria-atomic="true">Starting asset library…</output>
         <details class="asset-overrides" data-layout-disclosure="assets.model-editors">
           <summary>Rig &amp; animation overrides</summary>
@@ -836,7 +856,9 @@
         <div id="workbench-problems-list" role="list" aria-live="polite"></div>
       </details>
       <details id="workbench-tasks" class="workbench-tasks"><summary>Tasks</summary>
-        <p role="status">No active background tasks. Asset imports, builds and Blender work report progress here when started.</p>
+        <p role="status">Asset imports, builds and Blender work report progress here when started.</p>
+        <button id="scene-background-compile" type="button">Compile active Scene</button>
+        <output id="scene-background-compile-status" role="status" aria-live="polite">No active Scene compile.</output>
       </details>
       <details id="first-use-checklist" class="first-use-checklist" open><summary>Getting started</summary>
         <ol id="first-use-checklist-list"></ol><button id="first-use-checklist-dismiss" type="button">Dismiss guide</button>

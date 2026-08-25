@@ -13,6 +13,9 @@ interface UiState {
     previews: HTMLElement;
     history: HTMLElement;
     status: HTMLOutputElement;
+    capture: HTMLButtonElement;
+    exportButton: HTMLButtonElement;
+    captured: string;
     listeners: readonly (() => void)[];
     closed: boolean;
 }
@@ -71,17 +74,49 @@ HTMLElement, bindings: readonly DataBindingDefinition[], values: () => Readonly<
     const previews = document.createElement("section");
     const history = document.createElement("ol");
     const status = document.createElement("output");
+    const captureButton = document.createElement("button"), exportButton = document.createElement("button");
     source.placeholder = "Filter source";
     key.placeholder = "Filter key";
     status.textContent = "Inspection only · authored Data cannot be changed here.";
-    root.replaceChildren(source, key, status, previews, history);
-    const listeners = [() => render(state), () => render(state)] as const;
+    captureButton.type = exportButton.type = "button";
+    captureButton.textContent = "Capture filtered records";
+    exportButton.textContent = "Export capture";
+    exportButton.disabled = true;
+    root.replaceChildren(source, key, captureButton, exportButton, status, previews, history);
     const state: UiState = {
-        root, bindings, values, watch, source, key, status, previews, history,
-        listeners, closed: false,
+        root, bindings, values, watch, source, key, status, previews, history, capture: captureButton, exportButton, captured: "",
+        listeners: [], closed: false,
     };
+    const listeners = [() => render(state), () => render(state), () => {
+        const sourceFilter = state.source.value.trim() || null, keyFilter = state.key.value.trim() || null;
+        try {
+            const records = queryRuntimeWatch(state.watch!, sourceFilter, keyFilter, Math.min(100, state.watch!.capacity));
+            state.captured = JSON.stringify(Object.freeze({ format: "AXRUNTIMEWATCH1", source: sourceFilter,
+                key: keyFilter, generation: state.watch!.generation, records }));
+            const suffix = records.length === 1 ? "" : "s";
+            state.status.textContent = `Captured ${records.length} filtered Runtime Watch record${suffix} (${state.captured.length} bytes).`;
+            state.exportButton.disabled = false;
+        }
+        catch (error) {
+            state.status.textContent = error instanceof Error ? error.message : "Runtime Watch capture failed";
+        }
+    }, () => {
+        if (state.captured.length === 0) {
+            state.status.textContent = "Capture filtered Runtime Watch records before export.";
+            return;
+        }
+        const anchor = document.createElement("a");
+        anchor.download = "axiom-runtime-watch.json";
+        anchor.href = URL.createObjectURL(new Blob([state.captured], { type: "application/json" }));
+        anchor.click();
+        URL.revokeObjectURL(anchor.href);
+        state.status.textContent = `Exported bounded Runtime Watch capture (${state.captured.length} bytes).`;
+    }] as const;
+    state.listeners = listeners;
     source.addEventListener("input", listeners[0]);
     key.addEventListener("input", listeners[1]);
+    captureButton.addEventListener("click", listeners[2]);
+    exportButton.addEventListener("click", listeners[3]);
     render(state);
     const facade = Object.freeze(Object.defineProperties({}, {
         closed: { enumerable: true, get: () => state.closed },
@@ -103,7 +138,10 @@ export function destroyDataRuntimeWatchUi(owner: DataRuntimeWatchUi): void {
         return;
     state.source.removeEventListener("input", state.listeners[0]!);
     state.key.removeEventListener("input", state.listeners[1]!);
+    state.capture.removeEventListener("click", state.listeners[2]!);
+    state.exportButton.removeEventListener("click", state.listeners[3]!);
     state.values = null;
     state.watch = null;
+    state.captured = "";
     state.closed = true;
 }

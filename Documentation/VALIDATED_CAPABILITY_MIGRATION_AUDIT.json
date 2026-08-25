@@ -11435,7 +11435,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "d4a04888f97ef60ca7926cefe1d34508ba29faaf85bc46d2314274f1677f3d6c",
+      "sourceSha256": "a6ce7a77819f5d30d13ca179edbcf628246eee3e11020cbe71d36375e8bd4eac",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -11453,7 +11453,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "d4a04888f97ef60ca7926cefe1d34508ba29faaf85bc46d2314274f1677f3d6c",
+      "sourceSha256": "a6ce7a77819f5d30d13ca179edbcf628246eee3e11020cbe71d36375e8bd4eac",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -11471,7 +11471,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "d4a04888f97ef60ca7926cefe1d34508ba29faaf85bc46d2314274f1677f3d6c",
+      "sourceSha256": "a6ce7a77819f5d30d13ca179edbcf628246eee3e11020cbe71d36375e8bd4eac",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -11488,7 +11488,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "d4a04888f97ef60ca7926cefe1d34508ba29faaf85bc46d2314274f1677f3d6c",
+      "sourceSha256": "a6ce7a77819f5d30d13ca179edbcf628246eee3e11020cbe71d36375e8bd4eac",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -16789,7 +16789,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/data-runtime-watch-ui.ts",
-      "sourceSha256": "216bdf44559409015c34b981ff78b4512570f42ca2a985129b05d4ae884faf29",
+      "sourceSha256": "1c326e39918f62280012a93e6de1595c789ef95e520f18919d574a68e6d418ad",
       "tests": [
         "tests/data-runtime-watch-ui.test.ts"
       ],
@@ -16810,7 +16810,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/data-runtime-watch-ui.ts",
-      "sourceSha256": "216bdf44559409015c34b981ff78b4512570f42ca2a985129b05d4ae884faf29",
+      "sourceSha256": "1c326e39918f62280012a93e6de1595c789ef95e520f18919d574a68e6d418ad",
       "tests": [
         "tests/data-runtime-watch-ui.test.ts"
       ],
@@ -16831,7 +16831,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/data-runtime-watch-ui.ts",
-      "sourceSha256": "216bdf44559409015c34b981ff78b4512570f42ca2a985129b05d4ae884faf29",
+      "sourceSha256": "1c326e39918f62280012a93e6de1595c789ef95e520f18919d574a68e6d418ad",
       "tests": [
         "tests/data-runtime-watch-ui.test.ts"
       ],
@@ -28294,7 +28294,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-derived-cache-workspace.test.ts",
         "tests/asset-operations-workspace.test.ts",
@@ -28335,7 +28335,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-native-lifecycle.test.ts",
         "tests/project-workspace.test.ts"
@@ -28359,7 +28359,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-package-import-destination.test.ts",
         "tests/event-node-runtime-workspace.test.ts",
@@ -28392,7 +28392,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-package-import-destination.test.ts",
         "tests/event-node-runtime-workspace.test.ts",
@@ -28421,7 +28421,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-derived-cache-workspace.test.ts",
         "tests/asset-operations-workspace.test.ts",
@@ -28460,7 +28460,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -28725,7 +28725,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/indoor-generator-integration.test.ts",
         "tests/project-workspace.test.ts"
@@ -28748,7 +28748,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-package-import-destination.test.ts",
         "tests/asset-package-import-workspace.test.ts",
@@ -28814,7 +28814,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-project-import.test.ts"
       ],
@@ -28834,7 +28834,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -28852,7 +28852,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -28875,7 +28875,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -28896,7 +28896,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -28918,7 +28918,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -28938,7 +28938,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace-v2-export.test.ts",
         "tests/project-workspace.test.ts"
@@ -29041,7 +29041,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29061,7 +29061,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29121,7 +29121,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29139,7 +29139,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29156,7 +29156,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29173,7 +29173,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29190,7 +29190,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29230,7 +29230,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/multi-scene-ui.test.ts",
         "tests/project-workspace.test.ts"
@@ -29251,7 +29251,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29272,7 +29272,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29293,7 +29293,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29314,7 +29314,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29335,7 +29335,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29356,7 +29356,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29377,7 +29377,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29398,7 +29398,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29419,7 +29419,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/environment-profile-ui.test.ts"
       ],
@@ -29438,7 +29438,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/environment-profile-ui.test.ts"
       ],
@@ -29457,7 +29457,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29475,7 +29475,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29493,7 +29493,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/scene-light-ui.test.ts"
       ],
@@ -29512,7 +29512,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/scene-light-ui.test.ts"
       ],
@@ -29531,7 +29531,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29550,7 +29550,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29609,7 +29609,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-editor-metadata.test.ts"
       ],
@@ -29631,7 +29631,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-editor-metadata.test.ts"
       ],
@@ -29651,7 +29651,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/prefab-project-persistence.test.ts"
       ],
@@ -29671,7 +29671,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/prefab-project-persistence.test.ts"
       ],
@@ -29733,7 +29733,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/procedural-terrain-workspace.test.ts"
       ],
@@ -29753,7 +29753,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/procedural-terrain-workspace.test.ts"
       ],
@@ -29812,7 +29812,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/event-node-runtime-workspace.test.ts"
       ],
@@ -29832,7 +29832,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/event-node-runtime-workspace.test.ts"
       ],
@@ -29851,7 +29851,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/narrative-detail-workspace.test.ts"
       ],
@@ -29871,7 +29871,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/narrative-detail-workspace.test.ts"
       ],
@@ -29890,7 +29890,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29907,7 +29907,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29924,7 +29924,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29942,7 +29942,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29959,7 +29959,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-derived-cache-workspace.test.ts"
       ],
@@ -29979,7 +29979,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-derived-cache-workspace.test.ts"
       ],
@@ -29998,7 +29998,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-operations-workspace.test.ts"
       ],
@@ -30018,7 +30018,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-operations-workspace.test.ts"
       ],
@@ -30037,7 +30037,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/procedural-terrain-material-workspace.test.ts"
       ],
@@ -30057,7 +30057,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/procedural-terrain-material-workspace.test.ts"
       ],
@@ -30077,7 +30077,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -30095,7 +30095,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -30112,7 +30112,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-smart-collections.test.ts"
       ],
@@ -30131,7 +30131,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-smart-collections.test.ts"
       ],
@@ -30150,7 +30150,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-validation-evidence.test.ts"
       ],
@@ -30169,7 +30169,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-validation-evidence.test.ts"
       ],
@@ -30347,7 +30347,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/asset-package-import-workspace.test.ts"
       ],
@@ -30767,7 +30767,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace-v2-export.test.ts"
       ],
@@ -31005,7 +31005,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-domain-mutation-adapters.test.ts",
         "tests/project-workspace-v2-export.test.ts"
@@ -31026,7 +31026,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/game-document-authoring-workspace.test.ts",
         "tests/project-native-lifecycle.test.ts",
@@ -31150,7 +31150,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -31171,7 +31171,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -31191,7 +31191,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -31410,7 +31410,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-domain-mutation-adapters.test.ts"
       ],
@@ -31511,7 +31511,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "f6f9d7a08579336deb472c067d7b7ee87a90f2231382403712134973800cfca4",
+      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
       "tests": [
         "tests/project-workspace.test.ts"
       ],

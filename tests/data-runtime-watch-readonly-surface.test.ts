@@ -11,5 +11,7 @@ test("Runtime Watch is visibly separate and exposes no mutation actions", async 
     assert.match(html, /Inspection only\.[\s\S]*?without changing authored Data or runtime state/u);
     assert.match(html, /aria-label="Read-only Runtime Watch"/u);
     assert.equal(/applyRuntimeWatchOverride|setRuntimeWatchBreakpoint/u.test(source), false);
-    assert.equal(/createElement\("button"\)|temporary override|Break on change/u.test(source), false);
+    assert.match(source, /Capture filtered records/u);
+    assert.match(source, /Export capture/u);
+    assert.equal(/temporary override|Break on change/u.test(source), false);
 });

@@ -1948,6 +1948,7 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-PHY-100 | `configureCompoundRigidSimulation` | APPROVED | candidate-first budget tier and stable distance-constraint publication |
 | AX-PHY-101 | `applyCompoundRigidBodyTorque` | APPROVED | durable-ID torque routing through authoritative inertia integration |
 | AX-PHY-102 | `stepCompoundRigidSimulationBudgeted` | APPROVED | deterministic tiered CCD substeps, constraints, contacts and hash receipt |
+| AX-PHY-103 | `executeAdvancedJointStep` | APPROVED | deterministic bounded hinge, slider, and motor joint runtime step |
 | AX-PDI-001 | `initializePhysicsDebugInspectorUi` | APPROVED | read-only compound simulation inspector ownership |
 | AX-PDI-002 | `refreshPhysicsDebugInspectorUi` | APPROVED | explicit current simulation diagnostics republish |
 | AX-PDI-003 | `destroyPhysicsDebugInspectorUi` | APPROVED | exact rendered-row and borrowed simulation release |
@@ -2402,6 +2403,32 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-APP-592 | `replaceAssetLibrarySupplementalMetadata` | APPROVED | validated Project-open replacement of live supplemental Asset metadata |
 | AX-APP-593 | `initializeAssetSupplementalMetadataUi` | APPROVED | creator provenance, primitive, and automatic/manual collider form ownership |
 | AX-APP-594 | `destroyAssetSupplementalMetadataUi` | APPROVED | exact supplemental Asset form listener teardown |
+| AX-APP-595 | `setBlenderWorkbenchCompatibility` | APPROVED | explicit live Blender compatibility lane publication |
+| AX-APP-596 | `copyBlenderWorkbenchTaskHistory` | APPROVED | immutable creator/agent Blender task history parity projection |
+| AX-AST-149 | `inspectBlenderCompatibility` | APPROVED | Blender 4.3+ live lane and honest fallback projection |
+| AX-AST-150 | `createBlenderRoundtripQueue` | APPROVED | private revisioned advanced Asset task and history authority |
+| AX-AST-151 | `enqueueBlenderRoundtripJobs` | APPROVED | atomic bounded stable-ID Blender Asset batch enqueue |
+| AX-AST-152 | `transitionBlenderRoundtripJob` | APPROVED | revision-fenced Blender job lifecycle transition |
+| AX-AST-153 | `copyBlenderRoundtripHistory` | APPROVED | immutable stable-ID Blender task history projection |
+| AX-AST-154 | `destroyBlenderRoundtripQueue` | APPROVED | exact Blender job history and authority teardown |
+| AX-AST-155 | `compileAdvancedAssetRecipes` | APPROVED | typed bounded impostor, material, retarget, VFX, destruction, audio, and prefab variant recipes |
+| AX-AST-156 | `encodeAdvancedAssetRecipes` | APPROVED | canonical portable advanced Asset recipe encoding |
+| AX-AST-157 | `decodeAdvancedAssetRecipes` | APPROVED | bounded canonical advanced Asset recipe restoration |
+| AX-AST-158 | `generateImpostorAtlas` | APPROVED | deterministic owned multi-view RGBA impostor atlas generation |
+| AX-AST-159 | `compileMaterialVariants` | APPROVED | cycle-safe deterministic material graph ordering and variant source execution product |
+| AX-AST-160 | `bakeRetargetSamples` | APPROVED | bounded deterministic linear retarget sample-rate baking |
+| AX-AST-161 | `compileVfxRenderPlan` | APPROVED | bounded emitter, trail, and decal draw plan compilation |
+| AX-AST-162 | `generateDestructionProduct` | APPROVED | deterministic bounded spatial chunk product and break threshold |
+| AX-AST-163 | `processAudioSamples` | APPROVED | waveform extraction, PCM16 generation, and optional owned encoder product |
+| AX-AST-164 | `previewPrefabPropagation` | APPROVED | revision-bound changed-property prefab propagation review |
+| AX-AST-165 | `applyPrefabPropagation` | APPROVED | exact reviewed prefab propagation application with stale rejection |
+| AX-APP-597 | `initializeAdvancedAssetRecipesUi` | APPROVED | creator JSON editor for all Phase 2 advanced Asset recipe types |
+| AX-APP-598 | `replaceAdvancedAssetRecipesUi` | APPROVED | validated Project-open recipe replacement |
+| AX-APP-599 | `configureAdvancedAssetRecipesPublisher` | APPROVED | shared UI/Project publication boundary configuration |
+| AX-APP-600 | `destroyAdvancedAssetRecipesUi` | APPROVED | exact advanced recipe editor teardown |
+| AX-APP-601 | `copyAdvancedAssetRecipesUi` | APPROVED | immutable advanced Asset recipe projection for Save and agents |
+| AX-PRJ-224 | `commitWorkspaceAdvancedAssetRecipes` | APPROVED | dedicated Project v2 Asset recipe entry publication |
+| AX-PRJ-225 | `copyWorkspaceAdvancedAssetRecipes` | APPROVED | canonical Project v2 advanced Asset recipe restoration |
 | AX-PRJ-222 | `commitWorkspaceAssetSupplementalMetadata` | APPROVED | dedicated Project v2 Asset entry publication for supplemental metadata |
 | AX-PRJ-223 | `copyWorkspaceAssetSupplementalMetadata` | APPROVED | canonical Project v2 supplemental Asset metadata restoration |
 | AX-WLD-068 | `createWorldMediaEmitterPlacementDefinition` | APPROVED | Generated from independently reviewed AX-REQ-20260824-MEDPLACE01. |
@@ -2410,9 +2437,15 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-APP-577 | `initializeGameDocumentAuthoringUi` | APPROVED | Keyboard-operable stable-ID Game editor using the shared revision-fenced command and receipt boundary. |
 | AX-PRJ-220 | `upsertWorkspaceGameDocumentV2` | APPROVED | Atomic create, rename, or edit of a typed Game document with start-Scene topology and portable v2 checkpoint authority. |
 | AX-PRJ-221 | `validateGameAuthoringDocument` | APPROVED | Bounded canonical Game authoring authority for input, objectives, HUD, audio, captions, and start Scene. |
-| AX-WLD-070 | `createCoreSceneComponentRecord` | APPROVED | Validated durable Camera, Collider, Light, Model, and Spawn component records with stable Asset references. |
+| AX-WLD-070 | `createCoreSceneComponentRecord` | APPROVED | Validated durable core and advanced Scene components for cameras/rails/viewports, collision/physics, navigation, lighting probes/bakes, variants, background compilation, models and spawn with stable typed references. |
 | AX-APP-579 | `parseGameLoseConditionRows` | APPROVED | Compact keyboard-first lose-condition rows with explicit failure semantics and immutable ownership. |
 | AX-APP-580 | `parseGameSceneTransitionRows` | APPROVED | Compact typed-event Scene transition rows preserving stable Scene identities. |
 | AX-APP-583 | `evaluateSummitRushRuntimeFeedback` | APPROVED | Deterministic combined course-contact, typed finish-trigger, and accessible audio-denial feedback projection. |
 | AX-APP-584 | `composeNativePlayReadinessProblems` | APPROVED | Read-only native Game and Scene structural readiness projected as creator-facing production Problems before Play. |
 | AX-APP-585 | `refreshNavigationGridBakeStatus` | APPROVED | Read-only current, stale, or missing navigation bake status keyed to stable Project/Scene identity and Scene revision. |
+| AX-TOOL-BLD-006 | `buildPhase2Release` | APPROVED | deterministic budgeted single-file web and portable desktop release set with cache, quality, recovery, and corpus report |
+| AX-APP-586 | `parseGameInputContextRows` | APPROVED | Keyboard-first advanced input context policy for keyboard, gamepad, touch, priority, and accessibility profiles. |
+| AX-PRJ-226 | `validateAdvancedGameSystems` | APPROVED | Bounded portable advanced Game authority for visual functions, behavior trees, abilities, multiplayer/replay, cinematics, responsive HUD focus, and audio mixes. |
+| AX-APP-602 | `createBackgroundSceneCompileQueue` | APPROVED | Bounded asynchronous derived Scene compile queue with explicit pending ownership. |
+| AX-APP-603 | `enqueueBackgroundSceneCompile` | APPROVED | Revision-keyed asynchronous Scene source compilation with duplicate/capacity fences and deterministic receipt. |
+| AX-APP-604 | `destroyBackgroundSceneCompileQueue` | APPROVED | Exact idle-only background Scene compile queue teardown. |

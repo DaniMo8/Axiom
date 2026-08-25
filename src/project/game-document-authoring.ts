@@ -1,4 +1,5 @@
 import { canonicalizeProjectValue, decodeCanonicalProjectValue } from "./project-canonical.ts";
+import { validateAdvancedGameSystems, type AdvancedGameSystemsDocument } from "./advanced-game-systems.ts";
 
 export interface GameInputActionDraft {
     readonly id: string;
@@ -21,6 +22,12 @@ export interface GameSceneTransitionDraft {
     readonly eventId: string;
     readonly toSceneId: string;
 }
+export interface GameInputContextDraft {
+    readonly id: string;
+    readonly priority: number;
+    readonly devices: readonly ("keyboard" | "gamepad" | "touch")[];
+    readonly accessibilityProfile: "default" | "high-contrast" | "one-handed" | "reduced-motion";
+}
 export interface GameAuthoringDocument {
     readonly format: "AXGAME1";
     readonly startSceneId: string;
@@ -28,6 +35,8 @@ export interface GameAuthoringDocument {
     readonly objectives: readonly GameObjectiveDraft[];
     readonly loseConditions?: readonly GameLoseConditionDraft[];
     readonly sceneTransitions?: readonly GameSceneTransitionDraft[];
+    readonly inputContexts?: readonly GameInputContextDraft[];
+    readonly advancedSystems?: AdvancedGameSystemsDocument;
     readonly hud: Readonly<{ text: string; bindingDataId: string | null }>;
     readonly audio: Readonly<{ musicAssetId: string | null; captionsEnabled: boolean; captionDataId: string | null }>;
 }
@@ -54,9 +63,10 @@ function text(value: unknown, label: string, maximum = 256): string {
 /** AX-PRJ-221 */
 export function validateGameAuthoringDocument(value: unknown): GameAuthoringDocument {
     const cloned = decodeCanonicalProjectValue(new TextEncoder().encode(canonicalizeProjectValue(value, LIMITS)), LIMITS);
-    const keys = Object.keys(cloned as object), extended = keys.includes("loseConditions") || keys.includes("sceneTransitions"), owned = record(cloned,
-        extended ? ["format", "startSceneId", "inputActions", "objectives", "loseConditions", "sceneTransitions", "hud", "audio"]
-            : ["format", "startSceneId", "inputActions", "objectives", "hud", "audio"], "Game document");
+    const keys = Object.keys(cloned as object), required = ["format", "startSceneId", "inputActions", "objectives", "hud", "audio"], optional
+        = ["loseConditions", "sceneTransitions", "inputContexts", "advancedSystems"], owned = record(cloned, keys, "Game document");
+    if (required.some(key => !keys.includes(key)) || keys.some(key => !required.includes(key) && !optional.includes(key)))
+        throw new TypeError("Game document fields are invalid");
     if (owned["format"] !== "AXGAME1" || typeof owned["startSceneId"] !== "string" || !UUID.test(owned["startSceneId"])
         || !Array.isArray(owned["inputActions"]) || owned["inputActions"].length > 256
         || !Array.isArray(owned["objectives"]) || owned["objectives"].length > 256)
@@ -77,7 +87,7 @@ export function validateGameAuthoringDocument(value: unknown): GameAuthoringDocu
         objectiveIds.add(id);
         return Object.freeze({ id, label: text(objective["label"], "objective label"), winWhen: "completed" as const });
     });
-    const loseConditions = extended && Array.isArray(owned["loseConditions"]) ? owned["loseConditions"].map((candidate, index) => {
+    const loseConditions = keys.includes("loseConditions") && Array.isArray(owned["loseConditions"]) ? owned["loseConditions"].map((candidate, index) => {
         const condition = record(candidate, ["id", "label", "loseWhen"], `lose condition ${index}`), id
             = text(condition["id"], "lose condition ID", 128);
         if (!ID.test(id) || objectiveIds.has(id) || condition["loseWhen"] !== "failed")
@@ -85,7 +95,7 @@ export function validateGameAuthoringDocument(value: unknown): GameAuthoringDocu
         objectiveIds.add(id);
         return Object.freeze({ id, label: text(condition["label"], "lose condition label"), loseWhen: "failed" as const });
     }) : Object.freeze([]);
-    const transitionIds = new Set<string>(), sceneTransitions = extended && Array.isArray(owned["sceneTransitions"])
+    const transitionIds = new Set<string>(), sceneTransitions = keys.includes("sceneTransitions") && Array.isArray(owned["sceneTransitions"])
         ? owned["sceneTransitions"].map((candidate, index) => {
             const transition = record(candidate, ["id", "fromSceneId", "eventId", "toSceneId"], `Scene transition ${index}`), id
                 = text(transition["id"], "Scene transition ID", 128), eventId = text(transition["eventId"], "transition event ID", 128);
@@ -94,6 +104,18 @@ export function validateGameAuthoringDocument(value: unknown): GameAuthoringDocu
                 throw new RangeError("Scene transition is invalid or duplicated");
             transitionIds.add(id);
             return Object.freeze({ id, fromSceneId: transition["fromSceneId"], eventId, toSceneId: transition["toSceneId"] });
+        }) : Object.freeze([]), contextIds = new Set<string>(), inputContexts = keys.includes("inputContexts") && Array.isArray(owned["inputContexts"])
+        ? owned["inputContexts"].map((candidate, index) => {
+            const context = record(candidate, ["id", "priority", "devices", "accessibilityProfile"], `input context ${index}`), id
+                = text(context["id"], "input context ID", 128), devices = context["devices"], profile = context["accessibilityProfile"];
+            if (!ID.test(id) || contextIds.has(id) || !Number.isSafeInteger(context["priority"]) || typeof context["priority"] !== "number"
+                || context["priority"] < 0 || context["priority"] > 255 || !Array.isArray(devices) || devices.length < 1 || devices.length > 3
+                || new Set(devices).size !== devices.length || devices.some(value => !["keyboard", "gamepad", "touch"].includes(value as string))
+                || !["default", "high-contrast", "one-handed", "reduced-motion"].includes(profile as string))
+                throw new RangeError("input context is invalid or duplicated");
+            contextIds.add(id);
+            return Object.freeze({ id, priority: context["priority"], devices: Object.freeze([...devices]) as GameInputContextDraft["devices"],
+                accessibilityProfile: profile as GameInputContextDraft["accessibilityProfile"] });
         }) : Object.freeze([]);
     const hud = record(owned["hud"], ["text", "bindingDataId"], "HUD"), audio
         = record(owned["audio"], ["musicAssetId", "captionsEnabled", "captionDataId"], "audio");
@@ -109,6 +131,8 @@ export function validateGameAuthoringDocument(value: unknown): GameAuthoringDocu
             bindingDataId: nullableId(hud["bindingDataId"], "HUD binding", DATA) }),
         audio: Object.freeze({ musicAssetId: nullableId(audio["musicAssetId"], "music Asset ID", ASSET),
             captionsEnabled: audio["captionsEnabled"], captionDataId: nullableId(audio["captionDataId"], "caption Data ID", DATA) }) };
-    return Object.freeze(extended ? { ...result, loseConditions: Object.freeze(loseConditions), sceneTransitions: Object.freeze(sceneTransitions) }
-        : result);
+    return Object.freeze({ ...result, ...(keys.includes("loseConditions") ? { loseConditions: Object.freeze(loseConditions) } : {}),
+        ...(keys.includes("sceneTransitions") ? { sceneTransitions: Object.freeze(sceneTransitions) } : {}),
+        ...(keys.includes("inputContexts") ? { inputContexts: Object.freeze(inputContexts) } : {}),
+        ...(keys.includes("advancedSystems") ? { advancedSystems: validateAdvancedGameSystems(owned["advancedSystems"]) } : {}) });
 }

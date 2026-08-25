@@ -22,6 +22,11 @@ test("Game authoring persists identity, start Scene, controls, win objective, HU
             objectives: Object.freeze([Object.freeze({ id: "finish.course", label: "Reach the finish", winWhen: "completed" as const })]),
             loseConditions: Object.freeze([Object.freeze({ id: "fall", label: "Fell off the course", loseWhen: "failed" as const })]),
             sceneTransitions: Object.freeze([Object.freeze({ id: "restart", fromSceneId: scene, eventId: "player.failed", toSceneId: scene })]),
+            inputContexts: Object.freeze([Object.freeze({ id: "gameplay", priority: 100,
+                devices: Object.freeze(["keyboard" as const, "gamepad" as const, "touch" as const]), accessibilityProfile: "one-handed" as const })]),
+            advancedSystems: Object.freeze({ format: "AXADVGAME1" as const, visualFunctions: Object.freeze([]), behaviorTrees: Object.freeze([]),
+                abilities: Object.freeze([]), multiplayer: Object.freeze({ commandModel: "authoritative" as const, rollbackFrames: 8,
+                    replaySeconds: 30, diagnostics: true }), cinematics: Object.freeze([]), hudProfiles: Object.freeze([]), audioMixes: Object.freeze([]) }),
             hud: Object.freeze({ text: "Reach the finish", bindingDataId: null }),
             audio: Object.freeze({ musicAssetId: null, captionsEnabled: true, captionDataId: null }) }), payload
         = Object.freeze({ gameDocumentId: game, name: "Summit Rush", document: draft }), command

@@ -56,6 +56,8 @@ destroyProjectAssetImportEdit, readProjectAssetImportCommand, type ProjectAssetI
 import { decodeAssetEditorMetadata, encodeAssetEditorMetadata, type AssetEditorMetadata } from "./asset-editor-metadata.ts";
 import { decodeAssetSupplementalMetadata, encodeAssetSupplementalMetadata,
 type AssetSupplementalMetadata } from "../assets/asset-supplemental-metadata.ts";
+import { decodeAdvancedAssetRecipes, encodeAdvancedAssetRecipes,
+type AdvancedAssetRecipe } from "../assets/advanced-asset-recipes.ts";
 import { decodeAssetSmartCollections, encodeAssetSmartCollections, type AssetSmartCollectionSnapshot } from "../assets/asset-smart-collections.ts";
 import { decodeAssetValidationEvidence, encodeAssetValidationEvidence, type AssetValidationEvidenceSnapshot } from "../assets/asset-validation-evidence.ts";
 import { decodePrefabTemplate, encodePrefabTemplate } from "../entity/prefab-persistence.ts";
@@ -1865,6 +1867,37 @@ export function copyWorkspaceAssetSupplementalMetadata(workspace: ProjectWorkspa
     if (entry === undefined || typeof entry.payload !== "string") return null;
     return Object.freeze({ entryId: entry.id,
         values: decodeAssetSupplementalMetadata(new TextEncoder().encode(entry.payload)) });
+}
+/** AX-PRJ-224 */
+export async function commitWorkspaceAdvancedAssetRecipes(workspace: ProjectWorkspace, values: readonly AdvancedAssetRecipe[],
+entryId: string, commandId: string, signal?: AbortSignal): Promise<ProjectCheckpointReceipt | null> {
+    const state = requireProjectWorkspace(workspace);
+    if (!uuidV7.test(entryId) || !uuidV7.test(commandId) || entryId === commandId) throw new RangeError("advanced Asset identity is invalid");
+    const payload = new TextDecoder("utf-8", { fatal: true }).decode(encodeAdvancedAssetRecipes(values));
+    beginWorkspaceOperation(state); const current = state.project, session = state.session;
+    try {
+        const existing = current.assets.find(value => value.kind === "axiom.advanced-asset-recipes") ?? null;
+        if (existing !== null && existing.id !== entryId) throw new RangeError("advanced Asset entry identity changed");
+        const entry = Object.freeze({ id: entryId, name: "Advanced Asset Recipes", kind: "axiom.advanced-asset-recipes", payload }),
+            assets = existing === null ? [...current.assets, entry] : current.assets.map(value => value.id === existing.id ? entry : value),
+            next = validateProjectEnvelope({ ...current, revision: current.revision + 1, assets }),
+            previousHash = await sha256ProjectBytes(encodeProjectFile(current), state.sha256Adapter!),
+            resultHash = await sha256ProjectBytes(encodeProjectFile(next), state.sha256Adapter!), command: ProjectCommandRecord = {
+                id: commandId, baseRevision: current.revision, resultRevision: next.revision, previousHash, resultHash,
+                payload: { operation: "replace-advanced-asset-recipes", entry },
+                inverse: { operation: "restore-advanced-asset-recipes", entry: existing }, checkpointBarrier: false,
+                readIds: existing === null ? [] : [existing.id], writeIds: [entryId] };
+        return await commitWorkspaceCommandState(state, current, session, next, command, signal);
+    }
+    finally { state.busy = false; }
+}
+/** AX-PRJ-225 */
+export function copyWorkspaceAdvancedAssetRecipes(workspace: ProjectWorkspace): Readonly<{
+    entryId: string; values: readonly AdvancedAssetRecipe[];
+}> | null {
+    const entry = requireProjectWorkspace(workspace).project.assets.find(value => value.kind === "axiom.advanced-asset-recipes");
+    if (entry === undefined || typeof entry.payload !== "string") return null;
+    return Object.freeze({ entryId: entry.id, values: decodeAdvancedAssetRecipes(new TextEncoder().encode(entry.payload)) });
 }
 /** AX-PRJ-115 */
 export async function commitWorkspaceAssetSmartCollections(workspace: ProjectWorkspace,
