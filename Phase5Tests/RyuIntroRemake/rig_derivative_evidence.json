@@ -1,0 +1,30 @@
+{
+  "schema": "axiom.phase5-rig-derivative/1",
+  "candidateOnly": true,
+  "sourceSha256": "945375079fc130b869b50e31936744922894da08fa3915597ce5b989d156b1d1",
+  "extension": {
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "schema": "axiom.blender-scene/2"
+  },
+  "validation": {
+    "schema": "axiom.blender-scene/2",
+    "objects": 2,
+    "missingIds": 0,
+    "duplicateIds": 0,
+    "triangles": 417720,
+    "textureBytes": 167772160,
+    "joints": 1,
+    "animationKeys": 0,
+    "unweightedVertices": 0,
+    "blendRevision": 0,
+    "source": ""
+  },
+  "glbBytes": 46942620,
+  "review": "mechanically-valid-limited-rig",
+  "animationReady": true,
+  "limitation": "One-bone presentation rig; suitable only for whole-character pose motion."
+}

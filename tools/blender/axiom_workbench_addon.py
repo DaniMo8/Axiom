@@ -6,17 +6,23 @@ import uuid
 import bpy
 from bpy.props import EnumProperty, StringProperty
 
-bl_info = {"name": "Axiom Workbench", "author": "Axiom", "version": (1, 0, 0),
-           "blender": (4, 3, 0), "location": "3D View > Sidebar > Axiom", "category": "Import-Export"}
-SCHEMA = "axiom.blender-scene/1"
+bl_info = {"name": "Axiom Workbench", "author": "Axiom", "version": (2, 0, 0),
+           "blender": (4, 5, 0), "location": "3D View > Sidebar > Axiom", "category": "Import-Export"}
+SCHEMA = "axiom.blender-scene/2"
 ROLES = ("Idle", "Walk", "Dive", "Swim", "GetOut")
 
 
 def stable_id(value):
-    current = value.get("axiom.entity_id")
-    if not isinstance(current, str) or not current:
-        current = uuid.uuid5(uuid.NAMESPACE_URL, f"axiom:{bpy.data.filepath}:{value.name_full}").hex
-        value["axiom.entity_id"] = current
+    """Read identity without silently manufacturing it during validation/export."""
+    current = value.get("axiom.id")
+    return current if isinstance(current, str) and len(current) == 32 else None
+
+
+def assign_id(value):
+    current = stable_id(value)
+    if current is None:
+        current = uuid.uuid4().hex
+        value["axiom.id"] = current
     return current
 
 
@@ -38,12 +44,14 @@ def action_key_count(action):
 def report(scene):
     objects = list(scene.objects)
     ids = [stable_id(value) for value in objects]
+    present_ids = [value for value in ids if value is not None]
     triangles = sum(sum(len(poly.vertices) - 2 for poly in value.data.polygons) for value in objects if value.type == "MESH")
     images = sum(image.size[0] * image.size[1] * 4 for image in bpy.data.images if image.size[0] and image.size[1])
     joints = sum(len(value.data.bones) for value in objects if value.type == "ARMATURE")
     keys = sum(action_key_count(action) for action in bpy.data.actions)
     unweighted = sum(sum(1 for vertex in value.data.vertices if not vertex.groups) for value in objects if value.type == "MESH")
-    return {"schema": SCHEMA, "objects": len(objects), "duplicateIds": len(ids) - len(set(ids)), "triangles": triangles,
+    return {"schema": SCHEMA, "objects": len(objects), "missingIds": len(ids) - len(present_ids),
+            "duplicateIds": len(present_ids) - len(set(present_ids)), "triangles": triangles,
             "textureBytes": images, "joints": joints, "animationKeys": keys, "unweightedVertices": unweighted,
             "blendRevision": scene.get("axiom.revision", 0), "source": bpy.data.filepath}
 
@@ -54,7 +62,7 @@ class AXIOM_OT_validate(bpy.types.Operator):
     def execute(self, context):
         value = report(context.scene)
         context.scene.axiom_status = json.dumps(value, separators=(",", ":"))
-        severity = "ERROR" if value["duplicateIds"] else ("WARNING" if value["unweightedVertices"] else "INFO")
+        severity = "ERROR" if value["duplicateIds"] or value["missingIds"] else ("WARNING" if value["unweightedVertices"] else "INFO")
         self.report({severity}, context.scene.axiom_status)
         return {"FINISHED"}
 
@@ -68,6 +76,17 @@ class AXIOM_OT_frame_selected(bpy.types.Operator):
         return {"FINISHED"}
 
 
+class AXIOM_OT_assign_ids(bpy.types.Operator):
+    bl_idname = "axiom.assign_ids"
+    bl_label = "Assign Missing Axiom IDs"
+    bl_description = "Explicitly assign stable IDs; validation never changes identity"
+    def execute(self, context):
+        targets = list(context.selected_objects) or list(context.scene.objects)
+        assigned = sum(1 for value in targets if stable_id(value) is None and assign_id(value))
+        self.report({"INFO"}, f"Assigned {assigned} stable IDs")
+        return {"FINISHED"}
+
+
 class AXIOM_OT_navigation_link(bpy.types.Operator):
     bl_idname = "axiom.navigation_link"
     bl_label = "Create Navigation Link"
@@ -78,7 +97,7 @@ class AXIOM_OT_navigation_link(bpy.types.Operator):
         value["axiom.schema"] = SCHEMA
         value["axiom.component"] = "navigation.off-mesh-link"
         value["axiom.link_kind"] = context.scene.axiom_nav_kind
-        stable_id(value)
+        assign_id(value)
         return {"FINISHED"}
 
 
@@ -114,7 +133,10 @@ class AXIOM_OT_export_patch(bpy.types.Operator):
             return {"CANCELLED"}
         output = Path(context.scene.axiom_export_path).expanduser().resolve()
         output.parent.mkdir(parents=True, exist_ok=True)
-        for value in selected: stable_id(value); value["axiom.schema"] = SCHEMA
+        if any(stable_id(value) is None for value in selected):
+            self.report({"ERROR"}, "Missing Axiom IDs; use Assign Missing Axiom IDs first")
+            return {"CANCELLED"}
+        for value in selected: value["axiom.schema"] = SCHEMA
         bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", use_selection=True, export_extras=True,
                                   export_skins=True, export_animations=True)
         digest = hashlib.sha256(output.read_bytes()).hexdigest()
@@ -135,14 +157,14 @@ class AXIOM_PT_workbench(bpy.types.Panel):
     def draw(self, context):
         layout = self.layout; scene = context.scene
         layout.label(text=f"Schema {SCHEMA}")
-        layout.operator("axiom.validate_scene"); layout.operator("axiom.frame_selected")
+        layout.operator("axiom.validate_scene"); layout.operator("axiom.assign_ids"); layout.operator("axiom.frame_selected")
         box = layout.box(); box.label(text="Dry / Water Navigation"); box.prop(scene, "axiom_nav_kind"); box.operator("axiom.navigation_link")
         box = layout.box(); box.label(text="Presentation"); box.operator("axiom.water_preset")
         box = layout.box(); box.label(text="Incremental Axiom Export"); box.prop(scene, "axiom_export_path"); box.operator("axiom.export_patch")
         layout.label(text=scene.axiom_status[:120])
 
 
-CLASSES = (AXIOM_OT_validate, AXIOM_OT_frame_selected, AXIOM_OT_navigation_link, AXIOM_OT_water,
+CLASSES = (AXIOM_OT_validate, AXIOM_OT_assign_ids, AXIOM_OT_frame_selected, AXIOM_OT_navigation_link, AXIOM_OT_water,
            AXIOM_OT_export_patch, AXIOM_PT_workbench)
 
 

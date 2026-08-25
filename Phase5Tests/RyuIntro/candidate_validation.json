@@ -1,0 +1,21 @@
+{
+  "schema": "axiom.phase5-candidate-validation/1",
+  "candidate": "RyuIntro_candidate.glb",
+  "bytes": 42265292,
+  "reimportSucceeded": true,
+  "objects": 12,
+  "meshes": 8,
+  "cameras": 1,
+  "lights": 0,
+  "armatures": 0,
+  "actions": 8,
+  "frameRange": [
+    1,
+    250
+  ],
+  "sourceIdentityExtrasPreserved": true,
+  "candidateOnlyExtrasPreserved": true,
+  "animatedObjects": [
+    "AXIOM_RYU_CANDIDATE_ROOT"
+  ]
+}

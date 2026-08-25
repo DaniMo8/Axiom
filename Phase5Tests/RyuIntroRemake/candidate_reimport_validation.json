@@ -1,0 +1,15 @@
+{
+  "schema": "axiom.phase5-remake-reimport/1",
+  "reimportSucceeded": true,
+  "bytes": 47027792,
+  "sha256": "1761b46a16c4c18a065610c84ba096564ef7e08fdd65d62aa2792ee8500dce6f",
+  "objects": 11,
+  "meshes": 9,
+  "armatures": 1,
+  "joints": 1,
+  "cameras": 1,
+  "lights": 0,
+  "actions": 8,
+  "candidateOnly": true,
+  "clipContractPreserved": true
+}

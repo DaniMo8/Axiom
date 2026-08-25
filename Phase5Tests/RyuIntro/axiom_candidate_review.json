@@ -1,0 +1,46 @@
+{
+  "schema": "axiom.phase5-axiom-review/1",
+  "source": {
+    "path": "assets/Ryu.glb",
+    "bytes": 42152188,
+    "sha256": "945375079fc130b869b50e31936744922894da08fa3915597ce5b989d156b1d1",
+    "structure": {
+      "sceneCount": 1,
+      "selectedSceneIndex": 0,
+      "rootCount": 1,
+      "nodeCount": 1,
+      "meshCount": 1,
+      "primitiveCount": 1,
+      "materialCount": 1,
+      "imageCount": 4,
+      "skinCount": 0,
+      "animationCount": 0
+    },
+    "assetId": null
+  },
+  "candidate": {
+    "path": "Phase5Tests/RyuIntro/RyuIntro_candidate.glb",
+    "bytes": 42265292,
+    "sha256": "16ebd10a2081a6010262c1adddbc2531f47b2a67257354748ae74d48838c9e2b",
+    "structure": {
+      "sceneCount": 1,
+      "selectedSceneIndex": 0,
+      "rootCount": 11,
+      "nodeCount": 12,
+      "meshCount": 8,
+      "primitiveCount": 8,
+      "materialCount": 4,
+      "imageCount": 4,
+      "skinCount": 0,
+      "animationCount": 8
+    },
+    "assetId": null
+  },
+  "disposition": "quarantined-candidate",
+  "publicationAllowed": false,
+  "blockers": [
+    "Blender 5.1.1 is an untested protocol lane.",
+    "The loose source file has no embedded Axiom Asset ID and no selected Project generation.",
+    "No governed Extension task/result envelope was available."
+  ]
+}

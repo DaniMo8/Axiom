@@ -157,6 +157,8 @@ initializeCapabilityRequestsUi, confirmCapabilityLifecycleAction, renderCapabili
 renderCapabilityLifecycleReceipt, renderCapabilityLifecycleSession, replaceCapabilityRequestsUi, setCapabilityRequestsUiPublisher,
 type CapabilityEvidenceComparisonUi, type CapabilityLifecycleSessionUi, type CapabilityRequestUiRecord } from "./capability-requests-ui.ts";
 import { composeCapabilityReadinessProblems } from "./readiness-problems.ts";
+import { createBlenderAuthoringTask, createBlenderClipContract, createPortableVfxRecipe,
+preflightBlenderAuthoring } from "../assets/blender-authoring-workflow.ts";
 import { composeNativePlayReadinessProblems } from "./native-play-readiness.ts";
 import { SUMMIT_RUSH_PROJECT_ID } from "./summit-rush-compiled-runtime.ts";
 import { destroyFirstUseChecklistUi, initializeFirstUseChecklistUi } from "./first-use-checklist.ts";
@@ -1753,6 +1755,21 @@ const workbenchActions = Object.freeze([
             selectWorkbenchDomain(workbenchRouter, "assets"); const panel = document.querySelector<HTMLDetailsElement>("#blender-workbench")!;
             panel.open = true; panel.scrollIntoView({ block: "start" });
         } }),
+    Object.freeze({ id: "asset.blender.author", label: "Author Asset in Blender", category: "Asset",
+        keywords: Object.freeze(["send", "model", "rig", "skin", "animate", "collision", "lod", "bake"]),
+        help: "Queue a bounded Blender task for an existing Asset ID; output remains a review candidate.",
+        run: () => { selectWorkbenchDomain(workbenchRouter, "assets");
+            document.querySelector<HTMLDetailsElement>("#blender-workbench")!.open = true;
+            document.querySelector<HTMLButtonElement>("#blender-queue-tasks")!.focus(); } }),
+    Object.freeze({ id: "asset.blender.review", label: "Review Blender Candidate", category: "Asset",
+        keywords: Object.freeze(["inspect", "diff", "problems"]), help: "Inspect candidate output before publication.",
+        run: () => document.querySelector<HTMLButtonElement>("#blender-inspect-candidate")!.click() }),
+    Object.freeze({ id: "asset.blender.publish", label: "Publish Blender Candidate", category: "Asset",
+        keywords: Object.freeze(["approve", "generation"]), help: "Publish only the reviewed candidate through the Asset transaction.",
+        run: () => document.querySelector<HTMLButtonElement>("#blender-publish-candidate")!.click() }),
+    Object.freeze({ id: "asset.blender.reject", label: "Reject Blender Candidate", category: "Asset",
+        keywords: Object.freeze(["discard", "quarantine"]), help: "Reject candidate output without changing the published Asset.",
+        run: () => document.querySelector<HTMLButtonElement>("#blender-reject-candidate")!.click() }),
     Object.freeze({ id: "data.edit", label: "Edit Game Data", category: "Data",
         keywords: Object.freeze(["schema", "table", "record", "localization"]), help: "Open the focused Data authoring workspace.",
         run: () => selectWorkbenchDomain(workbenchRouter, "data") }),
@@ -3330,5 +3347,9 @@ installRuntimePageLifecycle(globalThis, () => {
     find: (query: string, limit = 16) => findAgentResources(agentAuthoringFacade, query, limit),
     search: (query: string, limit = 8) => queryAgentAuthoringCommands(agentAuthoringFacade, query, limit),
     blender: () => inspectBlenderWorkbenchCompatibility(blenderPoolWorkbenchUi),
+    blenderPreflight: preflightBlenderAuthoring,
+    blenderTask: createBlenderAuthoringTask,
+    blenderVfx: createPortableVfxRecipe,
+    blenderClip: createBlenderClipContract,
     invoke: (id: string) => invokeAgentAuthoringCommand(agentAuthoringFacade, id)
 });

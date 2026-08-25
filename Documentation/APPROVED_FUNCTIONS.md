@@ -2474,6 +2474,11 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-APP-612 | `destroyCreatorStructuredGameUi` | APPROVED | Exact structured Game editor listener and projection teardown. |
 | AX-APP-613 | `findAgentResources` | APPROVED | Bounded Game, Scene, Asset and Data resource search returning stable typed IDs and creator names. |
 | AX-AST-166 | `resolveBlenderCompatibility` | APPROVED | Exact-build Blender 4.5/5.2 LTS compatibility qualification with degraded, untested, blocked and unavailable fallbacks. |
+| AX-AST-167 | `preflightBlenderAuthoring` | APPROVED | Immutable rig, skin and animation readiness check before Blender launch. |
+| AX-AST-168 | `createBlenderAuthoringTask` | APPROVED | Bounded versioned authoring task with generation, expiry, nonce, inventory and byte limits. |
+| AX-AST-169 | `verifyBlenderAuthoringResult` | APPROVED | Authenticated result, digest, inventory and traceback verification before candidate review. |
+| AX-AST-170 | `createPortableVfxRecipe` | APPROVED | Portable mesh-based lightning and energy-projectile authoring recipes with explicit runtime boundaries. |
+| AX-AST-171 | `createBlenderClipContract` | APPROVED | Explicit clip range, semantic role, loop, root motion and event metadata. |
 | AX-APP-614 | `setBlenderWorkbenchInstallation` | APPROVED | Publish one verified Blender installation probe into the Asset workbench without granting task or publication authority. |
 | AX-APP-615 | `inspectBlenderWorkbenchCompatibility` | APPROVED | Independently owned read-only Blender qualification for creator and compact agent orientation. |
 | AX-TOOL-BLD-007 | `parseBlenderProbeOutput` | APPROVED | Parse one bounded marker-delimited Blender background probe without accepting ordinary process output as evidence. |

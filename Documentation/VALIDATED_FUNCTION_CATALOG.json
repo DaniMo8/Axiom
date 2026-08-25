@@ -14,8 +14,8 @@
   "counts": {
     "game": 702,
     "scene": 453,
-    "asset": 375,
-    "data": 466
+    "asset": 379,
+    "data": 467
   },
   "workflows": {
     "game": [
@@ -9315,6 +9315,20 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-168",
+        "name": "createBlenderAuthoringTask",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-workflow.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-171",
+        "name": "createBlenderClipContract",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-workflow.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-AST-150",
         "name": "createBlenderRoundtripQueue",
         "capability": "assets",
@@ -9812,6 +9826,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-167",
+        "name": "preflightBlenderAuthoring",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-workflow.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-AST-128",
         "name": "prepareAssetExportPackage",
         "capability": "assets",
@@ -10117,6 +10138,13 @@
         "name": "verifyAssetPackageImportReceipt",
         "capability": "assets",
         "source": "src/assets/asset-package-import-receipt.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-169",
+        "name": "verifyBlenderAuthoringResult",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-workflow.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -11399,6 +11427,13 @@
         "name": "createAssetCatalog",
         "capability": "assets",
         "source": "src/assets/asset-catalog.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-170",
+        "name": "createPortableVfxRecipe",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-workflow.ts",
         "classification": "legacy-inferred"
       },
       {

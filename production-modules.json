@@ -153,6 +153,7 @@
     "src/assets/authored-media-asset.ts",
     "src/assets/blender-roundtrip-jobs.ts",
     "src/assets/blender-compatibility.ts",
+    "src/assets/blender-authoring-workflow.ts",
     "src/assets/glb-container.ts",
     "src/assets/glb-loader.ts",
     "src/assets/glb-scene.ts",

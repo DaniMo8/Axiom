@@ -1,0 +1,102 @@
+{
+  "schema": "axiom.phase5-remake-contracts/1",
+  "initialAnimationPreflight": {
+    "allowed": false,
+    "operation": "animate",
+    "facts": {
+      "nodes": 1,
+      "meshes": 1,
+      "skins": 0,
+      "animations": 0
+    },
+    "problems": [
+      {
+        "code": "source.rig-missing",
+        "severity": "error",
+        "message": "This model has no rig or skin and cannot be pose-animated.",
+        "nextAction": "Create a reviewed rigged derivative before animation."
+      },
+      {
+        "code": "source.animation-missing",
+        "severity": "warning",
+        "message": "This model has no source animation clips.",
+        "nextAction": "Author clips after the rigged derivative passes skin validation."
+      }
+    ],
+    "fallbackActions": [
+      "asset.import",
+      "asset.blockout",
+      "asset.rig-map",
+      "asset.clip-metadata"
+    ]
+  },
+  "rigDerivativePreflight": {
+    "allowed": true,
+    "operation": "rig",
+    "facts": {
+      "nodes": 1,
+      "meshes": 1,
+      "skins": 0,
+      "animations": 0
+    },
+    "problems": [],
+    "fallbackActions": [
+      "asset.import",
+      "asset.blockout",
+      "asset.rig-map",
+      "asset.clip-metadata"
+    ]
+  },
+  "recipes": {
+    "lightning": {
+      "schema": "AXVFX1",
+      "kind": "lightning",
+      "representation": "animated-mesh",
+      "runtimeLight": false,
+      "particles": false,
+      "parameters": {
+        "segments": 7,
+        "durationSeconds": 0.35,
+        "color": "#bfe8ff"
+      }
+    },
+    "energyProjectile": {
+      "schema": "AXVFX1",
+      "kind": "energy-projectile",
+      "representation": "animated-mesh",
+      "runtimeLight": false,
+      "particles": false,
+      "parameters": {
+        "radius": 0.22,
+        "durationSeconds": 1.25,
+        "color": "#72cfff"
+      }
+    }
+  },
+  "clip": {
+    "schema": "AXBLENDCLIP1",
+    "id": "727975696e74726f72656d616b653031",
+    "name": "Original Lightning Intro",
+    "start": 1,
+    "end": 96,
+    "fps": 24,
+    "role": "intro",
+    "loop": false,
+    "rootMotion": false,
+    "events": [
+      {
+        "frame": 12,
+        "name": "lightning.begin"
+      },
+      {
+        "frame": 58,
+        "name": "projectile.release"
+      },
+      {
+        "frame": 88,
+        "name": "intro.complete"
+      }
+    ]
+  },
+  "identityStatus": "blocked-no-selected-axiom-asset"
+}

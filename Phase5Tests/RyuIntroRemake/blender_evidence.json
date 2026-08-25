@@ -1,0 +1,33 @@
+{
+  "schema": "axiom.phase5-remake-blender/1",
+  "candidateOnly": true,
+  "riggedSourceSha256": "c82a271ba4e3c6f4fc13f36ce5d95b5b2da1de4d766b47adaca1fb76ae88f608",
+  "extensionReport": {
+    "schema": "axiom.blender-scene/2",
+    "objects": 12,
+    "missingIds": 0,
+    "duplicateIds": 0,
+    "triangles": 418250,
+    "textureBytes": 167772160,
+    "joints": 1,
+    "animationKeys": 126,
+    "unweightedVertices": 0,
+    "blendRevision": 0,
+    "source": ""
+  },
+  "candidateBytes": 47027792,
+  "frames": [
+    1,
+    16,
+    32,
+    58,
+    72,
+    88,
+    96
+  ],
+  "completionMarker": "AXIOM_TASK_COMPLETE",
+  "warningsExpected": [
+    "Shader sampler conversion may differ; verify in Axiom renderer."
+  ],
+  "clipContract": "workflow_contracts.json"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "axiom.phase5-forward-test/1",
+  "candidateOnly": true,
+  "source": {
+    "path": "assets/Ryu.glb",
+    "sha256": "945375079fc130b869b50e31936744922894da08fa3915597ce5b989d156b1d1",
+    "bytes": 42152188
+  },
+  "blender": {
+    "version": "5.1.1",
+    "buildHash": "b70da489d7f4",
+    "qualification": "untested"
+  },
+  "import": {
+    "objects": 1,
+    "meshes": 1,
+    "armatures": 0,
+    "actions": 0,
+    "boundsMetresBeforeNormalization": [
+      0.9966976046562195,
+      0.7588008046150208,
+      1.999999761581421
+    ]
+  },
+  "candidate": {
+    "frames": [
+      1,
+      96
+    ],
+    "fps": 24,
+    "objects": 12,
+    "actions": 8,
+    "glb": "RyuIntro_candidate.glb",
+    "blend": "RyuIntro_candidate.blend",
+    "previews": [
+      "preview_001.png",
+      "preview_032.png",
+      "preview_058.png",
+      "preview_082.png",
+      "preview_096.png"
+    ]
+  },
+  "limitations": [
+    "Source has no armature or skin, so character pose animation was not attempted.",
+    "Candidate was not published or placed in an Axiom Project.",
+    "Blender 5.1.1 has no supported Axiom protocol lane."
+  ]
+}

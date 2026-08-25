@@ -1,10 +1,13 @@
 schema_version = "1.0.0"
 id = "axiom_workbench"
-version = "1.1.0"
+version = "2.0.0"
 name = "Axiom Workbench"
 tagline = "Validate and round-trip Axiom scenes"
 maintainer = "Axiom"
 type = "add-on"
-blender_version_min = "4.3.0"
-license = ["SPDX:MIT"]
+blender_version_min = "4.5.0"
+blender_version_max = "5.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
 
+[permissions]
+files = "Read the issued task package and write only its private job output directory"

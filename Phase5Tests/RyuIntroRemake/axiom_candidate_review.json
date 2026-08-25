@@ -1,0 +1,63 @@
+{
+  "schema": "axiom.phase5-remake-axiom-review/1",
+  "products": [
+    {
+      "path": "assets/Ryu.glb",
+      "bytes": 42152188,
+      "sha256": "945375079fc130b869b50e31936744922894da08fa3915597ce5b989d156b1d1",
+      "structure": {
+        "sceneCount": 1,
+        "selectedSceneIndex": 0,
+        "rootCount": 1,
+        "nodeCount": 1,
+        "meshCount": 1,
+        "primitiveCount": 1,
+        "materialCount": 1,
+        "imageCount": 4,
+        "skinCount": 0,
+        "animationCount": 0
+      }
+    },
+    {
+      "path": "Phase5Tests/RyuIntroRemake/Ryu_rigged_derivative.glb",
+      "bytes": 46942620,
+      "sha256": "c82a271ba4e3c6f4fc13f36ce5d95b5b2da1de4d766b47adaca1fb76ae88f608",
+      "structure": {
+        "sceneCount": 1,
+        "selectedSceneIndex": 0,
+        "rootCount": 1,
+        "nodeCount": 3,
+        "meshCount": 1,
+        "primitiveCount": 1,
+        "materialCount": 1,
+        "imageCount": 4,
+        "skinCount": 1,
+        "animationCount": 0
+      }
+    },
+    {
+      "path": "Phase5Tests/RyuIntroRemake/RyuIntroRemake_candidate.glb",
+      "bytes": 47027792,
+      "sha256": "1761b46a16c4c18a065610c84ba096564ef7e08fdd65d62aa2792ee8500dce6f",
+      "structure": {
+        "sceneCount": 1,
+        "selectedSceneIndex": 0,
+        "rootCount": 9,
+        "nodeCount": 11,
+        "meshCount": 8,
+        "primitiveCount": 8,
+        "materialCount": 4,
+        "imageCount": 4,
+        "skinCount": 1,
+        "animationCount": 8
+      }
+    }
+  ],
+  "disposition": "quarantined-candidates",
+  "publicationAllowed": false,
+  "blockers": [
+    "Blender 5.1.1 remains an untested lane.",
+    "No selected Project Asset ID/generation exists for an authenticated AXBLENDTASK2.",
+    "The one-bone derivative is mechanically valid but not a production articulated character rig."
+  ]
+}
