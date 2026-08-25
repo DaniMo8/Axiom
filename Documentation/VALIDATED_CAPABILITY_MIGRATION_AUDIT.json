@@ -37554,7 +37554,7 @@
       "capability": "tooling",
       "classification": "legacy-inferred",
       "source": "tools/platform-build-evidence.mjs",
-      "sourceSha256": "379b0b27d59fcd3825851747413253653138d03c3e485d08c62ea63fad53b2b8",
+      "sourceSha256": "eb78f1a8119b8ef415dd31002521db870ff7b1582bf207aa351c1845ef4cbd68",
       "tests": [
         "tests/platform-build-evidence.test.mjs"
       ],
@@ -37573,7 +37573,7 @@
       "capability": "tooling",
       "classification": "legacy-inferred",
       "source": "tools/platform-build-evidence.mjs",
-      "sourceSha256": "379b0b27d59fcd3825851747413253653138d03c3e485d08c62ea63fad53b2b8",
+      "sourceSha256": "eb78f1a8119b8ef415dd31002521db870ff7b1582bf207aa351c1845ef4cbd68",
       "tests": [
         "tests/platform-build-evidence.test.mjs"
       ],
@@ -37592,7 +37592,7 @@
       "capability": "tooling",
       "classification": "legacy-inferred",
       "source": "tools/platform-build-evidence.mjs",
-      "sourceSha256": "379b0b27d59fcd3825851747413253653138d03c3e485d08c62ea63fad53b2b8",
+      "sourceSha256": "eb78f1a8119b8ef415dd31002521db870ff7b1582bf207aa351c1845ef4cbd68",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"

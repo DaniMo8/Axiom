@@ -46,10 +46,13 @@ export function mergePlatformBuildEvidence(evidenceRows) {
 /** AX-TOOL-CAP-039 */
 export async function runRepeatBuildEvidence(workspace, platform, outputPath) {
     if (!PLATFORMS.includes(platform)) throw new RangeError("platform is invalid");
-    const root = resolve(workspace), dist = safe(root, "dist"), output = safe(root, outputPath), npm = process.platform === "win32" ? "npm.cmd" : "npm";
+    const root = resolve(workspace), dist = safe(root, "dist"), output = safe(root, outputPath);
     const build = () => {
-        const result = spawnSync(npm, ["run", "build"], { cwd: root, encoding: "utf8" });
-        if (result.status !== 0) throw new Error(`build failed: ${result.stderr || result.stdout}`);
+        const command = process.platform === "win32" ? process.env.ComSpec || "cmd.exe" : "npm";
+        const arguments_ = process.platform === "win32" ? ["/d", "/s", "/c", "npm run build"] : ["run", "build"];
+        const result = spawnSync(command, arguments_, { cwd: root, encoding: "utf8" });
+        if (result.error || result.status !== 0)
+            throw new Error(`build failed: ${result.error?.message || result.stderr || result.stdout || `exit ${result.status}`}`);
     };
     await rm(dist, { recursive: true, force: true }); build(); const first = await hashBuildTree(root, "dist");
     await rm(dist, { recursive: true, force: true }); build(); const repeat = await hashBuildTree(root, "dist");
