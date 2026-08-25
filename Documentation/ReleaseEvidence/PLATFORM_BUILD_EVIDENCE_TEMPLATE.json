@@ -1,0 +1,8 @@
+{
+  "format": "AXPLATFORMBUILDEVIDENCE1",
+  "platform": "windows|macos|linux",
+  "nodeVersion": "v22.x.x",
+  "firstBuildSha256": "64 lowercase hexadecimal characters",
+  "repeatBuildSha256": "must equal firstBuildSha256",
+  "lockSha256": "SHA-256 of package-lock.json"
+}

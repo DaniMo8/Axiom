@@ -13,7 +13,7 @@
   "src/gameplay/bowling-round-play-owner.ts:69:complete deterministic round snapshot remains adjacent",
   "src/project/project-domain-mutation-adapters.ts:48:complete frozen domain adapter set remains adjacent",
   "src/project/project-manifest-v2.ts:156:canonical manifest decode publication remains adjacent",
-  "src/project/project-workspace.ts:472:complete atomic project workspace publication remains adjacent",
+  "src/project/project-workspace.ts:460:complete atomic project workspace publication remains adjacent",
   "src/world/world-scene-authority-v2.ts:113:canonical Scene-v2 closure return remains adjacent",
   "src/app/world-scene-authority-ui.ts:180:general parenting receipt call remains one static conformance anchor",
   "tests/capability-migration-review.test.mjs:18:complete migration review fixture remains adjacent",

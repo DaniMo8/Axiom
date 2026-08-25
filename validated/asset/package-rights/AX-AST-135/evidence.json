@@ -5,23 +5,23 @@
   "version": "1.0.0",
   "capabilityManifest": {
     "path": "validated/asset/package-rights/AX-AST-135/capability.json",
-    "sha256": "6e69270d58aefa7574706f0003f5a57db32659a5f93b9eea88ebec8404c08316"
+    "sha256": "70e9acb0b1c30312b14fd1f96d750337411513801d8362e5cf75c27000dee01c"
   },
   "artifacts": [
     {
       "kind": "implementation",
       "path": "src/assets/asset-package-rights-evidence.ts",
-      "sha256": "ce59443ca18e78438591d0fd7c0eb5d75f4910748835ff12eacaf3999e8f2df1"
+      "sha256": "2f9fcc6d5a5143929c6ba3bc18e982872e67c569c823e1894b55a79a11d512d5"
     },
     {
       "kind": "test",
       "path": "tests/asset-package-rights-evidence.test.ts",
-      "sha256": "672d710fcdc7e74d77685e18d78023b6eb5dfe25ef36df1578c3b564d5dbb068"
+      "sha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96"
     },
     {
       "kind": "test",
       "path": "tests/asset-package-rights-isolation.test.mjs",
-      "sha256": "8a850c75a2e1eaa9f2196f08688d8f73c63fe0bbec0990fa1e93142a77d847ef"
+      "sha256": "c1c988c55f19834ed430bb1e928c8e561e3ffb857f1cba3dafa6a83b2dd428c8"
     },
     {
       "kind": "specification",

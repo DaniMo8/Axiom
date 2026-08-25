@@ -46,7 +46,7 @@
     },
     {
       "path": "tests/world-media-emitter-placement.test.mjs",
-      "sha256": "d2e80e32276a2c79f1c09bdb0b347b3db1605734951c4512184f3cc989e2080d"
+      "sha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e"
     }
   ],
   "deprecation": null

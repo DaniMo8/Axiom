@@ -92,6 +92,8 @@ export async function checkpointProjectSession(session: ProjectSession, envelope
     const state = requireProjectSession(session), writer = state.writer;
     if (writer === null)
         throw new TypeError("project session is read-only");
+    if (state.v2Context !== null)
+        throw new Error("legacy Project writer is retired for v2-backed authority");
     const project = decodeProjectFile(encodeProjectFile(envelope));
     if (project.projectId !== state.project.projectId || project.revision <= (state.lastCheckpoint?.revision ?? state.project.revision))
         throw new RangeError("project checkpoint identity or revision is invalid");

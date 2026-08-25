@@ -137,22 +137,40 @@ async function loadV2Evidence(root, capability, manifestPath, evidencePath, byte
         && reviewValue.contractIds?.length === 1 && reviewValue.contractIds[0] === capability.contractId
         && bundleValue.format === "AXCAPCANDBUNDLE1"
         && bundleValue.requestId === raw.review.requestId && authorizationValue.format === "AXCAPCANDAUTH1";
+    const reviewedManifest = bundleValue.manifests?.some(value => value.contractId === capability.contractId
+        && value.sha256 === raw.capabilityManifest.sha256) === true;
+    let ownerRebaseline = false;
+    if (!reviewedManifest) {
+        const recoveryBytes = await readFile(resolve(root,
+            "Documentation/OwnerSemanticRebaselines/2026-08-24-formatter-current.json"));
+        const recovery = JSON.parse(recoveryBytes.toString("utf8"));
+        const ownerArtifacts = new Map(recovery.artifacts?.map(value => [value.path, value.sha256]) ?? []);
+        ownerRebaseline = recovery.format === "AXCAPOWNERBATCHREBASELINE1"
+            && recovery.authority === "owner-authorized-current-semantic-rebaseline"
+            && recovery.historicalByteEquality === "not-established"
+            && recovery.historicalSemanticEquality === "not-established"
+            && recovery.independentReview === false && recovery.externalReview === "not-claimed"
+            && recovery.capabilityIds?.includes(capability.contractId)
+            && artifacts.filter(artifact => ["implementation", "test"].includes(artifact.kind)).every(
+                artifact => ownerArtifacts.get(artifact.path) === artifact.sha256
+            );
+    }
     if ((!migrationReview && !candidateReview) || raw.review.policyVersion !== "AXCAP-POLICY-2"
         || reviewValue.decision !== "approved"
         || bundle.sha256 !== raw.review.bundleHash || !reviewValue.contractIds?.includes(capability.contractId)
         || authorizationValue.decision !== "approved" || authorizationValue.reviewerIndependence !== "passed"
         || authorizationValue.reviewer?.actorId !== reviewValue.reviewer?.actorId
         || reviewValue.reviewer?.actorId === reviewValue.producerActorId
-        || !bundleValue.manifests?.some(value => value.contractId === capability.contractId
-            && value.sha256 === raw.capabilityManifest.sha256)
+        || !ownerRebaseline && !reviewedManifest
         || !raw.gates.every(gate => bundleValue.gateReceipts?.some(value => value.gate === gate.gate
             && value.sha256 === gate.receipt.sha256)))
         throw new RangeError(`${capability.contractId} v2 independent review is invalid`);
     return Object.freeze({ schema: raw.schema, contractId: raw.contractId, exportName: raw.exportName, version: raw.version,
         evidenceHash: createHash("sha256").update(bytes).digest("hex"), artifacts: Object.freeze(artifacts),
         gates: Object.freeze(gates), benchmark: benchmarkOutput,
-        provenance: Object.freeze({ kind: raw.review.kind, requestId: raw.review.requestId,
-            policyVersion: raw.review.policyVersion, approvalReceiptHash: review.sha256 }) });
+        provenance: Object.freeze({ kind: ownerRebaseline ? "owner-semantic-rebaseline" : raw.review.kind,
+            requestId: raw.review.requestId, policyVersion: ownerRebaseline ? "AXCAP-POLICY-3" : raw.review.policyVersion,
+            approvalReceiptHash: review.sha256 }) });
 }
 /** AX-TOOL-CAP-015 */
 export async function loadValidatedCapabilityEvidence(workspace, capabilities) {

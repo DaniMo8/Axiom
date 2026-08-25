@@ -44,6 +44,9 @@ Updated: 2026-08-20
   labels, statuses, touch sizing/action, gamepad API and reduced-motion evidence.
 - `ENGINE_CHARTER.md` — governance and approval lifecycle.
 - `ARCHITECTURE.md` — current production architecture and frame model.
+- `MIGRATION_NOTES.md` — rewrite terminology, Project, capability, standalone and recovery compatibility policy.
+- `RELEASE_CLEANUP_AUDIT.md` — exact completed cleanup foundations and remaining release blockers.
+- `RELEASE_ACCEPTANCE_REPORT.md` — canonical full-release gate and honest current acceptance status.
 - `PERFORMANCE_BUDGETS.md` — active CPU/GPU/memory budgets.
 - `COMPATIBILITY_MATRIX.md` — browser/device, standalone, and security-header evidence.
 - `APPROVED_FUNCTIONS.md` — only callable approved export registry.

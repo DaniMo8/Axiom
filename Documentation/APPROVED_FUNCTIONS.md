@@ -2371,6 +2371,14 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-PRJ-188 | `createProjectSceneDeleteRepairPlan` | APPROVED | project-wide incoming-reference blockers bound to an exact validated Scene entity deletion preview |
 | AX-PRJ-189 | `createProjectAssetRepairPlan` | APPROVED | typed Asset replace/trash/delete/migrate review plan with explicit rewrites or blockers |
 | AX-PRJ-190 | `adoptWorkspaceCapabilityV2` | APPROVED | exact evidence-bound capability pin adopted through the portable Manifest-v2 Project authority with revision fencing and deterministic receipt |
+| AX-PRJ-227 | `enumerateProjectSchemaReferences` | APPROVED | schema-declared typed reference and revision enumeration without payload inference |
+| AX-PRJ-228 | `prepareProjectDomainTransaction` | APPROVED | dependency-ordered four-domain preparation with reverse abort on every preparation failpoint |
+| AX-PRJ-229 | `commitProjectDomainTransaction` | APPROVED | reconciled publication, reverse rollback, and explicit outcome-unknown containment |
+| AX-PRJ-230 | `abortProjectDomainTransaction` | APPROVED | idempotent reverse-order cancellation of prepared domain participants |
+| AX-PRJ-231 | `applyProjectReferenceRepairPlan` | APPROVED | closure-verified blocker-free repair partitioned into one atomic cross-domain transaction |
+| AX-PRJ-232 | `createProjectSemanticRebaseline` | APPROVED | normalized authored-trace parity without rewriting historical byte-equality claims |
+| AX-PRJ-233 | `assertLegacyProjectWriterRetired` | APPROVED | v2 legacy-writer rejection and parity-gated v1 migration input |
+| AX-PRJ-234 | `createSchemaOwnedProjectV2PersistenceContext` | APPROVED | schema-enumerated closure composition into the existing v2 Save/checkpoint authority |
 | AX-APP-493 | `prepareAssetProjectReimportTransaction` | APPROVED | two prepared failure-atomic owners, exact frozen transaction state |
 | AX-APP-494 | `commitAssetProjectReimportTransaction` | APPROVED | catalog-first publication, project failure reverse rollback, aggregate rollback failure |
 | AX-APP-495 | `abortAssetProjectReimportTransaction` | APPROVED | project-first abort, idempotent prepared cancellation |
@@ -2392,6 +2400,13 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-TOOL-CAP-027 | `completeCapabilityLifecycleOperation` | APPROVED | write-once exact lifecycle result publication and idempotent replay |
 | AX-TOOL-CAP-028 | `readCapabilityLifecycleOperation` | APPROVED | non-mutating missing, outcome-unknown, or complete operation lookup |
 | AX-TOOL-CAP-029 | `createProjectCapabilityAdoptionAuthorization` | APPROVED | Project-ID-bound portable adoption handoff from byte-verified published files and production evidence |
+| AX-TOOL-CAP-033 | `createSourceEvidenceV3` | APPROVED | prospective structural, directive, API, dependency, test-set, compiler and Git source evidence |
+| AX-TOOL-CAP-034 | `createOwnerSemanticRecoveryAssertion` | APPROVED | owner-authorized current semantic rebaseline without historical or independent-review claims |
+| AX-TOOL-CAP-035 | `createFormatterEquivalenceReceipt` | APPROVED | append-only complete prospective formatter-equivalence receipt |
+| AX-TOOL-CAP-036 | `verifyReleaseValidationEvidence` | APPROVED | canonical cross-platform, performance, resource, corpus, recovery, accessibility and security release validation |
+| AX-TOOL-CAP-037 | `hashBuildTree` | APPROVED | canonical path, byte-length and SHA-256 build-tree digest |
+| AX-TOOL-CAP-038 | `mergePlatformBuildEvidence` | APPROVED | exact deterministic Windows, macOS and Linux evidence merger |
+| AX-TOOL-CAP-039 | `runRepeatBuildEvidence` | APPROVED | clean repeat-build execution and canonical platform evidence publication |
 | AX-AST-143 | `createTypedAssetPlacementCapability` | APPROVED | Generated from independently reviewed AX-REQ-20260824-ASPLACE01. |
 | AX-AST-144 | `describeAssetSourceImport` | APPROVED | bounded signature/MIME classification for self-contained glTF, image, and audio source imports |
 | AX-AST-145 | `deriveAutomaticAssetCollider` | APPROVED | deterministic box, sphere, or capsule collider recipe derived from reusable blockout bounds |

@@ -6,6 +6,7 @@
   "description": "Specification-driven, dependency-free browser 3D engine",
   "scripts": {
     "archive:verify": "node tools/workspace-archive.mjs verify",
+    "release:verify": "npm run archive:verify && npm run catalog:validated:verify && npm run check:core && npm run browser:verify && node --experimental-strip-types --test tests/project-v2-golden-corpus.test.ts tests/reference-project-four-domain.test.ts tests/standalone-build.test.mjs",
     "experiments:verify": "node tools/verify-experiments.mjs",
     "build": "tsc -p tsconfig.json",
     "test": "node --experimental-strip-types --test tests/**/*.test.ts tests/**/*.test.mjs",

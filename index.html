@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main id="axiom-app" data-domain="world" data-world-document="scene">
+  <main id="axiom-app" data-domain="scene" data-world-document="scene">
     <section id="axiom-hub" class="axiom-hub" aria-labelledby="axiom-hub-title">
       <canvas id="axiom-hub-canvas" aria-label="Axiom title lighting showcase"></canvas>
       <div class="hub-atmosphere" aria-hidden="true"></div>
@@ -34,7 +34,7 @@
     </section>
     <nav class="domain-rail" aria-label="Creation workspaces" role="tablist" aria-orientation="vertical">
       <button type="button" role="tab" data-workbench-domain="game" aria-selected="false" tabindex="-1" title="Rules, player experience, input and play testing"><b>G</b><span>Game</span></button>
-      <button type="button" role="tab" data-workbench-domain="world" aria-selected="true" title="Scenes, entities, lighting and environment"><b>S</b><span>Scene</span></button>
+      <button type="button" role="tab" data-workbench-domain="scene" aria-selected="true" title="Scenes, entities, lighting and environment"><b>S</b><span>Scene</span></button>
       <button type="button" role="tab" data-workbench-domain="assets" aria-selected="false" tabindex="-1" title="Models, materials, audio, rigs and animation"><b>A</b><span>Asset</span></button>
       <button type="button" role="tab" data-workbench-domain="data" aria-selected="false" tabindex="-1"><b>D</b><span>Data</span></button>
     </nav>
@@ -225,7 +225,7 @@
           <label for="light-direction-y">Y</label><input id="light-direction-y" type="number" step="any" value="-1">
           <label for="light-direction-z">Z</label><input id="light-direction-z" type="number" step="any" value="0.35">
         </fieldset>
-        <output id="world-authoring-status" role="status" aria-live="polite" aria-atomic="true">World controls ready</output>
+        <output id="world-authoring-status" role="status" aria-live="polite" aria-atomic="true">Scene controls ready</output>
       </details>
       <details class="hud-binding-panel" data-domain-tool="data" open><summary>HUD data binding</summary>
         <div class="control-row"><label for="hud-binding-id">Binding ID</label><input id="hud-binding-id" type="text" maxlength="32" value="10000000000000000000000000000000"></div>
@@ -852,7 +852,7 @@
         <div id="capability-requests-list" role="list" aria-live="polite"></div>
       </details>
       <details id="workbench-problems" class="workbench-problems"><summary id="workbench-problems-summary">Problems 0</summary>
-        <label>Scope <select id="workbench-problems-filter"><option value="all">All</option><option value="project">Project</option><option value="world">World</option><option value="assets">Assets</option><option value="game">Game</option><option value="data">Data</option><option value="runtime">Runtime</option></select></label>
+        <label>Scope <select id="workbench-problems-filter"><option value="all">All</option><option value="project">Project</option><option value="world">Scene</option><option value="assets">Assets</option><option value="game">Game</option><option value="data">Data</option><option value="runtime">Runtime</option></select></label>
         <div id="workbench-problems-list" role="list" aria-live="polite"></div>
       </details>
       <details id="workbench-tasks" class="workbench-tasks"><summary>Tasks</summary>

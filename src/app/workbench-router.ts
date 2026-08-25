@@ -16,6 +16,9 @@ interface WorkbenchRouterState {
     closed: boolean;
 }
 const domains = Object.freeze(["world", "assets", "game", "data"] as const);
+const routeDomain = (value: string | undefined): WorkbenchDomain | null => value === "scene" || value === "world" ? "world"
+    : value === "assets" || value === "game" || value === "data" ? value : null;
+const serializedDomain = (value: WorkbenchDomain): "scene" | "assets" | "game" | "data" => value === "world" ? "scene" : value;
 const routers = new WeakMap<WorkbenchRouter, WorkbenchRouterState>();
 function requireWorkbenchRouter(router: WorkbenchRouter): WorkbenchRouterState {
     const state = routers.get(router);
@@ -27,17 +30,17 @@ function publishWorkbenchDomain(state: WorkbenchRouterState, domain: WorkbenchDo
     if (!domains.includes(domain))
         throw new RangeError("workbench domain is invalid");
     const root = state.root!, status = state.status!;
-    root.dataset["domain"] = domain;
+    root.dataset["domain"] = serializedDomain(domain);
     state.domain = domain;
     for (let buttonIndex = 0; buttonIndex < state.buttons.length; buttonIndex += 1) {
-        const button = state.buttons[buttonIndex]!, selected = button.dataset["workbenchDomain"] === domain;
+        const button = state.buttons[buttonIndex]!, selected = routeDomain(button.dataset["workbenchDomain"]) === domain;
         button.setAttribute("aria-selected", String(selected));
         button.tabIndex = selected ? 0 : -1;
     }
     status.textContent = domain === "world" ? "Scene workspace"
         : `${domain[0]!.toUpperCase()}${domain.slice(1)} workspace`;
     if (focus)
-        state.buttons.find(button => button.dataset["workbenchDomain"] === domain)!.focus();
+        state.buttons.find(button => routeDomain(button.dataset["workbenchDomain"]) === domain)!.focus();
 }
 /** AX-APP-144 */
 export function initializeWorkbenchRouter(documentValue: Document): WorkbenchRouter {
@@ -49,15 +52,15 @@ export function initializeWorkbenchRouter(documentValue: Document): WorkbenchRou
     if (root === null || status === null || !root.isConnected || !status.isConnected || buttons.length !== domains.length
         || buttons.some(button => !button.isConnected) || new Set([root, status, ...buttons]).size !== buttons.length + 2)
         throw new Error("workbench routing markup is invalid");
-    const declared = buttons.map(button => button.dataset["workbenchDomain"]);
-    if (declared.some(value => !domains.includes(value as WorkbenchDomain)) || new Set(declared).size !== domains.length)
+    const declared = buttons.map(button => routeDomain(button.dataset["workbenchDomain"]));
+    if (declared.some(value => value === null) || new Set(declared).size !== domains.length)
         throw new Error("workbench domains are invalid");
     const state: WorkbenchRouterState = { root, status, buttons, listeners: [], domain: "world", closed: false };
     const facade = Object.freeze(Object.defineProperties({}, { domain: { enumerable: true, get: () => state.domain },
         closed: { enumerable: true, get: () => state.closed } })) as WorkbenchRouter;
     routers.set(facade, state);
     for (let index = 0; index < buttons.length; index += 1) {
-        const button = buttons[index]!, domain = button.dataset["workbenchDomain"] as WorkbenchDomain;
+        const button = buttons[index]!, domain = routeDomain(button.dataset["workbenchDomain"])!;
         const onClick = (() => selectWorkbenchDomain(facade, domain, false)) as EventListener;
         const onKey = ((event: Event) => {
             const keyboard = event as KeyboardEvent;
@@ -73,7 +76,7 @@ export function initializeWorkbenchRouter(documentValue: Document): WorkbenchRou
             else
                 return;
             keyboard.preventDefault();
-            selectWorkbenchDomain(facade, buttons[target]!.dataset["workbenchDomain"] as WorkbenchDomain, true);
+            selectWorkbenchDomain(facade, routeDomain(buttons[target]!.dataset["workbenchDomain"])!, true);
         }) as EventListener;
         for (const [type, listener] of [["click", onClick], ["keydown", onKey]] as const) {
             button.addEventListener(type, listener);
@@ -97,7 +100,8 @@ export function saveWorkbenchLayout(router: WorkbenchRouter, storage: Storage): 
         throw new TypeError("Workbench layout storage is invalid");
     const disclosures = [...state.root!.querySelectorAll<HTMLDetailsElement>("details[data-layout-disclosure]")]
         .map(value => Object.freeze({ key: value.dataset["layoutDisclosure"]!, open: value.open }));
-    storage.setItem("axiom.workbench.layout.v1", JSON.stringify(Object.freeze({ version: 2, domain: state.domain, disclosures })));
+    storage.setItem("axiom.workbench.layout.v1", JSON.stringify(Object.freeze({ version: 3,
+        domain: serializedDomain(state.domain), disclosures })));
 }
 /** AX-APP-343 */
 export function restoreWorkbenchLayout(router: WorkbenchRouter, storage: Storage): boolean {
@@ -109,10 +113,11 @@ export function restoreWorkbenchLayout(router: WorkbenchRouter, storage: Storage
         return false;
     try {
         const value = JSON.parse(text) as Record<string, unknown>;
-        if (value["version"] !== 1 && value["version"] !== 2 || !domains.includes(value["domain"] as WorkbenchDomain))
+        const domain = routeDomain(value["domain"] as string | undefined);
+        if (value["version"] !== 1 && value["version"] !== 2 && value["version"] !== 3 || domain === null)
             return false;
-        selectWorkbenchDomain(router, value["domain"] as WorkbenchDomain, false);
-        if (value["version"] === 2 && Array.isArray(value["disclosures"])) {
+        selectWorkbenchDomain(router, domain, false);
+        if ((value["version"] === 2 || value["version"] === 3) && Array.isArray(value["disclosures"])) {
             const byKey = new Map([...requireWorkbenchRouter(router).root!
                     .querySelectorAll<HTMLDetailsElement>("details[data-layout-disclosure]")]
                 .map(item => [item.dataset["layoutDisclosure"], item]));

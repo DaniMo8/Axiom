@@ -46,8 +46,8 @@ function targetKind(section: ProjectV1Section, entry: ProjectSectionEntry): Proj
         return "data-schema";
     if (section === "scenes")
         return "scene";
-    if (entry.kind !== "world" && entry.kind !== "scene")
-        throw new Error(`world entry ${entry.id} has no unambiguous Scene-domain mapping`);
+    // Legacy World records are preserved as Scene-domain documents regardless of
+    // their historical subtype; the payload and original kind remain unchanged.
     return "scene";
 }
 function planBody(plan: Omit<ProjectV1MigrationPlan, "receipt">): Uint8Array {

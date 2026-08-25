@@ -4,8 +4,8 @@ import { validateProjectEnvelope, type ProjectBlobDescriptor, type ProjectEnvelo
 import type { ProjectSha256Adapter } from "./project-digest.ts";
 import { sha256ProjectBytes } from "./project-digest.ts";
 import { appendProjectCommand, createProjectJournal, type ProjectCommandRecord } from "./project-journal.ts";
-import { checkpointProjectSession, checkpointProjectSessionV2,
-closeProjectSession, createProjectSession, createProjectSessionV2, stageProjectSessionBlob, type ProjectSession } from "./project-session.ts";
+import { checkpointProjectSessionV2,
+closeProjectSession, createProjectSessionV2, stageProjectSessionBlob, type ProjectSession } from "./project-session.ts";
 import type { ProjectCheckpointReceipt } from "./project-checkpoint-commit.ts";
 import { restoreProjectBlobStore, restoreProjectWorkspaceFromStore } from "./project-store-restore.ts";
 import type { IndexedDbProjectStore } from "../platform/indexeddb-project-store.ts";
@@ -20,6 +20,7 @@ import type { ProjectReferenceClosure } from "./project-reference-closure.ts";
 import type { ProjectReferenceEdge } from "./project-reference-closure.ts";
 import type { ProjectStableId } from "./project-domain-identity.ts";
 import { createProjectV2PersistenceContext, prepareProjectV2PersistenceSnapshot, type ProjectV2PersistenceContext } from "./project-v2-persistence-snapshot.ts";
+import { createSchemaOwnedProjectV2PersistenceContext } from "./project-v2-hardening.ts";
 import { createProjectDomainMutationReceipt, type ProjectDomainMutationCommand, type ProjectDomainMutationReceipt } from "./project-domain-command.ts";
 import { canonicalizeProjectValue, decodeCanonicalProjectValue } from "./project-canonical.ts";
 import { validateGameAuthoringDocument, type GameAuthoringDocument } from "./game-document-authoring.ts";
@@ -231,53 +232,35 @@ nowMs: number, signal?: AbortSignal, context?: ProjectV2PersistenceContext, blob
         const snapshot = await prepareProjectV2PersistenceSnapshot(project, blobGeneration, context, state.sha256Adapter!);
         return createProjectSessionV2(project, snapshot, state.store, state.ownerToken, nowMs, state.leaseDurationMs, state.sha256Adapter!, signal);
     }
-    return state
-        .store === null ? null : createProjectSession(project, state.store, state.ownerToken, nowMs, state.leaseDurationMs, state.sha256Adapter!, signal);
+    if (state.store === null)
+        return null;
+    throw new Error("writable Project sessions require v2 persistence authority");
 }
 async function createPristineWorkspaceV2Context(project:
 ProjectEnvelopeV1, blobGeneration: number, adapter: ProjectSha256Adapter): Promise<ProjectV2PersistenceContext> {
-    if (project.revision !== 0 || project.scenes.length !== 1 || project.gameplay.length !== 1
-        || project.assets.length !== 1 || project.data.length !== 1)
-        throw new Error("project v2 persistence requires reviewed build and reference settings");
-    const expected = createNewProjectEnvelope(project.projectId,
-    project.scenes[0]!.id, workspaceProjectName(project)), actualBytes = encodeProjectFile(project), expectedBytes = encodeProjectFile(expected);
-    if (actualBytes.byteLength !== expectedBytes.byteLength || actualBytes.some((byte, index) => byte !== expectedBytes[index]))
-        throw new Error("project v2 persistence requires reviewed build and reference settings");
     const plan = await createProjectV1MigrationPlan(project, adapter);
-    const gameId = project.gameplay[0]!.id, sceneId = project.scenes[0]!.id;
-    const gameRoot = plan.documents.find(document => document.id.kind === "game-document")!.id;
-    const sceneRoot = plan.documents.find(document => document.id.kind === "scene")!.id;
-    const edges = Object.freeze([Object.freeze({ source: gameRoot, target: sceneRoot, fieldPath: "/startSceneId" })]);
-    return createProjectV2PersistenceContext(project, blobGeneration, Object.freeze(plan.documents.map(document =>
-    document.id)), edges, Object.freeze({ target: "web", entryGameId: gameId, startSceneId: sceneId, capabilityLock: Object.freeze([]),
-        quality: "balanced", offline: true }), adapter);
+    const game = plan.documents.find(document => document.id.kind === "game-document"), scene = plan.documents
+        .find(document => document.id.kind === "scene");
+    if (game === undefined || scene === undefined)
+        throw new Error("legacy Project requires a Game and Scene before v2 migration");
+    const authoredStart = (game.payload as { startSceneId?: unknown }).startSceneId,
+        startSceneId = typeof authoredStart === "string" && plan.documents.some(document => document.id.kind === "scene"
+            && document.id.value === authoredStart) ? authoredStart : scene.id.value,
+        startScene = plan.documents.find(document => document.id.kind === "scene" && document.id.value === startSceneId)!.id,
+        documents = Object.freeze(plan.documents.map(document => Object.freeze({ id: document.id, revision: project.revision,
+            references: document.id.kind === "game-document" && document.id.value === game.id.value
+                ? Object.freeze([Object.freeze({ fieldPath: "/startSceneId", target: startScene })]) : Object.freeze([]) })));
+    return createSchemaOwnedProjectV2PersistenceContext(project, blobGeneration, documents,
+        Object.freeze({ target: "web", entryGameId: game.id.value, startSceneId, capabilityLock: Object.freeze([]),
+            quality: "balanced", offline: true }), adapter);
 }
 async function commitWorkspaceCommandState(state: WorkspaceState, current: ProjectEnvelopeV1, session:
 ProjectSession | null, next: ProjectEnvelopeV1, command: ProjectCommandRecord, signal?: AbortSignal): Promise<ProjectCheckpointReceipt | null> {
-    if (state.v2Context !== null || session?.v2Context !== null && session?.v2Context !== undefined)
-        throw new Error("v2-backed project command requires refreshed reference authority");
-    const sha256Adapter = state.sha256Adapter!, project = decodeProjectFile(encodeProjectFile(next));
-    if (project.projectId !== current.projectId || project.revision !== current.revision + 1)
-        throw new RangeError("workspace command project identity or revision is invalid");
-    const previousHash = await sha256ProjectBytes(encodeProjectFile(current), sha256Adapter);
-    const resultHash = await sha256ProjectBytes(encodeProjectFile(project), sha256Adapter);
-    if (state.closed || state.project !== current || state.session !== session)
-        throw new Error("project workspace changed during command validation");
-    const journal = createProjectJournal(current.projectId, current.revision, previousHash, 1, 67108864);
-    appendProjectCommand(journal, command);
-    if (journal.currentRevision !== project.revision || journal.currentHash !== resultHash)
-        throw new RangeError("workspace command result diverges from project");
-    if (session === null) {
-        state.project = project;
-        return null;
-    }
-    if (!session.writable)
-        throw new TypeError("project workspace is read-only");
-    const receipt = await checkpointProjectSession(session, project, signal);
-    if (state.closed || state.project !== current || state.session !== session)
-        throw new Error("project workspace changed during checkpoint");
-    state.project = project;
-    return receipt;
+    const project = decodeProjectFile(encodeProjectFile(next)), context = await createPristineWorkspaceV2Context(project,
+        state.blobs.generation, state.sha256Adapter!);
+    return commitWorkspaceCommandStateV2(state, current, session, project, command,
+        Object.freeze(context.referenceClosure.resources.map(resource => resource.id)), context.referenceClosure.edges,
+        context.buildSettings, signal);
 }
 async function commitWorkspaceCommandStateV2(state: WorkspaceState, current: ProjectEnvelopeV1,
 session: ProjectSession | null, next: ProjectEnvelopeV1, command: ProjectCommandRecord, resourceIds: readonly ProjectStableId[], edges:
@@ -337,6 +320,8 @@ idGenerator: ProjectIdGenerator, entropy: ProjectEntropySource, defaultName: str
         idGenerator, entropy, sha256Adapter, ownerToken,
         leaseDurationMs, busy: false, v2Context: restoredV2Context, closed: false };
     try {
+        if (state.v2Context === null)
+            state.v2Context = await createPristineWorkspaceV2Context(project, state.blobs.generation, sha256Adapter);
         state.session = await createWorkspaceSession(state, project, nowMs, signal, state.v2Context ?? undefined, state.blobs.generation);
     }
     catch (error) {
@@ -365,7 +350,8 @@ export async function newWorkspaceProject(workspace: ProjectWorkspace, projectNa
         const name = workspaceProjectName(projectName), projectId = generateProjectUuidV7(state.idGenerator!, nowMs, state.entropy!);
         const sceneId = generateProjectUuidV7(state.idGenerator!, nowMs, state.entropy!);
         const project = createNewProjectEnvelope(projectId, sceneId, name);
-        const replacement = await createWorkspaceSession(state, project, nowMs, signal);
+        const context = await createPristineWorkspaceV2Context(project, 0, state.sha256Adapter!);
+        const replacement = await createWorkspaceSession(state, project, nowMs, signal, context, 0);
         if (state.closed) {
             if (replacement !== null)
                 closeProjectSession(replacement);
@@ -376,7 +362,7 @@ export async function newWorkspaceProject(workspace: ProjectWorkspace, projectNa
         const priorBlobs = state.blobs;
         state.blobs = createProjectBlobStore(262144, 1073741824);
         state.project = project;
-        state.v2Context = null;
+        state.v2Context = context;
         state.session = replacement;
         destroyProjectBlobStore(priorBlobs);
         return project;
@@ -406,6 +392,8 @@ export async function openWorkspaceProject(workspace: ProjectWorkspace, bytes: U
                 throw error;
             }
         })() : await decodeProjectBundle(bytes, state.sha256Adapter!, signal), project = decoded.envelope;
+        if (openedContext === null)
+            openedContext = await createPristineWorkspaceV2Context(project, decoded.blobs.generation, state.sha256Adapter!);
         let replacement: ProjectSession | null = null;
         try {
             replacement = await createWorkspaceSession(state, project, nowMs, signal, openedContext ?? undefined, decoded.blobs.generation);
@@ -2325,3 +2313,6 @@ export function closeProjectWorkspace(workspace: ProjectWorkspace): void {
         state.v2Context = null;
     }
 }
+export { abortProjectDomainTransaction, applyProjectReferenceRepairPlan, assertLegacyProjectWriterRetired,
+    commitProjectDomainTransaction, createProjectSemanticRebaseline, createSchemaOwnedProjectV2PersistenceContext, enumerateProjectSchemaReferences,
+    prepareProjectDomainTransaction } from "./project-v2-hardening.ts";

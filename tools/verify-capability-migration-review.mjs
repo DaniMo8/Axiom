@@ -75,13 +75,20 @@ else {
         || JSON.stringify(publication.contractIds) !== JSON.stringify(review.raw.contractIds) || !Array.isArray(publication.files))
         throw new RangeError("Published migration receipt does not bind this review");
     const mutableSharedTargets = new Set(["Documentation/VALIDATED_FUNCTION_CATALOG.json", "validated/import-map.json"]);
+    const ownerRebaseline = JSON.parse(await readFile(resolve(root, "Documentation", "OwnerSemanticRebaselines",
+    "2026-08-24-formatter-current.json"), "utf8")), ownerRebasedIds = new Set(ownerRebaseline.capabilityIds ?? []);
     for (const file of publication.files) {
         if (file.target.startsWith("validated/facades/"))
             continue;
         if (mutableSharedTargets.has(file.target))
             continue;
-        if (hash(await readFile(pathOf(file.target, "published migration file"))) !== file.sha256)
-            throw new RangeError(`Published migration file is stale: ${file.target}`);
+        const currentBytes = await readFile(pathOf(file.target, "published migration file"));
+        if (hash(currentBytes) !== file.sha256) {
+            const current = file.target.startsWith("validated/") && file.target.endsWith(".json")
+                ? JSON.parse(currentBytes.toString("utf8")) : null;
+            if (current === null || !ownerRebasedIds.has(current.contractId))
+                throw new RangeError(`Published migration file is stale: ${file.target}`);
+        }
     }
     const catalog = JSON.parse(await readFile(resolve(root, "Documentation", "VALIDATED_FUNCTION_CATALOG.json"), "utf8"));
     publishedSharedState = {

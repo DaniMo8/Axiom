@@ -114,6 +114,7 @@ test("AX-PRJ-168/169 retain v2 authority across initial and later session checkp
     sha), oneContext = await createProjectV2PersistenceContext(one, 0, Object.freeze(onePlan.documents.map(document => document
         .id)), topology(onePlan, "high").edges, zeroContext.buildSettings, sha), oneSnapshot
         = await prepareProjectV2PersistenceSnapshot(one, 0, oneContext, sha);
+    await assert.rejects(() => checkpointProjectSession(session, one), /legacy Project writer is retired/u);
     await checkpointProjectSessionV2(session, one, oneSnapshot);
     const stored = await store.readGeneration(projectId, 1, 67108864);
     assert.equal((await decodeProjectPackageV2(stored!.bytes, sha)).manifest.projectRevision, 1);

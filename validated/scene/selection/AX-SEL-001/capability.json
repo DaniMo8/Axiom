@@ -24,11 +24,11 @@
   "evidence": [
     {
       "path": "src/interaction/stable-scene-selection.ts",
-      "sha256": "f8ebf460933a23b9cdb6219eaa82262bcdcfd63755717537acc4d3a58e44f3d2"
+      "sha256": "ebd49496132f56990846e46080bb7e145ad589616b5c90f4e87a3981dacb4682"
     },
     {
       "path": "tests/stable-scene-selection.test.ts",
-      "sha256": "ef9c01b8d0d96fc4eaa3b34320c6abb58d385d2d7d5006271be8b4586d1efe03"
+      "sha256": "652abfb7cf20750be054cc6879ebf4cdd867f1bb8aca3df88b4debddb52888dc"
     }
   ],
   "deprecation": null

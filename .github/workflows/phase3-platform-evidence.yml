@@ -1,0 +1,66 @@
+name: Phase 3 platform evidence
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  repeat-build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: windows
+          - os: macos-latest
+            platform: macos
+          - os: ubuntu-latest
+            platform: linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node tools/platform-build-evidence.mjs repeat ${{ matrix.platform }} platform-${{ matrix.platform }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase3-${{ matrix.platform }}-evidence
+          path: platform-${{ matrix.platform }}.json
+          if-no-files-found: error
+
+  accessibility-semantics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node --test --experimental-strip-types tests/creator-workflow-accessibility-tree.test.mjs tests/accessibility-ui.test.ts
+
+  merge-platform-evidence:
+    needs: repeat-build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: phase3-*-evidence
+          path: platform-evidence
+          merge-multiple: true
+      - run: >-
+          node tools/platform-build-evidence.mjs merge
+          platform-evidence/platform-windows.json
+          platform-evidence/platform-macos.json
+          platform-evidence/platform-linux.json
+          phase3-platform-evidence.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase3-platform-evidence-merged
+          path: phase3-platform-evidence.json
+          if-no-files-found: error

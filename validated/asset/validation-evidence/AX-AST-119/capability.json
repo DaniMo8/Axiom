@@ -28,15 +28,15 @@
   "evidence": [
     {
       "path": "src/assets/asset-validation-evidence.ts",
-      "sha256": "4541f59df504aea2d042690a27d2c3e0a3d17e23182867f6a0c24cde279d0588"
+      "sha256": "0e2457b69f171537d4ecbdb237af423bcabcc050a9b425c3425fa2738849cd10"
     },
     {
       "path": "tests/asset-validation-evidence.test.ts",
-      "sha256": "19e20823f95eb068dde8b71d328e0dfb7d76684a5565b2b65e35a7eea37ff4ad"
+      "sha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449"
     },
     {
       "path": "tests/asset-validation-evidence-isolation.test.mjs",
-      "sha256": "86370455c45721eb19966eb890b1b80edf1c1cf2009de63734990ad5ffb4bc14"
+      "sha256": "b5215e8f5aad6185794ab7cabd8fdbe7cb2a21adb3d4f6509d901244640bf32b"
     },
     {
       "path": "Documentation/ASSET_VALIDATION_EVIDENCE_SPECIFICATION.md",

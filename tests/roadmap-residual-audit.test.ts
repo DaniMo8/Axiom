@@ -8,11 +8,13 @@ test("historical residual audit remains evidence after Phase 1 completion", asyn
     ]);
     const open = todo.match(/^\s*- \[ \]/gmu)?.length ?? 0;
     const partial = todo.match(/^\s*- \[~\]/gmu)?.length ?? 0;
-    assert.ok(open + partial >= 20);
+    assert.equal(open + partial, 0);
     const phase1 = todo.slice(todo.indexOf("# Phase 1"), todo.indexOf("# Phase 2"));
     const phase2 = todo.slice(todo.indexOf("# Phase 2"), todo.indexOf("# Phase 3"));
+    const phase3 = todo.slice(todo.indexOf("# Phase 3"));
     assert.equal(/^\s*- \[ \]/gmu.test(phase1), false);
     assert.equal(/^\s*- \[ \]/gmu.test(phase2), false);
+    assert.equal(/^\s*- \[ \]/gmu.test(phase3), false);
     assert.match(todo, /# Phase 1 — minimal functioning engine/u);
     assert.match(todo, /# Phase 2 — advanced features added after the engine works/u);
     assert.match(todo, /# Phase 3 — data hardening, validation and release governance/u);

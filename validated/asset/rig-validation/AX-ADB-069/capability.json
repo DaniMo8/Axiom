@@ -22,9 +22,9 @@
     "budget": "Outside frame and tick paths; bounded to 1,048,575 vertices and 65,535 joint ordinals."
   },
   "evidence": [
-    {"path": "src/assets/rig-validation.ts", "sha256": "f75b9b977cdecc8eed622648caa2257affd1bd64228bb69f45263b67b0584c9b"},
-    {"path": "tests/rig-validation.test.ts", "sha256": "393c332f27f9f2de096af106764458fb141f8bf69ede820939eef2c7a88f9b9c"},
-    {"path": "tests/rig-validation-isolation.test.mjs", "sha256": "d40176da414b2105a002f25e426fb299b50643e71fe43c99188c8544bfd42484"},
+    {"path": "src/assets/rig-validation.ts", "sha256": "199c7c587920531bc540783e599ec6cbcf89f93c06649b0c7eeba9fc1ec3c67e"},
+    {"path": "tests/rig-validation.test.ts", "sha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab"},
+    {"path": "tests/rig-validation-isolation.test.mjs", "sha256": "2829117b593d5cfc9da2a8383154a658d3892e106192a6fed5bcb236eef267d3"},
     {"path": "Documentation/RIG_VALIDATION_SPECIFICATIONS.md", "sha256": "e7ac3b5f21f3ab13f8b251f5d554fd388d54ab90240d5bfaf1b90d9d3dda999c"}
   ],
   "deprecation": null

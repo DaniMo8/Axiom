@@ -1,16 +1,16 @@
 {
   "format": "AXCAPMIGAUDIT2",
-  "catalogHash": "8e8310bf3ee09925377c6682f7f9cf9535f2535fdee6f88c58751acfd0c31d7b",
-  "capabilityCount": 1902,
+  "catalogHash": "4a4f2dbfcff35ccf4b3d8c29e03dff9e76d798a60ef14955c5e750f496940252",
+  "capabilityCount": 1981,
   "explicitCount": 15,
-  "discoveryCandidateCount": 1694,
+  "discoveryCandidateCount": 1768,
   "contractReviewedCount": 15,
   "gateVerifiedCount": 14,
   "independentlyApprovedCount": 14,
   "publishedCount": 15,
   "publishedV2Count": 14,
   "grandfatheredV1Count": 1,
-  "missingTestCount": 208,
+  "missingTestCount": 213,
   "missingSpecificationCount": 0,
   "records": [
     {
@@ -3641,7 +3641,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [
         "tests/application-session-factories.test.ts",
         "tests/project-ui-change.test.ts",
@@ -3666,7 +3666,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [
         "tests/project-ui-change.test.ts",
         "tests/project-ui-save-location.test.ts"
@@ -4572,7 +4572,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [
         "tests/gameplay-data-domain-conformance.test.ts",
         "tests/project-ui-change.test.ts"
@@ -4824,7 +4824,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -6085,7 +6085,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/workbench-router.ts",
-      "sourceSha256": "f5fbe18c0b63ece78277d256730bb2489e553df9252c42ca3605f0e6987c5939",
+      "sourceSha256": "259a09fd761c1afade7efab36edf9715d6e73cd0f3aaa3e1501d23dc9362c5ec",
       "tests": [
         "tests/professional-workbench-shell-conformance.test.ts",
         "tests/workbench-router.test.ts"
@@ -6107,7 +6107,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/workbench-router.ts",
-      "sourceSha256": "f5fbe18c0b63ece78277d256730bb2489e553df9252c42ca3605f0e6987c5939",
+      "sourceSha256": "259a09fd761c1afade7efab36edf9715d6e73cd0f3aaa3e1501d23dc9362c5ec",
       "tests": [
         "tests/typed-asset-placement-ui.test.ts",
         "tests/workbench-layout.test.ts",
@@ -6130,7 +6130,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/workbench-router.ts",
-      "sourceSha256": "f5fbe18c0b63ece78277d256730bb2489e553df9252c42ca3605f0e6987c5939",
+      "sourceSha256": "259a09fd761c1afade7efab36edf9715d6e73cd0f3aaa3e1501d23dc9362c5ec",
       "tests": [
         "tests/workbench-router.test.ts"
       ],
@@ -6726,7 +6726,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -6743,7 +6743,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -8775,7 +8775,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [
         "tests/acceptance-template-usability-conformance.test.ts"
       ],
@@ -8854,7 +8854,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [
         "tests/acceptance-template-usability-conformance.test.ts"
       ],
@@ -8873,7 +8873,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [
         "tests/acceptance-template-usability-conformance.test.ts",
         "tests/automation-operation-surface.test.ts"
@@ -8895,7 +8895,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [
         "tests/automation-operation-surface.test.ts",
         "tests/frontend-hub.test.ts"
@@ -8916,7 +8916,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [
         "tests/acceptance-template-usability-conformance.test.ts",
         "tests/automation-operation-surface.test.ts",
@@ -8938,7 +8938,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/project-ui.ts",
-      "sourceSha256": "f4a605c52fe57cd311f1c386a6b960012a1a3e195b600850050aeaeb0f2ba95e",
+      "sourceSha256": "45869cede0092eed63f35426de0a47a090143b37914206d7a93b8bc0a621e566",
       "tests": [
         "tests/acceptance-template-usability-conformance.test.ts",
         "tests/automation-operation-surface.test.ts"
@@ -9340,9 +9340,10 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/workbench-router.ts",
-      "sourceSha256": "f5fbe18c0b63ece78277d256730bb2489e553df9252c42ca3605f0e6987c5939",
+      "sourceSha256": "259a09fd761c1afade7efab36edf9715d6e73cd0f3aaa3e1501d23dc9362c5ec",
       "tests": [
-        "tests/workbench-layout.test.ts"
+        "tests/workbench-layout.test.ts",
+        "tests/workbench-router.test.ts"
       ],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -9360,15 +9361,17 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/workbench-router.ts",
-      "sourceSha256": "f5fbe18c0b63ece78277d256730bb2489e553df9252c42ca3605f0e6987c5939",
-      "tests": [],
+      "sourceSha256": "259a09fd761c1afade7efab36edf9715d6e73cd0f3aaa3e1501d23dc9362c5ec",
+      "tests": [
+        "tests/workbench-router.test.ts"
+      ],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
         "Documentation/WORKBENCH_LAYOUT_SPECIFICATIONS.md"
       ],
       "migration": {
-        "stage": "needs-test-or-specification",
-        "discoveryCandidate": false
+        "stage": "discovered",
+        "discoveryCandidate": true
       }
     },
     {
@@ -12283,6 +12286,502 @@
       }
     },
     {
+      "id": "AX-APP-573",
+      "name": "bindCompiledSummitRushRuntime",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/summit-rush-compiled-runtime.ts",
+      "sourceSha256": "6872bf73f29dbbbe6b0dce5bd022ce7923b5456615af0e9e671dd347ee286d16",
+      "tests": [
+        "tests/summit-rush-compiled-runtime.test.ts",
+        "tests/summit-rush-reference-project.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-574",
+      "name": "initializeCompiledSummitRushUi",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/summit-rush-compiled-runtime.ts",
+      "sourceSha256": "6872bf73f29dbbbe6b0dce5bd022ce7923b5456615af0e9e671dd347ee286d16",
+      "tests": [
+        "tests/summit-rush-standalone-entry.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-575",
+      "name": "parseGameInputActionRows",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/game-document-authoring-ui.ts",
+      "sourceSha256": "0fd11f5b4cc27281e32c0a18accc182d9651d71a53bf5b6bb77a9eaab62700b1",
+      "tests": [
+        "tests/game-document-authoring-ui.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-576",
+      "name": "parseGameObjectiveRows",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/game-document-authoring-ui.ts",
+      "sourceSha256": "0fd11f5b4cc27281e32c0a18accc182d9651d71a53bf5b6bb77a9eaab62700b1",
+      "tests": [
+        "tests/game-document-authoring-ui.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-577",
+      "name": "initializeGameDocumentAuthoringUi",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/game-document-authoring-ui.ts",
+      "sourceSha256": "0fd11f5b4cc27281e32c0a18accc182d9651d71a53bf5b6bb77a9eaab62700b1",
+      "tests": [],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "needs-test-or-specification",
+        "discoveryCandidate": false
+      }
+    },
+    {
+      "id": "AX-APP-579",
+      "name": "parseGameLoseConditionRows",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/game-document-authoring-ui.ts",
+      "sourceSha256": "0fd11f5b4cc27281e32c0a18accc182d9651d71a53bf5b6bb77a9eaab62700b1",
+      "tests": [
+        "tests/game-document-authoring-ui.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-580",
+      "name": "parseGameSceneTransitionRows",
+      "workflow": "scene",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/game-document-authoring-ui.ts",
+      "sourceSha256": "0fd11f5b4cc27281e32c0a18accc182d9651d71a53bf5b6bb77a9eaab62700b1",
+      "tests": [
+        "tests/game-document-authoring-ui.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-583",
+      "name": "evaluateSummitRushRuntimeFeedback",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/summit-rush-compiled-runtime.ts",
+      "sourceSha256": "6872bf73f29dbbbe6b0dce5bd022ce7923b5456615af0e9e671dd347ee286d16",
+      "tests": [
+        "tests/summit-rush-compiled-runtime.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-584",
+      "name": "composeNativePlayReadinessProblems",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/native-play-readiness.ts",
+      "sourceSha256": "6fb3cbe721dceb95374e478211ccd68841f7155034dfd02bf94e85a8f1aad610",
+      "tests": [
+        "tests/native-creator-flow-browser-harness.test.mjs",
+        "tests/native-play-readiness.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-585",
+      "name": "refreshNavigationGridBakeStatus",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/navigation-grid-ui.ts",
+      "sourceSha256": "8f17e73bb562a438136bc4646f3ae385ed1ab21ec5a752e0be206d378ccef89f",
+      "tests": [
+        "tests/navigation-grid-ui.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-586",
+      "name": "parseGameInputContextRows",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/game-document-authoring-ui.ts",
+      "sourceSha256": "0fd11f5b4cc27281e32c0a18accc182d9651d71a53bf5b6bb77a9eaab62700b1",
+      "tests": [
+        "tests/game-document-authoring-ui.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-590",
+      "name": "setAssetLibrarySupplementalMetadata",
+      "workflow": "asset",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/asset-library-ui.ts",
+      "sourceSha256": "04c7eb8c313522f2831a541ccf1cd7994c93d1361598a53b43ccaa128c8751be",
+      "tests": [
+        "tests/asset-supplemental-metadata.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-591",
+      "name": "copyAssetLibrarySupplementalMetadata",
+      "workflow": "asset",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/asset-library-ui.ts",
+      "sourceSha256": "04c7eb8c313522f2831a541ccf1cd7994c93d1361598a53b43ccaa128c8751be",
+      "tests": [
+        "tests/asset-supplemental-metadata.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-592",
+      "name": "replaceAssetLibrarySupplementalMetadata",
+      "workflow": "asset",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/asset-library-ui.ts",
+      "sourceSha256": "04c7eb8c313522f2831a541ccf1cd7994c93d1361598a53b43ccaa128c8751be",
+      "tests": [
+        "tests/asset-supplemental-metadata.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-593",
+      "name": "initializeAssetSupplementalMetadataUi",
+      "workflow": "asset",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/asset-supplemental-metadata-ui.ts",
+      "sourceSha256": "982b36d5dd7da63cac568a99b1376a74c128d3bb7bef44a111d148ab670d08c8",
+      "tests": [],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "needs-test-or-specification",
+        "discoveryCandidate": false
+      }
+    },
+    {
+      "id": "AX-APP-594",
+      "name": "destroyAssetSupplementalMetadataUi",
+      "workflow": "asset",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/asset-supplemental-metadata-ui.ts",
+      "sourceSha256": "982b36d5dd7da63cac568a99b1376a74c128d3bb7bef44a111d148ab670d08c8",
+      "tests": [],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "needs-test-or-specification",
+        "discoveryCandidate": false
+      }
+    },
+    {
+      "id": "AX-APP-595",
+      "name": "setBlenderWorkbenchCompatibility",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/blender-pool-workbench-ui.ts",
+      "sourceSha256": "a6ce7a77819f5d30d13ca179edbcf628246eee3e11020cbe71d36375e8bd4eac",
+      "tests": [
+        "tests/blender-roundtrip-jobs.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-596",
+      "name": "copyBlenderWorkbenchTaskHistory",
+      "workflow": "game",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/blender-pool-workbench-ui.ts",
+      "sourceSha256": "a6ce7a77819f5d30d13ca179edbcf628246eee3e11020cbe71d36375e8bd4eac",
+      "tests": [
+        "tests/blender-roundtrip-jobs.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-597",
+      "name": "initializeAdvancedAssetRecipesUi",
+      "workflow": "asset",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/advanced-asset-recipes-ui.ts",
+      "sourceSha256": "256be94d3c122eb7f66fd81a64822b1c2bf2940ce4a362f79891b81fb0fc5e3b",
+      "tests": [
+        "tests/advanced-asset-recipes.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-598",
+      "name": "replaceAdvancedAssetRecipesUi",
+      "workflow": "asset",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/advanced-asset-recipes-ui.ts",
+      "sourceSha256": "256be94d3c122eb7f66fd81a64822b1c2bf2940ce4a362f79891b81fb0fc5e3b",
+      "tests": [
+        "tests/advanced-asset-recipes.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-599",
+      "name": "configureAdvancedAssetRecipesPublisher",
+      "workflow": "asset",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/advanced-asset-recipes-ui.ts",
+      "sourceSha256": "256be94d3c122eb7f66fd81a64822b1c2bf2940ce4a362f79891b81fb0fc5e3b",
+      "tests": [
+        "tests/advanced-asset-recipes.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-600",
+      "name": "destroyAdvancedAssetRecipesUi",
+      "workflow": "asset",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/advanced-asset-recipes-ui.ts",
+      "sourceSha256": "256be94d3c122eb7f66fd81a64822b1c2bf2940ce4a362f79891b81fb0fc5e3b",
+      "tests": [
+        "tests/advanced-asset-recipes.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-601",
+      "name": "copyAdvancedAssetRecipesUi",
+      "workflow": "asset",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/advanced-asset-recipes-ui.ts",
+      "sourceSha256": "256be94d3c122eb7f66fd81a64822b1c2bf2940ce4a362f79891b81fb0fc5e3b",
+      "tests": [
+        "tests/advanced-asset-recipes.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-602",
+      "name": "createBackgroundSceneCompileQueue",
+      "workflow": "scene",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/background-scene-compile.ts",
+      "sourceSha256": "d5ad9b5cf48f90dd43123a221b7aa5d555de15d18a34109fb6f0aa032836ba2b",
+      "tests": [
+        "tests/background-scene-compile.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-603",
+      "name": "enqueueBackgroundSceneCompile",
+      "workflow": "scene",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/background-scene-compile.ts",
+      "sourceSha256": "d5ad9b5cf48f90dd43123a221b7aa5d555de15d18a34109fb6f0aa032836ba2b",
+      "tests": [
+        "tests/background-scene-compile.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-APP-604",
+      "name": "destroyBackgroundSceneCompileQueue",
+      "workflow": "scene",
+      "capability": "app",
+      "classification": "legacy-inferred",
+      "source": "src/app/background-scene-compile.ts",
+      "sourceSha256": "d5ad9b5cf48f90dd43123a221b7aa5d555de15d18a34109fb6f0aa032836ba2b",
+      "tests": [
+        "tests/background-scene-compile.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
       "id": "AX-AST-004",
       "name": "parseGlb",
       "workflow": "asset",
@@ -13375,6 +13874,7 @@
         "tests/build-formatter-assertion-map.test.mjs",
         "tests/capability-migration-candidate.test.mjs",
         "tests/capability-migration-review.test.mjs",
+        "tests/evidence-v3-digests.test.mjs",
         "tests/explicit-evidence-refresh.test.mjs"
       ],
       "specifications": [
@@ -13403,6 +13903,7 @@
         "tests/build-formatter-assertion-map.test.mjs",
         "tests/capability-migration-candidate.test.mjs",
         "tests/capability-migration-review.test.mjs",
+        "tests/evidence-v3-digests.test.mjs",
         "tests/explicit-evidence-refresh.test.mjs"
       ],
       "specifications": [
@@ -13556,6 +14057,432 @@
       ],
       "migration": {
         "stage": "published",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-144",
+      "name": "describeAssetSourceImport",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/asset-source-import.ts",
+      "sourceSha256": "3df3efde1af064e92ce031b9201afc18ee101ded0df6e24187826ffad12a153d",
+      "tests": [
+        "tests/asset-library-ui.test.ts",
+        "tests/asset-source-import.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-145",
+      "name": "deriveAutomaticAssetCollider",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/asset-supplemental-metadata.ts",
+      "sourceSha256": "05b3430c9a5a79da9a00c334a8f49700e05311aca0d183409ab4b986da23ef8a",
+      "tests": [
+        "tests/asset-supplemental-metadata.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-146",
+      "name": "createAssetSupplementalMetadata",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/asset-supplemental-metadata.ts",
+      "sourceSha256": "05b3430c9a5a79da9a00c334a8f49700e05311aca0d183409ab4b986da23ef8a",
+      "tests": [
+        "tests/asset-supplemental-metadata.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-147",
+      "name": "encodeAssetSupplementalMetadata",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/asset-supplemental-metadata.ts",
+      "sourceSha256": "05b3430c9a5a79da9a00c334a8f49700e05311aca0d183409ab4b986da23ef8a",
+      "tests": [
+        "tests/asset-supplemental-metadata.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-148",
+      "name": "decodeAssetSupplementalMetadata",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/asset-supplemental-metadata.ts",
+      "sourceSha256": "05b3430c9a5a79da9a00c334a8f49700e05311aca0d183409ab4b986da23ef8a",
+      "tests": [
+        "tests/asset-supplemental-metadata.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-149",
+      "name": "inspectBlenderCompatibility",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-roundtrip-jobs.ts",
+      "sourceSha256": "dd19ad88150c26ecdc475a7942fc3e7c3796afbf2d7c6f9f86ac8c96f2e752c2",
+      "tests": [
+        "tests/blender-roundtrip-jobs.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-150",
+      "name": "createBlenderRoundtripQueue",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-roundtrip-jobs.ts",
+      "sourceSha256": "dd19ad88150c26ecdc475a7942fc3e7c3796afbf2d7c6f9f86ac8c96f2e752c2",
+      "tests": [
+        "tests/blender-roundtrip-jobs.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-151",
+      "name": "enqueueBlenderRoundtripJobs",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-roundtrip-jobs.ts",
+      "sourceSha256": "dd19ad88150c26ecdc475a7942fc3e7c3796afbf2d7c6f9f86ac8c96f2e752c2",
+      "tests": [
+        "tests/blender-roundtrip-jobs.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-152",
+      "name": "transitionBlenderRoundtripJob",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-roundtrip-jobs.ts",
+      "sourceSha256": "dd19ad88150c26ecdc475a7942fc3e7c3796afbf2d7c6f9f86ac8c96f2e752c2",
+      "tests": [
+        "tests/blender-roundtrip-jobs.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-153",
+      "name": "copyBlenderRoundtripHistory",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-roundtrip-jobs.ts",
+      "sourceSha256": "dd19ad88150c26ecdc475a7942fc3e7c3796afbf2d7c6f9f86ac8c96f2e752c2",
+      "tests": [
+        "tests/blender-roundtrip-jobs.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-154",
+      "name": "destroyBlenderRoundtripQueue",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-roundtrip-jobs.ts",
+      "sourceSha256": "dd19ad88150c26ecdc475a7942fc3e7c3796afbf2d7c6f9f86ac8c96f2e752c2",
+      "tests": [
+        "tests/blender-roundtrip-jobs.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-155",
+      "name": "compileAdvancedAssetRecipes",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-recipes.ts",
+      "sourceSha256": "ff57648087cb6855eef5334408c3080d0b1cc837a6a3e24ed3c804ca1a62d43a",
+      "tests": [
+        "tests/advanced-asset-recipes.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-156",
+      "name": "encodeAdvancedAssetRecipes",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-recipes.ts",
+      "sourceSha256": "ff57648087cb6855eef5334408c3080d0b1cc837a6a3e24ed3c804ca1a62d43a",
+      "tests": [
+        "tests/advanced-asset-recipes.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-157",
+      "name": "decodeAdvancedAssetRecipes",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-recipes.ts",
+      "sourceSha256": "ff57648087cb6855eef5334408c3080d0b1cc837a6a3e24ed3c804ca1a62d43a",
+      "tests": [
+        "tests/advanced-asset-recipes.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-158",
+      "name": "generateImpostorAtlas",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-products.ts",
+      "sourceSha256": "34990040cb8cdf0d8b76a1da2e33c6b039637092bb5c8e845af5fcf4078fbc5e",
+      "tests": [
+        "tests/advanced-asset-products.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-159",
+      "name": "compileMaterialVariants",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-products.ts",
+      "sourceSha256": "34990040cb8cdf0d8b76a1da2e33c6b039637092bb5c8e845af5fcf4078fbc5e",
+      "tests": [
+        "tests/advanced-asset-products.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-160",
+      "name": "bakeRetargetSamples",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-products.ts",
+      "sourceSha256": "34990040cb8cdf0d8b76a1da2e33c6b039637092bb5c8e845af5fcf4078fbc5e",
+      "tests": [
+        "tests/advanced-asset-products.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-161",
+      "name": "compileVfxRenderPlan",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-products.ts",
+      "sourceSha256": "34990040cb8cdf0d8b76a1da2e33c6b039637092bb5c8e845af5fcf4078fbc5e",
+      "tests": [
+        "tests/advanced-asset-products.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-162",
+      "name": "generateDestructionProduct",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-products.ts",
+      "sourceSha256": "34990040cb8cdf0d8b76a1da2e33c6b039637092bb5c8e845af5fcf4078fbc5e",
+      "tests": [
+        "tests/advanced-asset-products.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-163",
+      "name": "processAudioSamples",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-products.ts",
+      "sourceSha256": "34990040cb8cdf0d8b76a1da2e33c6b039637092bb5c8e845af5fcf4078fbc5e",
+      "tests": [
+        "tests/advanced-asset-products.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-164",
+      "name": "previewPrefabPropagation",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-products.ts",
+      "sourceSha256": "34990040cb8cdf0d8b76a1da2e33c6b039637092bb5c8e845af5fcf4078fbc5e",
+      "tests": [
+        "tests/advanced-asset-products.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-165",
+      "name": "applyPrefabPropagation",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/advanced-asset-products.ts",
+      "sourceSha256": "34990040cb8cdf0d8b76a1da2e33c6b039637092bb5c8e845af5fcf4078fbc5e",
+      "tests": [
+        "tests/advanced-asset-products.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
         "discoveryCandidate": true
       }
     },
@@ -26820,6 +27747,25 @@
       }
     },
     {
+      "id": "AX-PHY-103",
+      "name": "executeAdvancedJointStep",
+      "workflow": "game",
+      "capability": "physics",
+      "classification": "legacy-inferred",
+      "source": "src/physics/advanced-joint-runtime.ts",
+      "sourceSha256": "8365567ea0d2591b20e2aaeacac7552407ffc7204365793c98e0c5ba67dc772f",
+      "tests": [
+        "tests/advanced-joint-runtime.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
       "id": "AX-PLT-001",
       "name": "acquireWebGL2Context",
       "workflow": "game",
@@ -28120,6 +29066,7 @@
         "tests/project-domain-query-adapters.test.ts",
         "tests/project-session.test.ts",
         "tests/project-store-restore.test.ts",
+        "tests/project-v2-hardening.test.ts",
         "tests/project-v2-persistence-snapshot.test.ts",
         "tests/project-workspace.test.ts"
       ],
@@ -28189,7 +29136,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-session.ts",
-      "sourceSha256": "48ee0c52ff24b4c4402549af3216fc81b9bb8d8c08d9dac66002b5459be1f20d",
+      "sourceSha256": "14198ab876b2ab6e589b9b521607c1e8ff392397dee9c29a75cf4ca5c7095593",
       "tests": [
         "tests/project-session.test.ts",
         "tests/project-store-restore.test.ts"
@@ -28211,7 +29158,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-session.ts",
-      "sourceSha256": "48ee0c52ff24b4c4402549af3216fc81b9bb8d8c08d9dac66002b5459be1f20d",
+      "sourceSha256": "14198ab876b2ab6e589b9b521607c1e8ff392397dee9c29a75cf4ca5c7095593",
       "tests": [
         "tests/project-session.test.ts",
         "tests/project-store-restore.test.ts"
@@ -28234,7 +29181,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-session.ts",
-      "sourceSha256": "48ee0c52ff24b4c4402549af3216fc81b9bb8d8c08d9dac66002b5459be1f20d",
+      "sourceSha256": "14198ab876b2ab6e589b9b521607c1e8ff392397dee9c29a75cf4ca5c7095593",
       "tests": [
         "tests/project-session.test.ts"
       ],
@@ -28254,7 +29201,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-session.ts",
-      "sourceSha256": "48ee0c52ff24b4c4402549af3216fc81b9bb8d8c08d9dac66002b5459be1f20d",
+      "sourceSha256": "14198ab876b2ab6e589b9b521607c1e8ff392397dee9c29a75cf4ca5c7095593",
       "tests": [
         "tests/project-session.test.ts"
       ],
@@ -28294,7 +29241,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-derived-cache-workspace.test.ts",
         "tests/asset-operations-workspace.test.ts",
@@ -28335,7 +29282,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-native-lifecycle.test.ts",
         "tests/project-workspace.test.ts"
@@ -28359,7 +29306,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-package-import-destination.test.ts",
         "tests/event-node-runtime-workspace.test.ts",
@@ -28392,7 +29339,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-package-import-destination.test.ts",
         "tests/event-node-runtime-workspace.test.ts",
@@ -28421,7 +29368,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-derived-cache-workspace.test.ts",
         "tests/asset-operations-workspace.test.ts",
@@ -28460,7 +29407,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -28725,7 +29672,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/indoor-generator-integration.test.ts",
         "tests/project-workspace.test.ts"
@@ -28748,7 +29695,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-package-import-destination.test.ts",
         "tests/asset-package-import-workspace.test.ts",
@@ -28772,7 +29719,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-session.ts",
-      "sourceSha256": "48ee0c52ff24b4c4402549af3216fc81b9bb8d8c08d9dac66002b5459be1f20d",
+      "sourceSha256": "14198ab876b2ab6e589b9b521607c1e8ff392397dee9c29a75cf4ca5c7095593",
       "tests": [
         "tests/project-session.test.ts",
         "tests/project-workspace.test.ts"
@@ -28814,7 +29761,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-project-import.test.ts"
       ],
@@ -28834,7 +29781,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -28852,7 +29799,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -28875,7 +29822,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -28896,7 +29843,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -28918,7 +29865,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -28938,7 +29885,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace-v2-export.test.ts",
         "tests/project-workspace.test.ts"
@@ -29041,7 +29988,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29061,7 +30008,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29121,7 +30068,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29139,7 +30086,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29156,7 +30103,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29173,7 +30120,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29190,7 +30137,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29230,7 +30177,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/multi-scene-ui.test.ts",
         "tests/project-workspace.test.ts"
@@ -29251,7 +30198,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29272,7 +30219,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29293,7 +30240,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29314,7 +30261,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29335,7 +30282,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29356,7 +30303,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29377,7 +30324,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29398,7 +30345,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -29419,7 +30366,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/environment-profile-ui.test.ts"
       ],
@@ -29438,7 +30385,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/environment-profile-ui.test.ts"
       ],
@@ -29457,7 +30404,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29475,7 +30422,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29493,7 +30440,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/scene-light-ui.test.ts"
       ],
@@ -29512,7 +30459,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/scene-light-ui.test.ts"
       ],
@@ -29531,7 +30478,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29550,7 +30497,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29609,7 +30556,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-editor-metadata.test.ts"
       ],
@@ -29631,7 +30578,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-editor-metadata.test.ts"
       ],
@@ -29651,7 +30598,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/prefab-project-persistence.test.ts"
       ],
@@ -29671,7 +30618,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/prefab-project-persistence.test.ts"
       ],
@@ -29733,7 +30680,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/procedural-terrain-workspace.test.ts"
       ],
@@ -29753,7 +30700,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/procedural-terrain-workspace.test.ts"
       ],
@@ -29812,7 +30759,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/event-node-runtime-workspace.test.ts"
       ],
@@ -29832,7 +30779,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/event-node-runtime-workspace.test.ts"
       ],
@@ -29851,7 +30798,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/narrative-detail-workspace.test.ts"
       ],
@@ -29871,7 +30818,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/narrative-detail-workspace.test.ts"
       ],
@@ -29890,7 +30837,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29907,7 +30854,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29924,7 +30871,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -29942,7 +30889,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -29959,7 +30906,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-derived-cache-workspace.test.ts"
       ],
@@ -29979,7 +30926,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-derived-cache-workspace.test.ts"
       ],
@@ -29998,7 +30945,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-operations-workspace.test.ts"
       ],
@@ -30018,7 +30965,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-operations-workspace.test.ts"
       ],
@@ -30037,7 +30984,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/procedural-terrain-material-workspace.test.ts"
       ],
@@ -30057,7 +31004,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/procedural-terrain-material-workspace.test.ts"
       ],
@@ -30077,7 +31024,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -30095,7 +31042,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -30112,7 +31059,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-smart-collections.test.ts"
       ],
@@ -30131,7 +31078,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-smart-collections.test.ts"
       ],
@@ -30150,7 +31097,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-validation-evidence.test.ts"
       ],
@@ -30169,7 +31116,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-validation-evidence.test.ts"
       ],
@@ -30347,7 +31294,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/asset-package-import-workspace.test.ts"
       ],
@@ -30459,6 +31406,7 @@
         "tests/project-reference-closure.test.ts",
         "tests/project-reference-repair-plan.test.ts",
         "tests/project-v2-golden-corpus.test.ts",
+        "tests/project-v2-hardening.test.ts",
         "tests/project-workspace-v2-export.test.ts"
       ],
       "specifications": [
@@ -30498,7 +31446,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-v1-migration-plan.ts",
-      "sourceSha256": "9b97c40b993fe98e187598895e5586afe92dc69182ae6a467e1f03d0ad214017",
+      "sourceSha256": "6f6ad23a2a6d1a8067ca49f58b47e144417fcc0dff5d5350d77e045f45ae7f99",
       "tests": [
         "tests/project-bundle-v2.test.ts",
         "tests/project-checkpoint-commit.test.ts",
@@ -30509,6 +31457,7 @@
         "tests/project-store-restore.test.ts",
         "tests/project-v1-migration-plan.test.ts",
         "tests/project-v2-golden-corpus.test.ts",
+        "tests/project-v2-hardening.test.ts",
         "tests/project-v2-persistence-snapshot.test.ts",
         "tests/project-workspace-v2-export.test.ts",
         "tests/project-workspace.test.ts"
@@ -30530,7 +31479,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-v1-migration-plan.ts",
-      "sourceSha256": "9b97c40b993fe98e187598895e5586afe92dc69182ae6a467e1f03d0ad214017",
+      "sourceSha256": "6f6ad23a2a6d1a8067ca49f58b47e144417fcc0dff5d5350d77e045f45ae7f99",
       "tests": [
         "tests/project-v1-migration-plan.test.ts"
       ],
@@ -30550,7 +31499,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-v1-migration-plan.ts",
-      "sourceSha256": "9b97c40b993fe98e187598895e5586afe92dc69182ae6a467e1f03d0ad214017",
+      "sourceSha256": "6f6ad23a2a6d1a8067ca49f58b47e144417fcc0dff5d5350d77e045f45ae7f99",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -30767,7 +31716,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace-v2-export.test.ts"
       ],
@@ -30939,7 +31888,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-v1-migration-plan.ts",
-      "sourceSha256": "9b97c40b993fe98e187598895e5586afe92dc69182ae6a467e1f03d0ad214017",
+      "sourceSha256": "6f6ad23a2a6d1a8067ca49f58b47e144417fcc0dff5d5350d77e045f45ae7f99",
       "tests": [
         "tests/project-v1-migration-plan.test.ts"
       ],
@@ -30968,6 +31917,7 @@
       ],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/PROJECT_V2_HARDENING_SPECIFICATION.md",
         "Documentation/PROJECT_V2_PERSISTENCE_SNAPSHOT_SPECIFICATION.md"
       ],
       "migration": {
@@ -31005,7 +31955,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-domain-mutation-adapters.test.ts",
         "tests/project-workspace-v2-export.test.ts"
@@ -31026,7 +31976,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/game-document-authoring-workspace.test.ts",
         "tests/project-native-lifecycle.test.ts",
@@ -31070,7 +32020,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-session.ts",
-      "sourceSha256": "48ee0c52ff24b4c4402549af3216fc81b9bb8d8c08d9dac66002b5459be1f20d",
+      "sourceSha256": "14198ab876b2ab6e589b9b521607c1e8ff392397dee9c29a75cf4ca5c7095593",
       "tests": [
         "tests/project-session.test.ts",
         "tests/project-store-restore.test.ts",
@@ -31092,7 +32042,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-session.ts",
-      "sourceSha256": "48ee0c52ff24b4c4402549af3216fc81b9bb8d8c08d9dac66002b5459be1f20d",
+      "sourceSha256": "14198ab876b2ab6e589b9b521607c1e8ff392397dee9c29a75cf4ca5c7095593",
       "tests": [
         "tests/project-session.test.ts",
         "tests/project-store-restore.test.ts"
@@ -31150,7 +32100,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -31171,7 +32121,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -31191,7 +32141,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -31410,7 +32360,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-domain-mutation-adapters.test.ts"
       ],
@@ -31432,7 +32382,8 @@
       "source": "src/project/project-reference-repair-plan.ts",
       "sourceSha256": "62bdbe20e73cd9cfd815b5525ce092fd4b26939d306a528dd0abfaabd3744f34",
       "tests": [
-        "tests/project-reference-repair-plan.test.ts"
+        "tests/project-reference-repair-plan.test.ts",
+        "tests/project-v2-hardening.test.ts"
       ],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -31511,7 +32462,7 @@
       "capability": "project",
       "classification": "legacy-inferred",
       "source": "src/project/project-workspace.ts",
-      "sourceSha256": "e1543cb3be0a24fb098ca0c9a810394ea4a3f76687af86d3a2ae4ad7deb7f768",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
       "tests": [
         "tests/project-workspace.test.ts"
       ],
@@ -31520,6 +32471,423 @@
         "Documentation/CAPABILITY_REQUEST_SPECIFICATION.md",
         "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
         "Documentation/PORTABLE_PROJECT_CAPABILITY_ADOPTION_SPECIFICATION.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-192",
+      "name": "validateProjectRuntimeBundle",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-runtime-bundle.ts",
+      "sourceSha256": "4500ce2b5f7bf6b88621721c4b17e541f739e488ffd80d1cf8cb48661cacfb66",
+      "tests": [
+        "tests/project-runtime-bundle.test.ts",
+        "tests/project-runtime-closure.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-193",
+      "name": "start",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/summit-rush-standalone-entry.ts",
+      "sourceSha256": "35d007c88af07fcbb3891ceedd25708ed2d078d1f70ce911688e934985941233",
+      "tests": [
+        "tests/accumulated-contact-coordinator.test.ts",
+        "tests/activity-task-lifecycle-candidate.test.ts",
+        "tests/additive-root-motion.test.ts",
+        "tests/advanced-joint-runtime.test.ts",
+        "tests/animation-override-runtime.test.ts",
+        "tests/asset-override-ui.test.ts",
+        "tests/asset-validation-evidence.test.ts",
+        "tests/audio-graph.test.ts",
+        "tests/audio-residency-lab.test.ts",
+        "tests/audio-ui.test.ts",
+        "tests/blender-pool-workbench.test.ts",
+        "tests/blender-staged-pull-authority-lab.test.ts",
+        "tests/browser-worker-pool.test.ts",
+        "tests/capability-publication.test.mjs",
+        "tests/capability-request.test.mjs",
+        "tests/causal-trace.test.ts",
+        "tests/compiled-game-ir.test.ts",
+        "tests/core-scene-authority-roundtrip.test.ts",
+        "tests/data-resource-browser-candidate.test.ts",
+        "tests/data-table.test.ts",
+        "tests/dynamic-aabb-tree.test.ts",
+        "tests/editor-document-session.test.ts",
+        "tests/editor-hierarchy.test.ts",
+        "tests/editor-layout-migration-candidate.test.ts",
+        "tests/editor-layout-ui-candidate.test.ts",
+        "tests/entity-component-foundation-closure.test.ts",
+        "tests/entity-world-lab.test.ts",
+        "tests/event-authoring-discovery.test.ts",
+        "tests/event-subgraph.test.ts",
+        "tests/explicit-evidence-refresh.test.mjs",
+        "tests/fps-rts-conformance.test.ts",
+        "tests/game-document-authoring-ui.test.ts",
+        "tests/game-document-authoring-workspace.test.ts",
+        "tests/game-flow-workspace-projection-lab.test.ts",
+        "tests/gltf-accessor.test.ts",
+        "tests/indoor-generation.test.ts",
+        "tests/localization-catalog.test.ts",
+        "tests/material-pass-queues.test.ts",
+        "tests/multi-scene-authority.test.ts",
+        "tests/multi-scene-ui.test.ts",
+        "tests/narrative-detail-authority.test.ts",
+        "tests/native-play-readiness.test.ts",
+        "tests/override-artifact-lab.test.ts",
+        "tests/physics-manifold-lab.test.ts",
+        "tests/prefab-template-lab.test.ts",
+        "tests/project-bundle-v2.test.ts",
+        "tests/project-checkpoint-commit.test.ts",
+        "tests/project-domain-identity.test.ts",
+        "tests/project-domain-mutation-adapters.test.ts",
+        "tests/project-domain-query-adapters.test.ts",
+        "tests/project-dual-read.test.ts",
+        "tests/project-manifest-v2.test.ts",
+        "tests/project-native-lifecycle.test.ts",
+        "tests/project-navigation-candidate.test.ts",
+        "tests/project-normalized-play.test.ts",
+        "tests/project-package-v2.test.ts",
+        "tests/project-recovery.test.ts",
+        "tests/project-reference-closure.test.ts",
+        "tests/project-route-registry-candidate.test.ts",
+        "tests/project-runtime-bundle.test.ts",
+        "tests/project-selection-descriptor-candidate.test.ts",
+        "tests/project-session.test.ts",
+        "tests/project-store-restore.test.ts",
+        "tests/project-template-composer.test.ts",
+        "tests/project-template-ui.test.ts",
+        "tests/project-v1-migration-plan.test.ts",
+        "tests/project-v2-golden-corpus.test.ts",
+        "tests/project-v2-hardening.test.ts",
+        "tests/project-v2-persistence-snapshot.test.ts",
+        "tests/project-workspace-v2-export.test.ts",
+        "tests/project-workspace.test.ts",
+        "tests/release-set-publication-executor-experiment.test.mjs",
+        "tests/rig-animation-override.test.ts",
+        "tests/rig-validation.test.ts",
+        "tests/rpg-bowling-demo-fixtures.test.ts",
+        "tests/runtime-document-launch.test.ts",
+        "tests/scene-animation-override.test.ts",
+        "tests/scene-engine.integration.test.ts",
+        "tests/scene-entity-binding.test.ts",
+        "tests/scene-light-performance.test.ts",
+        "tests/shared-resource-header-candidate.test.ts",
+        "tests/standalone-game-html.test.ts",
+        "tests/summit-rush-compiled-runtime.test.ts",
+        "tests/summit-rush-reference-project.test.ts",
+        "tests/summit-rush-standalone-entry.test.mjs",
+        "tests/summit-rush.test.ts",
+        "tests/transform-gizmo-modes.test.ts",
+        "tests/ui-semantics.test.ts",
+        "tests/validated-capability-migration-audit.test.mjs",
+        "tests/world-authoring-query.test.ts",
+        "tests/world-media-emitter-placement-isolation.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-220",
+      "name": "upsertWorkspaceGameDocumentV2",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-workspace.ts",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
+      "tests": [
+        "tests/game-document-authoring-workspace.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-221",
+      "name": "validateGameAuthoringDocument",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/game-document-authoring.ts",
+      "sourceSha256": "e5a5e1aea8142d44b13b77ced1e7227a127f9ffe69731294d73975ee7ee9e357",
+      "tests": [],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "needs-test-or-specification",
+        "discoveryCandidate": false
+      }
+    },
+    {
+      "id": "AX-PRJ-222",
+      "name": "commitWorkspaceAssetSupplementalMetadata",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-workspace.ts",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
+      "tests": [
+        "tests/asset-supplemental-metadata.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-223",
+      "name": "copyWorkspaceAssetSupplementalMetadata",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-workspace.ts",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
+      "tests": [
+        "tests/asset-supplemental-metadata.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-224",
+      "name": "commitWorkspaceAdvancedAssetRecipes",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-workspace.ts",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
+      "tests": [
+        "tests/advanced-asset-recipes.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-225",
+      "name": "copyWorkspaceAdvancedAssetRecipes",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-workspace.ts",
+      "sourceSha256": "b9362a27b5e57cc8d2dccff32c56c9e9562c697ea2154b0543cba3df59fe408f",
+      "tests": [],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "needs-test-or-specification",
+        "discoveryCandidate": false
+      }
+    },
+    {
+      "id": "AX-PRJ-226",
+      "name": "validateAdvancedGameSystems",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/advanced-game-systems.ts",
+      "sourceSha256": "0024217be3076ebca28fa81e65c5914832777e959cacadef2e383249bdda7a6f",
+      "tests": [
+        "tests/advanced-game-systems.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-227",
+      "name": "enumerateProjectSchemaReferences",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-v2-hardening.ts",
+      "sourceSha256": "da566039c502d9a610d1f6cf1883928fc8099b1123f62257467458cc848fb575",
+      "tests": [
+        "tests/project-v2-hardening.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/PROJECT_V2_HARDENING_SPECIFICATION.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-228",
+      "name": "prepareProjectDomainTransaction",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-v2-hardening.ts",
+      "sourceSha256": "da566039c502d9a610d1f6cf1883928fc8099b1123f62257467458cc848fb575",
+      "tests": [
+        "tests/project-v2-hardening.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/PROJECT_V2_HARDENING_SPECIFICATION.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-229",
+      "name": "commitProjectDomainTransaction",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-v2-hardening.ts",
+      "sourceSha256": "da566039c502d9a610d1f6cf1883928fc8099b1123f62257467458cc848fb575",
+      "tests": [
+        "tests/project-v2-hardening.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-230",
+      "name": "abortProjectDomainTransaction",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-v2-hardening.ts",
+      "sourceSha256": "da566039c502d9a610d1f6cf1883928fc8099b1123f62257467458cc848fb575",
+      "tests": [
+        "tests/project-v2-hardening.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-231",
+      "name": "applyProjectReferenceRepairPlan",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-v2-hardening.ts",
+      "sourceSha256": "da566039c502d9a610d1f6cf1883928fc8099b1123f62257467458cc848fb575",
+      "tests": [
+        "tests/project-v2-hardening.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/PROJECT_V2_HARDENING_SPECIFICATION.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-232",
+      "name": "createProjectSemanticRebaseline",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-v2-hardening.ts",
+      "sourceSha256": "da566039c502d9a610d1f6cf1883928fc8099b1123f62257467458cc848fb575",
+      "tests": [
+        "tests/project-v2-hardening.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/PROJECT_V2_HARDENING_SPECIFICATION.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-233",
+      "name": "assertLegacyProjectWriterRetired",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-v2-hardening.ts",
+      "sourceSha256": "da566039c502d9a610d1f6cf1883928fc8099b1123f62257467458cc848fb575",
+      "tests": [
+        "tests/project-v2-hardening.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/PROJECT_V2_HARDENING_SPECIFICATION.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-PRJ-234",
+      "name": "createSchemaOwnedProjectV2PersistenceContext",
+      "workflow": "data",
+      "capability": "project",
+      "classification": "legacy-inferred",
+      "source": "src/project/project-v2-hardening.ts",
+      "sourceSha256": "da566039c502d9a610d1f6cf1883928fc8099b1123f62257467458cc848fb575",
+      "tests": [
+        "tests/project-v2-hardening.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/PROJECT_V2_HARDENING_SPECIFICATION.md"
       ],
       "migration": {
         "stage": "discovered",
@@ -34346,6 +35714,45 @@
       }
     },
     {
+      "id": "AX-TBL-011",
+      "name": "copyDataTableColumns",
+      "workflow": "data",
+      "capability": "game-data",
+      "classification": "legacy-inferred",
+      "source": "src/game-data/data-table.ts",
+      "sourceSha256": "3dffebf6cf78a7af83caba884b98d67acb7e0358fdb992d4b186221d4561eba6",
+      "tests": [
+        "tests/data-table-friendly-authoring.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-TBL-012",
+      "name": "exportDataTableCsv",
+      "workflow": "data",
+      "capability": "game-data",
+      "classification": "legacy-inferred",
+      "source": "src/game-data/data-table.ts",
+      "sourceSha256": "3dffebf6cf78a7af83caba884b98d67acb7e0358fdb992d4b186221d4561eba6",
+      "tests": [
+        "tests/data-table-csv.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
       "id": "AX-TBU-001",
       "name": "initializeTypedDataBindingEditorUi",
       "workflow": "game",
@@ -35429,6 +36836,64 @@
       }
     },
     {
+      "id": "AX-TOOL-BLD-004",
+      "name": "buildProjectRuntimeClosure",
+      "workflow": "data",
+      "capability": "tooling",
+      "classification": "legacy-inferred",
+      "source": "tools/build-project-runtime-closure.mjs",
+      "sourceSha256": "7cb37faaf8050dd96730900ee36fa4abc22e731e00cf3933af0fd08e10853622",
+      "tests": [
+        "tests/project-runtime-closure.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-TOOL-BLD-005",
+      "name": "buildSummitReferenceStandalone",
+      "workflow": "game",
+      "capability": "tooling",
+      "classification": "legacy-inferred",
+      "source": "tools/build-summit-reference-standalone.mjs",
+      "sourceSha256": "a10adabe6877be1baac4ad8590666d4cb62ae01fa04e7acb4c4a0d4fe5349f51",
+      "tests": [
+        "tests/summit-reference-release.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-TOOL-BLD-006",
+      "name": "buildPhase2Release",
+      "workflow": "game",
+      "capability": "tooling",
+      "classification": "legacy-inferred",
+      "source": "tools/build-phase2-release.mjs",
+      "sourceSha256": "8d56f1c848ee0c6c3b807f0ab100b68f87faa94a0450e36bb30c28ac142effa0",
+      "tests": [
+        "tests/phase2-release.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
       "id": "AX-TOOL-CAP-001",
       "name": "validateCapabilityRequest",
       "workflow": "game",
@@ -35716,7 +37181,7 @@
       "capability": "tooling",
       "classification": "legacy-inferred",
       "source": "tools/validated-capability-evidence.mjs",
-      "sourceSha256": "352d5976e486c04e71f73c434fdf7465cec6350399e93116f92bc4d4e4888fbd",
+      "sourceSha256": "6c6c3e74bd3663b8bed6c6e9d21a58464a2d8f77d20b906c903ca4d0f49a92fd",
       "tests": [
         "tests/validated-capability-evidence.test.mjs"
       ],
@@ -35811,7 +37276,7 @@
       "capability": "tooling",
       "classification": "legacy-inferred",
       "source": "tools/validated-capability-evidence.mjs",
-      "sourceSha256": "352d5976e486c04e71f73c434fdf7465cec6350399e93116f92bc4d4e4888fbd",
+      "sourceSha256": "6c6c3e74bd3663b8bed6c6e9d21a58464a2d8f77d20b906c903ca4d0f49a92fd",
       "tests": [
         "tests/validated-capability-evidence.test.mjs"
       ],
@@ -36004,6 +37469,137 @@
       "migration": {
         "stage": "discovered",
         "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-TOOL-CAP-033",
+      "name": "createSourceEvidenceV3",
+      "workflow": "data",
+      "capability": "tooling",
+      "classification": "legacy-inferred",
+      "source": "tools/evidence-v3-digests.mjs",
+      "sourceSha256": "d55d9e1f445e1231a5dc520e369ba536ba89af152968cca9714bb85d92ecb4cb",
+      "tests": [
+        "tests/evidence-v3-digests.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-TOOL-CAP-034",
+      "name": "createOwnerSemanticRecoveryAssertion",
+      "workflow": "data",
+      "capability": "tooling",
+      "classification": "legacy-inferred",
+      "source": "tools/evidence-v3-digests.mjs",
+      "sourceSha256": "d55d9e1f445e1231a5dc520e369ba536ba89af152968cca9714bb85d92ecb4cb",
+      "tests": [
+        "tests/evidence-v3-digests.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-TOOL-CAP-035",
+      "name": "createFormatterEquivalenceReceipt",
+      "workflow": "data",
+      "capability": "tooling",
+      "classification": "legacy-inferred",
+      "source": "tools/evidence-v3-digests.mjs",
+      "sourceSha256": "d55d9e1f445e1231a5dc520e369ba536ba89af152968cca9714bb85d92ecb4cb",
+      "tests": [
+        "tests/evidence-v3-digests.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-TOOL-CAP-036",
+      "name": "verifyReleaseValidationEvidence",
+      "workflow": "game",
+      "capability": "tooling",
+      "classification": "legacy-inferred",
+      "source": "tools/release-validation-v3.mjs",
+      "sourceSha256": "357bcdaaaa092dd41a224d12bee14cd7d11235e388f677e551ce10170c382ef5",
+      "tests": [
+        "tests/release-validation-v3.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-TOOL-CAP-037",
+      "name": "hashBuildTree",
+      "workflow": "game",
+      "capability": "tooling",
+      "classification": "legacy-inferred",
+      "source": "tools/platform-build-evidence.mjs",
+      "sourceSha256": "379b0b27d59fcd3825851747413253653138d03c3e485d08c62ea63fad53b2b8",
+      "tests": [
+        "tests/platform-build-evidence.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-TOOL-CAP-038",
+      "name": "mergePlatformBuildEvidence",
+      "workflow": "game",
+      "capability": "tooling",
+      "classification": "legacy-inferred",
+      "source": "tools/platform-build-evidence.mjs",
+      "sourceSha256": "379b0b27d59fcd3825851747413253653138d03c3e485d08c62ea63fad53b2b8",
+      "tests": [
+        "tests/platform-build-evidence.test.mjs"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-TOOL-CAP-039",
+      "name": "runRepeatBuildEvidence",
+      "workflow": "game",
+      "capability": "tooling",
+      "classification": "legacy-inferred",
+      "source": "tools/platform-build-evidence.mjs",
+      "sourceSha256": "379b0b27d59fcd3825851747413253653138d03c3e485d08c62ea63fad53b2b8",
+      "tests": [],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "needs-test-or-specification",
+        "discoveryCandidate": false
       }
     },
     {
@@ -38656,6 +40252,27 @@
       ],
       "migration": {
         "stage": "published",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-WLD-070",
+      "name": "createCoreSceneComponentRecord",
+      "workflow": "scene",
+      "capability": "world",
+      "classification": "legacy-inferred",
+      "source": "src/world/core-scene-components.ts",
+      "sourceSha256": "dd7b8027b258e1c1faa2770a38d8e00c71f959954d3f53e811c43cdae35dd00c",
+      "tests": [
+        "tests/advanced-joint-runtime.test.ts",
+        "tests/core-scene-authority-roundtrip.test.ts",
+        "tests/core-scene-components.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
         "discoveryCandidate": true
       }
     },

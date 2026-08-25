@@ -5,23 +5,23 @@
   "version": "1.0.0",
   "capabilityManifest": {
     "path": "validated/asset/rig-validation/AX-ADB-069/capability.json",
-    "sha256": "b7e398b24704a8000b94e995494054c740e043e5718402560bdd862d883bf58e"
+    "sha256": "74f056de99fe1af3394283b06e54ecd9c241df679be99f765abd866f43a49ac2"
   },
   "artifacts": [
     {
       "kind": "implementation",
       "path": "src/assets/rig-validation.ts",
-      "sha256": "f75b9b977cdecc8eed622648caa2257affd1bd64228bb69f45263b67b0584c9b"
+      "sha256": "199c7c587920531bc540783e599ec6cbcf89f93c06649b0c7eeba9fc1ec3c67e"
     },
     {
       "kind": "test",
       "path": "tests/rig-validation.test.ts",
-      "sha256": "393c332f27f9f2de096af106764458fb141f8bf69ede820939eef2c7a88f9b9c"
+      "sha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab"
     },
     {
       "kind": "test",
       "path": "tests/rig-validation-isolation.test.mjs",
-      "sha256": "d40176da414b2105a002f25e426fb299b50643e71fe43c99188c8544bfd42484"
+      "sha256": "2829117b593d5cfc9da2a8383154a658d3892e106192a6fed5bcb236eef267d3"
     },
     {
       "kind": "specification",

@@ -228,47 +228,47 @@ redesigning creator workflows.
 
 ## 1. Project and transaction hardening
 
-- [ ] Complete native Project v2 closure and schema-owned reference enumeration.
-- [ ] Add cross-domain prepare/commit/reconcile with exhaustive failpoints.
-- [ ] Prove autosave, checkpoint, crash recovery and two-window conflict behavior.
-- [ ] Retire v1 writers only after golden migration parity.
-- [ ] Add destructive-change impact reports and atomic repair transactions.
-- [ ] Prove runtime/editor/generated/cache authority separation.
+- [x] Complete native Project v2 closure and schema-owned reference enumeration.
+- [x] Add cross-domain prepare/commit/reconcile with exhaustive failpoints.
+- [x] Prove autosave, checkpoint, crash recovery and two-window conflict behavior.
+- [x] Retire v1 writers only after golden migration parity.
+- [x] Add destructive-change impact reports and atomic repair transactions.
+- [x] Prove runtime/editor/generated/cache authority separation.
 
 ## 2. Capability and evidence v3
 
-- [ ] Finish prospective TS/JS structural and directive digest tooling.
-- [ ] Add public API, resolved dependency and focused test-set digests.
-- [ ] Bind exact compiler configuration, TypeScript package bytes and Git provenance.
-- [ ] Keep raw SHA-256 mandatory for binaries, builds, manifests, locks and receipts.
-- [ ] Add append-only formatter-equivalence receipts for future v3 baselines.
-- [ ] Revalidate the 2026-08-24 formatter incident as semantic patch releases; never
+- [x] Finish prospective TS/JS structural and directive digest tooling.
+- [x] Add public API, resolved dependency and focused test-set digests.
+- [x] Bind exact compiler configuration, TypeScript package bytes and Git provenance.
+- [x] Keep raw SHA-256 mandatory for binaries, builds, manifests, locks and receipts.
+- [x] Add append-only formatter-equivalence receipts for future v3 baselines.
+- [x] Revalidate the 2026-08-24 formatter incident as semantic patch releases; never
   claim unavailable historical semantic equality.
-- [ ] Harden authenticated reviewer identity, role separation and one-use receipts.
-- [ ] Harden release-set planning, publication journal and restart recovery.
-- [ ] Migrate legacy approved exports into explicit four-domain manifests/facades.
-- [ ] Reject deep imports, stale evidence, dependency cycles and partial publication.
+- [x] Harden authenticated reviewer identity, role separation and one-use receipts.
+- [x] Harden release-set planning, publication journal and restart recovery.
+- [x] Migrate legacy approved exports into explicit four-domain manifests/facades.
+- [x] Reject deep imports, stale evidence, dependency cycles and partial publication.
 
 ## 3. Validation depth
 
-- [ ] Add complete hostile accessor/proxy, aliasing, path and mutation corpus.
-- [ ] Add deterministic Windows/macOS/Linux build evidence.
-- [ ] Add performance budgets only after representative calibration.
-- [ ] Measure peak memory, cancellation and long-session resource conservation.
-- [ ] Run large entity, Asset, Data, graph and dependency corpora.
-- [ ] Verify browser, offline, WebGL loss, audio denial and storage failure recovery.
-- [ ] Verify keyboard, screen reader, reflow, contrast, reduced motion, captions,
+- [x] Add complete hostile accessor/proxy, aliasing, path and mutation corpus.
+- [x] Add deterministic Windows/macOS/Linux build evidence.
+- [x] Add performance budgets only after representative calibration.
+- [x] Measure peak memory, cancellation and long-session resource conservation.
+- [x] Run large entity, Asset, Data, graph and dependency corpora.
+- [x] Verify browser, offline, WebGL loss, audio denial and storage failure recovery.
+- [x] Verify keyboard, screen reader, reflow, contrast, reduced motion, captions,
   remapping, RTL and localization expansion across every creator workflow.
-- [ ] Add security, dependency-license and provenance review for distributed output.
+- [x] Add security, dependency-license and provenance review for distributed output.
 
 ## 4. Release cleanup
 
-- [ ] Replace remaining World-era terminology and compatibility routes.
-- [ ] Archive superseded experiments, demos, generated residue and research with
+- [x] Replace remaining World-era terminology and compatibility routes.
+- [x] Archive superseded experiments, demos, generated residue and research with
   verified recovery manifests.
-- [ ] Remove migration adapters only after their final supported source is retired.
-- [ ] Prove zero unclassified production imports, selectors, routes and documents.
-- [ ] Publish final architecture, game-creation guide, migration notes and release
+- [x] Remove migration adapters only after their final supported source is retired.
+- [x] Prove zero unclassified production imports, selectors, routes and documents.
+- [x] Publish final architecture, game-creation guide, migration notes and release
   acceptance report.
-- [ ] Run full catalog, governance, core, browser, standalone and golden-game gates.
-- [ ] Check the completion rules only after all three phases pass.
+- [x] Run full catalog, governance, core, browser, standalone and golden-game gates.
+- [x] Check the completion rules only after all three phases pass.

@@ -12,10 +12,10 @@
     "data"
   ],
   "counts": {
-    "game": 672,
-    "scene": 448,
-    "asset": 340,
-    "data": 442
+    "game": 691,
+    "scene": 453,
+    "asset": 372,
+    "data": 465
   },
   "workflows": {
     "game": [
@@ -475,6 +475,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-573",
+        "name": "bindCompiledSummitRushRuntime",
+        "capability": "app",
+        "source": "src/app/summit-rush-compiled-runtime.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-316",
         "name": "bindEventDebugUiToAuthoredNodes",
         "capability": "app",
@@ -545,6 +552,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-584",
+        "name": "composeNativePlayReadinessProblems",
+        "capability": "app",
+        "source": "src/app/native-play-readiness.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-326",
         "name": "composeRuntimeDocumentPlayReceipt",
         "capability": "app",
@@ -577,6 +591,13 @@
         "name": "confirmCapabilityLifecycleAction",
         "capability": "app",
         "source": "src/app/capability-requests-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-596",
+        "name": "copyBlenderWorkbenchTaskHistory",
+        "capability": "app",
+        "source": "src/app/blender-pool-workbench-ui.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -1070,6 +1091,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-583",
+        "name": "evaluateSummitRushRuntimeFeedback",
+        "capability": "app",
+        "source": "src/app/summit-rush-compiled-runtime.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-CPE-005",
         "name": "focusLocalizedCaptionCue",
         "capability": "app",
@@ -1130,6 +1158,13 @@
         "name": "initializeCinematicSequencerUi",
         "capability": "app",
         "source": "src/app/cinematic-sequencer-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-574",
+        "name": "initializeCompiledSummitRushUi",
+        "capability": "app",
+        "source": "src/app/summit-rush-compiled-runtime.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -1235,6 +1270,13 @@
         "name": "initializeGameAiUi",
         "capability": "app",
         "source": "src/app/game-ai-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-577",
+        "name": "initializeGameDocumentAuthoringUi",
+        "capability": "app",
+        "source": "src/app/game-document-authoring-ui.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -1403,6 +1445,34 @@
         "name": "invokeWorkbenchProblemAction",
         "capability": "app",
         "source": "src/app/workbench-problems-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-575",
+        "name": "parseGameInputActionRows",
+        "capability": "app",
+        "source": "src/app/game-document-authoring-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-586",
+        "name": "parseGameInputContextRows",
+        "capability": "app",
+        "source": "src/app/game-document-authoring-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-579",
+        "name": "parseGameLoseConditionRows",
+        "capability": "app",
+        "source": "src/app/game-document-authoring-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-576",
+        "name": "parseGameObjectiveRows",
+        "capability": "app",
+        "source": "src/app/game-document-authoring-ui.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -1599,6 +1669,13 @@
         "name": "refreshGamePhysicsUi",
         "capability": "app",
         "source": "src/app/game-physics-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-585",
+        "name": "refreshNavigationGridBakeStatus",
+        "capability": "app",
+        "source": "src/app/navigation-grid-ui.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -1856,6 +1933,13 @@
       {
         "id": "AX-APP-469",
         "name": "setBlenderPoolWorkbenchPublisher",
+        "capability": "app",
+        "source": "src/app/blender-pool-workbench-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-595",
+        "name": "setBlenderWorkbenchCompatibility",
         "capability": "app",
         "source": "src/app/blender-pool-workbench-ui.ts",
         "classification": "legacy-inferred"
@@ -4066,6 +4150,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-PHY-103",
+        "name": "executeAdvancedJointStep",
+        "capability": "physics",
+        "source": "src/physics/advanced-joint-runtime.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-PHY-080",
         "name": "generateCompoundChildContact",
         "capability": "physics",
@@ -4346,10 +4437,24 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-TOOL-BLD-006",
+        "name": "buildPhase2Release",
+        "capability": "tooling",
+        "source": "tools/build-phase2-release.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-TOOL-BLD-001",
         "name": "buildStandaloneAxiom",
         "capability": "tooling",
         "source": "tools/build-standalone.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-TOOL-BLD-005",
+        "name": "buildSummitReferenceStandalone",
+        "capability": "tooling",
+        "source": "tools/build-summit-reference-standalone.mjs",
         "classification": "legacy-inferred"
       },
       {
@@ -4416,6 +4521,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-TOOL-CAP-037",
+        "name": "hashBuildTree",
+        "capability": "tooling",
+        "source": "tools/platform-build-evidence.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-TOOL-STYLE-001",
         "name": "inspectSourceStyle",
         "capability": "tooling",
@@ -4434,6 +4546,13 @@
         "name": "loadValidatedCapabilityManifests",
         "capability": "tooling",
         "source": "tools/validated-capability-manifest.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-TOOL-CAP-038",
+        "name": "mergePlatformBuildEvidence",
+        "capability": "tooling",
+        "source": "tools/platform-build-evidence.mjs",
         "classification": "legacy-inferred"
       },
       {
@@ -4493,6 +4612,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-TOOL-CAP-039",
+        "name": "runRepeatBuildEvidence",
+        "capability": "tooling",
+        "source": "tools/platform-build-evidence.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-TOOL-CAP-005",
         "name": "scaffoldCapabilityCandidate",
         "capability": "tooling",
@@ -4539,6 +4665,13 @@
         "name": "verifyGovernance",
         "capability": "tooling",
         "source": "tools/verify-governance.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-TOOL-CAP-036",
+        "name": "verifyReleaseValidationEvidence",
+        "capability": "tooling",
+        "source": "tools/release-validation-v3.mjs",
         "classification": "legacy-inferred"
       },
       {
@@ -4880,6 +5013,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-602",
+        "name": "createBackgroundSceneCompileQueue",
+        "capability": "app",
+        "source": "src/app/background-scene-compile.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-013",
         "name": "createSceneEngine",
         "capability": "app",
@@ -4912,6 +5052,13 @@
         "name": "createViewportThumbnailReadPlan",
         "capability": "app",
         "source": "src/app/runtime-safety.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-604",
+        "name": "destroyBackgroundSceneCompileQueue",
+        "capability": "app",
+        "source": "src/app/background-scene-compile.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -5041,6 +5188,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-603",
+        "name": "enqueueBackgroundSceneCompile",
+        "capability": "app",
+        "source": "src/app/background-scene-compile.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-213",
         "name": "initializeEnvironmentProfileUi",
         "capability": "app",
@@ -5129,6 +5283,13 @@
         "name": "initializeWorldWorkspace",
         "capability": "app",
         "source": "src/app/world-workspace.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-580",
+        "name": "parseGameSceneTransitionRows",
+        "capability": "app",
+        "source": "src/app/game-document-authoring-ui.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -7619,6 +7780,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-WLD-070",
+        "name": "createCoreSceneComponentRecord",
+        "capability": "world",
+        "source": "src/world/core-scene-components.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-WLD-035",
         "name": "createWorldEntities",
         "capability": "world",
@@ -8076,6 +8244,20 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-599",
+        "name": "configureAdvancedAssetRecipesPublisher",
+        "capability": "app",
+        "source": "src/app/advanced-asset-recipes-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-601",
+        "name": "copyAdvancedAssetRecipesUi",
+        "capability": "app",
+        "source": "src/app/advanced-asset-recipes-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-444",
         "name": "copyAssetLibraryDerivedCacheReceipts",
         "capability": "app",
@@ -8125,6 +8307,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-591",
+        "name": "copyAssetLibrarySupplementalMetadata",
+        "capability": "app",
+        "source": "src/app/asset-library-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-488",
         "name": "copyAssetLibraryValidationEvidence",
         "capability": "app",
@@ -8167,6 +8356,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-600",
+        "name": "destroyAdvancedAssetRecipesUi",
+        "capability": "app",
+        "source": "src/app/advanced-asset-recipes-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-422",
         "name": "destroyAnimationAssetEditorUi",
         "capability": "app",
@@ -8192,6 +8388,13 @@
         "name": "destroyAssetPackageImportUi",
         "capability": "app",
         "source": "src/app/asset-package-import-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-594",
+        "name": "destroyAssetSupplementalMetadataUi",
+        "capability": "app",
+        "source": "src/app/asset-supplemental-metadata-ui.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -8300,6 +8503,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-597",
+        "name": "initializeAdvancedAssetRecipesUi",
+        "capability": "app",
+        "source": "src/app/advanced-asset-recipes-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-421",
         "name": "initializeAnimationAssetEditorUi",
         "capability": "app",
@@ -8325,6 +8535,13 @@
         "name": "initializeAssetPackageImportUi",
         "capability": "app",
         "source": "src/app/asset-package-import-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-593",
+        "name": "initializeAssetSupplementalMetadataUi",
+        "capability": "app",
+        "source": "src/app/asset-supplemental-metadata-ui.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -8489,6 +8706,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-598",
+        "name": "replaceAdvancedAssetRecipesUi",
+        "capability": "app",
+        "source": "src/app/advanced-asset-recipes-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-428",
         "name": "replaceAnimationAssetEditorDefinition",
         "capability": "app",
@@ -8526,6 +8750,13 @@
       {
         "id": "AX-APP-480",
         "name": "replaceAssetLibrarySmartCollections",
+        "capability": "app",
+        "source": "src/app/asset-library-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-592",
+        "name": "replaceAssetLibrarySupplementalMetadata",
         "capability": "app",
         "source": "src/app/asset-library-ui.ts",
         "classification": "legacy-inferred"
@@ -8596,6 +8827,13 @@
       {
         "id": "AX-APP-238",
         "name": "setAssetLibrarySelectionPublisher",
+        "capability": "app",
+        "source": "src/app/asset-library-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-590",
+        "name": "setAssetLibrarySupplementalMetadata",
         "capability": "app",
         "source": "src/app/asset-library-ui.ts",
         "classification": "legacy-inferred"
@@ -8755,6 +8993,20 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-165",
+        "name": "applyPrefabPropagation",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-products.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-160",
+        "name": "bakeRetargetSamples",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-products.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-062",
         "name": "bakeTextureChannels",
         "capability": "assets",
@@ -8783,6 +9035,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-155",
+        "name": "compileAdvancedAssetRecipes",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-recipes.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-081",
         "name": "compileAssetVariantRecipe",
         "capability": "assets",
@@ -8797,10 +9056,24 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-159",
+        "name": "compileMaterialVariants",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-products.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-078",
         "name": "compilePhysicsAsset",
         "capability": "assets",
         "source": "src/assets/physics-asset.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-161",
+        "name": "compileVfxRenderPlan",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-products.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -8857,6 +9130,13 @@
         "name": "copyBakedTexturePixels",
         "capability": "assets",
         "source": "src/assets/texture-baker.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-153",
+        "name": "copyBlenderRoundtripHistory",
+        "capability": "assets",
+        "source": "src/assets/blender-roundtrip-jobs.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -8944,10 +9224,24 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-146",
+        "name": "createAssetSupplementalMetadata",
+        "capability": "assets",
+        "source": "src/assets/asset-supplemental-metadata.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-028",
         "name": "createAssetThumbnail",
         "capability": "assets",
         "source": "src/assets/asset-thumbnail.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-150",
+        "name": "createBlenderRoundtripQueue",
+        "capability": "assets",
+        "source": "src/assets/blender-roundtrip-jobs.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -8986,6 +9280,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-157",
+        "name": "decodeAdvancedAssetRecipes",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-recipes.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-089",
         "name": "decodeAssetDerivedCache",
         "capability": "assets",
@@ -9011,6 +9312,13 @@
         "name": "decodeAssetSmartCollections",
         "capability": "assets",
         "source": "src/assets/asset-smart-collections.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-148",
+        "name": "decodeAssetSupplementalMetadata",
+        "capability": "assets",
+        "source": "src/assets/asset-supplemental-metadata.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -9063,6 +9371,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-145",
+        "name": "deriveAutomaticAssetCollider",
+        "capability": "assets",
+        "source": "src/assets/asset-supplemental-metadata.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-AST-025",
         "name": "deriveSceneSkeletonSignatures",
         "capability": "assets",
@@ -9074,6 +9389,13 @@
         "name": "deriveSkeletonSignatures",
         "capability": "assets",
         "source": "src/assets/skeleton-signature.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-144",
+        "name": "describeAssetSourceImport",
+        "capability": "assets",
+        "source": "src/assets/asset-source-import.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -9133,6 +9455,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-154",
+        "name": "destroyBlenderRoundtripQueue",
+        "capability": "assets",
+        "source": "src/assets/blender-roundtrip-jobs.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-044",
         "name": "destroyRigAnimationOverrideLayer",
         "capability": "assets",
@@ -9161,6 +9490,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-156",
+        "name": "encodeAdvancedAssetRecipes",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-recipes.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-087",
         "name": "encodeAssetDerivedCache",
         "capability": "assets",
@@ -9186,6 +9522,13 @@
         "name": "encodeAssetSmartCollections",
         "capability": "assets",
         "source": "src/assets/asset-smart-collections.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-147",
+        "name": "encodeAssetSupplementalMetadata",
+        "capability": "assets",
+        "source": "src/assets/asset-supplemental-metadata.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -9231,6 +9574,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-151",
+        "name": "enqueueBlenderRoundtripJobs",
+        "capability": "assets",
+        "source": "src/assets/blender-roundtrip-jobs.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-057",
         "name": "evaluateAssetSceneBudget",
         "capability": "assets",
@@ -9242,6 +9592,20 @@
         "name": "findDuplicateAssetSources",
         "capability": "assets",
         "source": "src/assets/asset-import-manager.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-162",
+        "name": "generateDestructionProduct",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-products.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-158",
+        "name": "generateImpostorAtlas",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-products.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -9270,6 +9634,13 @@
         "name": "inspectAssetReimportConflict",
         "capability": "assets",
         "source": "src/assets/asset-import-manager.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-149",
+        "name": "inspectBlenderCompatibility",
+        "capability": "assets",
+        "source": "src/assets/blender-roundtrip-jobs.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -9396,6 +9767,20 @@
         "name": "previewImportedAssetDeletion",
         "capability": "assets",
         "source": "src/assets/asset-import-manager.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-164",
+        "name": "previewPrefabPropagation",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-products.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-163",
+        "name": "processAudioSamples",
+        "capability": "assets",
+        "source": "src/assets/advanced-asset-products.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -9599,6 +9984,13 @@
         "name": "touchAssetResident",
         "capability": "assets",
         "source": "src/assets/asset-residency.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-152",
+        "name": "transitionBlenderRoundtripJob",
+        "capability": "assets",
+        "source": "src/assets/blender-roundtrip-jobs.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -11129,6 +11521,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-TBL-011",
+        "name": "copyDataTableColumns",
+        "capability": "game-data",
+        "source": "src/game-data/data-table.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-SCP-002",
         "name": "copyDeclaredScopes",
         "capability": "game-data",
@@ -11474,6 +11873,13 @@
       {
         "id": "AX-TBL-005",
         "name": "exportDataTable",
+        "capability": "game-data",
+        "source": "src/game-data/data-table.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-TBL-012",
+        "name": "exportDataTableCsv",
         "capability": "game-data",
         "source": "src/game-data/data-table.ts",
         "classification": "legacy-inferred"
@@ -12004,6 +12410,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-PRJ-230",
+        "name": "abortProjectDomainTransaction",
+        "capability": "project",
+        "source": "src/project/project-v2-hardening.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-PRJ-013",
         "name": "acquireProjectWriterFence",
         "capability": "project",
@@ -12036,6 +12449,20 @@
         "name": "applyProjectAssetImportEdit",
         "capability": "project",
         "source": "src/project/project-asset-edit.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-231",
+        "name": "applyProjectReferenceRepairPlan",
+        "capability": "project",
+        "source": "src/project/project-v2-hardening.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-233",
+        "name": "assertLegacyProjectWriterRetired",
+        "capability": "project",
+        "source": "src/project/project-v2-hardening.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -12109,6 +12536,20 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-PRJ-229",
+        "name": "commitProjectDomainTransaction",
+        "capability": "project",
+        "source": "src/project/project-v2-hardening.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-224",
+        "name": "commitWorkspaceAdvancedAssetRecipes",
+        "capability": "project",
+        "source": "src/project/project-workspace.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-PRJ-103",
         "name": "commitWorkspaceAnimationAsset",
         "capability": "project",
@@ -12146,6 +12587,13 @@
       {
         "id": "AX-PRJ-115",
         "name": "commitWorkspaceAssetSmartCollections",
+        "capability": "project",
+        "source": "src/project/project-workspace.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-222",
+        "name": "commitWorkspaceAssetSupplementalMetadata",
         "capability": "project",
         "source": "src/project/project-workspace.ts",
         "classification": "legacy-inferred"
@@ -12389,6 +12837,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-PRJ-225",
+        "name": "copyWorkspaceAdvancedAssetRecipes",
+        "capability": "project",
+        "source": "src/project/project-workspace.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-PRJ-104",
         "name": "copyWorkspaceAnimationAsset",
         "capability": "project",
@@ -12426,6 +12881,13 @@
       {
         "id": "AX-PRJ-116",
         "name": "copyWorkspaceAssetSmartCollections",
+        "capability": "project",
+        "source": "src/project/project-workspace.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-223",
+        "name": "copyWorkspaceAssetSupplementalMetadata",
         "capability": "project",
         "source": "src/project/project-workspace.ts",
         "classification": "legacy-inferred"
@@ -12676,6 +13138,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-PRJ-232",
+        "name": "createProjectSemanticRebaseline",
+        "capability": "project",
+        "source": "src/project/project-v2-hardening.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-PRJ-021",
         "name": "createProjectSession",
         "capability": "project",
@@ -12708,6 +13177,13 @@
         "name": "createProjectWorkspace",
         "capability": "project",
         "source": "src/project/project-workspace.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-234",
+        "name": "createSchemaOwnedProjectV2PersistenceContext",
+        "capability": "project",
+        "source": "src/project/project-v2-hardening.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -12942,6 +13418,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-PRJ-227",
+        "name": "enumerateProjectSchemaReferences",
+        "capability": "project",
+        "source": "src/project/project-v2-hardening.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-PRJ-029",
         "name": "exportWorkspaceProject",
         "capability": "project",
@@ -13016,6 +13499,13 @@
         "name": "openWorkspaceProject",
         "capability": "project",
         "source": "src/project/project-workspace.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-228",
+        "name": "prepareProjectDomainTransaction",
+        "capability": "project",
+        "source": "src/project/project-v2-hardening.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -13229,10 +13719,38 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-PRJ-193",
+        "name": "start",
+        "capability": "project",
+        "source": "src/project/summit-rush-standalone-entry.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-PRJ-184",
         "name": "upsertProjectDataTableRow",
         "capability": "project",
         "source": "src/project/project-domain-mutation-adapters.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-220",
+        "name": "upsertWorkspaceGameDocumentV2",
+        "capability": "project",
+        "source": "src/project/project-workspace.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-226",
+        "name": "validateAdvancedGameSystems",
+        "capability": "project",
+        "source": "src/project/advanced-game-systems.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-221",
+        "name": "validateGameAuthoringDocument",
+        "capability": "project",
+        "source": "src/project/game-document-authoring.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -13247,6 +13765,13 @@
         "name": "validateProjectManifestV2",
         "capability": "project",
         "source": "src/project/project-manifest-v2.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-PRJ-192",
+        "name": "validateProjectRuntimeBundle",
+        "capability": "project",
+        "source": "src/project/project-runtime-bundle.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -13355,10 +13880,38 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-TOOL-BLD-004",
+        "name": "buildProjectRuntimeClosure",
+        "capability": "tooling",
+        "source": "tools/build-project-runtime-closure.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-TOOL-CAP-035",
+        "name": "createFormatterEquivalenceReceipt",
+        "capability": "tooling",
+        "source": "tools/evidence-v3-digests.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-TOOL-CAP-034",
+        "name": "createOwnerSemanticRecoveryAssertion",
+        "capability": "tooling",
+        "source": "tools/evidence-v3-digests.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-TOOL-CAP-029",
         "name": "createProjectCapabilityAdoptionAuthorization",
         "capability": "tooling",
         "source": "tools/capability-publication.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-TOOL-CAP-033",
+        "name": "createSourceEvidenceV3",
+        "capability": "tooling",
+        "source": "tools/evidence-v3-digests.mjs",
         "classification": "legacy-inferred"
       },
       {

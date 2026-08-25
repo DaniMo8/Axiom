@@ -17,7 +17,7 @@ test("new projects begin as native v2 projects with exactly four authored roots"
     const workspace = await createProjectWorkspace(null, null, "aa".repeat(16), 1000, 5000, hash,
         createProjectIdGenerator(), entropy, "Native Project");
 
-    assert.equal(workspace.v2PersistenceReady, false);
+    assert.equal(workspace.v2PersistenceReady, true);
     assert.deepEqual([workspace.project.gameplay.length, workspace.project.scenes.length,
         workspace.project.assets.length, workspace.project.data.length], [1, 1, 1, 1]);
     const rootIds = authoredRootIds(workspace.project);

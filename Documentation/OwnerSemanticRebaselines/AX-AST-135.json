@@ -1,0 +1,42 @@
+{
+  "format": "AXCAPOWNERSEMANTICREBASELINE1",
+  "contractId": "AX-AST-135_AX-AST-136",
+  "incident": "2026-08-24-formatter",
+  "evidence": {
+    "format": "AXCAPEVID3",
+    "rawSha256": "2f9fcc6d5a5143929c6ba3bc18e982872e67c569c823e1894b55a79a11d512d5",
+    "structuralSha256": "c45fd7fbb773e7277da22f3cfa1900af7eea6fc3b2b2c02f45be0b6b2cf6edc7",
+    "directiveSha256": "30d1588ef31b751d9a46d0b9ef499bb04ca25f9f7eb0c4b993618c95eb3c312e",
+    "publicApiSha256": "9172efe84eccdb2fe9c780d425e59c8b00e3fa4c0fbf5751eb5f418eb5f9c47f",
+    "dependencySha256": "16512884ea92243af75ac986571d3478b8da640afd86ada1d4017cf12052357a",
+    "testSetSha256": "d19713153d5d15bfcd7168ea635354706b02d312792c9adab6a435cc71dc28a4",
+    "compiler": {
+      "version": "5.9.2",
+      "configSha256": "545370d7bcf0abdc02d40d08d856e61ece6a44f362f457a0e395d6905124657f",
+      "packageSha256": "5a0bb7f286c4b3f1413a42c05f902311b161f70e5f52d9da10490443bfd595a3",
+      "target": "ES2022",
+      "scriptKind": "TS"
+    },
+    "git": {
+      "commit": "ba45815a374a978a6b652aabbd3798f8dca957d0",
+      "tree": "7864fd6da91cc098704b863f91e18eef5f385003",
+      "blob": "7f6acd25653ce15772057e3305f8c7dd78f7cc7c"
+    }
+  },
+  "assertion": {
+    "format": "AXCAPOWNERRECOVERY1",
+    "ownerId": "project-owner",
+    "reason": "Owner-directed current semantic rebaseline after unavailable historical formatter bytes; no historical equality or independent review is asserted.",
+    "capabilityIds": [
+      "AX-AST-135",
+      "AX-AST-136"
+    ],
+    "currentEvidenceSha256": "6c084160d12d87e155f73ae49a09292f8d4ee2bbac1b55596bf74d1d6a50a1eb",
+    "historicalByteEquality": "not-established",
+    "historicalSemanticEquality": "not-established",
+    "authority": "owner-authorized-current-semantic-rebaseline",
+    "independentReview": false,
+    "assertionSha256": "e23aa8ee5e76581bb1b69b2fc95132bfadc3c58eda84cbde83ad29f5da9c580f"
+  },
+  "externalReview": "not-claimed"
+}

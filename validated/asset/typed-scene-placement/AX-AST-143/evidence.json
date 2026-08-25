@@ -5,18 +5,18 @@
   "version": "1.0.0",
   "capabilityManifest": {
     "path": "validated/asset/typed-scene-placement/AX-AST-143/capability.json",
-    "sha256": "5a44996ce8653675ee4cc16ba9180bb08379cbc1db9946d181544b427569dfae"
+    "sha256": "16c74e67e806fa6e84daab50c43e81bc6f4635f9f20b3cc33eaf2e2f0f105914"
   },
   "artifacts": [
     {
       "kind": "implementation",
       "path": "src/assets/typed-asset-placement.ts",
-      "sha256": "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3"
+      "sha256": "9add50fcb8d1acc7d7eec200e69663d299c8959f29860794811c72f98abc4ce1"
     },
     {
       "kind": "test",
       "path": "tests/typed-asset-placement.test.mjs",
-      "sha256": "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d"
+      "sha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee"
     }
   ],
   "gates": [

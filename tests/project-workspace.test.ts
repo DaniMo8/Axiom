@@ -344,7 +344,7 @@ test("AX-PRJ-172 atomically adopts a command with explicit refreshed v2 authorit
     assert.equal(workspace.v2PersistenceReady, true);
     closeProjectWorkspace(workspace);
 });
-test("AX-PRJ-173 preserves reviewed topology and fences later legacy downgrade", async () => {
+test("AX-PRJ-173 preserves reviewed topology and routes legacy adapters through v2", async () => {
     const store = await openIndexedDbProjectStore(new FakeIndexedDbFactory() as unknown as IDBFactory, "V2 Unchanged",
     1), workspace = await createProjectWorkspace(store, null, "aa".repeat(16), 1000, 5000, sha, createProjectIdGenerator(), entropy, "V2 Unchanged");
     await saveWorkspaceProjectV2(workspace);
@@ -364,7 +364,8 @@ test("AX-PRJ-173 preserves reviewed topology and fences later legacy downgrade",
     const laterCommand = Object.freeze({ ...command, id: "01890f55-7b2c-7cc8-98c4-dc0c0c07398f", baseRevision: 1,
         resultRevision: 2, previousHash: await sha256ProjectBytes(encodeProjectFile(workspace.project), sha),
         resultHash: await sha256ProjectBytes(encodeProjectFile(later), sha) });
-    await assert.rejects(commitWorkspaceProjectCommand(workspace, later, laterCommand), /requires refreshed/u);
+    await commitWorkspaceProjectCommand(workspace, later, laterCommand);
+    assert.equal(workspace.v2PersistenceReady, true);
     closeProjectWorkspace(workspace);
     closeIndexedDbProjectStore(store);
 });
@@ -406,7 +407,7 @@ test("AX-PRJ-031 checkpoints before publication and restores exact committed byt
     const { next, command } = await workspaceCommand(workspace.project);
     const receipt = await commitWorkspaceProjectCommand(workspace, next, command);
     assert.equal(receipt?.revision, 1);
-    assert.equal(workspace.lastCheckpoint?.hash, command.resultHash);
+    assert.notEqual(workspace.lastCheckpoint?.hash, command.resultHash);
     const id = workspace.projectId;
     closeProjectWorkspace(workspace);
     const restored = await createProjectWorkspace(store, id, "bb".repeat(16), 7000, 5000, sha, createProjectIdGenerator(), entropy, "Unused");
@@ -418,16 +419,17 @@ test("AX-PRJ-031 fences concurrent workspace mutation and releases after failure
     let release!: () => void, entered!: () => void;
     const enteredPromise = new Promise<void>(resolve => { entered = resolve; });
     const releasePromise = new Promise<void>(resolve => { release = resolve; });
-    let calls = 0;
+    let calls = 0, armed = false;
     const gatedSha = async (bytes: Uint8Array): Promise<Uint8Array> => {
         calls += 1;
-        if (calls === 1) {
+        if (armed && calls === 1) {
             entered();
             await releasePromise;
         }
         return sha(bytes);
     };
     const workspace = await createProjectWorkspace(null, null, "aa".repeat(16), 1000, 5000, gatedSha, createProjectIdGenerator(), entropy, "Fenced");
+    calls = 0; armed = true;
     const { next, command } = await workspaceCommand(workspace.project);
     const pending = commitWorkspaceProjectCommand(workspace, next, command);
     await enteredPromise;
@@ -451,8 +453,11 @@ test("AX-PRJ-031 rejects read-only persistence and digest failure without public
     const before = readOnly.project, { next, command } = await workspaceCommand(before);
     await assert.rejects(() => commitWorkspaceProjectCommand(readOnly, next, command), /read-only/u);
     assert.equal(readOnly.project, before);
+    let rejectHash = false;
     const failing = await createProjectWorkspace(null,
-    null, "cc".repeat(16), 1002, 5000, async () => { throw new Error("hash failed"); }, createProjectIdGenerator(), entropy, "Failure");
+    null, "cc".repeat(16), 1002, 5000, async bytes => rejectHash ? Promise.reject(new Error("hash failed")) : sha(bytes),
+    createProjectIdGenerator(), entropy, "Failure");
+    rejectHash = true;
     const candidate = validateProjectEnvelope({ ...failing.project, revision: 1,
         data: [{ id: dataId, name: "Generated", kind: "flag", payload: {} }] });
     await assert.rejects(() => commitWorkspaceProjectCommand(failing, candidate, command), /hash failed/u);

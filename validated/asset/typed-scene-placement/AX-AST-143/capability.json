@@ -38,11 +38,11 @@
   "evidence": [
     {
       "path": "src/assets/typed-asset-placement.ts",
-      "sha256": "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3"
+      "sha256": "9add50fcb8d1acc7d7eec200e69663d299c8959f29860794811c72f98abc4ce1"
     },
     {
       "path": "tests/typed-asset-placement.test.mjs",
-      "sha256": "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d"
+      "sha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee"
     },
     {
       "path": "Documentation/TYPED_ASSET_PLACEMENT_SPECIFICATION.md",

@@ -36,9 +36,11 @@ test("AX-PRJ-142 records incomplete build configuration without inventing an ID"
     const envelope = validateProjectEnvelope({ ...source(), gameplay: [] }), plan = await createProjectV1MigrationPlan(envelope, hash);
     assert.deepEqual(plan.blockers, ["reference-closure-required", "build-entry-required"]);
 });
-test("AX-PRJ-142 rejects ambiguous worlds and AX-PRJ-143 rejects altered evidence", async () => {
+test("AX-PRJ-142 preserves legacy World subtypes as Scene documents and AX-PRJ-143 rejects altered evidence", async () => {
     const ambiguous = validateProjectEnvelope({ ...source(), worlds: [entry(1, "generator", {})] });
-    await assert.rejects(createProjectV1MigrationPlan(ambiguous, hash), /unambiguous/u);
+    const migrated = await createProjectV1MigrationPlan(ambiguous, hash);
+    assert.equal(migrated.documents[0]!.id.kind, "scene");
+    assert.equal(migrated.documents[0]!.kind, "generator");
     const envelope = source(), plan = await createProjectV1MigrationPlan(envelope, hash), altered = Object.freeze({ ...plan,
         receipt: Object.freeze({ ...plan.receipt, blobBytes: 43 }) });
     await assert.rejects(verifyProjectV1MigrationPlan(envelope, altered, hash), /does not match/u);

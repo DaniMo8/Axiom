@@ -47,11 +47,11 @@ test("AX-PRJ-154 rejects stale or incomplete closure before returning bytes", as
 });
 test("AX-PRJ-165/166 install reviewed authority and make v2 the portable Save path", async () => {
     const workspace = await createProjectWorkspace(null, null, "aa".repeat(16), 1000, 5000, hash, createProjectIdGenerator(), entropy, "V2 Save");
-    assert.equal(workspace.v2PersistenceReady, false);
+    assert.equal(workspace.v2PersistenceReady, true);
     await openWorkspaceProject(workspace, exportWorkspaceProject(workspace).bytes, 1001);
     await commitWorkspaceWorldScene(workspace, workspace.project.scenes[0]!.id, Object.freeze({ changed: true }), "01890f72-7b2c-7cc8-98c4-dc0c0c07398f");
-    assert.equal(workspace.v2PersistenceReady, false);
-    await assert.rejects(saveWorkspaceProjectV2(workspace), /requires reviewed/u);
+    assert.equal(workspace.v2PersistenceReady, true);
+    assert.equal((await saveWorkspaceProjectV2(workspace)).fileName, "V2 Save.axiom2");
     const plan = await createProjectV1MigrationPlan(workspace.project, hash), ids = Object.freeze(plan.documents.map(document => document.id));
     const reviewed = topology(plan, "high");
     const context = await configureWorkspaceProjectV2Persistence(workspace,

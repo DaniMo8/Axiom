@@ -1,6 +1,6 @@
 import { createProjectIdGenerator } from "../project/project-identity.ts";
 import { closeIndexedDbProjectStore, openIndexedDbProjectStore, type IndexedDbProjectStore } from "../platform/indexeddb-project-store.ts";
-import { closeProjectWorkspace, createProjectWorkspace, exportWorkspaceProject,
+import { closeProjectWorkspace, createProjectWorkspace,
 newWorkspaceProject, openWorkspaceProject, saveWorkspaceProjectV2, type ProjectWorkspace } from "../project/project-workspace.ts";
 export interface ProjectUi {
     readonly workspace: ProjectWorkspace;
@@ -219,7 +219,7 @@ export async function initializeProjectUi(root: Document): Promise<ProjectUi> {
         state.busy = true;
         projectUiSync(state, "Working…");
         let projectPublished = false;
-        const rollback = exportWorkspaceProject(state.workspace).bytes;
+        const rollback = (await saveWorkspaceProjectV2(state.workspace)).bytes;
         try {
             await work();
             projectPublished = true;
@@ -431,7 +431,7 @@ export async function materializeProjectUiProject(ui: ProjectUi, name: string, m
     const state = projectUis.get(ui);
     if (state === undefined || state.closed || !Object.isFrozen(ui) || state.busy || typeof materialize !== "function")
         throw new TypeError("project UI materialization input is invalid");
-    const rollback = exportWorkspaceProject(state.workspace).bytes;
+    const rollback = (await saveWorkspaceProjectV2(state.workspace)).bytes;
     state.busy = true;
     projectUiSync(state, "Creating template project…");
     try {
