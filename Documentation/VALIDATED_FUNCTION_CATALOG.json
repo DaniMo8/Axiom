@@ -12,9 +12,9 @@
     "data"
   ],
   "counts": {
-    "game": 699,
+    "game": 702,
     "scene": 453,
-    "asset": 372,
+    "asset": 375,
     "data": 466
   },
   "workflows": {
@@ -1455,6 +1455,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-615",
+        "name": "inspectBlenderWorkbenchCompatibility",
+        "capability": "app",
+        "source": "src/app/blender-pool-workbench-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ACC-002",
         "name": "installAccessibilityAuditBridge",
         "capability": "app",
@@ -1989,6 +1996,13 @@
       {
         "id": "AX-APP-595",
         "name": "setBlenderWorkbenchCompatibility",
+        "capability": "app",
+        "source": "src/app/blender-pool-workbench-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-614",
+        "name": "setBlenderWorkbenchInstallation",
         "capability": "app",
         "source": "src/app/blender-pool-workbench-ui.ts",
         "classification": "legacy-inferred"
@@ -4546,6 +4560,13 @@
         "name": "destroyCapabilityLifecycleSessionHost",
         "capability": "tooling",
         "source": "tools/capability-lifecycle-session.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-TOOL-BLD-008",
+        "name": "discoverBlenderCandidates",
+        "capability": "tooling",
+        "source": "tools/blender/discover-blender.mjs",
         "classification": "legacy-inferred"
       },
       {
@@ -9966,6 +9987,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-166",
+        "name": "resolveBlenderCompatibility",
+        "capability": "assets",
+        "source": "src/assets/blender-compatibility.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-038",
         "name": "setAnimationClipOverride",
         "capability": "assets",
@@ -10656,6 +10684,20 @@
         "name": "createIdleAnimation",
         "capability": "tooling",
         "source": "tools/rigging-core.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-TOOL-BLD-007",
+        "name": "parseBlenderProbeOutput",
+        "capability": "tooling",
+        "source": "tools/blender/discover-blender.mjs",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-TOOL-BLD-009",
+        "name": "probeBlenderInstallation",
+        "capability": "tooling",
+        "source": "tools/blender/discover-blender.mjs",
         "classification": "legacy-inferred"
       },
       {

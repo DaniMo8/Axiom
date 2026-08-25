@@ -4,7 +4,8 @@ import { readFile } from "node:fs/promises";
 import { copyBlenderRoundtripHistory, createBlenderRoundtripQueue, destroyBlenderRoundtripQueue,
 enqueueBlenderRoundtripJobs, inspectBlenderCompatibility, transitionBlenderRoundtripJob } from "../src/assets/blender-roundtrip-jobs.ts";
 test("AX-AST-149 reports live Blender lane and honest fallback", () => {
-    assert.equal(inspectBlenderCompatibility(true, "4.3.2").available, true);
+    assert.equal(inspectBlenderCompatibility(true, "4.3.2").available, false);
+    assert.equal(inspectBlenderCompatibility(true, "4.3.2").qualification, "blocked");
     const fallback = inspectBlenderCompatibility(false, null);
     assert.equal(fallback.available, false); assert.match(fallback.message, /blockouts.*collider.*rig mapping/u);
 });

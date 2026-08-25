@@ -1,10 +1,5 @@
-export type BlenderAssetOperation = "export-mesh" | "assemble-scene" | "rig" | "skin" | "animate" | "collision" | "lod" | "bake";
-export interface BlenderCompatibilityLane {
-    readonly available: boolean;
-    readonly blenderVersion: string | null;
-    readonly supportedOperations: readonly BlenderAssetOperation[];
-    readonly message: string;
-}
+import { resolveBlenderCompatibility, type BlenderAssetOperation, type BlenderCompatibilityLane } from "./blender-compatibility.ts";
+export type { BlenderAssetOperation, BlenderCompatibilityLane } from "./blender-compatibility.ts";
 export interface BlenderRoundtripJob {
     readonly taskId: string;
     readonly assetId: string;
@@ -26,11 +21,8 @@ function state(owner: BlenderRoundtripQueue): State {
 export function inspectBlenderCompatibility(available: boolean, blenderVersion: string | null): BlenderCompatibilityLane {
     if (typeof available !== "boolean" || blenderVersion !== null && typeof blenderVersion !== "string")
         throw new TypeError("Blender compatibility input is invalid");
-    const compatible = available && blenderVersion !== null && /^(?:4\.(?:[3-9]|\d{2,})|[5-9]\d*)\./u.test(blenderVersion);
-    return Object.freeze({ available: compatible, blenderVersion, supportedOperations: compatible ? operations : Object.freeze([]),
-        message: compatible ? `Blender ${blenderVersion} ready for governed Asset tasks.` : available
-            ? "Blender 4.3 or newer is required; direct import and Axiom fallback editors remain available."
-            : "Blender unavailable; use GLB/glTF import, blockouts, overrides, collider, rig mapping, and clip metadata." });
+    return resolveBlenderCompatibility(Object.freeze({ available, version: blenderVersion,
+        buildHash: available && blenderVersion !== null ? "legacy000" : null, platform: null, pythonVersion: null }));
 }
 /** AX-AST-150 */
 export function createBlenderRoundtripQueue(): BlenderRoundtripQueue {

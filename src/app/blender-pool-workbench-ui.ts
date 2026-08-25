@@ -2,6 +2,7 @@ import { parseGlb, parseGltfScene } from "../assets/glb-scene.ts";
 import { copyBlenderRoundtripHistory, createBlenderRoundtripQueue, destroyBlenderRoundtripQueue,
 enqueueBlenderRoundtripJobs, inspectBlenderCompatibility, type BlenderAssetOperation,
 type BlenderCompatibilityLane, type BlenderRoundtripQueue } from "../assets/blender-roundtrip-jobs.ts";
+import { resolveBlenderCompatibility, type BlenderInstallationProbe } from "../assets/blender-compatibility.ts";
 import { POOL_CAMERA_BOUNDS, POOL_EXPORT_PROFILE, POOL_MOTION_ROLES, POOL_WORKBENCH_ASSET,
 advancePoolRace, createPoolRace, type PoolActor, type PoolRaceSnapshot, validatePoolAssetEvidence } from "../integration/blender-pool-workbench.ts";
 export type BlenderPoolWorkbenchUi = Readonly<{
@@ -30,6 +31,7 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
     if (host === null)
         throw new Error("Asset Library is unavailable for the Blender pool workbench");
     const root = documentValue.createElement("details");
+    root.id = "blender-workbench";
     root.dataset["layoutDisclosure"] = "blender-pool";
     const summary = documentValue.createElement("summary");
     summary.textContent = "Blender pool workbench";
@@ -53,6 +55,7 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
         operation = documentValue.createElement("select"), queueJobs = button(documentValue, "Queue Blender tasks"),
         history = documentValue.createElement("ol");
     compatibilityOutput.setAttribute("role", "status"); assetIds.placeholder = "Asset IDs, one per line";
+    inspect.id = "blender-inspect-candidate"; load.id = "blender-publish-candidate"; queueJobs.id = "blender-queue-tasks";
     assetIds.setAttribute("aria-label", "Stable Asset IDs for Blender batch"); history.setAttribute("aria-label", "Blender task history");
     for (const value of ["export-mesh", "assemble-scene", "rig", "skin", "animate", "collision", "lod", "bake"] as const) {
         const option = documentValue.createElement("option"); option.value = value; option.textContent = value; operation.append(option);
@@ -158,6 +161,7 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
         } });
     const compatibility = inspectBlenderCompatibility(false, null);
     compatibilityOutput.textContent = compatibility.message;
+    root.dataset["qualification"] = compatibility.qualification;
     states.set(facade, { publisher: null, racePublisher: null, queue: createBlenderRoundtripQueue(), compatibility,
         compatibilityOutput, history });
     return facade;
@@ -183,9 +187,21 @@ export function setBlenderWorkbenchCompatibility(owner: BlenderPoolWorkbenchUi, 
     const state = states.get(owner); if (state === undefined) throw new Error("Blender pool workbench is unavailable");
     state.compatibility = inspectBlenderCompatibility(available, version);
     state.compatibilityOutput.textContent = state.compatibility.message;
+    owner.root.dataset["qualification"] = state.compatibility.qualification;
 }
 /** AX-APP-596 */
 export function copyBlenderWorkbenchTaskHistory(owner: BlenderPoolWorkbenchUi) {
     const state = states.get(owner); if (state === undefined) throw new Error("Blender pool workbench is unavailable");
     return copyBlenderRoundtripHistory(state.queue);
+}
+/** AX-APP-614 */
+export function setBlenderWorkbenchInstallation(owner: BlenderPoolWorkbenchUi, probe: BlenderInstallationProbe): void {
+    const state = states.get(owner); if (state === undefined) throw new Error("Blender pool workbench is unavailable");
+    state.compatibility = resolveBlenderCompatibility(probe); state.compatibilityOutput.textContent = state.compatibility.message;
+    owner.root.dataset["qualification"] = state.compatibility.qualification;
+}
+/** AX-APP-615 */
+export function inspectBlenderWorkbenchCompatibility(owner: BlenderPoolWorkbenchUi): BlenderCompatibilityLane {
+    const state = states.get(owner); if (state === undefined) throw new Error("Blender pool workbench is unavailable");
+    return Object.freeze({ ...state.compatibility, supportedOperations: Object.freeze([...state.compatibility.supportedOperations]) });
 }

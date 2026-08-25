@@ -2420,7 +2420,7 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-APP-594 | `destroyAssetSupplementalMetadataUi` | APPROVED | exact supplemental Asset form listener teardown |
 | AX-APP-595 | `setBlenderWorkbenchCompatibility` | APPROVED | explicit live Blender compatibility lane publication |
 | AX-APP-596 | `copyBlenderWorkbenchTaskHistory` | APPROVED | immutable creator/agent Blender task history parity projection |
-| AX-AST-149 | `inspectBlenderCompatibility` | APPROVED | Blender 4.3+ live lane and honest fallback projection |
+| AX-AST-149 | `inspectBlenderCompatibility` | APPROVED | Legacy version-only Blender probe that fails closed without an exact build identity |
 | AX-AST-150 | `createBlenderRoundtripQueue` | APPROVED | private revisioned advanced Asset task and history authority |
 | AX-AST-151 | `enqueueBlenderRoundtripJobs` | APPROVED | atomic bounded stable-ID Blender Asset batch enqueue |
 | AX-AST-152 | `transitionBlenderRoundtripJob` | APPROVED | revision-fenced Blender job lifecycle transition |
@@ -2473,3 +2473,9 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-APP-611 | `initializeCreatorStructuredGameUi` | APPROVED | Structured creator list editors that project Game rows into friendly fields while preserving the canonical validated Game command input. |
 | AX-APP-612 | `destroyCreatorStructuredGameUi` | APPROVED | Exact structured Game editor listener and projection teardown. |
 | AX-APP-613 | `findAgentResources` | APPROVED | Bounded Game, Scene, Asset and Data resource search returning stable typed IDs and creator names. |
+| AX-AST-166 | `resolveBlenderCompatibility` | APPROVED | Exact-build Blender 4.5/5.2 LTS compatibility qualification with degraded, untested, blocked and unavailable fallbacks. |
+| AX-APP-614 | `setBlenderWorkbenchInstallation` | APPROVED | Publish one verified Blender installation probe into the Asset workbench without granting task or publication authority. |
+| AX-APP-615 | `inspectBlenderWorkbenchCompatibility` | APPROVED | Independently owned read-only Blender qualification for creator and compact agent orientation. |
+| AX-TOOL-BLD-007 | `parseBlenderProbeOutput` | APPROVED | Parse one bounded marker-delimited Blender background probe without accepting ordinary process output as evidence. |
+| AX-TOOL-BLD-008 | `discoverBlenderCandidates` | APPROVED | Deterministic configured and shallow standard-path Blender discovery without recursive executable search. |
+| AX-TOOL-BLD-009 | `probeBlenderInstallation` | APPROVED | Bounded shell-free Blender background probe returning exact version, build, platform and Python facts or a contained failure. |

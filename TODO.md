@@ -506,11 +506,11 @@ Phase 5 turns the prototype Blender workbench into a general Asset-domain DCC ga
 
 ## 2. Discovery and compatibility
 
-- [ ] Replace open-ended `Blender >= 4.3` acceptance with tested exact major/minor lanes.
-- [ ] Add read-only configured/standard-install discovery without recursive executable search.
-- [ ] Probe full Blender version, build hash, platform and Python version.
+- [x] Replace open-ended `Blender >= 4.3` acceptance with tested exact major/minor lanes.
+- [x] Add read-only configured/standard-install discovery without recursive executable search.
+- [x] Probe full Blender version, build hash, platform and Python version.
 - [ ] Negotiate protocol, extension digest/version, supported operations and byte ceilings before task issue.
-- [ ] Show Available, Degraded, Untested and Blocked states with useful fallbacks.
+- [x] Show Available, Degraded, Untested and Blocked states with useful fallbacks.
 
 ## 3. Blender Extension
 

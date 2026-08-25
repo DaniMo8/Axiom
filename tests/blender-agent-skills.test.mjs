@@ -34,3 +34,11 @@ test("Blender authoring skill routes every supported discipline and keeps Scene 
     assert.match(roundtrip, /Offline handoff/u);
     assert.match(roundtrip, /Never repeat a mutating task/u);
 });
+test("Phase 5 exposes exact Blender compatibility to the compact agent surface", async () => {
+    const [main, ui] = await Promise.all([readFile("src/app/main.ts", "utf8"),
+        readFile("src/app/blender-pool-workbench-ui.ts", "utf8")]);
+    assert.match(main, /id: "asset\.blender\.preflight"/u);
+    assert.match(main, /blender: \(\) => inspectBlenderWorkbenchCompatibility/u);
+    assert.match(ui, /setBlenderWorkbenchInstallation/u);
+    assert.match(ui, /data.*qualification|dataset\["qualification"\]/u);
+});

@@ -104,6 +104,7 @@
     "governance": "node tools/verify-governance.mjs",
     "assets:verify": "node tools/verify-assets.mjs",
     "rig:verify": "node --experimental-strip-types tools/verify-rig.mts",
+    "blender:discover": "node tools/blender/discover-blender.mjs",
     "browser:verify": "node tools/verify-browser.mjs",
     "browser:creator-flow": "node tools/verify-native-creator-flow.mjs",
     "standalone:verify": "node tools/build-standalone.mjs --verify",

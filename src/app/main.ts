@@ -110,7 +110,7 @@ initializeAdvancedAssetRecipesUi, replaceAdvancedAssetRecipesUi } from "./advanc
 import { destroyAssetPackageImportUi, initializeAssetPackageImportUi } from "./asset-package-import-ui.ts";
 import { createAssetPackageImportDestinationAdapter } from "./asset-package-import-destination.ts";
 import { commitAssetPackageImport, prepareAssetPackageImport } from "./asset-package-import-transaction.ts";
-import { destroyBlenderPoolWorkbenchUi,
+import { destroyBlenderPoolWorkbenchUi, inspectBlenderWorkbenchCompatibility,
 initializeBlenderPoolWorkbenchUi, setBlenderPoolRacePublisher, setBlenderPoolWorkbenchPublisher } from "./blender-pool-workbench-ui.ts";
 import { initializeCompiledSummitRushUi, type SummitRushUi } from "./summit-rush-compiled-runtime.ts";
 import { sampleSummitTerrain } from "../gameplay/summit-rush.ts";
@@ -1747,6 +1747,12 @@ const workbenchActions = Object.freeze([
     Object.freeze({ id: "asset.place", label: "Place Asset in Scene", category: "Asset",
         keywords: Object.freeze(["scene", "instantiate", "prefab"]), help: "Place the selected placeable Asset into the active Scene.",
         run: () => document.querySelector<HTMLButtonElement>("#asset-place-active-scene")!.click() }),
+    Object.freeze({ id: "asset.blender.preflight", label: "Check Blender", category: "Asset",
+        keywords: Object.freeze(["dcc", "model", "rig", "animation", "compatibility"]),
+        help: "Open Blender compatibility, fallbacks and governed Asset task controls.", run: () => {
+            selectWorkbenchDomain(workbenchRouter, "assets"); const panel = document.querySelector<HTMLDetailsElement>("#blender-workbench")!;
+            panel.open = true; panel.scrollIntoView({ block: "start" });
+        } }),
     Object.freeze({ id: "data.edit", label: "Edit Game Data", category: "Data",
         keywords: Object.freeze(["schema", "table", "record", "localization"]), help: "Open the focused Data authoring workspace.",
         run: () => selectWorkbenchDomain(workbenchRouter, "data") }),
@@ -3323,5 +3329,6 @@ installRuntimePageLifecycle(globalThis, () => {
     nextActions: () => inspectAgentProject(agentAuthoringFacade).nextActions,
     find: (query: string, limit = 16) => findAgentResources(agentAuthoringFacade, query, limit),
     search: (query: string, limit = 8) => queryAgentAuthoringCommands(agentAuthoringFacade, query, limit),
+    blender: () => inspectBlenderWorkbenchCompatibility(blenderPoolWorkbenchUi),
     invoke: (id: string) => invokeAgentAuthoringCommand(agentAuthoringFacade, id)
 });

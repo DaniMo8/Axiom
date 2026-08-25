@@ -4,6 +4,8 @@ The target bridge consists of installation discovery, exact compatibility negoti
 
 Initial qualification should focus on maintained Blender LTS lanes actually tested by Axiom. Blender Extensions require a manifest and explicit permission reasons. The glTF exporter supports extras, cameras, punctual lights, skins, morphs and animation, but option interactions and animation behavior vary by version. Treat exporter recipes and compatibility matrices as versioned Axiom data.
 
+The Phase 5 target lanes are Blender 4.5 LTS and 5.2 LTS. Other detected versions remain degraded or untested until their own real matrix passes. See `Documentation/BLENDER_COMPATIBILITY_MATRIX.md`.
+
 Primary references:
 
 - Blender Extension creation: https://docs.blender.org/manual/en/4.5/advanced/extensions/getting_started.html
