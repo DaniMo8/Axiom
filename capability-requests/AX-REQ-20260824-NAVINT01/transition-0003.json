@@ -1,0 +1,19 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "sequence": 3,
+  "from": "contracted",
+  "to": "experimental",
+  "actor": "axiom-rewrite-scene-agent",
+  "timestamp": "2026-08-24T16:25:00.000Z",
+  "rationale": "The isolated candidate implements the contracted pure bake-plan boundary with canonical stable-ID ordering, complete Scene/geometry/physics/Game-profile/Data-cost fences, deeply frozen owned output and no production imports. Four focused tests cover exact ownership, order determinism, key completeness, hostile and incoherent records, geometry rejection, digest rollback and absence of mutation authority. Focused tests, experiment typechecking, experiment classification verification and governance pass. No performance gate, independent verification, approval, publication or adoption is claimed.",
+  "artifactHash": "3bb2f681fdf627685bb1e7fa3dbf60fac1f993c82aaeb5e8ea1af33d0936f3e0",
+  "evidenceHashes": [
+    "3bb2f681fdf627685bb1e7fa3dbf60fac1f993c82aaeb5e8ea1af33d0936f3e0",
+    "42744df1ae6bf899678d69fdffafb684b69e4e8c14a2e964143ba07f09088eed",
+    "4b052ba714ad44f02a890c3690c84afdf9520d0a28af53d39a0c54b9bfbd53a5",
+    "65cb71b15745bb2cc9cd670a71568734544f46327f80208b8eea65c2380d2dba",
+    "dd0f225d8ac0cb5719fd88ea37be158b1ca3949aa3c5cac577d9a0928be6bde5"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

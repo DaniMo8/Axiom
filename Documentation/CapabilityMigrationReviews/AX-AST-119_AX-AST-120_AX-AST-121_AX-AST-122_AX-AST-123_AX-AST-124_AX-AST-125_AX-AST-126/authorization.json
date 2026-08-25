@@ -1,0 +1,99 @@
+{
+  "format": "AXCAPMIGAUTH1",
+  "action": "approve-migration",
+  "batchId": "AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126",
+  "contractIds": [
+    "AX-AST-119",
+    "AX-AST-120",
+    "AX-AST-121",
+    "AX-AST-122",
+    "AX-AST-123",
+    "AX-AST-124",
+    "AX-AST-125",
+    "AX-AST-126"
+  ],
+  "candidateSha256": "d8941bfc3b4ff47d18cc91ac402326e2ee0b77bd2ee1128c09f344d0d7607b12",
+  "gatePlanSha256": "4e58689904a2c1e2429a9346bd7728c90206a1a1281372b25c24bf632a8dc202",
+  "manifests": [
+    {
+      "contractId": "AX-AST-119",
+      "sha256": "35d3d05fc6ce3ee8045af045a7d36f20b8cdf94b43fceef4c88a4baa29d67931"
+    },
+    {
+      "contractId": "AX-AST-120",
+      "sha256": "12903696c989dbd9193f3a1bcbeee6088599e663919f57ff8ee213eb6f103cf3"
+    },
+    {
+      "contractId": "AX-AST-121",
+      "sha256": "058e20e0dc413b8be1a4579f857d5dc9ebaa7830a3a4cd2b7cccb6b520e3ebc6"
+    },
+    {
+      "contractId": "AX-AST-122",
+      "sha256": "45b0505bee745cbd6dc4bea381d06cacb08c963ad05727e08bbe3156c333345f"
+    },
+    {
+      "contractId": "AX-AST-123",
+      "sha256": "2535e5c30a88e6f17462162bb58bef0a27576db02af80650f7811577968d4de0"
+    },
+    {
+      "contractId": "AX-AST-124",
+      "sha256": "284d54eacc4be8b63bede057d9d1f068d88c132ffb85ebeb8a2d3aba7e47ce76"
+    },
+    {
+      "contractId": "AX-AST-125",
+      "sha256": "05fbbe0509b34dde110f2bc95110d1eebd1d65a29e383af8069d8699816e09e0"
+    },
+    {
+      "contractId": "AX-AST-126",
+      "sha256": "82ba863eda5438d0c2aa834c151b375926ca6c522a0abb39d6047652e886089a"
+    }
+  ],
+  "gateReceipts": [
+    {
+      "gate": "compatibility",
+      "sha256": "ecc4af7de6f989190613dc46f1eb8ffe29fc37c726a7c2a9119cf8d2bf311b17"
+    },
+    {
+      "gate": "contract",
+      "sha256": "6fe1bcda3a7896bb7f24f6f4ed98f6ba137ee5d561f97995d2173d56fd947177"
+    },
+    {
+      "gate": "determinism",
+      "sha256": "180aa7294160fcf6125e974db411b5be3f2871184545276256e503a7fffdc270"
+    },
+    {
+      "gate": "failureRollback",
+      "sha256": "51e80610b38aeff97bfadc87c7668911f19e581251126eed9adc299e00b835a6"
+    },
+    {
+      "gate": "governance",
+      "sha256": "d32fd07f3bdaf9334dc6e0bd977fee735a98a28d26f50b7be8461661ae8dac69"
+    },
+    {
+      "gate": "playIsolation",
+      "sha256": "b4fc87593762e5abd3b59b760005bcf7ff04c9308e7f1d5716736954927ea60b"
+    },
+    {
+      "gate": "securityLicense",
+      "sha256": "0e9c3e49921f5913ab99544b55bc16847644da27ab3ce4027617f6a926dc8039"
+    },
+    {
+      "gate": "standalone",
+      "sha256": "e9eabeee92eddc95716f4acfa7a73272ca48ed67241d93a8c0cd142820e9af95"
+    }
+  ],
+  "reviewer": {
+    "actorId": "/root/asset_validation_batch_review",
+    "assurance": "codex-independent-subagent",
+    "roles": [
+      "engine-reviewer",
+      "migration-approver"
+    ]
+  },
+  "producerActorId": "/root",
+  "reviewerIndependence": "passed",
+  "decision": "approved",
+  "rationale": "Independent review rejected three earlier revisions, then verified the corrected exact source, tests, candidate, manifests, maximum-cardinality performance proof, hostile-input boundaries, and eight fresh executable gate receipts. No material correctness, ownership, determinism, lifecycle, performance, isolation, or specification blocker remains.",
+  "authorizedAt": "2026-08-23T19:48:51.912Z",
+  "policyVersion": "AXCAP-POLICY-2"
+}

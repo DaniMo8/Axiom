@@ -1,0 +1,94 @@
+{
+  "format": "AXCAPMIGPUBLISH1",
+  "batchId": "AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126",
+  "contractIds": [
+    "AX-AST-119",
+    "AX-AST-120",
+    "AX-AST-121",
+    "AX-AST-122",
+    "AX-AST-123",
+    "AX-AST-124",
+    "AX-AST-125",
+    "AX-AST-126"
+  ],
+  "reviewSha256": "25d66791eacb68e8ad737a277e33999cf8c2e7ef7f5c711a135f0e83657f4ccf",
+  "bundleSha256": "dbe48da3beb802a12513e13ec3eaaafe1f4dec52fbe9f52efa149df841ebf3d7",
+  "files": [
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-119/capability.json",
+      "sha256": "35d3d05fc6ce3ee8045af045a7d36f20b8cdf94b43fceef4c88a4baa29d67931"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-120/capability.json",
+      "sha256": "12903696c989dbd9193f3a1bcbeee6088599e663919f57ff8ee213eb6f103cf3"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-121/capability.json",
+      "sha256": "058e20e0dc413b8be1a4579f857d5dc9ebaa7830a3a4cd2b7cccb6b520e3ebc6"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-122/capability.json",
+      "sha256": "45b0505bee745cbd6dc4bea381d06cacb08c963ad05727e08bbe3156c333345f"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-123/capability.json",
+      "sha256": "2535e5c30a88e6f17462162bb58bef0a27576db02af80650f7811577968d4de0"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-124/capability.json",
+      "sha256": "284d54eacc4be8b63bede057d9d1f068d88c132ffb85ebeb8a2d3aba7e47ce76"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-125/capability.json",
+      "sha256": "05fbbe0509b34dde110f2bc95110d1eebd1d65a29e383af8069d8699816e09e0"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-126/capability.json",
+      "sha256": "82ba863eda5438d0c2aa834c151b375926ca6c522a0abb39d6047652e886089a"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-119/evidence.json",
+      "sha256": "71d95f05e54e69f7254db08172bc09c0ecb3e3b8cc4e558d359dbcf8f9685377"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-120/evidence.json",
+      "sha256": "c76dcdc8e5f881280717700575d6113a427e32995adffbe87c1c0c97d011430f"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-121/evidence.json",
+      "sha256": "a9c7894b257590b8fca8dea02b42c840eafecff9d5f46e838dfd2394030d4bcd"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-122/evidence.json",
+      "sha256": "ebea6b13a30555c23cbb193eee910b33b53639a9b0ff7be49eba45c186261531"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-123/evidence.json",
+      "sha256": "960db43c66819bed4052ed154d1a603cb391c238646d71b7b16df00b926345a1"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-124/evidence.json",
+      "sha256": "e4facf2b9a3f32cbfd1bf72c218b364a816fa9d3a947b1467ab5fae8c2e176e5"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-125/evidence.json",
+      "sha256": "c2191173b92509302d875e7de85fa7de0427e69a707ad781681f6add2a0bc7d4"
+    },
+    {
+      "target": "validated/asset/validation-evidence/AX-AST-126/evidence.json",
+      "sha256": "6f65d816ad58642f5ae3d67d335ff39cd47a8130300b17311d963a370a457ac6"
+    },
+    {
+      "target": "validated/facades/asset.mjs",
+      "sha256": "3671705feeb03a8c3b1670f36a905d762b433788c251a29e9c3b3f25020c8120"
+    },
+    {
+      "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+      "sha256": "2d86cfffb3e55bba66080fcc875d307b57568de8896f10c8aea4eadbc93546e2"
+    },
+    {
+      "target": "validated/import-map.json",
+      "sha256": "7541db1f14287a1caa822eb2b3ae21468c680322c0f8fb916f501e9c7757657c"
+    }
+  ]
+}

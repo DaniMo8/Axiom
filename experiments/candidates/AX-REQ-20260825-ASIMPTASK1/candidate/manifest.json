@@ -1,0 +1,24 @@
+{
+  "format": "AXCANDPKG1",
+  "requestId": "AX-REQ-20260825-ASIMPTASK1",
+  "status": "experimental",
+  "productionImportable": false,
+  "files": [
+    {
+      "path": "runtime/asset-import-task-broker-candidate.ts",
+      "sha256": "8e61364492ecf0e90ba5c412c79097aa02975b7a9fc414bcbfd3eb9d7c6c4e2d"
+    },
+    {
+      "path": "runtime/asset-import-task-authority-candidate.ts",
+      "sha256": "8502ba1a27c9e598481870644cc190f3da70b663e1a22ae1ee13f517322087ce"
+    },
+    {
+      "path": "runtime/asset-import-task-benchmark.ts",
+      "sha256": "fbc404377c73fe0158fbe6f63dce084e0d9019eaf6aada029031bd29c9cad5b0"
+    },
+    {
+      "path": "tests/asset-import-task-authority-candidate.test.ts",
+      "sha256": "6b1192ae51c3dd8306603804d8c17b98d73fe258838ed68d1ecdb547bf60140c"
+    }
+  ]
+}

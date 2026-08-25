@@ -1,0 +1,19 @@
+{
+  "format": "AXDIRBUILD-BENCH2",
+  "requestId": "AX-REQ-20260824-DIRBUILD01",
+  "authority": "candidate research only",
+  "processIsolatedSamples": 30,
+  "node": "v22.21.0",
+  "platform": "win32-x64",
+  "candidateSourceSha256": "10e6e2dd28acdf5b4e097ed2718810cc3f959204c4490a7d03d74e0e511d822c",
+  "focusedTestSha256": "3fca1b70cedffb496f37ef78733fe322fe9191fbe03846f4b9c680432fc19bd6",
+  "benchmarkHarnessSha256": "30ce46892cdb7b41955c6f520a63940171a4cf9343eee8d39b8ea929c2336a4e",
+  "corpus": { "resources": 2000, "bytesPerResource": 1, "warmupsPerAdapterPerProcess": 1 },
+  "measurementsMs": {
+    "deterministicCompiler": { "minimum": 22.2794, "p50": 24.235, "p95": 29.6393, "maximum": 30.9452 },
+    "realShaCompiler": { "minimum": 27.801, "p50": 29.2612, "p95": 33.5345, "maximum": 46.3138 },
+    "isolated2006ShaCalls": { "minimum": 2.7009, "p50": 4.5268, "p95": 5.5983, "maximum": 6.2199 }
+  },
+  "decision": "RETAIN_50_MS_P95",
+  "claimsExcluded": ["approval", "publication", "adoption", "filesystem IO", "browser boot", "low-tier calibration"]
+}

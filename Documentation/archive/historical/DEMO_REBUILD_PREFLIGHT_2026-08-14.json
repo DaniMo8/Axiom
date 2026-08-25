@@ -1,0 +1,15 @@
+{
+  "schema": "axiom.demo-rebuild-preflight.v1",
+  "plan": "Documentation/DEMO_REBUILD_EXECUTION_PLAN.json",
+  "sequence": ["template.acceptance-fps", "template.acceptance-rts", "template.acceptance-rpg", "template.acceptance-bowling", "template.acceptance-fps"],
+  "publicApiPreflight": { "testsPassed": 80, "testsFailed": 0, "stepsCovered": 8, "staleOwnerSentinel": "passed" },
+  "verifiedSurfaces": ["discover", "create", "edit", "save-open", "play", "debug-stop", "diagnose", "safe-profile"],
+  "qualityOfLifeChange": "Every execution-plan step now names its callable public APIs, removing API-discovery guesswork for agents.",
+  "remainingTodoItemsAtRun": 0,
+  "remainingTodo": null,
+  "build": "passed",
+  "governance": "passed",
+  "productionBrowser": { "status": "blocked", "attempts": 2, "failure": "CDP Runtime.enable: Target crashed" },
+  "finalDemoCompletionClaimed": false,
+  "note": "All receipt/API gates pass. Final claim remains false because the production Chromium target crashed twice before Runtime.enable."
+}

@@ -1,0 +1,14 @@
+{
+  "sequence": 2,
+  "to": "contracted",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T15:05:00.000Z",
+  "rationale": "The reviewed contract is a single factory-only, data-only Scene media projection compiler with canonical Audio and VFX lanes, exact Asset-generation resource requirements, stable Problems, aggregate budgets, readiness flags, and a digest over fully owned output. Structural hostility rejects atomically; authored-content failures return blockers that forbid partial Play or Build. Platform decoding, GPU allocation, runtime handles, encoded bytes, fallback inference, and editor state are explicitly outside this capability and require later independently approved materializers.",
+  "artifactHash": "2d6da5e7d36d2aa327621772c9f730ec49929fb777b47dedaef35e5e7406f7c7",
+  "evidenceHashes": [
+    "2c86712269d3ba9b8489a14a97f734b79fa68ecd5220dcde8d73944c3672a807",
+    "2d6da5e7d36d2aa327621772c9f730ec49929fb777b47dedaef35e5e7406f7c7",
+    "782d3754e4a00f531145757e1b19ece1e31a4a7dc3b189b5e12c47ed61ccca98"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

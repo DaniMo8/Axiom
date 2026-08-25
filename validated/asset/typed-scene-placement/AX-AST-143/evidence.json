@@ -1,0 +1,110 @@
+{
+  "schema": "axiom.validated-capability-evidence/v2",
+  "contractId": "AX-AST-143",
+  "exportName": "createTypedAssetPlacementCapability",
+  "version": "1.0.0",
+  "capabilityManifest": {
+    "path": "validated/asset/typed-scene-placement/AX-AST-143/capability.json",
+    "sha256": "5a44996ce8653675ee4cc16ba9180bb08379cbc1db9946d181544b427569dfae"
+  },
+  "artifacts": [
+    {
+      "kind": "implementation",
+      "path": "src/assets/typed-asset-placement.ts",
+      "sha256": "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3"
+    },
+    {
+      "kind": "test",
+      "path": "tests/typed-asset-placement.test.mjs",
+      "sha256": "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "accessibility",
+      "status": "not-applicable",
+      "receipt": {
+        "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/gates/accessibility.json",
+        "sha256": "d63412db3a65139343a05770c91f81d5e0d392f28eb2bb79f805b1ff9181d3c6"
+      }
+    },
+    {
+      "gate": "compatibility",
+      "status": "passed",
+      "receipt": {
+        "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/gates/compatibility.json",
+        "sha256": "2f62ab38f95e38043f1e401e902f7ec1a1844a9ebd526060f9a2c49eced90a06"
+      }
+    },
+    {
+      "gate": "contract",
+      "status": "passed",
+      "receipt": {
+        "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/gates/contract.json",
+        "sha256": "f10715be8262fd75857aced2f29c80502f40fc366b1a7b2cf6e1778ae199c47b"
+      }
+    },
+    {
+      "gate": "determinism",
+      "status": "passed",
+      "receipt": {
+        "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/gates/determinism.json",
+        "sha256": "288cbac60f76c6744f7244bdcf29b9c6e632f1b1b0c7f14c1350e49b0bd0eee5"
+      }
+    },
+    {
+      "gate": "failureRollback",
+      "status": "passed",
+      "receipt": {
+        "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/gates/failureRollback.json",
+        "sha256": "c3c07c045bb9eb1c5e217ead9452d7516737d85442f7b82cd574c1be66507e24"
+      }
+    },
+    {
+      "gate": "governance",
+      "status": "passed",
+      "receipt": {
+        "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/gates/governance.json",
+        "sha256": "5c04fdb9725c72ed32a82760e92d96444da3debc85f1181d62709cc77e3d85d3"
+      }
+    },
+    {
+      "gate": "playIsolation",
+      "status": "passed",
+      "receipt": {
+        "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/gates/playIsolation.json",
+        "sha256": "bdaba51f99cd5f6557c117b6a213c9fa2acd6b5deb14ec1fccfa036f31cbb2db"
+      }
+    },
+    {
+      "gate": "securityLicense",
+      "status": "passed",
+      "receipt": {
+        "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/gates/securityLicense.json",
+        "sha256": "38c54a112f0c926f44b4dd13a87b785dcc5f37563942bd0c583ca6ffbce89c8b"
+      }
+    },
+    {
+      "gate": "standalone",
+      "status": "passed",
+      "receipt": {
+        "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/gates/standalone.json",
+        "sha256": "cb1387049dc2f17d048bec026e77bd664fcf3cc92f1f86a22f56c69842759a49"
+      }
+    }
+  ],
+  "benchmark": {
+    "classification": "not-sensitive",
+    "receipt": null
+  },
+  "review": {
+    "kind": "candidate-approval",
+    "requestId": "AX-REQ-20260824-ASPLACE01",
+    "policyVersion": "AXCAP-POLICY-2",
+    "bundleHash": "adccaf6796a73252a9cdc3ccf0599a757a639326bd51c495f94a899f93045654",
+    "receipt": {
+      "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/review.json",
+      "sha256": "852e2904f7b011b821ac20531e238e134ee0762d4bf08f8e5d69046d119be2be"
+    }
+  }
+}

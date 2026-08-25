@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260825-ASIMPTASK1",
+  "sequence": 2,
+  "from": "researched",
+  "to": "contracted",
+  "actor": "axiom-rewrite-asset-agent",
+  "timestamp": "2026-08-25T01:20:00.000Z",
+  "rationale": "The contract follows the real publication order: private source reading and manager preparation precede an abort-aware Project workspace commit; successful Project publication is the irreversible authored boundary; synchronous manager commit and activation follow. Cancellation is request-plus-proof, cannot erase the underlying phase, and cannot claim rollback after Project publication. Append-only receipts preserve Asset identity, manager-rebuild and preparation failures remain distinct, and reconciliation is read-only with no retry, abort, import or activation effects.",
+  "artifactHash": "a6954f8489f70fda0d94dfcd161cd4539fa5c129a3e362c20f161692ccaa656d",
+  "evidenceHashes": [
+    "f3323fddf7cb461beb1d6cb91fae305790c6cac72b0b4cc64d52ae65ba689b0d",
+    "6e1c55c4f23d07bc7f7722527163e303a738378497808b27b95a3041cd243897"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

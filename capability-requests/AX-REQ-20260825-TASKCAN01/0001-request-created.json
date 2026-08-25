@@ -1,0 +1,10 @@
+{
+  "format": "AXCAPCREATE1",
+  "requestId": "AX-REQ-20260825-TASKCAN01",
+  "actor": "axiom-rewrite-shell-agent",
+  "timestamp": "2026-08-25T00:05:00.000Z",
+  "requestHash": "00fd5ac5be0b6f2c140e6cc169108cd48490b9be2e37c97cd070f285e4ddc4b9",
+  "discoveryHash": "dd615340479931b51f209efd79568137e9486cc7c176b3c1b662f9e8b00d0644",
+  "compositionEvidenceHash": "6d2977f50ba61ecff60e50c22958f257d93fe9673e9218cd108e2a6761183b4d",
+  "status": "requested"
+}

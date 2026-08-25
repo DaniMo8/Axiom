@@ -1,0 +1,10 @@
+{
+  "format": "AXCAPCREATE1",
+  "requestId": "AX-REQ-20260824-MEDPROJ01",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T14:55:00.000Z",
+  "requestHash": "2d6da5e7d36d2aa327621772c9f730ec49929fb777b47dedaef35e5e7406f7c7",
+  "discoveryHash": "782d3754e4a00f531145757e1b19ece1e31a4a7dc3b189b5e12c47ed61ccca98",
+  "compositionEvidenceHash": "2c86712269d3ba9b8489a14a97f734b79fa68ecd5220dcde8d73944c3672a807",
+  "status": "requested"
+}

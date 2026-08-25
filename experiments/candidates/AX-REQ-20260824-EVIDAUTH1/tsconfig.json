@@ -1,0 +1,10 @@
+{
+  "extends": "../../../tsconfig.experiments.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rewriteRelativeImportExtensions": false,
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["candidate/src/**/*.ts", "candidate/types/**/*.d.ts"],
+  "exclude": ["archive/**", "publication/**", "candidate/src/**/*.baseline.ts"]
+}

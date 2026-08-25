@@ -1,0 +1,12 @@
+{
+  "sequence": 2,
+  "to": "contracted",
+  "actor": "axiom-rewrite-shell-agent",
+  "timestamp": "2026-08-24T17:40:00.000Z",
+  "rationale": "The contract fixes Project/tab/producer/epoch/record identity, immutable bounded producer snapshots, monotonic replay fences, generation-bound query cursors, trusted redaction provenance, Play-session observation, explicit unavailable states and command references without callbacks. Failure is atomic and production imports remain prohibited until independent approval and publication.",
+  "artifactHash": "4bd06c4a62a5308bfcf90b53c53bc25fc79b599346f80067795c35175be2733e",
+  "evidenceHashes": [
+    "5b760c146f859f273484c743e81c23768a2d13abbad8935a723c68042b039443"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

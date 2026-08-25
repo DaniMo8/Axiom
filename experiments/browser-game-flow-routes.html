@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Axiom game flow route benchmark</title></head><body><pre id="result">running</pre>
+<script type="module">import {createGameFlowRouteCatalog,destroyGameFlowRouteCatalog,resolveGameFlowRoute}
+from "../dist/src/scene-flow/game-flow-routes.js";const id=value=>value.toString(16).padStart(32,"0"),runs=[];let bytes=0,checksum=0;
+for(let run=0;run<30;run+=1){const values=Object.freeze(Array.from({length:4096},(_,index)=>Object.freeze({intentId:id(4096-index),
+ kind:"ending",title:`Route ${index}`,message:`Message ${index}`,targetSceneId:null,flags:Object.freeze([]),allowDismiss:true}))),start=performance.now(),
+ catalog=createGameFlowRouteCatalog(values);for(let index=1;index<=4096;index+=1)checksum+=resolveGameFlowRoute(catalog,Object.freeze({kind:"ending",
+ id:id(index),value:0})).intentId.length;const end=performance.now();runs.push(end-start);bytes=catalog.byteLength;destroyGameFlowRouteCatalog(catalog);}
+runs.sort((a,b)=>a-b);document.querySelector("#result").textContent=JSON.stringify({p50:runs[14],p95:runs[28],p99:runs[29],bytes,checksum},null,2);
+</script></body></html>

@@ -1,0 +1,51 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-AST-125",
+  "exportName": "replaceAssetValidationEvidence",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "asset",
+  "capability": "validation-evidence",
+  "boundary": "authoring-command",
+  "source": "src/assets/asset-validation-evidence.ts",
+  "facade": "validated/facades/asset.mjs",
+  "signature": "replaceAssetValidationEvidence(authority: AssetValidationEvidenceAuthority, snapshot: AssetValidationEvidenceSnapshot): void",
+  "ownership": "Validates and deeply owns the complete candidate snapshot and indexes before atomically replacing authority state.",
+  "allocations": "Allocates owned normalized records, candidate record/current Maps, and bounded encoded-size validation storage.",
+  "complexity": "O(N log N + E) time and O(N + E) space.",
+  "determinism": "Equivalent snapshots yield identical authority snapshots and current-view selection.",
+  "dependencies": [],
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "standalone"
+  ],
+  "errors": [
+    "invalid-or-hostile-snapshot",
+    "capacity-or-byte-budget-exceeded",
+    "closed-or-foreign-authority"
+  ],
+  "performance": {
+    "class": "editor-interactive",
+    "budget": "At most 16,384 records and 16 MiB canonical output; candidate-first failure atomic."
+  },
+  "evidence": [
+    {
+      "path": "src/assets/asset-validation-evidence.ts",
+      "sha256": "4541f59df504aea2d042690a27d2c3e0a3d17e23182867f6a0c24cde279d0588"
+    },
+    {
+      "path": "tests/asset-validation-evidence.test.ts",
+      "sha256": "19e20823f95eb068dde8b71d328e0dfb7d76684a5565b2b65e35a7eea37ff4ad"
+    },
+    {
+      "path": "tests/asset-validation-evidence-isolation.test.mjs",
+      "sha256": "86370455c45721eb19966eb890b1b80edf1c1cf2009de63734990ad5ffb4bc14"
+    },
+    {
+      "path": "Documentation/ASSET_VALIDATION_EVIDENCE_SPECIFICATION.md",
+      "sha256": "5bd581c0b948712ccd70dbf4246b157e274f145fe498b394857f121fe4dbd5c2"
+    }
+  ],
+  "deprecation": null
+}

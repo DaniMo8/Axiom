@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Axiom terrain render test</title><style>canvas{width:640px;height:480px}</style></head>
+<body><canvas id="engine-canvas" width="640" height="480"></canvas><output id="diagnostics"></output><input id="timeline" type="range"><output id="time"></output>
+<script type="module">import {allocateTerrainChunk,createTerrainWorld} from "../dist/src/terrain/terrain-world.js";
+import {createTerrainChunkScene} from "../dist/src/terrain/terrain-scene.js";import {createSceneEngine,startSceneEngine}
+from "../dist/src/app/scene-engine.js";const world=createTerrainWorld(Object.freeze({seed:10948649,resolution:33,spacing:10,chunkCapacity:1,
+ editCapacity:1024})),handle=allocateTerrainChunk(world,0,0),product=createTerrainChunkScene(world,handle),diagnostics=document.querySelector("#diagnostics"),
+engine=createSceneEngine(document.querySelector("canvas"),diagnostics,product.scene,document.querySelector("#timeline"),document.querySelector("#time"),
+"11111111111111111111111111111111");startSceneEngine(engine);setTimeout(()=>{document.title=`${diagnostics.textContent}`;},1000);</script></body></html>

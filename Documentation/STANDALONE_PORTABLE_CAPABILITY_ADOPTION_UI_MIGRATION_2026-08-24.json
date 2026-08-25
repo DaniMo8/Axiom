@@ -1,0 +1,22 @@
+{
+  "format": "AXIOM_REVIEWED_STANDALONE_BASELINE_MIGRATION_1",
+  "reason": "The Capability Requests surface now obtains byte-verified Project-bound adoption evidence and commits it through the active portable Manifest-v2 Project command boundary.",
+  "review": {
+    "kind": "contract-migration",
+    "decision": "accepted",
+    "actor": "axiom-rewrite-implementation",
+    "silentUpdate": false
+  },
+  "previous": {
+    "artifactBytes": 4445811,
+    "artifactSha256": "17e42ed96442bf61c3fe2f3c7a3632256ab8961f7df70a2917b3a322b99e915a",
+    "moduleCount": 396,
+    "inputSha256": "a8888a70d57d927936a220db9396282427f473753186ad50822c89f26875e639"
+  },
+  "next": {
+    "artifactBytes": 4447367,
+    "artifactSha256": "57d68e1c6f78216a4cfb28c9c1756553fc1c393ad8d91504517c96cf38244585",
+    "moduleCount": 396,
+    "inputSha256": "01db9560afacab59a5b9e4383225bc3fd6c8a46deeb0bdc5f48ba1959121b160"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "format": "AXCAPGATEPLAN1",
+  "batchId": "AX-AST-135_AX-AST-136",
+  "candidate": "Documentation/CapabilityMigrationCandidates/AX-AST-135_AX-AST-136.json",
+  "gates": [
+    {
+      "gate": "governance",
+      "runner": "npm-script",
+      "args": ["governance"],
+      "rationale": "Verify all production imports remain approved and every exported production function remains contracted."
+    },
+    {
+      "gate": "contract",
+      "runner": "node-test",
+      "args": ["tests/asset-package-rights-evidence.test.ts", "tests/asset-export-package.test.ts", "tests/asset-provenance-manifest.test.ts"],
+      "rationale": "Exercise the rights-evidence functions and their exact package, provenance, and hashing dependency contracts."
+    },
+    {
+      "gate": "failureRollback",
+      "runner": "node-test",
+      "args": ["tests/asset-package-rights-evidence.test.ts"],
+      "rationale": "Prove rejected package, evidence, provenance, substitution, and adapter failures publish no result and mutate no caller authority."
+    },
+    {
+      "gate": "determinism",
+      "runner": "node-test",
+      "args": ["tests/asset-package-rights-evidence.test.ts"],
+      "rationale": "Prove repeated equivalent inputs produce byte-identical evidence and equal frozen receipts in canonical package order."
+    },
+    {
+      "gate": "playIsolation",
+      "runner": "node-test",
+      "args": ["tests/asset-package-rights-isolation.test.mjs", "tests/asset-package-rights-evidence.test.ts"],
+      "rationale": "Verify the capability imports only Asset foundations and neither reads nor mutates editor, Project, Play, DOM, or runtime-owner state."
+    },
+    {
+      "gate": "standalone",
+      "runner": "npm-script",
+      "args": ["standalone:verify"],
+      "rationale": "Verify the editor-independent production module graph still produces the exact reviewed reproducible standalone artifact."
+    },
+    {
+      "gate": "compatibility",
+      "runner": "npm-script",
+      "args": ["typecheck:all"],
+      "rationale": "Compile production, tests, tools, and experiments against the pinned TypeScript and Node-compatible API surface."
+    },
+    {
+      "gate": "securityLicense",
+      "runner": "node-test",
+      "args": ["tests/asset-package-rights-evidence.test.ts", "tests/asset-provenance-manifest.test.ts"],
+      "rationale": "Exercise missing, stale, unknown, forbidden, unattributed, noncanonical, substituted, foreign, and concurrently mutated rights evidence."
+    }
+  ]
+}

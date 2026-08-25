@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Axiom physics replay benchmark</title><pre id="result">running</pre>
+<script type="module">
+import {allocatePhysicsBody,applyPhysicsBodyImpulse,createPhysicsShapeCatalog,createPhysicsWorld,destroyPhysicsShapeCatalog,
+destroyPhysicsWorld,stepPhysicsWorld} from "../dist/src/physics/physics-world.js";
+import {appendPhysicsReplayCommand,createPhysicsReplayTrace,decodePhysicsReplayTrace,destroyPhysicsReplayTrace,
+encodePhysicsReplayTrace,replayPhysicsTrace} from "../dist/src/physics/physics-replay.js";
+const id=value=>value.toString(16).padStart(32,"0"),zero=id(0),fixture=()=>{const catalog=createPhysicsShapeCatalog(Object.freeze([
+ Object.freeze({id:id(1),kind:"sphere",radius:.5}),Object.freeze({id:id(2),kind:"plane",normalX:0,normalY:1,normalZ:0,offset:0})]));
+ const world=createPhysicsWorld(catalog,8,32,32,0,-9.81,0,8,3,.03,20);allocatePhysicsBody(world,Object.freeze({id:id(3),shapeId:id(2),
+ type:"static",positionX:0,positionY:0,positionZ:0,velocityX:0,velocityY:0,velocityZ:0,mass:0,friction:.6,restitution:0,bullet:false,sensor:false}));
+ const sphere=allocatePhysicsBody(world,Object.freeze({id:id(4),shapeId:id(1),type:"dynamic",positionX:0,positionY:2,positionZ:0,
+ velocityX:0,velocityY:0,velocityZ:0,mass:1,friction:.6,restitution:.1,bullet:true,sensor:false}));return{catalog,world,sphere};};
+const recording=fixture(),trace=createPhysicsReplayTrace(1200);for(let tick=1;tick<=600;tick+=1){applyPhysicsBodyImpulse(recording.world,recording.sphere,.001,0,0);
+ appendPhysicsReplayCommand(trace,tick,"impulse",id(4),.001,0,0,0);const receipt=stepPhysicsWorld(recording.world,tick);
+ appendPhysicsReplayCommand(trace,tick,"step",zero,0,0,0,receipt.stateHash);}const encoded=encodePhysicsReplayTrace(trace),samples=[],output=new Uint32Array(4);
+for(let warm=0;warm<3;warm+=1){const target=fixture();replayPhysicsTrace(trace,target.world,output);destroyPhysicsWorld(target.world);destroyPhysicsShapeCatalog(target.catalog);}
+for(let run=0;run<30;run+=1){const target=fixture(),start=performance.now();replayPhysicsTrace(trace,target.world,output);samples.push(performance.now()-start);
+ destroyPhysicsWorld(target.world);destroyPhysicsShapeCatalog(target.catalog);}samples.sort((a,b)=>a-b);const pick=p=>samples[Math.ceil(samples.length*p)-1];
+const decodeStart=performance.now();for(let i=0;i<30;i+=1){const decoded=decodePhysicsReplayTrace(encoded);destroyPhysicsReplayTrace(decoded);}
+document.querySelector("#result").textContent=JSON.stringify({p50:pick(.5),p95:pick(.95),p99:pick(.99),bytes:trace.byteLength,
+ encodedBytes:encoded.byteLength,decode30Ms:performance.now()-decodeStart,lastHash:output[3]},null,2);
+destroyPhysicsReplayTrace(trace);destroyPhysicsWorld(recording.world);destroyPhysicsShapeCatalog(recording.catalog);
+</script>

@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>M28 async scene handoff browser benchmark</title>
+<pre id="result">running</pre>
+<script type="module">
+  import { measureAsyncHandoffMatrix } from "/dist/experiments/scene-async-handoff-lab.js";
+
+  const samples = [];
+  let matrix;
+  for (let index = 0; index < 250; index += 1) {
+    const started = performance.now();
+    matrix = await measureAsyncHandoffMatrix();
+    samples.push(performance.now() - started);
+  }
+  samples.sort((left, right) => left - right);
+  const result = {
+    matrix,
+    runs: samples.length,
+    p50Milliseconds: samples[Math.floor(samples.length * 0.5)],
+    p95Milliseconds: samples[Math.floor(samples.length * 0.95)],
+    maximumMilliseconds: samples.at(-1),
+  };
+  document.querySelector("#result").textContent = JSON.stringify(result, null, 2);
+  globalThis.__AXIOM_M28_RESULT__ = result;
+</script>

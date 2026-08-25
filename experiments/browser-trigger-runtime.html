@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Axiom M25 cascade</title><pre id="result">running</pre>
+<script type="module">
+import { createGameDataSchema, destroyGameDataSchema } from "../dist/src/game-data/game-data-schema.js";
+import { allocateGameDataOwner, beginGameDataTransaction, commitGameDataTransaction, createGameDataStore,
+  destroyGameDataStore, readGameDataNumericByKey, setGameDataBaseValueByKey } from "../dist/src/game-data/game-data-store.js";
+import { createTriggerProgram, destroyTriggerProgram } from "../dist/src/gameplay/trigger-program.js";
+import { createTriggerRuntime, destroyTriggerRuntime, executeTriggerCascade, resetTriggerRuntime } from "../dist/src/gameplay/trigger-runtime.js";
+const id = value => value.toString(16).padStart(32,"0"), count = Math.max(1,Math.min(10000,Number(new URL(location.href).searchParams.get("count"))||10000));
+const numeric = Object.freeze(Array.from({length:count},(_,key)=>Object.freeze({ id:id(key+1), kind:"u32", scope:"campaign",
+  minimum:0, maximum:100, defaultValue:0, rounding:"nearest-even" })));
+const schema=createGameDataSchema(numeric,Object.freeze([]),Object.freeze([])), store=createGameDataStore(schema,1,0,0,count+4,count+4),
+  owner=allocateGameDataOwner(store,id(count+2));
+const definitions=Object.freeze(Array.from({length:count},(_,rank)=>Object.freeze({id:id(100000+rank),readKeys:Object.freeze([rank]),
+  instantDependencies:Object.freeze([])}))), program=createTriggerProgram(definitions,count);
+const rules=Object.freeze(Array.from({length:count},(_,rank)=>Object.freeze({id:id(100000+rank),
+  conditions:Object.freeze([Object.freeze({kind:"numeric",key:rank,comparison:"eq",value:0})]),root:0,
+  effects:Object.freeze([Object.freeze({kind:"numeric",key:rank,operation:"set",value:1})]),rearm:"always",cooldownTicks:0})));
+const runtime=createTriggerRuntime(program,rules,Object.freeze([]),4,count*3,count+1,0,null),samples=[], runs=100;
+for(let sample=0;sample<runs;sample+=1){
+  const tx=beginGameDataTransaction(store,sample*2+1); for(let key=0;key<count;key+=1)setGameDataBaseValueByKey(tx,owner,key,0); commitGameDataTransaction(tx);
+  resetTriggerRuntime(runtime,"triggers"); const started=performance.now(),receipt=executeTriggerCascade(runtime,store,owner,"resync",sample*2+2);
+  samples.push(performance.now()-started); if(receipt.effects!==count||receipt.waves!==2)throw new Error("cascade mismatch");
+}
+samples.sort((a,b)=>a-b); let checksum=0; for(let key=0;key<count;key+=1)checksum+=readGameDataNumericByKey(store,owner,key);
+const result={p50:samples[49],p95:samples[94],p99:samples[98],effects:count,checksum,runtimeBytes:runtime.byteLength};
+destroyTriggerRuntime(runtime);destroyTriggerProgram(program);destroyGameDataStore(store);destroyGameDataSchema(schema);
+document.querySelector("#result").textContent=JSON.stringify(result);
+</script>

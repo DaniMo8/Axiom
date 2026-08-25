@@ -1,0 +1,20 @@
+{
+  "format": "AXIOM_AGGEVID_BENCHMARK_RUN_V1",
+  "samples": 30,
+  "processModel": "fresh-process-per-sample",
+  "releases": 256,
+  "outputRows": 4096,
+  "budgetMsP95": 25,
+  "fullMs": { "p50": 42.0654, "p95": 44.9251, "p99": 46.4533, "max": 46.4533 },
+  "verifyP95Ms": 44.8305,
+  "activateP95Ms": 0.0969,
+  "memoryEndpointP95": { "rssDelta": 9187328, "heapDelta": 4799320,
+    "externalDelta": 1882082, "arrayBuffersDelta": 1882042 },
+  "memoryClaim": "endpoint deltas only; no peak-memory claim",
+  "decision": "honest-full-load-fail",
+  "calibrated": false,
+  "deterministicDigest": "d37159e40540906357ab099196fe132985fec2f1dc0d3f5998a45073939e3b41",
+  "sourceSha256": "a60047da80e37b9039a16f3b10391f45e3bb8d19d72d0855bd14a0f092febd89",
+  "workerSha256": "f0141c76abf8027eee359e396f0f7618d18dae45d981096641fed77c27c5c26f",
+  "harnessSha256": "70a082f67d4d380f34e515a9f774770211d97d34591340c19cf04da5c8278bcc"
+}

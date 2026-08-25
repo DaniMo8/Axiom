@@ -1,0 +1,23 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-TOOL-CAP-031",
+  "exportName": "createExplicitEvidenceAuthorizationCeremony",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "game",
+  "capability": "explicit-evidence-local-authorization-ceremony",
+  "boundary": "authoring-command",
+  "source": "src/tooling/explicit-evidence-local-authorization.ts",
+  "facade": "validated/facades/game.mjs",
+  "signature": "createExplicitEvidenceAuthorizationCeremony(): Ceremony",
+  "ownership": "Owns bounded in-process one-use authorization metadata; retains no cookie, CSRF, bootstrap, filesystem, Project, audit, publication, or portable identity authority.",
+  "allocations": "At most 256 affected capability IDs, seven exact artifact references, 256 excluded gate actors, consumed session and subject sets, and two decision actors per ceremony.",
+  "complexity": "O(C + G) bounded cold authorization; no frame, render, physics, audio, editor-interaction, Play, or standalone hot-path use.",
+  "determinism": "Canonical kind, sorted affected IDs, and exact references derive the one-use subject SHA-256; session and authorization time remain explicit authority.",
+  "dependencies": ["AX-TOOL-CAP-022", "AX-TOOL-CAP-023", "AX-TOOL-CAP-024", "AX-TOOL-CAP-025"],
+  "compatibility": ["AXIOM_API_1", "ES2022", "AXCAPSESSION1-input", "local-development-only", "non-portable-receipts"],
+  "errors": ["foreign-ceremony", "hostile-input", "expired-session", "stale-reauthentication", "csrf", "wrong-role", "actor-conflict", "session-replay", "subject-replay"],
+  "performance": { "class": "not-sensitive", "budget": "Cold authorization P95 <= 10 ms at maximum declared bounds." },
+  "evidence": [],
+  "deprecation": null
+}

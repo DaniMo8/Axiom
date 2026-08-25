@@ -1,0 +1,14 @@
+{
+  "sequence": 3,
+  "to": "experimental",
+  "actor": "axiom-rewrite-shell-agent",
+  "timestamp": "2026-08-24T17:45:00.000Z",
+  "rationale": "The isolated aggregate and semantic UI candidates implement the contracted boundaries and remain outside production. Twelve focused tests cover atomic replacement, pagination, Play release, authority restrictions, hostile accessors, producer replay, redaction forgery, fixed tabs, focus-neutral update coalescing, explicit actions and teardown. Real-browser evidence covers clean semantic load, narrow RTL scaling and command-intent parity. Performance calibration and complete lifecycle gates remain outstanding.",
+  "artifactHash": "0d228d78338644c06f7f699221832d3370ee4284ff03d2af659ffe7549b238d2",
+  "evidenceHashes": [
+    "df4dba813fcd1ca2b05eb94daaa27a8e3a70270ab3f22c4d6ebe9360c1d2ad21",
+    "c535dc6bd59aeb625711433ed688a69a1911b205a0ed8ae053b1843e372f563d",
+    "4506d6d57f5bd9028588cf0c1ea77a38b4f4bb7a8fdc5951ec3034f469a80b79"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

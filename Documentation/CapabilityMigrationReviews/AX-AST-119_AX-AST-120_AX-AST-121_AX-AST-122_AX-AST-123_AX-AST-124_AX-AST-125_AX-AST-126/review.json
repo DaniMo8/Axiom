@@ -1,0 +1,35 @@
+{
+  "format": "AXCAPMIGREVIEW1",
+  "batchId": "AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126",
+  "contractIds": [
+    "AX-AST-119",
+    "AX-AST-120",
+    "AX-AST-121",
+    "AX-AST-122",
+    "AX-AST-123",
+    "AX-AST-124",
+    "AX-AST-125",
+    "AX-AST-126"
+  ],
+  "bundle": {
+    "path": "Documentation/CapabilityMigrationReviews/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/bundle.json",
+    "sha256": "dbe48da3beb802a12513e13ec3eaaafe1f4dec52fbe9f52efa149df841ebf3d7"
+  },
+  "reviewer": {
+    "actorId": "/root/asset_validation_batch_review",
+    "assurance": "codex-independent-subagent",
+    "roles": [
+      "engine-reviewer",
+      "migration-approver"
+    ]
+  },
+  "producerActorId": "/root",
+  "decision": "approved",
+  "rationale": "Independent review rejected three earlier revisions and approved only after verifying the exact final source, tests, contract manifests, specification, candidate packet, retained logs, maximum-cardinality performance proof, accessibility applicability, and all eight executable gate receipts. Aggregate capacity, canonical byte bounds, hostile arrays and coercion, Unicode, artifact history, version precedence, caller-byte ownership, deterministic ordering, indexed lookup, replacement, teardown, isolation, and standalone behavior are now covered with no remaining material blocker.",
+  "reviewedAt": "2026-08-23T19:48:51.912Z",
+  "policyVersion": "AXCAP-POLICY-2",
+  "authorization": {
+    "path": "Documentation/CapabilityMigrationReviews/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/authorization.json",
+    "sha256": "d0050f7a72f881f95b8b6afc444e9716846b5dbbb43ed7672d80bc8918ffbdb0"
+  }
+}

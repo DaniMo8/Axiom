@@ -1,0 +1,23 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-TOOL-CAP-031",
+  "exportName": "createExplicitEvidenceAuthorizationCeremony",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "game",
+  "capability": "explicit-evidence-local-authorization-ceremony",
+  "boundary": "authoring-command",
+  "source": "src/tooling/explicit-evidence-local-authorization.ts",
+  "facade": "validated/facades/game.mjs",
+  "signature": "createExplicitEvidenceAuthorizationCeremony(root, trustedHost): Promise<Ceremony>",
+  "ownership": "Owns one immutable nonce directory per authorization subject and trusts only host-discovered session, CSRF, principal, revocation, policy and workflow provenance; retains no cookie, CSRF, bootstrap, Project, audit, publication, or portable identity authority.",
+  "allocations": "At most 256 affected capability IDs, seven exact artifact references, 256 excluded gate actors and three create-new canonical journal files per consumed subject.",
+  "complexity": "O(C + G) bounded cold authorization plus synchronized filesystem writes; no frame, render, physics, audio, editor-interaction, Play, or standalone hot-path use.",
+  "determinism": "Canonical kind, sorted affected IDs, and exact references derive the one-use subject SHA-256; session and authorization time remain explicit authority.",
+  "dependencies": ["AX-TOOL-CAP-022", "AX-TOOL-CAP-023", "AX-TOOL-CAP-024", "AX-TOOL-CAP-025"],
+  "compatibility": ["AXIOM_API_1", "ES2022", "AXCAPSESSION1-input", "local-development-only", "non-portable-receipts"],
+  "errors": ["foreign-ceremony", "hostile-input", "path-escape", "symbolic-link", "expired-session", "stale-reauthentication", "csrf", "revoked", "policy-drift", "wrong-role", "actor-conflict", "interrupted-write", "subject-replay"],
+  "performance": { "class": "not-sensitive", "budget": "Cold authorization P95 <= 10 ms at maximum declared bounds." },
+  "evidence": [],
+  "deprecation": null
+}

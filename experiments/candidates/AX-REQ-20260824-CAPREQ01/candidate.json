@@ -1,0 +1,26 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-CAPREQ01",
+  "domain": "game",
+  "capability": "project.capability-requirement-ledger",
+  "status": "experimental",
+  "requestHash": "8786dd61984ac62e709b0f66e1138a794b8487a95e608eaa46ace870f1278c0b",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-PRJ-136",
+    "AX-PRJ-137",
+    "AX-PRJ-145",
+    "AX-PRJ-146",
+    "AX-PRJ-147",
+    "AX-PRJ-163",
+    "AX-PRJ-164",
+    "AX-PRJ-172",
+    "AX-PRJ-175",
+    "AX-PRJ-176",
+    "AX-PRJ-177",
+    "AX-PRJ-190",
+    "AX-APP-276",
+    "AX-APP-284"
+  ]
+}

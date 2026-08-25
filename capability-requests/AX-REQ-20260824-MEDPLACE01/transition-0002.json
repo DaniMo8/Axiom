@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "sequence": 2,
+  "from": "researched",
+  "to": "contracted",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T12:20:00.000Z",
+  "rationale": "The reviewed contract uses one factory-only Scene boundary that supplies exact media component schemas and binds one revision-fenced command. It authors Audio Source or cosmetic VFX Emitter entities in one batch, persists intent evidence for AX-AST-143 reconciliation, rejects stale authority before requesting IDs, preserves ordinary Scene Undo/Redo, and explicitly withholds playable/standalone claims until a separate runtime projection is approved.",
+  "artifactHash": "0516feebd287a01986dc760b675bcd1659e8b2a059b3af1bf2840408689aa53b",
+  "evidenceHashes": [
+    "0516feebd287a01986dc760b675bcd1659e8b2a059b3af1bf2840408689aa53b",
+    "76fe8bdf5a4435bfc9b9f0c25515c4e8e31f04d1bb564ca5b08d1c6821db2c96"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

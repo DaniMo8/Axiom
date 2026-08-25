@@ -1,0 +1,193 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-MEDPROJ01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "media emitter placement runtime",
+      "domain": "scene",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 42,
+      "matches": [
+        {
+          "id": "AX-WLD-068",
+          "name": "createWorldMediaEmitterPlacementDefinition",
+          "domain": "scene",
+          "capability": "media-emitter-placement",
+          "source": "src/world/world-media-emitter-placement.ts",
+          "boundary": "authoring-command",
+          "classification": "explicit",
+          "score": 240,
+          "reasons": [
+            "name:media",
+            "capability:media",
+            "source:media",
+            "name:emitter",
+            "capability:emitter",
+            "source:emitter",
+            "name:placement",
+            "capability:placement",
+            "source:placement"
+          ]
+        },
+        {
+          "id": "AX-APP-205",
+          "name": "activateMultiSceneRuntime",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/multi-scene-runtime-activation.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:runtime",
+            "source:runtime"
+          ]
+        },
+        {
+          "id": "AX-STR-001",
+          "name": "createSceneStreamingRuntime",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/scene-streaming-runtime.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:runtime",
+            "source:runtime"
+          ]
+        },
+        {
+          "id": "AX-STR-003",
+          "name": "destroySceneStreamingRuntime",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/scene-streaming-runtime.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:runtime",
+            "source:runtime"
+          ]
+        },
+        {
+          "id": "AX-WLD-031",
+          "name": "composeWorldPrefabPlacement",
+          "domain": "scene",
+          "capability": "world",
+          "source": "src/world/prefab-placement.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:placement",
+            "source:placement"
+          ]
+        },
+        {
+          "id": "AX-WLD-036",
+          "name": "composeWorldPrefabPlacementArray",
+          "domain": "scene",
+          "capability": "world",
+          "source": "src/world/prefab-placement.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:placement",
+            "source:placement"
+          ]
+        },
+        {
+          "id": "AX-APP-062",
+          "name": "commitSceneEngineReplacement",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/scene-handoff.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:placement"
+          ]
+        },
+        {
+          "id": "AX-APP-063",
+          "name": "commitSceneFlowEngineReplacement",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-flow-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:placement"
+          ]
+        },
+        {
+          "id": "AX-APP-456",
+          "name": "applyWorldPartitionRuntimeWindow",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/world-partition-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:runtime"
+          ]
+        },
+        {
+          "id": "AX-ANI-006",
+          "name": "setSceneAnimationPaused",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/scene-runtime.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 8,
+          "reasons": [
+            "source:runtime"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-MEDPROJ01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "4cb258c3eb16f99411a5081216787534ddfb95be30b8d8cb3ca08f73b19fb812"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-WLD-068"
+        ],
+        "blockingConstraints": [
+          "ownership",
+          "effects",
+          "compatibility"
+        ],
+        "rationale": "The approved placement definition authors media components but intentionally owns no runtime projection, Asset-product resolution, cross-lane readiness decision, or standalone resource ledger.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-WLD-068",
+            "name": "createWorldMediaEmitterPlacementDefinition",
+            "domain": "scene",
+            "capability": "media-emitter-placement",
+            "source": "src/world/world-media-emitter-placement.ts",
+            "boundary": "authoring-command",
+            "classification": "explicit"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "2c86712269d3ba9b8489a14a97f734b79fa68ecd5220dcde8d73944c3672a807"
+  }
+}

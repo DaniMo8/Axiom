@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-EVIDAUTH1",
+  "domain": "game",
+  "capability": "tool.explicit-evidence-local-authorization-ceremony",
+  "status": "experimental",
+  "requestHash": "3c1009dd94d82e03ae71c3c7e5440dd00f28e5ec7190a20f264b62a25a0cec0d",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-TOOL-CAP-022",
+    "AX-TOOL-CAP-023",
+    "AX-TOOL-CAP-024",
+    "AX-TOOL-CAP-025"
+  ]
+}

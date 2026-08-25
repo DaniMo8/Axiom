@@ -1,0 +1,75 @@
+{
+  "format": "AXCAPIMPORT1",
+  "imports": {
+    "AX-ADB-068": {
+      "exportName": "analyzeSceneRig",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-ADB-069": {
+      "exportName": "repairRigSkinWeights",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-119": {
+      "exportName": "createAssetValidationEvidenceAuthority",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-120": {
+      "exportName": "commitAssetValidationEvidence",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-121": {
+      "exportName": "copyAssetValidationEvidence",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-122": {
+      "exportName": "resolveCurrentAssetValidationEvidence",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-123": {
+      "exportName": "encodeAssetValidationEvidence",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-124": {
+      "exportName": "decodeAssetValidationEvidence",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-125": {
+      "exportName": "replaceAssetValidationEvidence",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-126": {
+      "exportName": "destroyAssetValidationEvidenceAuthority",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-135": {
+      "exportName": "createAssetPackageRightsEvidence",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-136": {
+      "exportName": "verifyAssetPackageRightsEvidence",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-AST-143": {
+      "exportName": "createTypedAssetPlacementCapability",
+      "version": "1.0.0",
+      "facade": "validated/facades/asset.mjs"
+    },
+    "AX-SEL-001": {
+      "exportName": "applyStableSceneSelectionHit",
+      "version": "1.0.0",
+      "facade": "validated/facades/scene.mjs"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Axiom scene physics binding benchmark</title><pre id="result">running</pre>
+<script type="module">
+import {allocatePhysicsBody,createPhysicsShapeCatalog,createPhysicsWorld,destroyPhysicsShapeCatalog,destroyPhysicsWorld}
+from "../dist/src/physics/physics-world.js";
+import {bindPhysicsSceneEntity,createPhysicsSceneBinding,destroyPhysicsSceneBinding,stagePhysicsKinematicTransforms,
+writePhysicsDynamicTransforms} from "../dist/src/physics/scene-physics-binding.js";
+const id=value=>value.toString(16).padStart(32,"0"),count=1024,catalog=createPhysicsShapeCatalog(Object.freeze([
+ Object.freeze({id:id(1),kind:"sphere",radius:.25})])),world=createPhysicsWorld(catalog,count*2,1,1,0,0,0,1,1,.03,20),binding=createPhysicsSceneBinding(count*2);
+const dynamicIds=[],kinematicIds=[],positions=new Float64Array(count*3),output=new Float64Array(count*3);
+for(let index=0;index<count;index+=1){const x=(index%32)*2,z=Math.floor(index/32)*2,dynamicBody=id(index+10),kinematicBody=id(index+count+10),
+ dynamicEntity=id(index+10000),kinematicEntity=id(index+count+10000),base={shapeId:id(1),positionY:2,positionZ:z,velocityX:0,velocityY:0,
+ velocityZ:0,friction:.5,restitution:0,bullet:false,sensor:false};allocatePhysicsBody(world,Object.freeze({...base,id:dynamicBody,type:"dynamic",positionX:x,mass:1}));
+ allocatePhysicsBody(world,Object.freeze({...base,id:kinematicBody,type:"kinematic",positionX:x+100,mass:0}));bindPhysicsSceneEntity(binding,world,dynamicEntity,dynamicBody);
+ bindPhysicsSceneEntity(binding,world,kinematicEntity,kinematicBody);dynamicIds.push(dynamicEntity);kinematicIds.push(kinematicEntity);positions[index*3]=x+100;
+ positions[index*3+1]=3;positions[index*3+2]=z;}
+const stageSamples=[],writeSamples=[];for(let warm=0;warm<5;warm+=1){stagePhysicsKinematicTransforms(binding,world,kinematicIds,positions,count);
+ writePhysicsDynamicTransforms(binding,world,dynamicIds,output,count);}for(let run=0;run<30;run+=1){let start=performance.now();
+ stagePhysicsKinematicTransforms(binding,world,kinematicIds,positions,count);stageSamples.push(performance.now()-start);start=performance.now();
+ writePhysicsDynamicTransforms(binding,world,dynamicIds,output,count);writeSamples.push(performance.now()-start);}const result=samples=>{samples.sort((a,b)=>a-b);
+ const pick=p=>samples[Math.ceil(samples.length*p)-1];return[pick(.5),pick(.95),pick(.99)];};
+document.querySelector("#result").textContent=JSON.stringify({stage:result(stageSamples),write:result(writeSamples),bytes:binding.byteLength,
+ checksum:output.reduce((sum,value)=>sum+value,0)},null,2);destroyPhysicsSceneBinding(binding);destroyPhysicsWorld(world);destroyPhysicsShapeCatalog(catalog);
+</script>

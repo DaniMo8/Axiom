@@ -1,0 +1,89 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260825-PUBINV01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "tool.complete-publication-inventory-and-immutable-byte-owner",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Aggregate evidence verification currently accepts raw caller object graphs, redundantly reflects and revalidates thousands of paths, and cannot prove complete publication membership or immutable byte provenance without invoking Proxy traps. Axiom needs one nominal complete-inventory owner with bounded immutable byte leases so aggregate verification can consume already-proven facts without trusting caller records or repeating approved validation.",
+  "gameEvidence": [
+    "AX-REQ-20260824-AGGEVID1 attempts 0010-0015 preserve the corrected aggregate semantics but raw fixture input and Proxy reentrancy remain independent-review P1 blockers.",
+    "The attempt-0016 interleaved 256-release/4096-row profile measures descriptor/path preflight as the largest diagnostic phase at 19.3289 ms P95, while the uninstrumented full operation remains 45.2612 ms P95 against 25 ms.",
+    "AX-TOOL-CAP-015 validates individual evidence and artifacts, AX-TOOL-CAP-003 validates manifests, and AX-TOOL-CAP-020 resolves Project locks, but none issues a single unforgeable owner proving exact complete membership plus immutable artifact/evidence byte leases."
+  ],
+  "catalogSearches": [
+    "validated capability evidence manifests"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-TOOL-CAP-003",
+        "AX-TOOL-CAP-015"
+      ],
+      "blockingConstraints": [
+        "signature",
+        "ownership",
+        "effects",
+        "dependency",
+        "compatibility"
+      ],
+      "rationale": "These approved or catalogued functions validate adjacent manifest, evidence and Project facts, but their returned frozen records are structurally forgeable and expose no nominal one-use complete-membership owner, immutable byte lease, publication-generation fence or release-once ledger. This request is merge-linked supporting work for AGGEVID1 rather than a replacement for aggregate composition."
+    }
+  ],
+  "contract": {
+    "signature": "createCompletePublicationInventoryOwner(manifestAuthority, evidenceAuthority, publicationSnapshot): CompletePublicationInventoryOwner; consumePublicationInventory(owner): { releaseSetId, generation, orderedReleases, immutableByteLeases, projectLockSnapshotOwner }",
+    "failurePolicy": "Reject incomplete, duplicate, mixed-generation, stale, mutable, accessor-bearing, caller-forged, escaping, oversized or replayed inventories before issuing or consuming authority. Never expose raw filesystem handles, editor state, Project mutation authority or caller callbacks. Release every lease exactly once on failure or terminal consumption.",
+    "determinism": "The same exact manifest/evidence/publication generation produces one canonical ordered membership projection and digest independent of enumeration order. Nominal owner identity, not structural equality, authorizes consumption; consumption is once-only and failure atomic."
+  },
+  "effects": [
+    "read:validated-capability-manifests",
+    "read:validated-capability-evidence",
+    "read:publication-output-inventory",
+    "read:project-capability-lock-snapshot",
+    "write:nominal-complete-publication-inventory-owner",
+    "write:bounded-immutable-byte-leases"
+  ],
+  "performance": {
+    "hotPath": true,
+    "budget": "Cold owner creation plus one AGGEVID1 aggregate verification at 256 releases and 4096 output rows P95 <= 25 ms; reused-owner timing is reported separately and cannot replace the cold gate.",
+    "allocationPolicy": "Preflight all counts and checked byte totals before proportional allocation; at most 256 releases, 4096 output rows, 64 MiB per file and 1 GiB aggregate leased bytes. Final owners retain only bounded nominal metadata and explicitly governed leases; all transient storage has a release-once ledger."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "AXCAPEVID2",
+    "project-capability-lock-v2",
+    "standalone-reconstructable",
+    "editor-and-agent-shared-command"
+  ],
+  "fallback": "Continue the current authority-correct raw verifier as an honest slower diagnostic fallback and keep affected releases non-importable. Never skip verification, trust caller structure, borrow a warm-owner benchmark, or partially adopt a release set.",
+  "dependencies": [
+    "AX-TOOL-CAP-003",
+    "AX-TOOL-CAP-015",
+    "AX-TOOL-CAP-020",
+    "AX-PRJ-164",
+    "AX-REQ-20260824-AGGEVID1"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "catalog-composition-distinction",
+    "nominal-owner-forgery-replay-matrix",
+    "complete-membership-and-generation-fencing",
+    "immutable-byte-lease-aliasing-and-release-ledger",
+    "proxy-and-reentrancy-hostility",
+    "interruption-and-failure-atomicity",
+    "editor-standalone-parity",
+    "project-lock-snapshot-binding",
+    "cold-and-reused-owner-performance",
+    "security-license",
+    "accessibility-not-applicable"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-agent",
+    "license": "project-owned"
+  }
+}

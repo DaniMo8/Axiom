@@ -1,0 +1,27 @@
+{
+  "format": "AXCAPEVIDAUTHPROFILE1",
+  "metric": "maximum-bound-cold-authorization-p95",
+  "budgetMs": 10,
+  "warmupCount": 50,
+  "sampleCount": 300,
+  "baseline": {
+    "source": "candidate/src/tooling/explicit-evidence-local-authorization.baseline.ts",
+    "p95Ms": 19.6269
+  },
+  "candidate": {
+    "source": "candidate/src/tooling/explicit-evidence-local-authorization.ts",
+    "change": "Run independent authority discovery concurrently and make the atomically renamed receipt the terminal record, retaining ordered intent and receipt fsync barriers.",
+    "p95Ms": 14.3766,
+    "passed": false
+  },
+  "candidateComponentP95Ms": {
+    "firstAuthorityDiscovery": 0.1387,
+    "storeValidation": 3.3048,
+    "intentFsync": 5.7911,
+    "secondAuthorityDiscovery": 0.1395,
+    "receiptFsync": 6.1887,
+    "completionFsync": 0
+  },
+  "conclusion": "The content-hash-bound two-barrier terminal-receipt design measured 14.3766 ms P95 versus the concurrently measured three-file baseline at 36.5648 ms. It preserves intent-before-decision and exact receipt recovery, but still does not meet the unchanged 10 ms budget. The candidate therefore remains performance-gate-failed.",
+  "status": "performance-gate-failed"
+}

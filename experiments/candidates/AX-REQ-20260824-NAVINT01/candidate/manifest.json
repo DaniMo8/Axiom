@@ -1,0 +1,12 @@
+{
+  "format": "AXCAPCANDMAN1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "contractId": "AX-WLD-PENDING",
+  "domain": "scene",
+  "capability": "navigation.scene-bake-plan",
+  "runtimeClassification": "candidate",
+  "productionImportable": false,
+  "exports": ["createSceneNavigationBakePlanner"],
+  "approvedDependencies": ["AX-NAV-014", "AX-NAV-015"],
+  "license": "project-owned"
+}

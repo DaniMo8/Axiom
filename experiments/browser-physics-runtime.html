@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Axiom M27 physics evidence</title></head>
+<body><main><h1>Axiom M27 physics evidence</h1><pre id="result">Running…</pre></main>
+<script type="module">
+import { allocatePhysicsBody, createPhysicsShapeCatalog, createPhysicsWorld, stepPhysicsWorld }
+    from "../dist/src/physics/physics-world.js";
+const id = value => value.toString(16).padStart(32, "0"), catalog = createPhysicsShapeCatalog(Object.freeze([
+    Object.freeze({ id: id(1), kind: "sphere", radius: 0.45 }),
+    Object.freeze({ id: id(2), kind: "plane", normalX: 0, normalY: 1, normalZ: 0, offset: 0 }),
+])), world = createPhysicsWorld(catalog, 2048, 32768, 16384, 0, -9.81, 0, 8, 3, 0.02, 90);
+allocatePhysicsBody(world, Object.freeze({ id: id(3), shapeId: id(2), type: "static", positionX: 0, positionY: 0,
+    positionZ: 0, velocityX: 0, velocityY: 0, velocityZ: 0, mass: 0, friction: 0.5, restitution: 0, bullet: false,
+    sensor: false }));
+for (let rank = 0; rank < 2047; rank += 1) allocatePhysicsBody(world, Object.freeze({ id: id(rank + 4), shapeId: id(1),
+    type: "dynamic", positionX: (rank % 64) * 1.25, positionY: 1 + Math.floor(rank / 64) * 1.25, positionZ: 0,
+    velocityX: 0, velocityY: 0, velocityZ: 0, mass: 1, friction: 0.5, restitution: 0, bullet: false, sensor: false }));
+for (let tick = 1; tick <= 30; tick += 1) stepPhysicsWorld(world, tick);
+const samples = [];
+let receipt;
+for (let tick = 31; tick <= 150; tick += 1) { const start = performance.now(); receipt = stepPhysicsWorld(world, tick);
+    samples.push(performance.now() - start); }
+samples.sort((a, b) => a - b);
+const percentile = value => samples[Math.min(samples.length - 1, Math.ceil(samples.length * value) - 1)], result = Object.freeze({
+    status: "PASS", userAgent: navigator.userAgent, bodies: world.bodyCount, ownedBytes: world.byteLength,
+    p50Ms: percentile(0.5), p95Ms: percentile(0.95), p99Ms: percentile(0.99), candidatePairs: receipt.candidatePairs,
+    contacts: receipt.contacts, stateHash: receipt.stateHash });
+document.querySelector("#result").textContent = JSON.stringify(result, null, 2);
+globalThis.__AXIOM_PHYSICS_RESULT__ = result;
+</script></body></html>

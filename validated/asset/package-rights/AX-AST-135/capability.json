@@ -1,0 +1,56 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-AST-135",
+  "exportName": "createAssetPackageRightsEvidence",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "asset",
+  "capability": "package-rights",
+  "boundary": "compiler",
+  "source": "src/assets/asset-package-rights-evidence.ts",
+  "facade": "validated/facades/asset.mjs",
+  "signature": "createAssetPackageRightsEvidence(packageBytes: Uint8Array, manifest: AssetProvenanceManifest, adapter: AssetSha256Adapter): Promise<Uint8Array>",
+  "ownership": "Copies package bytes once at entry, retains neither package nor provenance input, passes only owned byte copies to asynchronous verification and hashing, and returns newly owned canonical UTF-8 evidence bytes.",
+  "allocations": "Copies and verifies the package and payloads, builds bounded rights projections, copies bytes for SHA-256, and allocates canonical evidence bytes; peak owned storage is proportional to package bytes plus provenance and package records.",
+  "complexity": "O(P + M log M + R log R) time and O(P + M + R) owned space for package bytes P, provenance records M, and packaged records R.",
+  "determinism": "Stable canonical package and provenance inputs plus a correct deterministic SHA-256 adapter produce identical canonical bytes without mutating Axiom authority.",
+  "dependencies": [
+    "AX-ADB-005",
+    "AX-AST-130",
+    "AX-AST-134"
+  ],
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "standalone"
+  ],
+  "errors": [
+    "incomplete-or-nonredistributable-rights",
+    "invalid-or-unverifiable-package",
+    "invalid-provenance-or-rights-input",
+    "sha256-adapter-failure"
+  ],
+  "performance": {
+    "class": "cold-worker",
+    "budget": "Outside frame and tick paths; bounded by the verified package ceiling, 100,000 provenance records, and 4,096 packaged records."
+  },
+  "evidence": [
+    {
+      "path": "src/assets/asset-package-rights-evidence.ts",
+      "sha256": "ce59443ca18e78438591d0fd7c0eb5d75f4910748835ff12eacaf3999e8f2df1"
+    },
+    {
+      "path": "tests/asset-package-rights-evidence.test.ts",
+      "sha256": "672d710fcdc7e74d77685e18d78023b6eb5dfe25ef36df1578c3b564d5dbb068"
+    },
+    {
+      "path": "tests/asset-package-rights-isolation.test.mjs",
+      "sha256": "8a850c75a2e1eaa9f2196f08688d8f73c63fe0bbec0990fa1e93142a77d847ef"
+    },
+    {
+      "path": "Documentation/ASSET_WORKSPACE_SPECIFICATION.md",
+      "sha256": "9e017160e6eb305ff717ded2ca0ba81da9fee67d686759dcb74a1daec295d5d4"
+    }
+  ],
+  "deprecation": null
+}

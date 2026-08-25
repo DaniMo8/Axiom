@@ -1,0 +1,22 @@
+{
+  "format": "AXIOM_REVIEWED_STANDALONE_BASELINE_MIGRATION_1",
+  "reason": "Rig Validation now isolates selected-skin meshes, snapshots hostile input, bounds all inspected collections, resolves parent topology linearly, preserves legacy finite nonnegative weights, and emits deterministic Float32 repair products.",
+  "review": {
+    "kind": "correctness-performance-contract-migration",
+    "decision": "accepted",
+    "actor": "axiom-rewrite-implementation",
+    "silentUpdate": false
+  },
+  "previous": {
+    "artifactBytes": 4458374,
+    "artifactSha256": "21cfa1d313a8495f4bd915345c19602662c0794aa35cd19cb79e05f3dc6f6e43",
+    "moduleCount": 396,
+    "inputSha256": "bff07304a2dd1657c0d917e25da21dc271db0bdf318a5a535f4a30e7cf6de3e3"
+  },
+  "next": {
+    "artifactBytes": 4469490,
+    "artifactSha256": "f1dd76c141f2ba3d08b9aaad9376286200b33f803485124139a78b2f9238d8b4",
+    "moduleCount": 396,
+    "inputSha256": "d8ff025f880c320857795e547cb2abc11550a7081a22ff8ec3509db30b3495a9"
+  }
+}

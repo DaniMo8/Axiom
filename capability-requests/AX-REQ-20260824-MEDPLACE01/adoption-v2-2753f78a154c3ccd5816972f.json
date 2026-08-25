@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPADOPTV2",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "projectPath": "games/axiom-editor",
+  "projectId": "0198e999-5c00-7000-8000-000000000002",
+  "contractId": "AX-WLD-068",
+  "version": "1.0.0",
+  "publicationHash": "314668f67232d107efe6bd3722d2ce155bff91bfba3f8bd03dd84e7e14c5f571",
+  "evidenceHash": "b2a2ec6d50045b14fa1acf914eef536ca9ab7c4cba3de33ebd7447b99ae592dd",
+  "priorRevision": 1,
+  "resultRevision": 2,
+  "lockHash": "afe6e89f108ce538db454bf2c26cb7bae3b45ef40bdabbc0bb22ea7434f2ced6",
+  "actor": "agent:codex-root",
+  "timestamp": "2026-08-24T14:40:00.000Z"
+}

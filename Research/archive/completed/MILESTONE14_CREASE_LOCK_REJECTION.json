@@ -1,0 +1,59 @@
+{
+  "sourceVertices": 177143,
+  "candidateVertices": 166395,
+  "sourceTriangles": 312920,
+  "candidateTriangles": 291424,
+  "reduction": 0.06869487408922403,
+  "simplifyMs": 3868.8612,
+  "selfBaseline": {
+    "validationMs": 16493.062899999997,
+    "positionUpperBound": 0.03246856350601846,
+    "normalRadians": 3.942476676500724e-8,
+    "invalidTriangles": 0,
+    "sourceToSelf": 8.741117365843378e-19,
+    "selfToSource": 8.741117365843378e-19,
+    "samplingCell": 0.03246856350601846
+  },
+  "poses": [
+    {
+      "time": 0,
+      "validationMs": 14519.054800000002,
+      "positionUpperBound": 0.043808196144044874,
+      "normalRadians": 1.5602030901712935,
+      "invalidTriangles": 0,
+      "sourceToLod": 0.0006562111367351352,
+      "lodToSource": 5.093568976313447e-8,
+      "samplingCell": 0.04315198500730974
+    },
+    {
+      "time": 1,
+      "validationMs": 13960.628999999994,
+      "positionUpperBound": 0.0483738831684012,
+      "normalRadians": 1.5602633556874006,
+      "invalidTriangles": 0,
+      "sourceToLod": 0.005221899579389734,
+      "lodToSource": 0.00019535339036882496,
+      "samplingCell": 0.04315198358901147
+    },
+    {
+      "time": 2,
+      "validationMs": 12398.541900000004,
+      "positionUpperBound": 0.043808193297894406,
+      "normalRadians": 1.5602033921263323,
+      "invalidTriangles": 0,
+      "sourceToLod": 0.0006562111510228992,
+      "lodToSource": 5.0704690285682756e-8,
+      "samplingCell": 0.043151982146871506
+    },
+    {
+      "time": 3,
+      "validationMs": 12221.86020000001,
+      "positionUpperBound": 0.04894821678883575,
+      "normalRadians": 1.5675924142649702,
+      "invalidTriangles": 0,
+      "sourceToLod": 0.005796233199824277,
+      "lodToSource": 0.00021699999697941523,
+      "samplingCell": 0.04315198358901147
+    }
+  ]
+}

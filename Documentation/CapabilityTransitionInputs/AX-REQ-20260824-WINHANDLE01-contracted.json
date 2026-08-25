@@ -1,0 +1,13 @@
+{
+  "sequence": 2,
+  "to": "contracted",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T08:02:00Z",
+  "rationale": "Defined a bounded one-use handle-authority protocol retaining the staged handle through FileRenameInfo, resolving one canonical leaf beneath a verified directory handle, proving local volume and final identity, and reconciling exactly prior/published/foreign. The contract permits only handle-race-resistant atomic namespace replacement and refuses strict durable consumers until separate directory durability and power-loss evidence exist.",
+  "artifactHash": "89ef17b4f362688f3937c28bad5242ccc925a5051e9f007e108ab8bef4580830",
+  "evidenceHashes": [
+    "89ef17b4f362688f3937c28bad5242ccc925a5051e9f007e108ab8bef4580830",
+    "a63bd1ba94dbe2c6ec01d8ce510b2481550fcd2d53b7da3f39e5ac09715a7a34"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

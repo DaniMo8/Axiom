@@ -1,0 +1,83 @@
+{
+  "format": "AXNAVEXPERIMENTATTEMPT1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "attempt": 3,
+  "status": "experimental",
+  "productionImportable": false,
+  "lifecycleAuthority": false,
+  "priorAttempt": {
+    "path": "evidence/experimental-evidence-attempt-0002.json",
+    "disposition": "rejected-authority-design",
+    "finding": "Attempt 0002 accepted a shallow structurally frozen plan and could classify an arbitrary valid caller-provided product key as current. Its files and evidence remain retained but must not be used as positive freshness or projection authority."
+  },
+  "candidateManifest": {
+    "path": "candidate/manifest.v3.json",
+    "sha256": "5c7da98f7f7b7cef0b3fe0abf1a6db900c4352f294e676b84983ff98792dbc53"
+  },
+  "artifacts": [
+    {
+      "path": "candidate/src/scene/scene-navigation-bake-plan.ts",
+      "sha256": "3bb2f681fdf627685bb1e7fa3dbf60fac1f993c82aaeb5e8ea1af33d0936f3e0"
+    },
+    {
+      "path": "candidate/src/scene/scene-navigation-bake-projection.v2.ts",
+      "sha256": "f24c8e43fa3a2b3d6d25dd5e402bcc18770a1bc9af55c03b0bb2e2c0a1471efd"
+    },
+    {
+      "path": "candidate/tests/scene-navigation-bake-plan.test.mjs",
+      "sha256": "4b052ba714ad44f02a890c3690c84afdf9520d0a28af53d39a0c54b9bfbd53a5"
+    },
+    {
+      "path": "candidate/tests/scene-navigation-bake-projection.v2.test.mjs",
+      "sha256": "e867f36245c603565c274791e3101677f4319f2f3d958a7e144057a65fd18659"
+    },
+    {
+      "path": "candidate/tests/scene-navigation-bake-projection.v2.benchmark.mjs",
+      "sha256": "4596276b7e60476328e3e31d891bc53e2e94dcaee9a2c368589fadb38b27e229"
+    }
+  ],
+  "authorityCorrection": {
+    "acceptsCallerProvidedPlan": false,
+    "acceptsPlanRegistration": false,
+    "input": "SceneNavigationBakeInput",
+    "validation": "createSceneNavigationBakePlanner.plan",
+    "digest": "recomputed from fully validated canonical authoritative input on every project or assess operation",
+    "forgedPlanTest": "a shape-valid frozen plan with an arbitrary lowercase SHA-256 key rejects as authored input and cannot be classified current"
+  },
+  "focusedTests": {
+    "command": "node --test experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-plan.test.mjs experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-projection.v2.test.mjs",
+    "passed": 7,
+    "failed": 0
+  },
+  "benchmark": {
+    "format": "AXNAVBENCHATTEMPT1",
+    "attempt": 2,
+    "command": "node experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-projection.v2.benchmark.mjs",
+    "operation": "recompute-and-assess-product-freshness",
+    "environment": "win32-x64-node-22.21.0",
+    "corpus": {
+      "intentCount": 10000,
+      "bounds": 2000,
+      "surface": 2000,
+      "modifier": 2000,
+      "obstacle": 2000,
+      "link": 2000
+    },
+    "warmups": 5,
+    "samples": 30,
+    "unit": "milliseconds",
+    "p50": 102.4396999999999,
+    "p95": 106.23520000000008,
+    "p99": 114.4970000000003,
+    "maximum": 114.4970000000003,
+    "budgetP95": 250,
+    "passed": true,
+    "productKey": "5c92a84bed8ec8c3790b4adf86c8f93897fbbebaf2c873d33f814774578579ec"
+  },
+  "limitations": [
+    "The injected digest remains a candidate dependency and must be bound to an approved cryptographic adapter before production use.",
+    "This proves shared renderer-neutral projection semantics, not browser UI, authenticated agent command, or command-receipt parity.",
+    "No derived navigation bytes are baked, verified, published, loaded, or deleted.",
+    "No Project-v2 round trip, Play isolation, standalone parity, independent review, approval, publication, or adoption is claimed."
+  ]
+}

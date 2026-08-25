@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "sequence": 9,
+  "from": "approved",
+  "to": "experimental",
+  "actor": "production-build-verifier",
+  "timestamp": "2026-08-24T02:00:00.000Z",
+  "rationale": "The first production build after publication proved that candidate-relative runtime and test imports were copied unchanged into different production directories. The published module and test could not resolve their dependencies. The new AX-AST-143 targets were removed and generated shared indexes restored before adoption. Approval is revoked append-only while the candidate is made location-independent and all evidence is regenerated.",
+  "artifactHash": "5c626b8f4e36684faff7c6e4814c641da8603e7f3f448fa330e8362f15f6ffa4",
+  "evidenceHashes": [
+    "4a9a0155797f8ca610c790843e9bf5524a1b6ce593a723ecfeb046b37b646ae2",
+    "60c4767b24c679aebbe3e20c1b8158d7ff2419e800ef86ddb837acf29e46e786"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

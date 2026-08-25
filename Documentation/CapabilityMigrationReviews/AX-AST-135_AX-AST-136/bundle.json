@@ -1,0 +1,75 @@
+{
+  "format": "AXCAPMIGBUNDLE1",
+  "batchId": "AX-AST-135_AX-AST-136",
+  "candidate": {
+    "path": "Documentation/CapabilityMigrationCandidates/AX-AST-135_AX-AST-136.json",
+    "sha256": "6fca5ab7ed406c44fd791e9423df6d5000ba1f9f79c14595d2c2ea0ec3901a7d"
+  },
+  "gatePlan": {
+    "path": "Documentation/CapabilityMigrationGatePlans/AX-AST-135_AX-AST-136.json",
+    "sha256": "0bd5ffa68b676376c8955c7dfed3dac6528612f9cab4d26ea02333f720d73fa7"
+  },
+  "manifests": [
+    {
+      "contractId": "AX-AST-135",
+      "path": "Documentation/CapabilityMigrationReviews/AX-AST-135_AX-AST-136/manifests/AX-AST-135.json",
+      "sha256": "6e69270d58aefa7574706f0003f5a57db32659a5f93b9eea88ebec8404c08316"
+    },
+    {
+      "contractId": "AX-AST-136",
+      "path": "Documentation/CapabilityMigrationReviews/AX-AST-135_AX-AST-136/manifests/AX-AST-136.json",
+      "sha256": "677af5b2532f9bf06be62bf3dcff553e9faa0e6e333931b72d8a20b8e21d9920"
+    }
+  ],
+  "gateReceipts": [
+    {
+      "gate": "accessibility",
+      "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/accessibility.json",
+      "sha256": "88ae2fa9684ace8843a625204552890b288dad61245a4a58f9304b6bf0bf7a20"
+    },
+    {
+      "gate": "compatibility",
+      "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/compatibility.json",
+      "sha256": "119872dc65e04c7983af4f8a35f64e1810478fdeb446c9c55b59c79aa0187fbd"
+    },
+    {
+      "gate": "contract",
+      "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/contract.json",
+      "sha256": "71b669c02b828fbbaf68ee37a03aa10c59b88ebff547b74ee492b8076feb09ea"
+    },
+    {
+      "gate": "determinism",
+      "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/determinism.json",
+      "sha256": "24f314421a8725a10d49145128a6076ea5b6c04c0eec170619b1fc32e74ac6e2"
+    },
+    {
+      "gate": "failureRollback",
+      "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/failureRollback.json",
+      "sha256": "856e93b2fcc97f9b19234ab47ba8a5c0ea8556a54147469a8f011ac133f219ef"
+    },
+    {
+      "gate": "governance",
+      "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/governance.json",
+      "sha256": "56adaac3d5df67d8092add4ef0e303eec2cc54ad9a3f74b8adccd3562d189373"
+    },
+    {
+      "gate": "playIsolation",
+      "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/playIsolation.json",
+      "sha256": "b6e663005a991d2e82fd7f1bac504c2813c2fbacbe1c5e0a9f1cdc145a894588"
+    },
+    {
+      "gate": "securityLicense",
+      "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/securityLicense.json",
+      "sha256": "9011f2931759c52bfc9779e7d45769e4da96cdcddaec9d744380e82c558132aa"
+    },
+    {
+      "gate": "standalone",
+      "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/standalone.json",
+      "sha256": "c06945056dc1ec3e82dbe1a4feac7683001574d2291434329e3869fc5f9f1356"
+    }
+  ],
+  "authorization": {
+    "path": "Documentation/CapabilityMigrationReviews/AX-AST-135_AX-AST-136/authorization.json",
+    "sha256": "f006be7a87bd5a09c0206d9d7425028838968838b5fc945e71fd926792908d38"
+  }
+}

@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Axiom M24 typed store</title><pre id="result">running</pre>
+<script type="module">
+import { createGameDataSchema, destroyGameDataSchema } from "/dist-experiments/src/game-data/game-data-schema.js";
+import { candidateAllocateTypedGameDataOwner, candidateBeginTypedGameDataTransaction, candidateCommitTypedGameDataTransaction,
+candidateCreateTypedGameDataStore, candidateDestroyTypedGameDataStore, candidateReadTypedGameDataNumeric,
+candidateReadTypedGameDataNumericByKey, candidateResolveTypedGameDataNumericKey, candidateSetTypedGameDataBaseValueByKey
+} from "/dist-experiments/experiments/game-data-typed-store-candidate.js";
+const id=index=>index.toString(16).padStart(32,"0");
+try { const schema=createGameDataSchema(Object.freeze(Array.from({length:32},(_,index)=>Object.freeze({id:id(index),kind:"f64",scope:"entity",
+minimum:-1000,maximum:1000,defaultValue:0,rounding:"truncate"}))),Object.freeze([]),Object.freeze([]));
+const store=candidateCreateTypedGameDataStore(schema,10000,0,0,100000,100000), handles=[]; let started=performance.now();
+for(let owner=0;owner<10000;owner+=1)handles.push(candidateAllocateTypedGameDataOwner(store,id(owner+1000))); const allocationMs=performance.now()-started;
+const keys=Array.from({length:32},(_,index)=>candidateResolveTypedGameDataNumericKey(store,id(index)));
+const updateCount=new URL(location.href).searchParams.has("small")?1000:100000;
+const transaction=candidateBeginTypedGameDataTransaction(store,1); started=performance.now(); let random=0x12345678;
+for(let write=0;write<updateCount;write+=1){random^=random<<13;random^=random>>>17;random^=random<<5;const owner=(random>>>0)%10000;
+random^=random<<13;random^=random>>>17;random^=random<<5;const key=(random>>>0)%32;
+candidateSetTypedGameDataBaseValueByKey(transaction,handles[owner],keys[key],(write%10001)/10);} const stageMs=performance.now()-started;
+started=performance.now();const commit=candidateCommitTypedGameDataTransaction(transaction),commitMs=performance.now()-started;
+let checksum=0;started=performance.now();for(let owner=0;owner<10000;owner+=1)for(let key=0;key<32;key+=1)
+checksum+=candidateReadTypedGameDataNumericByKey(store,handles[owner],keys[key]);const readMs=performance.now()-started;
+document.querySelector("#result").textContent=JSON.stringify({ok:Number.isFinite(checksum)&&store.ownerCount===10000,allocationMs,stageMs,commitMs,readMs,
+changes:commit.changes.kind==="changes"?commit.changes.records.length:-1,bytes:store.byteLength,checksum});
+candidateDestroyTypedGameDataStore(store);destroyGameDataSchema(schema);
+}catch(error){document.querySelector("#result").textContent=JSON.stringify({ok:false,error:error instanceof Error?error.message:String(error)});}
+</script>

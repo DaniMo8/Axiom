@@ -1,0 +1,27 @@
+{
+  "format": "AXCAPCANDREVIEW1",
+  "batchId": "AX-REQ-20260824-ASPLACE01",
+  "contractIds": [
+    "AX-AST-143"
+  ],
+  "bundle": {
+    "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/review-bundle.json",
+    "sha256": "adccaf6796a73252a9cdc3ccf0599a757a639326bd51c495f94a899f93045654"
+  },
+  "reviewer": {
+    "actorId": "subagent:placement-programmer",
+    "roles": [
+      "capability-approver",
+      "publication-integrity-reviewer"
+    ]
+  },
+  "producerActorId": "axiom-rewrite-agent",
+  "decision": "approved",
+  "rationale": "The exact factory runtime, public tests, canonical evidenceSchema-v2 catalog bytes, idempotent same-request republication rules, UI adoption, standalone derivative, and all executable gates were independently reviewed. Foreign identity replacement remains rejected and the staged catalog hash now exactly equals canonical production.",
+  "reviewedAt": "2026-08-24T05:15:00.000Z",
+  "policyVersion": "AXCAP-POLICY-2",
+  "authorization": {
+    "path": "experiments/candidates/AX-REQ-20260824-ASPLACE01/evidence/review-authorization.json",
+    "sha256": "713625b0fd4336b02a7193c8196e49c0e0987ac5c0385c8a1188126c7cfd920b"
+  }
+}

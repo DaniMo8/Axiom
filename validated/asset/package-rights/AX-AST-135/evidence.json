@@ -1,0 +1,120 @@
+{
+  "schema": "axiom.validated-capability-evidence/v2",
+  "contractId": "AX-AST-135",
+  "exportName": "createAssetPackageRightsEvidence",
+  "version": "1.0.0",
+  "capabilityManifest": {
+    "path": "validated/asset/package-rights/AX-AST-135/capability.json",
+    "sha256": "6e69270d58aefa7574706f0003f5a57db32659a5f93b9eea88ebec8404c08316"
+  },
+  "artifacts": [
+    {
+      "kind": "implementation",
+      "path": "src/assets/asset-package-rights-evidence.ts",
+      "sha256": "ce59443ca18e78438591d0fd7c0eb5d75f4910748835ff12eacaf3999e8f2df1"
+    },
+    {
+      "kind": "test",
+      "path": "tests/asset-package-rights-evidence.test.ts",
+      "sha256": "672d710fcdc7e74d77685e18d78023b6eb5dfe25ef36df1578c3b564d5dbb068"
+    },
+    {
+      "kind": "test",
+      "path": "tests/asset-package-rights-isolation.test.mjs",
+      "sha256": "8a850c75a2e1eaa9f2196f08688d8f73c63fe0bbec0990fa1e93142a77d847ef"
+    },
+    {
+      "kind": "specification",
+      "path": "Documentation/ASSET_WORKSPACE_SPECIFICATION.md",
+      "sha256": "9e017160e6eb305ff717ded2ca0ba81da9fee67d686759dcb74a1daec295d5d4"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "accessibility",
+      "status": "not-applicable",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/accessibility.json",
+        "sha256": "88ae2fa9684ace8843a625204552890b288dad61245a4a58f9304b6bf0bf7a20"
+      }
+    },
+    {
+      "gate": "compatibility",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/compatibility.json",
+        "sha256": "119872dc65e04c7983af4f8a35f64e1810478fdeb446c9c55b59c79aa0187fbd"
+      }
+    },
+    {
+      "gate": "contract",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/contract.json",
+        "sha256": "71b669c02b828fbbaf68ee37a03aa10c59b88ebff547b74ee492b8076feb09ea"
+      }
+    },
+    {
+      "gate": "determinism",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/determinism.json",
+        "sha256": "24f314421a8725a10d49145128a6076ea5b6c04c0eec170619b1fc32e74ac6e2"
+      }
+    },
+    {
+      "gate": "failureRollback",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/failureRollback.json",
+        "sha256": "856e93b2fcc97f9b19234ab47ba8a5c0ea8556a54147469a8f011ac133f219ef"
+      }
+    },
+    {
+      "gate": "governance",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/governance.json",
+        "sha256": "56adaac3d5df67d8092add4ef0e303eec2cc54ad9a3f74b8adccd3562d189373"
+      }
+    },
+    {
+      "gate": "playIsolation",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/playIsolation.json",
+        "sha256": "b6e663005a991d2e82fd7f1bac504c2813c2fbacbe1c5e0a9f1cdc145a894588"
+      }
+    },
+    {
+      "gate": "securityLicense",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/securityLicense.json",
+        "sha256": "9011f2931759c52bfc9779e7d45769e4da96cdcddaec9d744380e82c558132aa"
+      }
+    },
+    {
+      "gate": "standalone",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/standalone.json",
+        "sha256": "c06945056dc1ec3e82dbe1a4feac7683001574d2291434329e3869fc5f9f1356"
+      }
+    }
+  ],
+  "benchmark": {
+    "classification": "not-sensitive",
+    "receipt": null
+  },
+  "review": {
+    "kind": "registry-migration",
+    "requestId": null,
+    "policyVersion": "AXCAP-POLICY-2",
+    "bundleHash": "00a2cf1cbb0416b1e233ffc510901f21a7fee2c4ee5108859d59883daa8de6ef",
+    "receipt": {
+      "path": "Documentation/CapabilityMigrationReviews/AX-AST-135_AX-AST-136/review.json",
+      "sha256": "57cee229138e92305daba6f3f6fd6e85887e67eca2020bbb33ca1d3a903dcf7f"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "governance",
+  "rationale": "Verify production imports remain approved and the hardened Rig Validation exports and private helpers retain governed contracts.",
+  "subject": {
+    "kind": "migration-batch",
+    "subjectId": "AX-ADB-068_AX-ADB-069",
+    "subjectSha256": "4f8266d74cbb345879096863076a000abffcd66193f8ca6c3ae35a5be3fe6a2c",
+    "contractIds": [
+      "AX-ADB-068",
+      "AX-ADB-069"
+    ]
+  },
+  "invocation": {
+    "runner": "npm-script",
+    "argv": [
+      "governance"
+    ],
+    "cwd": ".",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "implementation",
+      "path": "src/assets/rig-validation.ts",
+      "sha256": "f75b9b977cdecc8eed622648caa2257affd1bd64228bb69f45263b67b0584c9b"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/rig-validation-isolation.test.mjs",
+      "sha256": "d40176da414b2105a002f25e426fb299b50643e71fe43c99188c8544bfd42484"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/rig-validation.test.ts",
+      "sha256": "393c332f27f9f2de096af106764458fb141f8bf69ede820939eef2c7a88f9b9c"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "af3331b9b21aaf04e89e52bb04631453f05c396e6b4d5aefc7e6cd418d2bce0e"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
+      "sha256": "62f9cc4ffe47115b3febb16076e5dee830feab4d37c9e706547f8226ea4773f6"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/RIG_VALIDATION_SPECIFICATIONS.md",
+      "sha256": "e7ac3b5f21f3ab13f8b251f5d554fd388d54ab90240d5bfaf1b90d9d3dda999c"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "ce65d76e3d5087679cb2d7472484977ed372b4248f09feb1b64925891d54c63e",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "Documentation/CapabilityMigrationEvidence/AX-ADB-068_AX-ADB-069/gates/governance.stdout.txt",
+        "sha256": "ce65d76e3d5087679cb2d7472484977ed372b4248f09feb1b64925891d54c63e"
+      },
+      {
+        "kind": "stderr",
+        "path": "Documentation/CapabilityMigrationEvidence/AX-ADB-068_AX-ADB-069/gates/governance.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "result": {
+    "status": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-08-23T20:24:41.149Z",
+    "finishedAt": "2026-08-23T20:24:44.651Z"
+  },
+  "executionKey": "f2a9e3bf91415a51207cc3aab11eef221d5e0fc021ba1257ab3aad095a7c6fea",
+  "resultHash": "82edcb7b7d565cd242b2310b9b341c1981d93f2a42690170e1334a02178ae0af"
+}

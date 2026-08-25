@@ -1,0 +1,17 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260825-PUBINV01",
+  "domain": "game",
+  "capability": "tool.complete-publication-inventory-and-immutable-byte-owner",
+  "status": "experimental",
+  "requestHash": "ce3621a618c11fe70f4e8bc810a6289bec8c39c9b772b78ae68a3a11b953af10",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-TOOL-CAP-003",
+    "AX-TOOL-CAP-015",
+    "AX-TOOL-CAP-020",
+    "AX-PRJ-164",
+    "AX-REQ-20260824-AGGEVID1"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "status": "requested",
+  "domain": "asset",
+  "capability": "asset.typed-scene-placement",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "project:axiom-editor",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Creators and game-building agents need one typed Asset selection and explicit Place in Active Scene handoff without raw IDs, implicit cross-workspace mutation, or stale Scene commits.",
+  "gameEvidence": [
+    "The Asset workspace currently primes a raw prefab ID field on selection instead of presenting a deliberate placement action.",
+    "The Scene placement command does not prove Asset kind, validation state, catalog generation, active Scene identity, or expected Scene revision."
+  ],
+  "catalogSearches": [
+    "typed asset reference picker",
+    "asset place active scene revision receipt"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [],
+      "blockingConstraints": [
+        "no-approved-match"
+      ],
+      "rationale": "Existing Asset selection and Scene placement functions can be dependencies, but no approved boundary validates and receipts their typed cross-workspace handoff."
+    }
+  ],
+  "contract": {
+    "signature": "prepareTypedAssetPlacement(assetSnapshot, selectedAssetId, acceptedKinds, activeSceneId, expectedSceneRevision)",
+    "failurePolicy": "Return frozen plain-language blockers during preparation; commit rejects stale Asset generation or Scene revision before mutation.",
+    "determinism": "The same Asset snapshot, selected ID, accepted kinds, Scene identity and revision produce the same preview and intent digest."
+  },
+  "effects": [
+    "read:asset.catalog",
+    "read:asset.validation",
+    "read:scene.active",
+    "write:scene.entities"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Preparation is bounded editor work and commit delegates one existing revision-fenced Scene transaction.",
+    "allocationPolicy": "Own and freeze the preview, blockers and receipt; retain no catalog, DOM, or Scene document aliases."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "standalone-authoring-excluded"
+  ],
+  "fallback": "Creators may copy the stable Asset ID and use the existing advanced prefab form after resolving it through the Asset catalog.",
+  "dependencies": [
+    "AX-APP-412",
+    "AX-APP-481"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "failure-rollback",
+    "determinism",
+    "play-isolation",
+    "standalone-export",
+    "accessibility"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-agent",
+    "license": "project-owned"
+  }
+}

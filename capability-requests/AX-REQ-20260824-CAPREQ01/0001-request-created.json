@@ -1,0 +1,10 @@
+{
+  "format": "AXCAPCREATE1",
+  "requestId": "AX-REQ-20260824-CAPREQ01",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T00:00:00Z",
+  "requestHash": "8786dd61984ac62e709b0f66e1138a794b8487a95e608eaa46ace870f1278c0b",
+  "discoveryHash": "a3b029d067126936a16700774313d8d3666efac41e4cfde8931f219da480821c",
+  "compositionEvidenceHash": "64483e00594aea5ed5eb890debcd6f8ac3063f72520074dacfd1954cc9763873",
+  "status": "requested"
+}

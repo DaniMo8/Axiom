@@ -1,0 +1,18 @@
+{
+  "format": "AXIOM_EXPERIMENT_CLASSIFICATION_V1",
+  "name": "project-schema-enumeration-owner",
+  "classification": "isolated-research-experiment",
+  "approved": false,
+  "published": false,
+  "productionImportable": false,
+  "requestId": null,
+  "omissions": [
+    "worker and cancellation",
+    "provenance authority",
+    "authentic production domain owners",
+    "adopted artifact resolution",
+    "BlobSet equality",
+    "transactional composition",
+    "performance evidence"
+  ]
+}

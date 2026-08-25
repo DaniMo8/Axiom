@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: AX-AST-135/136 bind canonical ready rights to exact package and source bytes
+ok 1 - AX-AST-135/136 bind canonical ready rights to exact package and source bytes
+  ---
+  duration_ms: 13.8768
+  type: 'test'
+  ...
+# Subtest: AX-AST-135 rejects unknown or non-redistributable package rights
+ok 2 - AX-AST-135 rejects unknown or non-redistributable package rights
+  ---
+  duration_ms: 12.7631
+  type: 'test'
+  ...
+# Subtest: AX-AST-136 rejects malformed, non-canonical, and structurally extended evidence
+ok 3 - AX-AST-136 rejects malformed, non-canonical, and structurally extended evidence
+  ---
+  duration_ms: 4.0471
+  type: 'test'
+  ...
+# Subtest: AX-AST-136 rejects plan, source, and foreign-record substitutions
+ok 4 - AX-AST-136 rejects plan, source, and foreign-record substitutions
+  ---
+  duration_ms: 2.6957
+  type: 'test'
+  ...
+# Subtest: AX-AST-135/136 snapshot caller bytes before asynchronous hashing
+ok 5 - AX-AST-135/136 snapshot caller bytes before asynchronous hashing
+  ---
+  duration_ms: 2.1934
+  type: 'test'
+  ...
+# Subtest: AX-AST-135/136 are deterministic and leave ordinary caller inputs unchanged
+ok 6 - AX-AST-135/136 are deterministic and leave ordinary caller inputs unchanged
+  ---
+  duration_ms: 3.9293
+  type: 'test'
+  ...
+# Subtest: AX-AST-136 enforces exact evidence byte boundaries and adapter failure atomicity
+ok 7 - AX-AST-136 enforces exact evidence byte boundaries and adapter failure atomicity
+  ---
+  duration_ms: 6.0748
+  type: 'test'
+  ...
+# Subtest: AX-AST-135 distinguishes missing, stale, and unattributed third-party rights
+ok 8 - AX-AST-135 distinguishes missing, stale, and unattributed third-party rights
+  ---
+  duration_ms: 3.1573
+  type: 'test'
+  ...
+# Subtest: AX-AST-135/136 preserve complete canonical multi-record package order
+ok 9 - AX-AST-135/136 preserve complete canonical multi-record package order
+  ---
+  duration_ms: 2.8723
+  type: 'test'
+  ...
+# Subtest: AX-AST-135/136 import closure is Asset-only and editor/runtime-owner independent
+ok 10 - AX-AST-135/136 import closure is Asset-only and editor/runtime-owner independent
+  ---
+  duration_ms: 5.8698
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 202.6945

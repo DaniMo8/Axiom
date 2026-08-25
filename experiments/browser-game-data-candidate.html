@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Axiom M24 game-data candidate</title>
+<pre id="result">running</pre><script type="module">
+import { candidateAllocateGameDataOwner, candidateBeginGameDataTransaction, candidateCommitGameDataTransaction,
+candidateCreateGameDataSchema, candidateCreateGameDataStore, candidateDestroyGameDataSchema, candidateDestroyGameDataStore,
+candidateMutateGameDataInventory, candidateReadGameDataOwnerSnapshot, candidateSetGameDataBaseValue,
+candidateWriteGameDataBlackboard } from "/dist-experiments/experiments/game-data-schema-candidate.js";
+const output = document.querySelector("#result"), health = "a".repeat(32), item = "b".repeat(32), target = "c".repeat(32);
+try {
+  const schema = candidateCreateGameDataSchema(Object.freeze([Object.freeze({id:health,kind:"i32",scope:"campaign",minimum:0,
+    maximum:100,defaultValue:10,rounding:"truncate"})]), Object.freeze([Object.freeze({id:item,maximumStack:99,scope:"campaign"})]),
+    Object.freeze([Object.freeze({id:target,kind:"entity",defaultValue:null,scope:"profile"})]));
+  const started = performance.now(), store = candidateCreateGameDataStore(schema, 10000, 80000, 20000, 40000, 40000), handles = [];
+  for (let index=0;index<10000;index+=1) handles.push(candidateAllocateGameDataOwner(store,index.toString(16).padStart(32,"0")));
+  const allocated = performance.now(), transaction = candidateBeginGameDataTransaction(store,1);
+  for (let index=0;index<10000;index+=1) { const handle=handles[index]; candidateSetGameDataBaseValue(transaction,handle,health,index%101);
+    if(index%2===0) candidateMutateGameDataInventory(transaction,handle,item,index%99+1);
+    if(index%10===0) candidateWriteGameDataBlackboard(transaction,handle,target,handles[(index+1)%handles.length].toString(16).padStart(32,"0")); }
+  const commit = candidateCommitGameDataTransaction(transaction), committed = performance.now();
+  const sample = candidateReadGameDataOwnerSnapshot(store,handles[5000]);
+  output.textContent=JSON.stringify({ok:store.ownerCount===10000 && commit.changes.kind==="changes" && sample.numericCurrent[health]===51,
+    owners:store.ownerCount,changes:commit.changes.kind==="changes"?commit.changes.records.length:-1,
+    allocationMs:allocated-started,transactionMs:committed-allocated,totalMs:committed-started});
+  candidateDestroyGameDataStore(store); candidateDestroyGameDataSchema(schema);
+} catch(error) { output.textContent=JSON.stringify({ok:false,error:error instanceof Error?`${error.name}: ${error.message}`:String(error)}); }
+</script>

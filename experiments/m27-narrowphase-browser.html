@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Axiom M27 narrow phase</title>
+<body><pre id="result">running</pre><script type="module">
+import {measureGjk} from "/dist/experiments/physics-gjk-lab.js";
+import {measureAnalyticNarrowphase} from "/dist/experiments/physics-analytic-narrowphase-lab.js";
+import {measureTriangleHeightfield} from "/dist/experiments/physics-triangle-heightfield-lab.js";
+let started=performance.now();const gjk=measureGjk();const gjkMilliseconds=performance.now()-started;
+started=performance.now();const analytic=measureAnalyticNarrowphase();const analyticMilliseconds=performance.now()-started;
+started=performance.now();const triangles=measureTriangleHeightfield();const triangleMilliseconds=performance.now()-started;
+document.querySelector("#result").textContent=JSON.stringify({userAgent:navigator.userAgent,
+ gjkMilliseconds,gjk,analyticMilliseconds,analytic,triangleMilliseconds,triangles},null,2);
+</script></body></html>

@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: AX-ADB-068–069 remain Asset-owned with only a type dependency on gltf-types
+ok 1 - AX-ADB-068–069 remain Asset-owned with only a type dependency on gltf-types
+  ---
+  duration_ms: 6.2357
+  type: 'test'
+  ...
+# Subtest: AX-ADB-068 reports bounded selected-rig weights without scanning another skin
+ok 2 - AX-ADB-068 reports bounded selected-rig weights without scanning another skin
+  ---
+  duration_ms: 3.0907
+  type: 'test'
+  ...
+# Subtest: AX-ADB-068 deduplicates shared meshes, permits multiple roots, and follows non-joint ancestors
+ok 3 - AX-ADB-068 deduplicates shared meshes, permits multiple roots, and follows non-joint ancestors
+  ---
+  duration_ms: 0.3335
+  type: 'test'
+  ...
+# Subtest: AX-ADB-068 rejects cycles, invalid matrices, brands, ordinals, and influence ranges
+ok 4 - AX-ADB-068 rejects cycles, invalid matrices, brands, ordinals, and influence ranges
+  ---
+  duration_ms: 1.2284
+  type: 'test'
+  ...
+# Subtest: AX-ADB-068 rejects sparse and accessor-owned input without invoking accessors
+ok 5 - AX-ADB-068 rejects sparse and accessor-owned input without invoking accessors
+  ---
+  duration_ms: 0.522
+  type: 'test'
+  ...
+# Subtest: AX-ADB-068 applies exact zero and normalization thresholds
+ok 6 - AX-ADB-068 applies exact zero and normalization thresholds
+  ---
+  duration_ms: 1.0387
+  type: 'test'
+  ...
+# Subtest: AX-ADB-068 rejects each outer and joint capacity before traversal
+ok 7 - AX-ADB-068 rejects each outer and joint capacity before traversal
+  ---
+  duration_ms: 63.3694
+  type: 'test'
+  ...
+# Subtest: AX-ADB-069 repairs into independent deterministic Float32 owners
+ok 8 - AX-ADB-069 repairs into independent deterministic Float32 owners
+  ---
+  duration_ms: 0.8013
+  type: 'test'
+  ...
+# Subtest: AX-ADB-069 preserves normalized bytes and rejects hostile or excessive inputs
+ok 9 - AX-ADB-069 preserves normalized bytes and rejects hostile or excessive inputs
+  ---
+  duration_ms: 0.6926
+  type: 'test'
+  ...
+# Subtest: AX-ADB-069 uses the greatest lane and stable lowest-lane tie for Float32 residual
+ok 10 - AX-ADB-069 uses the greatest lane and stable lowest-lane tie for Float32 residual
+  ---
+  duration_ms: 0.6293
+  type: 'test'
+  ...
+# Subtest: AX-ADB-068 resolves a large joint chain in linear editor time
+ok 11 - AX-ADB-068 resolves a large joint chain in linear editor time
+  ---
+  duration_ms: 89.0248
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 329.9168

@@ -1,0 +1,17 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "domain": "scene",
+  "capability": "scene.media-emitter-placement",
+  "status": "experimental",
+  "requestHash": "76fe8bdf5a4435bfc9b9f0c25515c4e8e31f04d1bb564ca5b08d1c6821db2c96",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-AST-143",
+    "AX-WLD-001",
+    "AX-WLD-003",
+    "AX-WLD-009",
+    "AX-WLD-035"
+  ]
+}

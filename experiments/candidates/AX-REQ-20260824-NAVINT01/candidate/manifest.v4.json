@@ -1,0 +1,25 @@
+{
+  "format": "AXCAPCANDMAN1",
+  "attempt": 4,
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "contractId": "AX-WLD-PENDING",
+  "domain": "scene",
+  "capability": "navigation.scene-bake-plan",
+  "runtimeClassification": "candidate",
+  "productionImportable": false,
+  "exports": [
+    "createSceneNavigationBakePlannerV2",
+    "createSceneNavigationBakeProjectionAuthorityV3"
+  ],
+  "approvedDependencies": ["AX-NAV-014", "AX-NAV-015"],
+  "license": "project-owned",
+  "supersedesCandidateManifestForExperimentOnly": "manifest.v3.json",
+  "rejectedAttempt": "experimental-evidence-attempt-0003.json",
+  "artifactHashes": {
+    "candidate/src/scene/scene-navigation-bake-plan.v2.ts": "c3db09c34f71bef5d3e30490c3f167dda4244a841dbc022bfae0030d248a0073",
+    "candidate/src/scene/scene-navigation-bake-projection.v3.ts": "40877a9fe43b860b6345252ffaefb100d98d70e005f895b7ff47b0c183e50f9e",
+    "candidate/tests/scene-navigation-bake-plan.v2.test.mjs": "3951dd564d3725579fa29349cfca73ed71c879a23f397d2c4dab6f7def406533",
+    "candidate/tests/scene-navigation-bake-projection.v3.test.mjs": "6ebdda20baa58e6753d7c2913a912375bb46cefefe26c9c41254d5f4139eebb1",
+    "candidate/tests/scene-navigation-bake-projection.v3.benchmark.mjs": "6ab9f141fa1b3fbe9df00a5febbbf8dd5f8aab9d45d35db3408a166885867b25"
+  }
+}

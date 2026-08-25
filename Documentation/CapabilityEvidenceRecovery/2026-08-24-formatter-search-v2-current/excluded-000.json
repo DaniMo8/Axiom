@@ -1,0 +1,45 @@
+{
+  "format": "AXCAPEVIDSEARCHEXCLUDED1",
+  "operationId": "AX-EVIDSEARCH-20260824-FORMATTER02",
+  "exclusion": {
+    "path": "Archive/2026-08-24/failed-preparation",
+    "reason": "Superseded post-incident preparation packets are not recovery candidates; their complete tree is separately inventoried for verification."
+  },
+  "files": [
+    {
+      "path": "Archive/2026-08-24/failed-preparation/explicit-evidence-revalidation-pre-hardening/ARCHIVE.json",
+      "bytes": 1672,
+      "sha256": "afcb8c10eb3716a72b0fe65e5a15b73960bc4c7f8f8d8358ba825da5c7b0a41a"
+    },
+    {
+      "path": "Archive/2026-08-24/failed-preparation/explicit-evidence-revalidation-pre-hardening/AX-ADB-068_AX-ADB-069.bfd854d3f277f07041ce2b927af2c4f900759b342b6580ebc92a0d093c4e8d28.json",
+      "bytes": 6189,
+      "sha256": "bfd854d3f277f07041ce2b927af2c4f900759b342b6580ebc92a0d093c4e8d28"
+    },
+    {
+      "path": "Archive/2026-08-24/failed-preparation/explicit-evidence-revalidation-pre-hardening/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126.b5465a5e979e286b3e4ad3e60cfe940701dd509426b043678080c4a0a54a8a50.json",
+      "bytes": 18993,
+      "sha256": "b5465a5e979e286b3e4ad3e60cfe940701dd509426b043678080c4a0a54a8a50"
+    },
+    {
+      "path": "Archive/2026-08-24/failed-preparation/explicit-evidence-revalidation-pre-hardening/AX-AST-135_AX-AST-136.d3c7f559ca48bba7e339e22ece9e0887a9a01aa380c230ba83b8ac687bc7d621.json",
+      "bytes": 6354,
+      "sha256": "d3c7f559ca48bba7e339e22ece9e0887a9a01aa380c230ba83b8ac687bc7d621"
+    },
+    {
+      "path": "Archive/2026-08-24/failed-preparation/explicit-evidence-revalidation-pre-hardening/AX-AST-143.d3f0a3a0f8ddbfc927a10b8b44ce60bf2195b8193ad3c739056bc37f16fb1f90.json",
+      "bytes": 3580,
+      "sha256": "d3f0a3a0f8ddbfc927a10b8b44ce60bf2195b8193ad3c739056bc37f16fb1f90"
+    },
+    {
+      "path": "Archive/2026-08-24/failed-preparation/explicit-evidence-revalidation-pre-hardening/AX-SEL-001.54413cad8d505f49064c83db81f589890b685be1b1857ff234292cece48d8eed.json",
+      "bytes": 2952,
+      "sha256": "54413cad8d505f49064c83db81f589890b685be1b1857ff234292cece48d8eed"
+    },
+    {
+      "path": "Archive/2026-08-24/failed-preparation/explicit-evidence-revalidation-pre-hardening/AX-WLD-068.3f64ce6d5d2d76b45bc4cfba703220da37b27f5fda97dc827d9bbea9b467bcd3.json",
+      "bytes": 2999,
+      "sha256": "3f64ce6d5d2d76b45bc4cfba703220da37b27f5fda97dc827d9bbea9b467bcd3"
+    }
+  ]
+}

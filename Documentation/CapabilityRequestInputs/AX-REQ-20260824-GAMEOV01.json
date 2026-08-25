@@ -1,0 +1,76 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-GAMEOV01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "game.overview-projection",
+  "requestedBy": {
+    "agent": "axiom-rewrite-game-agent",
+    "projectId": "project:axiom-editor",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Creators and game-building agents need one deterministic Game Overview projection for start-scene identity, readiness, Play and Build availability, checklist progress, quality target, recents, and the last build without duplicating policy in the UI.",
+  "gameEvidence": [
+    "The rewrite TODO requires one Game Overview containing Play, start scene, readiness, recents, checklist, quality target, and last build.",
+    "Approved functions expose readiness, Problems, checklist, Play, Project manifest, and build behavior separately, but catalog discovery found no shared projection that gives UI and agents the same availability reasons and stable action IDs."
+  ],
+  "catalogSearches": [
+    "game overview readiness play start scene checklist last build",
+    "project manifest quality target recent scenes build receipt projection"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-APP-326",
+        "AX-TOOL-BLD-001"
+      ],
+      "blockingConstraints": [
+        "signature",
+        "effects",
+        "ownership"
+      ],
+      "rationale": "The only relevant recorded near matches expose a Play receipt and editor build tooling; neither accepts the complete Project/Game authority snapshot nor returns a bounded overview. Other approved primitives remain authoritative inputs, but composing them separately in each presentation client would duplicate Game Overview gating, labels, ordering, and defensive ownership rather than provide one reusable UI/agent projection."
+    }
+  ],
+  "contract": {
+    "signature": "composeGameOverviewProjection(snapshot): GameOverviewProjection",
+    "failurePolicy": "Reject hostile, aliased, non-canonical, incoherent, or over-capacity snapshots before producing output; never infer a start scene, readiness result, build success, or retry authority.",
+    "determinism": "The same deeply frozen authority snapshot produces the same deeply frozen ordered projection and action availability reasons."
+  },
+  "effects": [
+    "read:project.manifest",
+    "read:game.readiness",
+    "read:editor.play-status",
+    "read:project.build-history"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "A 4096-finding, 64-recent-scene overview projection must remain at or below 10 ms P95 on the governed development runner.",
+    "allocationPolicy": "Allocate one bounded, deeply frozen presentation projection; retain no source arrays, callbacks, DOM, runtime fork, Project, Scene, or build authority."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "standalone-authoring-excluded"
+  ],
+  "fallback": "The editor may continue showing the existing separate readiness, checklist, Play, and build surfaces; agents must query their approved authorities individually and must not infer combined availability.",
+  "dependencies": [
+    "AX-APP-276",
+    "AX-APP-286",
+    "AX-APP-326",
+    "AX-PRJ-145"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "failure-rollback",
+    "determinism",
+    "play-isolation",
+    "standalone-export",
+    "accessibility",
+    "performance"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-game-agent",
+    "license": "project-owned"
+  }
+}

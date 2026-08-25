@@ -1,0 +1,12 @@
+{
+  "format": "AXCAPBENCH-EXPERIMENT1",
+  "requestId": "AX-REQ-20260824-NTRENAME01",
+  "scope": "full-acquire-and-publish-adapter-ipc-local-ntfs",
+  "warmups": 50,
+  "samples": 300,
+  "unit": "ms",
+  "p95": 6.295799999999872,
+  "budget": 5,
+  "passed": false,
+  "durabilityClaim": "none"
+}

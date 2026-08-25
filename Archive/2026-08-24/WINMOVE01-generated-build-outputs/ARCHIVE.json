@@ -1,0 +1,32 @@
+{
+  "format": "AXARCHIVE1",
+  "reason": "Generated .NET first-use state and WINMOVE01 bin/obj outputs were removed from candidate authority after independent review blocked verification. They are reproducible and retain no source or approval authority.",
+  "source": "experiments/candidates/AX-REQ-20260824-WINMOVE01",
+  "files": [
+    {
+      "name": ".dotnet",
+      "originalPath": "experiments/candidates/AX-REQ-20260824-WINMOVE01/.dotnet",
+      "fileCount": 18,
+      "bytes": 14677,
+      "aggregateSha256": "ac549c9a98716d9efbc06c302a33dcc2348125aa18172f6a1f57768c6f6fe949"
+    },
+    {
+      "name": "bin",
+      "originalPath": "experiments/candidates/AX-REQ-20260824-WINMOVE01/candidate/native-host/bin",
+      "fileCount": 5,
+      "bytes": 187809,
+      "aggregateSha256": "40ad4936b7003097a85d5a2c58573086cb544db8e9cd6de72c0b7ab45e779c80"
+    },
+    {
+      "name": "obj",
+      "originalPath": "experiments/candidates/AX-REQ-20260824-WINMOVE01/candidate/native-host/obj",
+      "fileCount": 19,
+      "bytes": 215052,
+      "aggregateSha256": "5ea3c6bd7122bfef6e6029408b8866eee5676671a582417918fe8910196072c2"
+    }
+  ],
+  "restore": {
+    "policy": "recoverable-no-overwrite",
+    "instructions": "Restore only when every originalPath is absent and this complete archive entry verifies. Move each named directory back to its exact originalPath; never merge trees. Prefer candidate/build-isolated.ps1 because these outputs are reproducible and non-authoritative."
+  }
+}

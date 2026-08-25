@@ -1,0 +1,14 @@
+{
+  "sequence": 3,
+  "to": "experimental",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T06:55:00.000Z",
+  "rationale": "Implemented the contracted ceremony only beneath the isolated candidate. Three focused tests cover separate scoped receipts, honest assurance, role and actor independence, expiry, reauthentication, CSRF, excluded actors, exact reference hashes, session replay, subject replay and cross-decision actor reuse. The work is cold and non-hot, changes no approved session module, writes no real receipt, and remains non-production-importable pending governed gates and independent review.",
+  "artifactHash": "f1ae21e8e57286059c63d4ba2aded9de836539a24e931af77f4264e8610dee0a",
+  "evidenceHashes": [
+    "4380f0533ddaf38dad3e6e7d92dbe456e93622713a524549e3dc721883e942ad",
+    "c28988b95b42486cb820b38be722523ed717055c02af6ef4ca3bb679674c5be6",
+    "f1ae21e8e57286059c63d4ba2aded9de836539a24e931af77f4264e8610dee0a"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-NTRENAME01",
+  "domain": "game",
+  "capability": "platform.windows-nt-handle-relative-atomic-replace",
+  "status": "experimental",
+  "requestHash": "b352d970782c5230ac997bfa77d385e0eaa7bb2f2125d015c0db9563fd1fc5eb",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-TOOL-CAP-026",
+    "AX-TOOL-CAP-027",
+    "AX-TOOL-CAP-028"
+  ]
+}

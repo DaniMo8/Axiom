@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260825-RELSET01",
+  "domain": "game",
+  "capability": "tool.resolve-complete-publication-release-set-owner",
+  "status": "experimental",
+  "requestHash": "962f3045be4d73c5a6e3db59f514c3826c843caa022f47c47a066c0e5086b1da",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-TOOL-CAP-013",
+    "AX-TOOL-CAP-018",
+    "AX-REQ-20260825-PUBINV01"
+  ]
+}

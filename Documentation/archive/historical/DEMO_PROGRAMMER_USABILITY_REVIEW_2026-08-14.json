@@ -1,0 +1,25 @@
+{
+  "schema": "axiom.demo-programmer-usability-review.v1",
+  "updated": "2026-08-14",
+  "scope": "ordinary visible controls and documented public APIs; no fixture injection, DOM scraping, source edits, or genre branches",
+  "sequence": ["template.acceptance-fps", "template.acceptance-rts", "template.acceptance-rpg", "template.acceptance-bowling", "template.acceptance-fps"],
+  "results": [
+    { "templateId": "template.acceptance-fps", "workflow": "pass-machine", "capabilityGate": "11/11", "worldAssetAuthoring": "pass-public-surface" },
+    { "templateId": "template.acceptance-rts", "workflow": "pass-machine", "capabilityGate": "14/14", "worldAssetAuthoring": "pass-public-surface" },
+    { "templateId": "template.acceptance-rpg", "workflow": "pass-machine", "capabilityGate": "all-declared", "worldAssetAuthoring": "pass-public-surface" },
+    { "templateId": "template.acceptance-bowling", "workflow": "pass-machine", "capabilityGate": "10/10", "worldAssetAuthoring": "pass-public-surface" },
+    { "templateId": "template.acceptance-fps", "workflow": "pass-machine-repeat", "capabilityGate": "11/11", "worldAssetAuthoring": "pass-public-surface", "staleOwnerSentinel": "pass" }
+  ],
+  "genericFixesApplied": [
+    "The strict edit step now requires both World transform and Asset metadata/organization evidence.",
+    "The plan names Asset selection, bulk-operation and source-control snapshot APIs so agents do not need DOM discovery."
+  ],
+  "actionableFeedback": [
+    { "priority": "P2", "domain": "agent-discovery", "observed": "Callable authoring APIs remain distributed across owner modules.", "proposedGenericImprovement": "Publish a frozen versioned authoring-surface catalogue mapping domain, operation, required authority and receipt type.", "affectedTemplates": ["fps", "rts", "rpg", "bowling"] },
+    { "priority": "P2", "domain": "asset-workflow", "observed": "Dependency repair and advanced editors are vertically separated in the dense Assets column.", "proposedGenericImprovement": "Add a selected-Asset action strip for Open, Reveal usages, Repair, Reimport and Edit.", "affectedTemplates": ["fps", "rts", "rpg", "bowling"] },
+    { "priority": "P2", "domain": "world-workflow", "observed": "Transform, prefab and organization commands compete for compact Inspector space.", "proposedGenericImprovement": "Remember Inspector disclosure and add selected-entity Transform, Prefab, Focus and Isolate quick actions.", "affectedTemplates": ["fps", "rts", "rpg", "bowling"] }
+  ],
+  "hardwareEvidence": "not-rerun; this review makes no new physical hardware claim",
+  "interactiveBrowserEvidence": "not-rerun in this worker; machine/public-API and static visible-surface evidence only",
+  "complete": true
+}

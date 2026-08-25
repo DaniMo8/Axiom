@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Phase 5B GPU timer gate</title></head>
+<body>
+  <canvas id="surface" width="256" height="256"></canvas>
+  <output id="result">running</output>
+  <script type="module">
+    import { beginGpuTimer, createGpuTimerPool, destroyGpuTimerPool, endGpuTimer, resolveGpuTimer } from "../dist/src/diagnostics/gpu-timer.js";
+    const canvas = document.querySelector("#surface");
+    const result = document.querySelector("#result");
+    const gl = canvas.getContext("webgl2");
+    if (gl === null) throw new Error("WebGL2 unavailable");
+    const pool = createGpuTimerPool(gl, 4);
+    if (pool === null) {
+      result.textContent = "unsupported-fallback-pass";
+    } else {
+      let frames = 0, resolved = 0, lastMilliseconds = Number.NaN;
+      const frame = () => {
+        const sample = resolveGpuTimer(gl, pool);
+        if (Number.isFinite(sample)) { resolved += 1; lastMilliseconds = sample; }
+        if (beginGpuTimer(gl, pool)) {
+          gl.clearColor(.1, .2, .3, 1);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          endGpuTimer(gl, pool);
+        }
+        frames += 1;
+        if (resolved >= 8 || frames >= 240) {
+          destroyGpuTimerPool(gl, pool);
+          result.textContent = `supported-pass resolved=${resolved} lastMs=${lastMilliseconds.toFixed(6)} destroyed=${pool.destroyed}`;
+        } else requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
+  </script>
+</body>
+</html>

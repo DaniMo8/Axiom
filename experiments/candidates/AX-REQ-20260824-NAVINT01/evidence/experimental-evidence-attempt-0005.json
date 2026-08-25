@@ -1,0 +1,71 @@
+{
+  "format": "AXNAVEXPERIMENTATTEMPT1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "attempt": 5,
+  "status": "experimental",
+  "productionImportable": false,
+  "lifecycleAuthority": false,
+  "priorAttempt": {
+    "path": "evidence/experimental-evidence-attempt-0004.json",
+    "disposition": "rejected-governance-style",
+    "finding": "The attempt 0004 executable benchmark exceeded repository line-length policy. Its exact bytes were moved to the recoverable archive as non-executable historical evidence."
+  },
+  "candidateManifest": {
+    "path": "candidate/manifest.v5.json",
+    "sha256": "01e60671d34d42e4316a3fa9348e3e30b91512608fb94a0d1185f69826c70cc9"
+  },
+  "archiveManifest": {
+    "path": "Archive/2026-08-25/rejected-candidates/NAVINT01-attempt-0004/archive-manifest.json",
+    "sha256": "2be8f81561c0259e800e3aaf62522d68f3dd64568f39cfe9ce2395b3b10c40d8"
+  },
+  "correctionsRetained": {
+    "arrayValidation": "descriptor-copy exact dense canonical indices and length; reject symbols, extras and accessors without reading index values",
+    "determinism": "abilities, costs and intent ordering use explicit UTF-16 code-unit comparison",
+    "productAuthority": "projection accepts no active product key and reports only planned/unbaked with derived-product authority unavailable",
+    "governance": "the executable benchmark is style compliant and the rejected bytes are non-executable archived evidence"
+  },
+  "focusedTests": {
+    "passed": 8,
+    "failed": 0,
+    "independentFocusedSubset": "4-of-4-passed"
+  },
+  "benchmarkObservations": [
+    {
+      "source": "attempt-0004-author",
+      "p95Milliseconds": 194.7931,
+      "passed": true
+    },
+    {
+      "source": "attempt-0004-independent",
+      "p95Milliseconds": 243.2835,
+      "passed": true
+    },
+    {
+      "source": "attempt-0005-style-correct-independent",
+      "p50Milliseconds": 123.3105,
+      "p95Milliseconds": 152.8213,
+      "p99Milliseconds": 199.8384,
+      "maximumMilliseconds": 199.8384,
+      "passed": true
+    }
+  ],
+  "benchmarkContract": {
+    "intentCount": 10000,
+    "mixedKindsEach": 2000,
+    "warmups": 5,
+    "samplesPerObservation": 30,
+    "provisionalP95BudgetMilliseconds": 250,
+    "decision": "experimental-pass-requires-multi-process-calibration"
+  },
+  "gates": {
+    "typecheckExperiments": "passed",
+    "experimentsVerify": "passed",
+    "governance": "passed-1902-production-exports"
+  },
+  "limitations": [
+    "No governed baker or Asset-derived-product observation exists, so current/stale freshness is intentionally unavailable.",
+    "The digest is not yet pinned to an approved cryptographic adapter.",
+    "Observed P95 varies materially across local runs and is not calibrated approval evidence.",
+    "Project-v2, Play, standalone, browser, authenticated agent, independent approval, publication and adoption remain."
+  ]
+}

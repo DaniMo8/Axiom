@@ -1,0 +1,13 @@
+{
+  "sequence": 3,
+  "to": "experimental",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T00:03:00Z",
+  "rationale": "Authorized isolated candidate implementation and tests only; production import remains forbidden.",
+  "artifactHash": "b1d5fb4ac377e1908248df56176a7a0eefa15836a88ce6a70b2ea94e2294288f",
+  "evidenceHashes": [
+    "6b64743798895c5b80f515c6718665d90c034ac721cd986141c56b9adaa19dc7",
+    "b1d5fb4ac377e1908248df56176a7a0eefa15836a88ce6a70b2ea94e2294288f"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

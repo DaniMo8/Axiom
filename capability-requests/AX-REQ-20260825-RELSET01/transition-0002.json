@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260825-RELSET01",
+  "sequence": 2,
+  "from": "researched",
+  "to": "contracted",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T21:58:31.000Z",
+  "rationale": "The contract requires authentic terminal-journal authority, monotonic publication generation, distinct set and per-release identities, exact bounded canonical targets, nominal once-only consumption, failure atomicity, standalone parity and a cold 256-release/4096-target performance gate excluding durable I/O.",
+  "artifactHash": "3354987d3cfc49ad13b162324d1b27d288d215c8c175b831affbc1f4f76f049a",
+  "evidenceHashes": [
+    "3354987d3cfc49ad13b162324d1b27d288d215c8c175b831affbc1f4f76f049a",
+    "48a5368bcdf97331a9abdb6923501439ea91f9bdd8bc1bac3560571c39817772"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

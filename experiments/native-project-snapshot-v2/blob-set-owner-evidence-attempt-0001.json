@@ -1,0 +1,72 @@
+{
+  "format": "AXBLOBSETEXPERIMENT1",
+  "attempt": 1,
+  "status": "isolated-experimental",
+  "productionImportable": false,
+  "lifecycleAuthority": false,
+  "researchContract": "Research/NATIVE_PROJECT_V2_COMPOSITION_ROOT_CONTRACT_2026-08-25.md",
+  "artifacts": [
+    {
+      "path": "experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.ts",
+      "sha256": "fff2bd33886a94731876fa70bfc9a0d721520c074d09c58621f07a2a026ad108"
+    },
+    {
+      "path": "experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.test.ts",
+      "sha256": "5856ddd27976475ac860849aa7f89b6a52ef90dbb4bb9701bb18ce1e39cf1314"
+    },
+    {
+      "path": "experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.benchmark.ts",
+      "sha256": "22416aa033097b0aa6d5b977693eaf6369fbafd3f982b95624efa0b24cdc91c3"
+    },
+    {
+      "path": "experiments/native-project-snapshot-v2/BLOB_SET_OWNER_EXPERIMENT.md",
+      "sha256": "2e2019ee782cb4119dc6cc4bd76fe4ea2453ba30985af9e5a93b33ab9f2f0d89"
+    }
+  ],
+  "authority": {
+    "privateState": "module-private WeakMaps",
+    "inputSnapshot": "all caller byte views synchronously copied before first await",
+    "hasherIsolation": "each 64 KiB update receives a fresh copy and never a view into retained bytes",
+    "reachableSet": "exact sorted unique SHA-256 set; missing, extra, duplicate, and collision inputs reject",
+    "setDigest": "SHA-256 over sorted canonical descriptor records including digest, length, MIME, role, and provenance",
+    "transfer": "one-use private binding transfers the records Map to a new consumed owner, empties and invalidates the source owner",
+    "failureAtomicity": "failed binding or consume changes no lifecycle state; explicit abort restores binding availability"
+  },
+  "preliminaryReviewCorrections": [
+    "The consumed owner is the sole records-map authority; the source map is replaced with an empty map and source reads reject.",
+    "Destroying the consumed source cannot clear or invalidate the transferred owner, proven by a focused regression test.",
+    "Hasher adapters receive copied chunks; destructive or retaining adapters cannot mutate private retained bytes."
+  ],
+  "focusedTests": {
+    "command": "node --test experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.test.ts",
+    "passed": 7,
+    "failed": 0
+  },
+  "benchmark": {
+    "command": "node experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.benchmark.ts",
+    "environment": "local-current-node-runtime",
+    "corpus": {
+      "blobs": 1,
+      "bytes": 67108864,
+      "chunkBytes": 65536,
+      "payloadChunks": 1024,
+      "digestOperations": {
+        "payload": 1,
+        "descriptorSet": 1
+      }
+    },
+    "warmups": 2,
+    "samples": 10,
+    "unit": "milliseconds",
+    "p50": 181.54809999999998,
+    "p95": 189.74440000000004,
+    "maximum": 189.74440000000004,
+    "throughputMiBPerSecondP95": 337.295856952827
+  },
+  "limitations": [
+    "The platform hasher factory is injected and is not authenticated or approved.",
+    "Chunked hashing limits adapter views but input and private copies coexist; this is not a streaming storage or near-1-GiB memory proof.",
+    "Reachability is supplied as an exact fence rather than derived from authentic DomainSnapshotOwners and schema enumeration.",
+    "No worker, cancellation, PackagePublicationOwner inventory, persistence, crash recovery, Project composition root, Play, Build, standalone, cross-platform, approval, publication, or adoption evidence is claimed."
+  ]
+}

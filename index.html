@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Axiom 3D Engine</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="axiom-app" data-domain="world" data-world-document="scene">
+    <section id="axiom-hub" class="axiom-hub" aria-labelledby="axiom-hub-title">
+      <canvas id="axiom-hub-canvas" aria-label="Axiom title lighting showcase"></canvas>
+      <div class="hub-atmosphere" aria-hidden="true"></div>
+      <div class="hub-content">
+        <div class="axiom-mark" aria-hidden="true"><span></span><span></span></div>
+        <p class="hub-kicker">CREATIVE ENGINE</p>
+        <h1 id="axiom-hub-title">AXIOM</h1>
+        <p class="hub-intro">Build worlds. Define systems. Ship experiences.</p>
+        <div class="hub-actions" aria-label="Start">
+          <button id="hub-summit-rush" class="hub-game" type="button"><b>Play Summit Rush</b><span>Powder Circuit · Complete Game</span></button>
+          <button id="hub-new-project" class="hub-primary" type="button">New Project</button>
+          <button id="hub-open-project" type="button">Open Project</button>
+          <button id="hub-asset-viewer" type="button">Asset Viewer</button>
+        </div>
+        <output id="axiom-hub-status" class="hub-status" role="status" aria-live="polite">Preparing 3D showcase…</output>
+        <p class="hub-mode">LOCAL-FIRST · WEBGL 2 · TYPESCRIPT</p>
+      </div>
+    </section>
+    <section id="asset-viewer" class="asset-viewer" aria-labelledby="asset-viewer-title" hidden>
+      <header><div><small>PROJECTLESS TOOL</small><h1 id="asset-viewer-title">Asset Viewer</h1></div><button id="asset-viewer-close" type="button">Close</button></header>
+      <canvas id="asset-viewer-canvas" aria-label="Asset Viewer 3D preview"></canvas>
+      <aside><input id="asset-viewer-file" type="file" accept=".glb,model/gltf-binary"><label for="asset-viewer-animation">Animation</label><select id="asset-viewer-animation" disabled></select><label for="asset-viewer-timeline">Timeline</label><input id="asset-viewer-timeline" type="range" min="0" max="1" step="0.001" value="0" disabled><button id="asset-viewer-play" type="button" disabled>Play / Pause</button><label for="asset-viewer-material">Material slot</label><select id="asset-viewer-material" disabled></select><label for="asset-viewer-base-color">Base RGBA</label><input id="asset-viewer-base-color" value="1 1 1 1"><label for="asset-viewer-metallic">Metallic</label><input id="asset-viewer-metallic" type="number" min="0" max="1" step="0.01" value="1"><label for="asset-viewer-roughness">Roughness</label><input id="asset-viewer-roughness" type="number" min="0" max="1" step="0.01" value="1"><label for="asset-viewer-emissive">Emissive RGB</label><input id="asset-viewer-emissive" value="0 0 0"><button id="asset-viewer-apply-material" type="button" disabled>Apply material override</button><input id="asset-viewer-import-material" type="file" accept=".json,application/json" hidden><div class="project-actions"><button id="asset-viewer-import-material-action" type="button" disabled>Import overrides</button><button id="asset-viewer-export-material" type="button" disabled>Export overrides</button><button id="asset-viewer-bake-orm" type="button" disabled>Bake ORM channels</button></div><canvas id="asset-viewer-texture-preview" width="128" height="128" aria-label="Packed texture preview"></canvas><output id="asset-viewer-material-status">No material selected.</output><details open><summary>Model diagnostics</summary><pre id="asset-viewer-diagnostics">No model loaded.</pre></details><output id="asset-viewer-status" role="status" aria-live="polite">Choose a GLB model</output></aside>
+    </section>
+    <nav class="domain-rail" aria-label="Creation workspaces" role="tablist" aria-orientation="vertical">
+      <button type="button" role="tab" data-workbench-domain="game" aria-selected="false" tabindex="-1" title="Rules, player experience, input and play testing"><b>G</b><span>Game</span></button>
+      <button type="button" role="tab" data-workbench-domain="world" aria-selected="true" title="Scenes, entities, lighting and environment"><b>S</b><span>Scene</span></button>
+      <button type="button" role="tab" data-workbench-domain="assets" aria-selected="false" tabindex="-1" title="Models, materials, audio, rigs and animation"><b>A</b><span>Asset</span></button>
+      <button type="button" role="tab" data-workbench-domain="data" aria-selected="false" tabindex="-1"><b>D</b><span>Data</span></button>
+    </nav>
+    <header class="workbench-bar" aria-label="Workbench">
+      <span class="workbench-wordmark">AXIOM</span><span class="workbench-breadcrumb">Untitled Project <i>/</i> Main Scene</span>
+      <div class="command-search"><label class="visually-hidden" for="workbench-command-search">Search commands</label><input id="workbench-command-search" type="search" maxlength="128" placeholder="Search commands · Ctrl K" autocomplete="off"><div id="workbench-command-results" role="listbox" aria-label="Command results" hidden></div></div>
+      <output id="workbench-route-status" role="status" aria-live="polite">Scene workspace</output>
+      <output id="workbench-authority-status" role="status" aria-live="polite">Project status loading…</output>
+      <div class="authority-actions"><button id="workbench-history-undo" type="button">Undo</button><button id="workbench-history-redo" type="button">Redo</button><button id="workbench-recovery-checkpoint" type="button">Checkpoint</button></div>
+      <ol id="workbench-authority-history" aria-label="Authority history"></ol>
+    </header>
+    <aside class="domain-browser" aria-label="Domain browser">
+      <section data-domain-copy="world" class="world-navigator"><small>SCENE WORKSPACE</small><h2>Build the current scene</h2>
+        <div class="world-document-tabs" role="tablist" aria-label="World documents" aria-orientation="vertical">
+          <button type="button" role="tab" data-world-document-target="scene" aria-selected="true">Scene</button>
+          <button type="button" role="tab" data-world-document-target="settings" aria-selected="false" tabindex="-1">World Settings</button>
+          <button type="button" role="tab" data-world-document-target="terrain" aria-selected="false" tabindex="-1">Terrain &amp; Environment</button>
+          <button type="button" role="tab" data-world-document-target="generators" aria-selected="false" tabindex="-1">Generators</button>
+        </div>
+        <output id="world-document-status" role="status" aria-live="polite">Scene document</output>
+        <details class="world-partition-ui" data-world-panel="settings"><summary>World partition</summary>
+          <div class="partition-grid"><label>Half extent <input id="partition-extent" type="number" min="10" max="100000" value="1000"></label>
+            <label>Cell size <input id="partition-cell-size" type="number" min="1" max="10000" value="100"></label>
+            <label>Focus X <input id="partition-focus-x" type="number" value="0"></label>
+            <label>Focus Z <input id="partition-focus-z" type="number" value="0"></label>
+            <label>Radius <input id="partition-radius" type="number" min="0" max="1000000" value="250"></label>
+            <label>Cell budget <input id="partition-cell-budget" type="number" min="1" max="65536" value="64"></label>
+            <label><input id="partition-layer-gameplay" type="checkbox" checked> Gameplay</label>
+            <label><input id="partition-layer-visual" type="checkbox" checked> Visual</label>
+            <label>Paint layer <select id="partition-paint-layer"><option value="gameplay">Gameplay</option>
+              <option value="visual">Visual</option></select></label>
+            <label>Portal from <input id="partition-portal-from" type="text" maxlength="64" value="cell.0.0"></label>
+            <label>Portal to <input id="partition-portal-to" type="text" maxlength="64" value="cell.0.1"></label></div>
+          <button id="partition-preview" type="button">Update preview</button>
+          <button id="partition-paint" type="button">Paint focus radius</button>
+          <button id="partition-portal" type="button">Validate portal</button>
+          <canvas id="partition-portal-preview" width="320" height="220" aria-label="World partition cells and portals"></canvas>
+          <output id="partition-status" role="status" aria-live="polite">Partition preview ready</output></details>
+        <div class="world-hierarchy" data-world-panel="scene">
+          <details class="scene-map" open><summary>Project scenes</summary><div id="scene-map-list" role="listbox" aria-label="Project scenes"></div><input id="scene-map-name" type="text" maxlength="256" value="Scene" aria-label="Scene name"><div id="scene-map-actions" class="project-actions"><button type="button" data-scene-command="create">New</button><button type="button" data-scene-command="rename">Rename</button><button type="button" data-scene-command="duplicate">Duplicate</button><button type="button" data-scene-command="up">Up</button><button type="button" data-scene-command="down">Down</button><button type="button" data-scene-command="start">Set start</button><button type="button" data-scene-command="delete">Delete</button></div><output id="scene-map-status" role="status" aria-live="polite">Scene map ready</output></details>
+          <label class="editor-filter-label" for="world-entity-filter">Entities</label>
+          <input id="world-entity-filter" type="search" placeholder="Filter entities" autocomplete="off">
+          <div class="world-organization-filter"><input id="world-layer-filter" type="search" maxlength="256" placeholder="Layer (all)" aria-label="Filter layer"><input id="world-collection-filter" type="search" maxlength="256" placeholder="Collection (all)" aria-label="Filter collection"><button type="button" data-layer-visible="true">Show layer</button><button type="button" data-layer-visible="false">Hide layer</button></div>
+          <div id="world-entity-commands" class="world-entity-commands" role="toolbar" aria-label="Scene entity commands">
+            <input id="world-entity-name" type="text" maxlength="256" value="Entity" aria-label="Entity name">
+            <button type="button" data-world-entity-command="create-root">+ Root</button>
+            <button type="button" data-world-entity-command="create-child">+ Child</button>
+            <button type="button" data-world-entity-command="rename">Rename</button>
+            <button type="button" data-world-entity-command="duplicate">Duplicate</button>
+            <button type="button" data-world-entity-command="group">Group</button>
+            <button type="button" data-world-entity-command="reparent-root">To root</button>
+            <input id="world-entity-parent" type="text" maxlength="36" placeholder="Parent entity UUID" aria-label="Parent entity UUID">
+            <button type="button" data-world-entity-command="reparent">Set parent</button>
+            <button type="button" data-world-entity-command="hide">Hide</button>
+            <button type="button" data-world-entity-command="show">Show</button>
+            <button type="button" data-world-entity-command="lock">Lock</button>
+            <button type="button" data-world-entity-command="unlock">Unlock</button>
+            <button type="button" data-world-entity-command="isolate">Isolate</button>
+            <button type="button" data-world-entity-command="clear-isolate">Clear isolate</button>
+            <select id="world-arrange-axis" aria-label="Arrange axis"><option value="0">X axis</option><option value="1">Y axis</option><option value="2">Z axis</option></select>
+            <button type="button" data-world-entity-command="align-minimum">Align min</button>
+            <button type="button" data-world-entity-command="align-center">Align center</button>
+            <button type="button" data-world-entity-command="align-maximum">Align max</button>
+            <button type="button" data-world-entity-command="distribute">Distribute</button>
+            <button type="button" data-world-entity-command="create-prefab">Create prefab</button>
+            <button type="button" data-world-entity-command="undo">Undo</button>
+            <button type="button" data-world-entity-command="redo">Redo</button>
+            <button type="button" data-world-entity-command="delete">Delete</button>
+          </div>
+          <label class="world-snap-control" for="world-transform-snap">Transform snap
+            <input id="world-transform-snap" type="number" min="0" max="100000" step="0.001" value="0.1">
+          </label>
+          <div class="world-transform-modes"><label>Space <select id="world-transform-space"><option value="local">Local</option><option value="world">World</option></select></label><label>Pivot <select id="world-transform-pivot"><option value="individual">Individual</option><option value="median">Median</option></select></label></div>
+          <div id="world-entity-hierarchy" class="scene-hierarchy world-entity-hierarchy" role="tree" aria-label="World entity hierarchy"></div>
+          <output id="world-entity-status" role="status" aria-live="polite">Persistent scene authority</output>
+          <details class="legacy-scene-hierarchy"><summary>Imported model nodes</summary>
+          <label class="editor-filter-label" for="hierarchy-filter">Hierarchy</label>
+          <input id="hierarchy-filter" type="search" placeholder="Filter nodes" autocomplete="off">
+          <div id="scene-hierarchy" class="scene-hierarchy" role="tree" aria-label="Scene hierarchy"></div>
+          </details>
+        </div>
+      </section>
+      <section data-domain-copy="assets"><small>ASSET WORKSPACE</small><h2>Prepare game content</h2><button type="button">Models &amp; materials</button><button type="button">Animation</button><button type="button">Rigging</button><h3>Animation State Graph</h3><textarea data-animation-graph-source rows="12" aria-label="Animation state graph source"></textarea><div class="control-row"><button type="button" data-animation-graph-validate>Validate</button><button type="button" data-animation-graph-save>Save Graph</button></div><output data-animation-graph-status aria-live="polite">Graph ready</output><div class="planned-card"><b>Blender bridge</b><span>Round-trip when available · GLB fallback</span></div></section>
+      <section data-domain-copy="game"><small>GAME WORKSPACE</small><h2>Shape the player experience</h2><button type="button">Play &amp; test</button><button type="button">Rules &amp; objectives</button><div class="planned-card"><b>Flow, input &amp; HUD</b><span>Focused editors with validation</span></div><div class="planned-card"><b>Ship standalone</b><span>Readiness checks and export</span></div></section>
+      <section data-domain-copy="data"><small>DATA WORKSPACE</small><h2>Define durable game data</h2><button type="button">Schemas &amp; tables</button><div class="planned-card"><b>Schema &amp; inventory</b><span>Available · typed values, items, stats and equipment</span></div><div class="planned-card"><b>Campaign flags</b><span>Available · branching, saves and localization</span></div></section>
+    </aside>
+    <canvas id="engine-canvas" aria-label="Interactive Axiom 3D viewport"></canvas><div id="camera-safe-frame-overlay" aria-label="Camera safe frame"></div>
+    <div id="viewport-transform-gizmo" class="viewport-transform-gizmo" aria-label="Transform gizmo" hidden>
+      <label for="viewport-transform-mode">Mode</label><select id="viewport-transform-mode"><option value="translate">Move</option><option value="rotate">Rotate</option><option value="scale">Scale</option></select>
+      <button type="button" data-axis="0" aria-label="Drag X translation axis">X</button>
+      <button type="button" data-axis="1" aria-label="Drag Y translation axis">Y</button>
+      <button type="button" data-axis="2" aria-label="Drag Z translation axis">Z</button>
+    </div>
+    <header class="brand" hidden><h1>AXIOM <span>3D</span></h1><p>Real-time browser engine</p></header>
+    <aside class="editor-shell" aria-label="World inspector">
+      <div class="editor-mode" role="group" aria-label="Play mode">
+        <button id="editor-play" type="button">Play</button>
+        <button id="editor-pause" type="button" disabled>Pause</button>
+        <button id="editor-stop" type="button" disabled>Stop</button>
+        <button id="editor-review-play" type="button">Review Play changes</button>
+        <button id="editor-apply-play" type="button" disabled>Apply selected changes</button>
+        <output id="editor-play-review-status" role="status" aria-live="polite">No Play changes reviewed.</output>
+        <div id="editor-play-change-list" aria-label="Reviewed Play changes"></div>
+      </div>
+      <section class="inspector" aria-label="Inspector" data-world-panel="scene">
+        <h2>Inspector</h2>
+        <section id="world-component-inspector" class="world-component-inspector" aria-label="World component inspector"><p>Select an entity</p></section>
+          <details class="legacy-node-inspector" data-layout-disclosure="world.imported-node"><summary>Imported model node</summary>
+        <dl>
+          <div><dt>Name</dt><dd id="inspector-name">No selection</dd></div>
+          <div><dt>Parent</dt><dd id="inspector-parent">—</dd></div>
+          <div><dt>Mesh</dt><dd id="inspector-mesh">—</dd></div>
+          <div><dt>Skin</dt><dd id="inspector-skin">—</dd></div>
+          <div><dt>Position</dt><dd id="inspector-translation">—</dd></div>
+        </dl>
+        <div class="transform-fields" aria-label="Translation">
+          <label for="inspector-x">X</label><input id="inspector-x" type="number" step="any" disabled>
+          <label for="inspector-y">Y</label><input id="inspector-y" type="number" step="any" disabled>
+          <label for="inspector-z">Z</label><input id="inspector-z" type="number" step="any" disabled>
+          <label for="transform-snap">Snap</label><input id="transform-snap" type="number" min="0" max="1000000" step="0.001" value="0">
+        </div>
+        <div class="transform-actions"><button id="transform-undo" type="button" disabled>Undo</button><button id="transform-redo" type="button" disabled>Redo</button></div>
+        </details>
+      </section>
+      <details class="world-authoring" data-world-panel="settings" open>
+        <summary>World &amp; camera</summary>
+        <fieldset><legend>Camera projection</legend>
+          <label for="camera-fov">FOV °</label><input id="camera-fov" type="number" min="10" max="150" step="1" value="60">
+          <label for="camera-near">Near</label><input id="camera-near" type="number" min="0.001" max="1000" step="any" value="0.05">
+          <label for="camera-far">Far</label><input id="camera-far" type="number" min="0.002" max="10000000" step="any" value="100">
+        </fieldset>
+        <fieldset><legend>Orbit camera</legend>
+          <label for="camera-yaw">Yaw</label><input id="camera-yaw" type="number" step="any" value="0.55">
+          <label for="camera-pitch">Pitch</label><input id="camera-pitch" type="number" min="-1.45" max="1.45" step="any" value="0.2">
+          <label for="camera-distance">Distance</label><input id="camera-distance" type="number" min="0.05" max="10000000" step="any" value="3.2">
+          <label for="camera-target-x">Target X</label><input id="camera-target-x" type="number" step="any" value="0">
+          <label for="camera-target-y">Target Y</label><input id="camera-target-y" type="number" step="any" value="0">
+          <label for="camera-target-z">Target Z</label><input id="camera-target-z" type="number" step="any" value="0">
+        </fieldset>
+        <fieldset><legend>Play controller</legend>
+          <label for="controller-move-speed">Move speed</label><input id="controller-move-speed" type="number" min="0.01" max="100" step="0.1" value="5">
+          <label for="controller-look-sensitivity">Look sensitivity</label><input id="controller-look-sensitivity" type="number" min="0.01" max="20" step="0.05" value="2">
+          <label for="controller-gravity">Gravity</label><input id="controller-gravity" type="number" min="0" max="100" step="0.1" value="9.81">
+          <label for="controller-jump-speed">Jump speed</label><input id="controller-jump-speed" type="number" min="0" max="100" step="0.1" value="5">
+          <label for="controller-pitch-limit">Pitch limit</label><input id="controller-pitch-limit" type="number" min="0.01" max="1.56" step="0.01" value="1.4">
+          <output id="controller-play-status">Edit mode · authored state clean</output>
+          <label for="vehicle-throttle">Vehicle throttle</label><input id="vehicle-throttle" type="range" min="-1" max="1" step="0.05" value="0">
+          <label for="vehicle-steering">Vehicle steering</label><input id="vehicle-steering" type="range" min="-1" max="1" step="0.05" value="0">
+          <button id="vehicle-drive" type="button">Drive physics vehicle</button><button id="vehicle-commit" type="button">Commit vehicle step</button><button id="vehicle-rollback" type="button" disabled>Rollback vehicle step</button><output id="vehicle-status" role="status">Vehicle ready</output>
+        </fieldset>
+        <fieldset><legend>Authored camera rig</legend>
+          <label for="camera-rig-kind">Rig</label><select id="camera-rig-kind"><option value="attached">Attached</option><option value="boom" selected>Boom</option><option value="overhead">Overhead</option></select>
+          <label for="camera-rig-height">Target height</label><input id="camera-rig-height" type="number" min="-100000" max="100000" step="0.1" value="1.5">
+          <label for="camera-rig-clearance">Obstruction clearance</label><input id="camera-rig-clearance" type="number" min="0" max="10" step="0.05" value="0.2">
+          <label for="camera-rig-obstruction">Preview hit distance</label><input id="camera-rig-obstruction" type="number" min="0" max="100000" step="0.1" value="0">
+          <label for="camera-shot-focal">Focal length (mm)</label><input id="camera-shot-focal" type="number" min="1" max="300" value="50">
+          <label for="camera-shot-aperture">Aperture</label><input id="camera-shot-aperture" type="number" min="0.7" max="64" step="0.1" value="2.8">
+          <label for="camera-shot-exposure">Exposure EV</label><input id="camera-shot-exposure" type="number" min="-24" max="24" step="0.1" value="0">
+          <label for="camera-shot-safe-frame">Safe frame</label><input id="camera-shot-safe-frame" type="number" min="0.5" max="1" step="0.01" value="0.9">
+          <label for="camera-shot-transition">Transition</label><select id="camera-shot-transition"><option value="cut">Cut</option><option value="linear">Linear</option><option value="ease" selected>Ease</option></select>
+          <label for="camera-shot-time">Shot preview</label><input id="camera-shot-time" type="range" min="0" max="1" step="0.01" value="0.5">
+          <button id="camera-rig-preview" type="button">Preview rig</button>
+          <output id="camera-rig-status" role="status" aria-live="polite">Camera rig not previewed.</output>
+        </fieldset>
+        <fieldset><legend>Sun direction</legend>
+          <label for="light-direction-x">X</label><input id="light-direction-x" type="number" step="any" value="0.4">
+          <label for="light-direction-y">Y</label><input id="light-direction-y" type="number" step="any" value="-1">
+          <label for="light-direction-z">Z</label><input id="light-direction-z" type="number" step="any" value="0.35">
+        </fieldset>
+        <output id="world-authoring-status" role="status" aria-live="polite" aria-atomic="true">World controls ready</output>
+      </details>
+      <details class="hud-binding-panel" data-domain-tool="data" open><summary>HUD data binding</summary>
+        <div class="control-row"><label for="hud-binding-id">Binding ID</label><input id="hud-binding-id" type="text" maxlength="32" value="10000000000000000000000000000000"></div>
+        <div class="control-row"><label for="hud-owner-id">Owner ID</label><input id="hud-owner-id" type="text" maxlength="32" value="20000000000000000000000000000000"></div>
+        <div class="control-row"><label for="hud-definition-id">Definition ID</label><input id="hud-definition-id" type="text" maxlength="32" value="30000000000000000000000000000000"></div>
+        <div class="control-row"><label for="hud-widget-id">Widget ID</label><input id="hud-widget-id" type="text" maxlength="32" value="40000000000000000000000000000000"></div>
+        <div class="control-row"><label for="hud-presentation">Presentation</label><select id="hud-presentation"><option value="text">Text</option><option value="number">Number</option><option value="progress" selected>Progress</option><option value="visible">Visible</option></select></div>
+        <div class="control-row"><label for="hud-minimum">Minimum</label><input id="hud-minimum" type="number" value="0"></div>
+        <div class="control-row"><label for="hud-maximum">Maximum</label><input id="hud-maximum" type="number" value="100"></div>
+        <button id="hud-binding-apply" type="button">Validate binding</button><output id="hud-binding-status" role="status" aria-live="polite">HUD binding draft ready.</output>
+        <div class="control-row"><label for="hud-layout-anchor-x">Anchor X</label><input id="hud-layout-anchor-x" type="number" min="0" max="1" step="0.01" value="0.05"><label for="hud-layout-anchor-y">Anchor Y</label><input id="hud-layout-anchor-y" type="number" min="0" max="1" step="0.01" value="0.05"></div>
+        <div class="control-row"><label for="hud-layout-width">Width</label><input id="hud-layout-width" type="number" min="0.01" max="1" step="0.01" value="0.3"><label for="hud-layout-height">Height</label><input id="hud-layout-height" type="number" min="0.01" max="1" step="0.01" value="0.08"></div>
+        <div class="control-row"><label for="hud-layout-focus">Focus order</label><input id="hud-layout-focus" type="number" min="0" max="65535" value="0"><label for="hud-layout-locale-key">Text key</label><input id="hud-layout-locale-key" value="hud.primary"><label for="hud-layout-label">Localized label</label><input id="hud-layout-label" value="Primary status"></div>
+        <label for="hud-layout-role">Widget role</label><select id="hud-layout-role"><option value="status">Status</option><option value="menu">Menu</option><option value="inventory">Inventory</option><option value="prompt">Prompt</option></select>
+        <button id="hud-layout-apply" type="button">Apply layout</button>
+        <div id="hud-layout-canvas" aria-label="HUD layout canvas" style="position:relative;min-height:160px"></div>
+      </details>
+      <details class="visual-quality-controls" data-world-panel="settings" open><summary>Visual quality</summary>
+        <fieldset><legend>Unified presentation budget</legend>
+          <label for="visual-quality-tier">Tier</label><select id="visual-quality-tier"><option value="safe">Safe</option>
+            <option value="balanced" selected>Balanced</option><option value="showcase">Showcase</option></select>
+          <label for="visual-exposure">Exposure</label><input id="visual-exposure" type="number" min="0.0625" max="16" step="0.125" value="1">
+          <label for="ambient-intensity">Sky light</label><input id="ambient-intensity" type="number" min="0" max="4" step="0.05" value="0">
+          <label for="distance-fog-density">Fog density</label><input id="distance-fog-density" type="number" min="0" max="1" step="0.005" value="0">
+        </fieldset>
+        <output id="visual-quality-status" role="status" aria-live="polite" aria-atomic="true">Quality governor loading…</output>
+      </details>
+      <details class="weather-controls" data-world-panel="settings" open><summary>Weather & particles</summary>
+        <fieldset><legend>Cosmetic weather</legend><label><input id="weather-enabled" type="checkbox"> Enable weather</label>
+          <label>Effect <select id="weather-kind"><option value="rain">Rain</option><option value="snow">Snow</option>
+            <option value="dust">Dust</option><option value="embers">Embers</option><option value="fire">Fire</option>
+            <option value="smoke">Smoke</option><option value="splash">Splashes</option><option value="fog">Fog</option>
+            <option value="grass">Grass</option></select></label></fieldset>
+        <output id="weather-status" role="status" aria-live="polite" aria-atomic="true">Weather disabled.</output>
+        <fieldset><legend>Environment profile</legend><label>Time <input id="environment-profile-time" type="number" min="0" max="23.99" step="0.25" value="12"></label><label>Sky exposure <input id="environment-profile-exposure" type="number" min="0" max="16" step="0.1" value="1"></label><label>Fog <input id="environment-profile-fog" type="range" min="0" max="1" step="0.001" value="0.015"></label><label>Clouds <input id="environment-profile-clouds" type="range" min="0" max="1" step="0.01" value="0.3"></label><label>Precipitation <select id="environment-profile-precipitation"><option value="none">None</option><option value="rain">Rain</option><option value="snow">Snow</option></select></label><label>Intensity <input id="environment-profile-intensity" type="range" min="0" max="1" step="0.01" value="0.5"></label><label>Wind X <input id="environment-profile-wind-x" type="number" min="-100" max="100" value="2"></label><label>Wind Z <input id="environment-profile-wind-z" type="number" min="-100" max="100" value="1"></label><label>Fire <input id="environment-profile-fire" type="range" min="0" max="1" step="0.01" value="0"></label><label>Smoke <input id="environment-profile-smoke" type="range" min="0" max="1" step="0.01" value="0"></label><label>Water <input id="environment-profile-water" type="range" min="0" max="1" step="0.01" value="0.2"></label><label>Sand <input id="environment-profile-sand" type="range" min="0" max="1" step="0.01" value="0.2"></label><label>Grass <input id="environment-profile-grass" type="range" min="0" max="1" step="0.01" value="0.9"></label><button id="environment-profile-apply" type="button">Apply environment</button></fieldset><output id="environment-profile-status" role="status" aria-live="polite">Profile ready</output>
+      </details>
+      <details data-world-panel="settings" open><summary>Scene lighting</summary><fieldset><legend>Bounded renderer lights</legend><label>ID <input id="scene-light-id" value="light.editor" maxlength="64"></label><label>Lights <select id="scene-light-list" size="4" aria-label="Authored lights"></select></label><label>Kind <select id="scene-light-kind"><option value="directional">Directional sun</option><option value="point">Point</option><option value="spot">Spot</option><option value="emissive">Emissive</option><option value="environment">Environment</option></select></label><label>Intensity <input id="scene-light-intensity" type="number" min="0" max="10000000" value="100000"></label><label>Temperature K <input id="scene-light-temperature" type="number" min="1000" max="20000" value="5600"></label><label>Range m <input id="scene-light-range" type="number" min="0" max="1000000" value="0"></label><label>Outer cone degrees <input id="scene-light-cone" type="number" min="0" max="89" value="30"></label><label>Shadow <select id="scene-light-shadow"><option value="none">None</option><option value="static">Static</option><option value="dynamic" selected>Dynamic</option></select></label><label>X <input id="scene-light-x" type="number" value="0"></label><label>Y <input id="scene-light-y" type="number" value="-1"></label><label>Z <input id="scene-light-z" type="number" value="0"></label><button id="scene-light-apply" type="button">Add or update</button><button id="scene-light-remove" type="button">Remove selected</button></fieldset><output id="scene-light-status" role="status" aria-live="polite">Light editor ready</output></details>
+      <pre id="scene-light-debug" data-world-panel="settings" aria-label="Lighting budget diagnostics">No authored lights.</pre>
+      <details class="indoor-generator" data-world-panel="generators" open>
+        <summary>Scene Generator</summary>
+        <fieldset><legend>Indoor blockout</legend>
+          <label for="indoor-seed">Seed</label><input id="indoor-seed" type="number" min="0" max="4294967295" step="1" value="1">
+          <label for="indoor-room-count">Rooms</label><input id="indoor-room-count" type="number" min="2" max="128" step="1" value="16">
+          <label for="indoor-topology">Topology</label><select id="indoor-topology"><option value="linear">Linear</option><option value="branched">Branched</option></select>
+          <label for="indoor-scene-name">Scene name</label><input id="indoor-scene-name" type="text" maxlength="256" value="Generated Blockout">
+          <div class="project-actions"><button id="indoor-preview" type="button">Preview</button><button id="indoor-save" type="button" disabled>Save to project</button></div>
+          <label>Room edit <input id="indoor-edit-room" type="number" min="0" max="127" value="0"></label>
+          <label>X <input id="indoor-edit-x" type="number" min="-100000" max="100000" value="0"></label>
+          <label>Y <input id="indoor-edit-y" type="number" min="-100000" max="100000" value="0"></label>
+          <label>Z <input id="indoor-edit-z" type="number" min="-100000" max="100000" value="0"></label>
+          <button id="indoor-edit-apply" type="button">Move preview room</button>
+        </fieldset>
+        <output id="indoor-generator-status" role="status" aria-live="polite" aria-atomic="true">Choose settings, then preview.</output>
+      </details>
+      <details class="prefab-placement" data-world-panel="scene" open><summary>Prefab placement</summary>
+        <fieldset><legend>Place asset instance</legend>
+          <label for="prefab-asset-id">Asset ID</label><input id="prefab-asset-id" type="text" maxlength="36" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+          <label for="prefab-name">Entity name</label><input id="prefab-name" type="text" maxlength="256" value="Prefab instance">
+          <label for="prefab-x">X</label><input id="prefab-x" type="number" min="-100000" max="100000" step="0.1" value="0">
+          <label for="prefab-y">Y</label><input id="prefab-y" type="number" min="-100000" max="100000" step="0.1" value="0">
+          <label for="prefab-z">Z</label><input id="prefab-z" type="number" min="-100000" max="100000" step="0.1" value="0">
+          <label for="prefab-count">Count</label><input id="prefab-count" type="number" min="1" max="4096" step="1" value="1">
+          <label for="prefab-step-x">Step X</label><input id="prefab-step-x" type="number" min="-100000" max="100000" step="0.1" value="2">
+          <label for="prefab-step-y">Step Y</label><input id="prefab-step-y" type="number" min="-100000" max="100000" step="0.1" value="0">
+          <label for="prefab-step-z">Step Z</label><input id="prefab-step-z" type="number" min="-100000" max="100000" step="0.1" value="0">
+          <button id="prefab-place" type="button">Place prefab</button>
+        </fieldset>
+        <fieldset><legend>Instance position override</legend>
+          <label for="prefab-override-axis">Axis</label><select id="prefab-override-axis"><option value="x">X</option><option value="y">Y</option><option value="z">Z</option></select>
+          <label for="prefab-override-value">Value</label><input id="prefab-override-value" type="number" min="-100000" max="100000" step="0.1" value="0">
+          <button id="prefab-override-apply" type="button">Apply override</button>
+          <button id="prefab-override-revert" type="button">Revert axis</button>
+        </fieldset><output id="prefab-placement-status" role="status" aria-live="polite">Enter an imported prefab asset ID.</output>
+      </details>
+      <details class="component-assembly" data-world-panel="scene" open><summary>Component assembly</summary>
+        <fieldset><legend>Add or remove registered component</legend>
+          <label for="component-entity-id">Entity ID</label><input id="component-entity-id" type="text" maxlength="36">
+          <label for="component-kind">Component kind</label><input id="component-kind" type="text" maxlength="64" value="world.prefab-instance">
+          <label for="component-version">Schema version</label><input id="component-version" type="number" min="1" max="65535" step="1" value="1">
+          <div class="project-actions"><button id="component-add" type="button">Add defaults</button><button id="component-remove" type="button">Remove</button></div>
+        </fieldset><output id="component-assembly-status" role="status" aria-live="polite">Choose an entity and registered component.</output>
+      </details>
+      <details class="outdoor-terrain" data-world-panel="terrain" open>
+        <summary>Outdoor Terrain</summary>
+        <fieldset><legend>Editable procedural chunk</legend>
+          <div class="project-actions"><button id="outdoor-terrain-preview" type="button">Preview</button>
+            <button id="outdoor-terrain-raise" type="button">Raise center</button>
+            <button id="outdoor-terrain-lower" type="button">Lower center</button>
+            <button id="outdoor-terrain-reset" type="button">Reset</button></div>
+        </fieldset>
+        <output id="outdoor-terrain-status" role="status" aria-live="polite" aria-atomic="true">Outdoor terrain loading…</output>
+      </details>
+      <details class="terrain-brush" data-world-panel="terrain" open><summary>Terrain brushes</summary><canvas id="terrain-brush-preview" width="256" height="256" aria-label="Terrain brush preview"></canvas><div class="partition-grid"><label>Mode <select id="terrain-brush-mode"><option value="sculpt">Sculpt</option><option value="flatten">Flatten</option><option value="smooth">Smooth</option><option value="biome">Biome paint</option></select></label><label>Biome <input id="terrain-brush-biome" value="grass" maxlength="64"></label><label>X <input id="terrain-brush-x" type="number" value="0"></label><label>Z <input id="terrain-brush-z" type="number" value="0"></label><label>Radius <input id="terrain-brush-radius" type="number" min="1" max="128" value="8"></label><label>Strength <input id="terrain-brush-strength" type="number" value="100"></label><label>Seed <input id="terrain-brush-seed" type="number" min="0" max="4294967295" value="17"></label><label>Feature size <input id="terrain-brush-period" type="number" min="1" max="65536" value="32"></label><label>Height (mm) <input id="terrain-brush-amplitude" type="number" min="-10000000" max="10000000" value="12000"></label></div><details><summary>Graph documents</summary><label>Height node graph<textarea id="terrain-brush-graph-document" rows="9" spellcheck="false" aria-describedby="terrain-brush-status"></textarea></label><label>Biome layer graph<textarea id="terrain-brush-biome-document" rows="9" spellcheck="false" aria-describedby="terrain-brush-status"></textarea></label></details><div class="project-actions"><button id="terrain-brush-preview-graph" type="button">Update preset</button><button id="terrain-brush-apply-document" type="button">Apply graph documents</button><button id="terrain-brush-bake" type="button">Bake terrain</button><button id="terrain-brush-apply" type="button">Apply stroke</button><button id="terrain-brush-undo" type="button">Undo stroke</button></div><output id="terrain-brush-status" role="status" aria-live="polite">Brush ready</output></details>
+      <details data-world-panel="terrain"><summary>Terrain document operations</summary><textarea id="terrain-document-command" rows="5">{"operation":"erosion","x":0,"z":0,"radius":64,"strength":0.25,"value":"hydraulic","lod":1}</textarea><button id="terrain-document-apply" type="button">Apply &amp; regenerate chunks</button><output id="terrain-document-status" role="status" aria-live="polite">Create/import, erosion, holes, water, foliage and biome materials ready.</output></details>
+      <details data-world-panel="terrain"><summary>Terrain PBR material graph</summary><canvas id="terrain-material-graph" width="320" height="160" aria-label="Editable terrain PBR material graph"></canvas><div class="partition-grid"><label>Roughness <input id="terrain-material-roughness" type="number" min="0" max="1" step="0.01" value="0.8"></label><label>Metallic <input id="terrain-material-metallic" type="number" min="0" max="1" step="0.01" value="0"></label><label>Normal strength <input id="terrain-material-normal" type="number" min="0" max="4" step="0.1" value="1"></label><label>Tint <input id="terrain-material-tint" value="96 128 72"></label><label>Bake resolution <select id="terrain-material-resolution"><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label><label>LOD <select id="terrain-material-lod"><option value="0">LOD 0</option><option value="1">LOD 1</option><option value="2">LOD 2</option><option value="3">LOD 3</option></select></label></div><button id="terrain-material-bake" type="button">Bake PBR material</button></details>
+      <details class="navigation-grid" data-world-panel="terrain" open>
+        <summary>Navigation grid</summary>
+        <fieldset><legend>Walkable-cell preview</legend>
+          <label for="navigation-grid-columns">Columns</label><input id="navigation-grid-columns" type="number" min="1" max="256" step="1" value="16">
+          <label for="navigation-grid-rows">Rows</label><input id="navigation-grid-rows" type="number" min="1" max="256" step="1" value="16">
+          <label for="navigation-grid-cell-size">Cell size (m)</label><input id="navigation-grid-cell-size" type="number" min="0.01" max="10000" step="0.01" value="1">
+          <label for="navigation-grid-blocked">Blocked cell ranks</label><input id="navigation-grid-blocked" type="text" maxlength="4096" placeholder="17, 18, 34" autocomplete="off">
+          <label for="navigation-grid-costs">Area costs</label><input id="navigation-grid-costs" type="text" maxlength="4096" placeholder="rank:multiplier, 25:2.5" autocomplete="off">
+          <label for="navigation-grid-links">Off-mesh links</label><input id="navigation-grid-links" type="text" maxlength="4096" placeholder="from&gt;to:cost or from&lt;&gt;to:cost" autocomplete="off">
+          <label for="navigation-grid-dirty">Dirty cell costs</label><input id="navigation-grid-dirty" type="text" maxlength="4096" placeholder="rank:cost, 18:0" autocomplete="off">
+          <div class="project-actions"><button id="navigation-grid-preview" type="button">Build navigation</button><button id="navigation-grid-rebuild" type="button">Rebuild dirty cells</button></div>
+          <canvas id="navigation-grid-debug" width="256" height="256" aria-label="Navigation grid debug viewport"></canvas>
+        </fieldset>
+        <output id="navigation-grid-status" role="status" aria-live="polite" aria-atomic="true">Navigation grid not built.</output>
+      </details>
+      <details class="reactive-environment" data-world-panel="terrain" open>
+        <summary>Reactive environment</summary>
+        <fieldset><legend>Water, sand, grass &amp; fields</legend>
+          <div class="project-actions"><button id="environment-rain" type="button">Add rain</button>
+            <button id="environment-disturb" type="button">Disturb</button>
+            <button id="environment-step" type="button">Step</button>
+            <button id="environment-reset" type="button">Reset</button></div>
+        </fieldset>
+        <output id="environment-status" role="status" aria-live="polite" aria-atomic="true">Reactive environment loading…</output>
+      </details>
+      <output id="editor-status" role="status" aria-live="polite" aria-atomic="true">Editor loading…</output>
+    </aside>
+    <section class="control-panel" aria-label="Axiom controls">
+      <div class="panel-heading"><div><span class="eyebrow">NOW PLAYING</span><strong id="active-animation">Loading…</strong></div><span class="live-dot">LIVE</span></div>
+      <section class="project-tools" aria-label="Project files">
+        <label for="project-name">Project name</label>
+        <input id="project-name" type="text" value="Untitled Project" maxlength="256" autocomplete="off" aria-label="Project name">
+        <div class="project-actions">
+          <button id="new-project" type="button">New</button>
+          <button id="open-project" type="button">Open</button>
+          <button id="save-project" type="button">Save</button>
+        </div>
+        <input id="project-open-input" class="visually-hidden" type="file" accept=".axiom,application/json,application/vnd.axiom.project+json" tabindex="-1" aria-label="Open project file">
+        <output id="project-status" role="status" aria-live="polite" aria-atomic="true">Starting project workspace…</output>
+      </section>
+      <details class="project-template-panel" open><summary>New from template</summary>
+        <div id="project-template-list" role="listbox" aria-label="Project templates"></div>
+        <div class="control-row"><label for="project-template-title">Project title</label><input id="project-template-title" type="text" maxlength="96"></div>
+        <div class="control-row"><label for="project-template-summary">Project summary</label><textarea id="project-template-summary" maxlength="512"></textarea></div>
+        <output id="project-template-preview" role="status" aria-live="polite">Template preview unavailable</output>
+        <div class="project-actions"><button id="project-template-create" type="button">Create project</button><button id="project-template-play" type="button">Start Play</button></div>
+        <ul id="project-template-findings" aria-label="Missing template dependencies"></ul>
+        <output id="project-template-status" role="status" aria-live="polite">Choose a project template</output>
+      </details>
+      <details class="event-authoring-panel" data-domain-tool="game" open>
+        <summary>Events</summary>
+        <div id="event-node-list" class="event-node-list" role="listbox" aria-label="Event nodes"></div>
+        <div class="project-actions"><button id="event-node-add" type="button">Add node</button><button id="event-node-delete" type="button">Delete terminal</button></div>
+        <div class="control-row"><label for="event-node-type">Node type</label><select id="event-node-type">
+          <option value="input.activate">Input · Activate</option><option value="condition.flag">Condition · Flag</option>
+          <option value="data.number">Effect · Data number</option><option value="entity.state">Effect · Entity state</option>
+          <option value="event.chain">Effect · Chain event</option><option value="scene.route">Effect · Scene route</option></select></div>
+        <div class="control-row"><label for="event-node-target">Target entity UUID</label><input id="event-node-target" type="text" maxlength="36" placeholder="Optional"><button id="event-node-target-reveal" type="button">Reveal</button></div>
+        <div class="control-row"><label for="event-node-payload">Typed effect payload</label><input id="event-node-payload" type="text" maxlength="512" value="0"></div>
+        <button id="event-node-apply" type="button">Apply node</button>
+        <output id="event-authoring-status" role="status" aria-live="polite">Event authority loading…</output>
+      </details>
+      <details class="project-readiness-panel" data-domain-tool="game" open>
+        <summary>Project Readiness</summary>
+        <output id="project-readiness-status" role="status" aria-live="polite">Assessing active authored project…</output>
+        <ul id="project-readiness-blockers" aria-label="Project readiness blockers"></ul>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data" open>
+        <summary>Data schema &amp; values</summary>
+        <div id="data-schema-list" class="event-node-list" role="listbox" aria-label="Data definitions"></div>
+        <div class="control-row"><label for="data-owner">Owner</label><select id="data-owner"><option value="player">Player</option><option value="npc">NPC</option></select></div>
+        <div class="control-row"><label for="data-stat-kind">Type</label><select id="data-stat-kind"><option value="number">Number</option><option value="boolean">Boolean</option><option value="string" disabled>String · planned</option></select></div>
+        <div class="control-row"><label for="data-stat-scope">Scope</label><select id="data-stat-scope"><option value="entity">Entity</option><option value="scene">Scene</option><option value="campaign">Campaign</option><option value="profile">Profile</option><option value="transient">Transient</option></select></div>
+        <div class="control-row"><label for="data-stat-name">Name</label><input id="data-stat-name" type="text" maxlength="64" value="Stat"></div>
+        <div class="control-row"><label for="data-stat-min">Minimum</label><input id="data-stat-min" type="number" value="0"></div>
+        <div class="control-row"><label for="data-stat-max">Maximum</label><input id="data-stat-max" type="number" value="100"></div>
+        <div class="control-row"><label for="data-stat-default">Default</label><input id="data-stat-default" type="number" value="0"></div>
+        <button id="data-stat-add" type="button">Add typed stat</button>
+        <div class="control-row"><label for="data-stat-value">Selected value</label><input id="data-stat-value" type="text"></div>
+        <div class="project-actions"><button id="data-stat-apply" type="button">Apply value</button><button id="data-stat-to-event" type="button">Expose to Event</button></div>
+        <output id="data-authoring-status" role="status" aria-live="polite">Data authority loading…</output>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data" open>
+        <summary>Derived values</summary>
+        <p class="field-note">Deterministic formulas for HUD, scoring, AI, and gameplay data.</p>
+        <div id="derived-value-editor-root"></div>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data">
+        <summary>Data tables</summary>
+        <p class="field-note">Typed stable-ID rows with bounded windowed editing.</p>
+        <div id="data-table-editor-root"></div>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data">
+        <summary>Custom schemas</summary>
+        <p class="field-note">Typed records, vectors, enums, arrays, references, defaults, units, ranges, and documentation.</p>
+        <div id="generic-schema-editor-root"></div>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data">
+        <summary>Data lifetimes &amp; migrations</summary>
+        <p class="field-note">Declare scope, reset boundary, version, and portable migration steps.</p>
+        <div id="declared-scope-editor-root"></div>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data">
+        <summary>Data safety</summary>
+        <p class="field-note">Privacy, export treatment, hostile-input limits, and live memory/serialization budgets.</p>
+        <div id="data-safety-diagnostics-root"></div>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data">
+        <summary>Save profiles</summary>
+        <p class="field-note">Create, load, and remove integrity-checked named gameplay-state slots.</p>
+        <div id="save-profile-root"></div>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data">
+        <summary>Campaign flags</summary>
+        <p class="field-note">Edit typed global/campaign state, reset boundaries, provenance, and branch history.</p>
+        <div id="campaign-flags-root"></div>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data">
+        <summary>Inventory &amp; equipment</summary>
+        <p class="field-note">Assign inventory-backed items to validated equipment slots. Loadouts are isolated per project.</p>
+        <div id="equipment-inspector-root"></div>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data">
+        <summary>Runtime Watch</summary>
+        <p class="field-note">Filter typed value history, causal changes, breakpoints, overrides, and replay evidence.</p>
+        <div id="data-runtime-watch-root"></div>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data">
+        <summary>Typed bindings</summary><p class="field-note">Bind Data to trigger, AI, UI, dialogue, quest, animation, audio, cinematic, or derived targets.</p>
+        <div id="typed-data-binding-editor-root"></div>
+      </details>
+      <details class="data-authoring-panel" data-domain-tool="data">
+        <summary>Localization</summary>
+        <p class="field-note">Locale fallback, exact placeholders, and plain-text preview.</p>
+        <div id="localization-catalog-editor-root"></div>
+      </details>
+      <details class="narrative-authoring-panel" data-domain-tool="data" open>
+        <summary>Campaign flow routes</summary><div id="game-flow-route-editor-root"></div>
+      </details>
+      <details class="narrative-authoring-panel" data-domain-tool="data" open>
+        <summary>Dialogue &amp; objectives</summary>
+        <div id="narrative-node-list" class="event-node-list" role="listbox" aria-label="Narrative nodes"></div>
+        <div class="project-actions"><button id="narrative-node-add" type="button">Add node</button></div>
+        <div class="control-row"><label for="narrative-node-kind">Kind</label><select id="narrative-node-kind"><option value="dialogue">Dialogue</option><option value="choice">Choice</option><option value="objective">Objective</option><option value="quest">Quest</option><option value="tech">Technology</option><option value="outcome">Outcome</option></select></div>
+        <div class="control-row"><label for="narrative-node-text">Text</label><textarea id="narrative-node-text" maxlength="4096"></textarea></div>
+        <div class="control-row"><label for="narrative-localization-key">Localization key</label><input id="narrative-localization-key" maxlength="96" placeholder="dialogue.chapter.line"></div>
+        <div class="control-row"><label for="narrative-choice-condition">Choice condition</label><input id="narrative-choice-condition" maxlength="96" placeholder="quest.started"></div>
+        <div class="control-row"><label for="narrative-tech-x">Tech X</label><input id="narrative-tech-x" type="number" value="0"><label for="narrative-tech-y">Tech Y</label><input id="narrative-tech-y" type="number" value="0"></div>
+        <div class="control-row"><label for="narrative-tech-prerequisites">Prerequisite node IDs</label><input id="narrative-tech-prerequisites" maxlength="4096" placeholder="Comma-separated stable IDs"></div>
+        <button id="narrative-detail-apply" type="button">Apply dialogue / tech details</button>
+        <div id="narrative-tech-tree" role="img" aria-label="Technology tree layout"></div>
+        <div class="control-row"><label for="narrative-event-ref">Event</label><select id="narrative-event-ref"><option value="">None</option></select></div>
+        <div class="control-row"><label for="narrative-data-ref">Data value</label><select id="narrative-data-ref"><option value="">None</option></select></div>
+        <button id="narrative-node-apply" type="button">Apply node</button>
+        <output id="narrative-authoring-status" role="status" aria-live="polite">Narrative authority loading…</output>
+      </details>
+      <details class="game-data-panel" open>
+        <summary>Player stats</summary>
+        <fieldset><legend>Active player data</legend>
+          <label for="stat-health">Health</label><input id="stat-health" type="number" min="0" max="100" step="1">
+          <label for="stat-mana">Mana</label><input id="stat-mana" type="number" min="0" max="100" step="1">
+          <label for="stat-ammo">Ammo</label><input id="stat-ammo" type="number" min="0" max="9999" step="1">
+          <label for="stat-armor">Armor</label><input id="stat-armor" type="number" min="0" max="100" step="1">
+        </fieldset>
+        <output id="game-data-status" role="status" aria-live="polite" aria-atomic="true">Player data loading…</output>
+      </details>
+      <details class="trigger-objectives" open>
+        <summary>AI state graph</summary>
+        <div class="control-row"><label for="ai-state-root">Root state ID</label><input id="ai-state-root" type="text" maxlength="32" value="10000000000000000000000000000000"></div>
+        <div class="control-row"><label for="ai-state-action">Action state ID</label><input id="ai-state-action" type="text" maxlength="32" value="20000000000000000000000000000000"></div>
+        <div class="control-row"><label for="ai-transition-id">Transition ID</label><input id="ai-transition-id" type="text" maxlength="32" value="30000000000000000000000000000000"></div>
+        <div class="control-row"><label for="ai-blackboard-key">Blackboard key</label><input id="ai-blackboard-key" type="text" maxlength="64" value="target.visible"></div>
+        <div class="control-row"><label for="ai-perception-channel">Perception channel</label><input id="ai-perception-channel" type="text" maxlength="64" value="sight"></div>
+        <div class="control-row"><label for="ai-navigation-target">Navigation target ID</label><input id="ai-navigation-target" type="text" maxlength="32"></div>
+        <div class="control-row"><label for="ai-patrol-waypoints">Patrol waypoint IDs</label><input id="ai-patrol-waypoints" type="text" maxlength="4096" placeholder="32hex, 32hex"></div>
+        <button id="ai-graph-compile" type="button">Validate AI graph</button><output id="ai-graph-status" role="status" aria-live="polite">AI graph draft ready.</output>
+        <label for="ai-task-kind">Task</label><select id="ai-task-kind"><option value="patrol">Patrol</option><option value="navigate">Navigate</option><option value="perceive">Perceive</option><option value="interact">Interact</option><option value="combat">Combat</option></select>
+        <div id="ai-transition-ports" aria-label="AI transition ports"></div>
+      </details>
+      <details class="trigger-objectives" open>
+        <summary>Objectives &amp; triggers</summary>
+        <fieldset><legend>Structured runtime rows</legend>
+          <div class="project-actions"><button id="viewport-capture-volume" type="button">Draw area</button><button id="viewport-capture-path" type="button">Draw path</button><button id="viewport-capture-finish" type="button">Finish capture</button><button id="viewport-capture-cancel" type="button">Cancel capture</button></div>
+          <output id="viewport-capture-status" role="status" aria-live="polite">Viewport capture ready.</output>
+          <label for="event-runtime-id">Event ID</label><input id="event-runtime-id" type="text" maxlength="32" value="10000000000000000000000000000000">
+          <label for="event-runtime-kind">Event kind</label><input id="event-runtime-kind" type="text" maxlength="64" value="input.action">
+          <label for="event-runtime-tick">Due tick</label><input id="event-runtime-tick" type="number" min="0" step="1" value="0">
+          <label for="event-condition-kind">Condition source</label><select id="event-condition-kind"><option value="data">Data</option><option value="input">Input</option><option value="contact">Contact</option><option value="area">Area volume</option><option value="asset">Asset contact</option><option value="time">Time clock</option></select>
+          <label for="event-condition-key">Condition key</label><input id="event-condition-key" type="text" maxlength="64" value="player.ready">
+          <label for="event-condition-operator">Operator</label><select id="event-condition-operator"><option value="eq">Equals</option><option value="gte">At least</option><option value="lte">At most</option><option value="active">Active</option></select>
+          <label for="event-condition-value">Condition value</label><input id="event-condition-value" type="text" maxlength="256" value="true">
+          <label for="event-effect-lane">Effect lane</label><select id="event-effect-lane"><option value="data">Data</option><option value="spawn">Spawn</option><option value="scene">Scene</option><option value="ui">UI</option><option value="event">Event</option></select>
+          <label for="event-effect-type">Effect type</label><input id="event-effect-type" type="text" maxlength="64" value="data.set" list="event-effect-types"><datalist id="event-effect-types"><option value="transform.set"><option value="animation.play"><option value="audio.play"><option value="data.set"><option value="spawn.entity"><option value="scene.route"><option value="ui.set"></datalist>
+          <label for="event-effect-target">Target ID</label><input id="event-effect-target" type="text" maxlength="36" value="00000000000000000000000000000000">
+          <label for="event-effect-key">Property</label><input id="event-effect-key" type="text" maxlength="64" value="animation.clip">
+          <label for="event-effect-value">Effect value</label><input id="event-effect-value" type="text" maxlength="256" value="true">
+          <button id="event-runtime-validate" type="button">Validate runtime rows</button>
+        </fieldset><output id="event-runtime-row-status" role="status" aria-live="polite">Runtime rows not validated.</output>
+        <fieldset><legend>Reusable subgraph debugger</legend>
+          <label for="event-subgraph-template">Template ID</label><input id="event-subgraph-template" type="text" maxlength="32" value="40000000000000000000000000000000">
+          <label for="event-subgraph-namespace">Instance namespace</label><input id="event-subgraph-namespace" type="text" maxlength="32" value="50000000000000000000000000000000">
+          <label for="event-subgraph-parameter">Parameter</label><input id="event-subgraph-parameter" type="text" maxlength="64" value="score.target">
+          <label for="event-subgraph-parameter-type">Parameter type</label><select id="event-subgraph-parameter-type"><option value="number">Number</option><option value="boolean">Boolean</option><option value="string">Text</option><option value="enum">Choice</option><option value="record">Record</option></select>
+          <label for="event-subgraph-schema">Choices or record fields</label><input id="event-subgraph-schema" type="text" maxlength="512" placeholder="easy,normal,hard or {&quot;health&quot;:&quot;number&quot;}">
+          <label for="event-subgraph-value">Value</label><input id="event-subgraph-value" type="text" maxlength="256" value="100">
+          <div class="project-actions"><button id="event-subgraph-instantiate" type="button">Build instance</button><button id="event-debug-breakpoint" type="button">Breakpoint</button><button id="event-debug-seek" type="button">Simulate from here</button><button id="event-debug-step" type="button">Step</button></div>
+        </fieldset><output id="event-debug-status" role="status" aria-live="polite">Build a subgraph instance to debug.</output>
+        <fieldset><legend>Cinematic sequencer</legend><label for="cinematic-duration">Duration</label><input id="cinematic-duration" type="number" min="0.01" max="86400" value="5"><label for="cinematic-key-time">Key time</label><input id="cinematic-key-time" type="number" min="0" max="86400" value="0"><label for="cinematic-track-kind">Track</label><select id="cinematic-track-kind"><option>camera</option><option>animation</option><option>audio</option><option>event</option><option>subtitle</option><option>branch</option></select><label for="cinematic-key-payload">Payload</label><input id="cinematic-key-payload" maxlength="4096" value="Opening shot"><label for="cinematic-key-curve">Curve</label><select id="cinematic-key-curve"><option value="cut">Cut</option><option value="linear">Linear</option><option value="smooth">Smooth</option></select><button id="cinematic-apply" type="button">Build and preview</button></fieldset><div id="cinematic-outliner" aria-label="Cinematic binding outliner"></div><div id="cinematic-timeline" aria-label="Cinematic timeline"></div><output id="cinematic-status" role="status" aria-live="polite">Cinematic draft ready.</output>
+        <div id="trigger-objective-list" role="list" aria-label="Objectives"></div>
+        <div id="trigger-intent-list" role="list" aria-label="Pending game intents"></div>
+        <div class="project-actions"><button id="trigger-drain" type="button">Acknowledge intents</button><button id="trigger-reset" type="button">Reset triggers</button></div>
+        <output id="trigger-status" role="status" aria-live="polite" aria-atomic="true">Trigger runtime loading…</output>
+      </details>
+      <details class="game-ai-panel" open>
+        <summary>Game AI &amp; navigation</summary>
+        <p>Guard state: <output id="game-ai-state" aria-live="polite">Loading…</output></p>
+        <div class="project-actions">
+          <button id="game-ai-advance" type="button">Advance patrol</button>
+          <button id="game-ai-alert" type="button">Alert</button>
+          <button id="game-ai-calm" type="button">Calm</button>
+          <button id="game-ai-defeated" type="button">Defeated</button>
+          <label for="game-ai-budget">Scheduling budget</label><input id="game-ai-budget" type="number" min="1" max="64" value="4">
+          <button id="game-ai-budget-apply" type="button">Apply budget</button>
+        </div>
+        <output id="game-ai-status" role="status" aria-live="polite" aria-atomic="true">AI runtime loading…</output>
+      </details>
+      <details class="game-physics-panel" open>
+        <summary>Physics sandbox</summary>
+        <p>Sphere height: <output id="game-physics-position" aria-live="polite">Loading…</output></p>
+        <div class="project-actions">
+          <button id="game-physics-step" type="button">Step simulation</button>
+          <button id="game-physics-impulse" type="button">Jump impulse</button>
+          <button id="game-physics-reset" type="button">Reset physics</button>
+        </div>
+        <output id="game-physics-status" role="status" aria-live="polite" aria-atomic="true">Physics runtime loading…</output>
+      </details>
+      <details class="audio-panel" open>
+        <summary>Audio &amp; captions</summary>
+        <div class="project-actions"><button id="audio-enable" type="button">Enable audio</button><button id="audio-play" type="button">Play test sound</button></div>
+        <div class="control-row"><label for="audio-import">Import audio</label><input id="audio-import" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.aac,.flac"></div>
+        <div class="control-row"><label for="audio-volume">Master volume</label><input id="audio-volume" type="range" min="0" max="2" step="0.01" value="1"></div>
+        <div class="control-row"><label for="audio-captions">Captions</label><input id="audio-captions" type="checkbox" checked></div>
+        <output id="audio-caption" aria-live="assertive" aria-atomic="true"></output>
+        <div id="localized-caption-editor-root"></div>
+        <output id="audio-status" role="status" aria-live="polite" aria-atomic="true">Audio controls loading…</output>
+      </details>
+      <details class="accessibility-panel" open>
+        <summary>Input &amp; accessibility</summary>
+        <div class="control-row"><label for="accessibility-scale">UI scale</label><input id="accessibility-scale" type="range" min="1" max="1.5" step="0.05" value="1"></div>
+        <div class="control-row"><label for="accessibility-contrast">High contrast</label><input id="accessibility-contrast" type="checkbox"></div>
+        <div class="control-row"><label for="accessibility-motion">Reduce motion</label><input id="accessibility-motion" type="checkbox"></div>
+        <div class="control-row"><label for="accessibility-locale">Language test</label><select id="accessibility-locale"><option value="en">English</option><option value="pseudo">Pseudo expanded</option><option value="pseudo-rtl">Pseudo RTL</option></select></div>
+        <output id="accessibility-status" role="status" aria-live="polite" aria-atomic="true">Accessibility controls loading…</output>
+        <div class="control-row"><label for="semantic-jump-key">Jump key code</label><input id="semantic-jump-key" type="text" maxlength="32" value="Space"></div>
+        <button id="semantic-remap" type="button">Apply Jump key</button>
+        <div class="control-row"><label for="input-binding-index">Binding</label><select id="input-binding-index">
+          <option value="0">Jump · keyboard</option><option value="1">Jump · gamepad</option><option value="2">Move X−</option>
+          <option value="3">Move X+</option><option value="4">Move Z−</option><option value="5">Move Z+</option>
+          <option value="6">Move X · gamepad</option><option value="7">Move Z · gamepad</option>
+          <option value="8">Look X · pointer</option><option value="9">Look Y · pointer</option>
+          <option value="10">Move X · touch</option><option value="11">Move Y · touch</option></select></div>
+        <div class="control-row"><label for="input-binding-physical">Physical descriptor</label><input id="input-binding-physical" type="text" maxlength="96" value="Key:Space"></div>
+        <div class="control-row"><label for="input-binding-scale">Scale</label><input id="input-binding-scale" type="number" min="-16" max="16" step="0.1" value="1"></div>
+        <div class="control-row"><label for="input-binding-context">Context rank</label><input id="input-binding-context" type="number" min="0" max="31" step="1" value="0"></div>
+        <button id="input-binding-apply" type="button">Apply binding</button>
+        <button id="input-binding-alternative" type="button">Add accessible alternative</button>
+        <button id="input-touch-action" type="button" aria-describedby="input-binding-status">Touch action</button>
+        <div id="input-touch-stick" role="application" tabindex="0" aria-label="Touch movement stick" aria-describedby="input-binding-status"><span id="input-touch-stick-knob"></span></div>
+        <div id="input-conflict-browser" role="table" aria-label="Input binding and conflict browser"></div>
+        <output id="input-binding-status" role="status" aria-live="polite">Binding editor ready.</output>
+        <output id="semantic-input-status" role="status" aria-live="polite" aria-atomic="true">Semantic input loading…</output>
+      </details>
+      <details class="worker-extension-panel">
+        <summary>Workers &amp; extensions</summary>
+        <div class="project-actions"><button id="worker-self-test" type="button">Test worker path</button>
+          <button id="extension-self-test" type="button">Test extension VM</button></div>
+        <output id="worker-extension-status" role="status" aria-live="polite" aria-atomic="true">Worker diagnostics loading…</output>
+      </details>
+      <details class="diagnostics-network-panel">
+        <summary>Diagnostics &amp; network readiness</summary>
+        <div class="control-row"><label for="diagnostics-privacy">Snapshot privacy</label><select id="diagnostics-privacy">
+          <option value="public">Public</option><option value="local" selected>Local</option><option value="project">Project</option>
+        </select></div>
+        <div class="project-actions"><button id="diagnostics-self-test" type="button">Run integrity test</button>
+          <button id="diagnostics-snapshot" type="button">Create safe snapshot</button></div>
+        <output id="diagnostics-network-status" role="status" aria-live="polite" aria-atomic="true">Diagnostics loading…</output>
+      </details>
+      <div class="transport">
+        <button id="play-animation" class="primary" type="button" aria-label="Play animation">▶</button>
+        <button id="pause-animation" type="button" aria-label="Pause animation">Ⅱ</button>
+        <label class="timeline-label" for="animation-timeline">Timeline<output id="animation-time">0.00 / 4.00 s</output></label>
+        <input id="animation-timeline" type="range" min="0" max="1" step="0.001" value="0" aria-label="Animation timeline">
+      </div>
+      <div class="control-row"><label for="animation-clip">Animation clip</label><select id="animation-clip"></select></div>
+      <div class="control-row"><label for="animation-speed">Playback speed</label><select id="animation-speed"><option value="0.5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></div>
+      <section class="asset-library" aria-label="Asset library">
+        <header class="asset-identity" aria-label="Selected asset identity">
+          <div><small id="asset-library-type">No asset selected</small><strong id="asset-library-name">Asset library</strong></div>
+          <span id="asset-library-validation" data-state="empty">Not selected</span>
+          <div class="asset-identity-id"><span>Asset ID</span><code id="asset-library-id">—</code><button id="asset-library-copy-id" type="button" disabled>Copy ID</button></div>
+          <div class="asset-identity-source"><span>Source</span><output id="asset-library-source">—</output></div>
+          <div class="asset-place-action" aria-busy="false"><button id="asset-place-active-scene" type="button" aria-disabled="true" aria-describedby="asset-place-active-scene-status">Place in Active Scene</button><output id="asset-place-active-scene-status" role="status" aria-live="polite" aria-atomic="true">Select a Scene-placeable Asset.</output></div>
+        </header>
+        <div class="control-row import-row"><label for="asset-import">Import GLB</label><input id="asset-import" type="file" accept=".glb,model/gltf-binary,application/octet-stream"></div>
+        <div class="control-row"><label for="asset-library-search">Search</label><input id="asset-library-search" type="search" maxlength="128" placeholder="Name, ID, tag"></div>
+        <div class="asset-smart-collections" aria-label="Saved asset searches">
+          <label for="asset-smart-collection">My Collections</label><select id="asset-smart-collection"><option value="">Choose saved search</option></select>
+          <label for="asset-smart-collection-name">Name</label><input id="asset-smart-collection-name" type="text" maxlength="80" placeholder="Rigged heroes">
+          <button id="asset-smart-collection-save" type="button">Save Search</button>
+          <button id="asset-smart-collection-update" type="button" disabled>Update</button>
+          <button id="asset-smart-collection-rename" type="button" disabled>Rename</button>
+          <button id="asset-smart-collection-duplicate" type="button" disabled>Duplicate</button>
+          <button id="asset-smart-collection-delete" type="button" disabled>Delete</button>
+          <button id="asset-smart-collection-reset" type="button" disabled>Reset to Saved</button>
+          <output id="asset-smart-collection-status" role="status" aria-live="polite">No saved searches.</output>
+        </div>
+        <div class="asset-browser-toolbar" role="toolbar" aria-label="Asset browser view and filters">
+          <label for="asset-library-collection">Collection</label><select id="asset-library-collection"><option value="all">All Assets</option><option value="favorites">Favorites</option><option value="recent">Recent</option><option value="imported">Imported</option><option value="modified">Modified</option><option value="attention">Needs Attention</option><option value="unused">Unused</option><option value="trash">Trash</option></select>
+          <label for="asset-library-folder-scope">Folder</label><select id="asset-library-folder-scope"><option value="all">All folders</option></select>
+          <label for="asset-library-type-filter">Type</label><select id="asset-library-type-filter"><option value="all">All types</option><option value="model">Models</option><option value="material">Materials</option><option value="image">Textures</option><option value="animation">Animations</option><option value="audio">Audio</option><option value="scene">Scenes &amp; Prefabs</option><option value="vfx">VFX</option><option value="physics">Physics</option><option value="other">Other</option></select>
+          <label for="asset-library-source-filter">Source</label><select id="asset-library-source-filter"><option value="all">All sources</option><option value="clean">Clean</option><option value="modified">Modified</option><option value="conflict">Conflict</option></select>
+          <label for="asset-library-sort">Sort</label><select id="asset-library-sort"><option value="name">Name</option><option value="type">Type</option><option value="id">Asset ID</option><option value="validation">Validation</option></select>
+          <label for="asset-library-view">View</label><select id="asset-library-view"><option value="grid">Grid</option><option value="list">List</option></select>
+          <details class="asset-library-columns"><summary>Columns</summary>
+            <label><input id="asset-column-name" type="checkbox" checked disabled> Name</label>
+            <label><input id="asset-column-type" type="checkbox" checked> Type</label>
+            <label><input id="asset-column-id" type="checkbox" checked> Asset ID</label>
+            <label><input id="asset-column-folder" type="checkbox"> Folder</label>
+            <label><input id="asset-column-tags" type="checkbox"> Tags</label>
+            <label><input id="asset-column-source" type="checkbox" checked> Source</label>
+            <label><input id="asset-column-validation" type="checkbox" checked> Validation</label>
+          </details>
+        </div>
+        <details class="asset-package-import">
+          <summary>Import Asset package</summary>
+          <p>Review package identities, dependencies, and redistribution evidence before anything changes.</p>
+          <div class="control-row"><label for="asset-package-import-file">Asset package</label><input id="asset-package-import-file" type="file" accept=".axiom-assets,application/octet-stream"></div>
+          <div class="control-row"><label for="asset-package-rights-file">Rights evidence</label><input id="asset-package-rights-file" type="file" accept=".json,application/json" aria-describedby="asset-package-import-status"></div>
+          <div id="asset-package-import-remaps" class="asset-package-remaps" aria-label="Asset ID collision remaps"></div>
+          <button id="asset-package-import-review" type="button">Review package</button>
+          <section id="asset-package-import-review-region" role="region" aria-labelledby="asset-package-import-review-heading" tabindex="-1" hidden>
+            <strong id="asset-package-import-review-heading">Package import review</strong>
+            <output id="asset-package-import-summary" role="status" aria-live="polite">Choose a package and review it before importing.</output>
+            <ul id="asset-package-import-details" aria-label="Assets, identities, rights, and dependencies"></ul>
+            <button id="asset-package-import-apply" type="button" disabled>Review before importing</button>
+            <button id="asset-package-import-cancel" type="button">Cancel</button>
+          </section>
+          <output id="asset-package-import-status" role="status" aria-live="polite" aria-atomic="true">No package selected.</output>
+        </details>
+        <div class="control-row"><label for="asset-library">Assets</label><select id="asset-library" aria-describedby="asset-status"></select></div>
+        <div id="asset-library-browser" class="asset-library-browser" role="listbox" aria-label="Asset browser" tabindex="0"></div>
+        <div id="asset-library-selection-bar" class="asset-selection-bar" hidden>
+          <output id="asset-library-selection-count" aria-live="polite">0 selected</output>
+          <button id="asset-library-selection-move" type="button">Move selected</button>
+          <button id="asset-library-selection-tag" type="button">Tag selected</button>
+          <button id="asset-library-selection-favorite" type="button">Favorite</button>
+          <button id="asset-library-selection-trash" type="button">Move to trash</button>
+          <button id="asset-library-selection-validate" type="button">Validate</button>
+          <button id="asset-library-selection-reimport" type="button">Reimport</button>
+          <button id="asset-library-selection-export" type="button">Export selected files</button>
+          <button id="asset-library-selection-package" type="button">Export asset package</button>
+          <input id="asset-library-reimport-files" type="file" accept=".glb,model/gltf-binary" multiple hidden>
+          <button id="asset-library-selection-copy" type="button">Copy Asset IDs</button>
+          <button id="asset-library-selection-all-matching" type="button" hidden>Select all matching assets</button>
+          <button id="asset-library-selection-visible" type="button" hidden>Return to visible selection</button>
+          <button id="asset-library-selection-clear" type="button" aria-label="Clear asset selection">Clear</button>
+        </div>
+        <div id="asset-library-bulk-review" class="asset-bulk-review" hidden>
+          <strong id="asset-library-bulk-review-title">Review bulk action</strong>
+          <output id="asset-library-bulk-review-summary" role="status" aria-live="polite"></output>
+          <ul id="asset-library-bulk-review-details" aria-label="Bulk action applicability"></ul>
+          <button id="asset-library-bulk-review-apply" type="button">Apply reviewed action</button>
+          <button id="asset-library-bulk-review-cancel" type="button">Cancel</button>
+        </div>
+        <div class="control-row"><label for="asset-library-tags">Tags</label><input id="asset-library-tags" type="text" maxlength="256" placeholder="character, environment"><button id="asset-library-tags-apply" type="button">Apply tags</button></div>
+        <div class="control-row"><label for="asset-library-folder">Folder</label><input id="asset-library-folder" type="text" maxlength="255" placeholder="Characters/Heroes"><button id="asset-library-folder-apply" type="button">Move</button></div>
+        <div class="project-actions"><button id="asset-library-favorite" type="button" aria-pressed="false">Favorite</button><button id="asset-library-trash" type="button" aria-pressed="false">Move to trash</button><label><input id="asset-library-show-trash" type="checkbox"> Show trash</label></div>
+        <output id="asset-library-dependencies" role="status">No asset selected.</output>
+        <div class="asset-dependency-repair"><label for="asset-dependency-old">Replace dependency</label><input id="asset-dependency-old" type="text" maxlength="32" placeholder="Current asset ID"><label for="asset-dependency-new">With asset</label><input id="asset-dependency-new" type="text" maxlength="32" placeholder="Replacement asset ID"><button id="asset-dependency-repair" type="button">Repair dependency</button></div>
+        <progress id="asset-import-progress" max="3" value="0" aria-label="Asset import progress"></progress><button id="asset-import-cancel" type="button" disabled>Cancel import</button>
+        <label><input id="asset-import-allow-duplicate" type="checkbox"> Allow reviewed duplicate source</label>
+        <div class="project-actions"><button id="asset-load" type="button">Load</button><button id="asset-reimport" type="button">Reimport</button><button id="asset-delete-preview" type="button">Review delete</button><button id="asset-delete-commit" type="button" disabled>Delete asset</button></div>
+        <figure class="asset-preview"><canvas id="asset-thumbnail" width="128" height="128" aria-label="Selected asset preview"></canvas><figcaption>Preview</figcaption></figure>
+        <output id="asset-status" role="status" aria-live="polite" aria-atomic="true">Starting asset library…</output>
+        <details class="asset-overrides" data-layout-disclosure="assets.model-editors">
+          <summary>Rig &amp; animation overrides</summary>
+          <fieldset><legend>Joint correction</legend>
+            <label for="override-joint">Joint</label><select id="override-joint"></select>
+            <label for="override-joint-name">Name</label><input id="override-joint-name" type="text" maxlength="64">
+            <label for="override-translation">Translation XYZ</label><input id="override-translation" type="text" value="0 0 0" inputmode="decimal">
+            <label for="override-rotation">Rotation XYZW</label><input id="override-rotation" type="text" value="0 0 0 1" inputmode="decimal">
+            <label for="override-scale">Scale XYZ</label><input id="override-scale" type="text" value="1 1 1" inputmode="decimal">
+            <button id="override-apply-joint" type="button">Apply joint</button>
+          </fieldset>
+          <fieldset><legend>Rig profile</legend>
+            <label for="rig-profile-slot">Humanoid slot</label><input id="rig-profile-slot" type="text" maxlength="32" value="hips">
+            <label for="rig-profile-joint">Mapped joint</label><select id="rig-profile-joint"></select>
+            <button id="rig-profile-map" type="button">Set mapping</button>
+            <label for="rig-profile-orientation">Joint orientation XYZW</label><input id="rig-profile-orientation" type="text" value="0 0 0 1">
+            <label for="rig-profile-minimum">Minimum XYZ degrees</label><input id="rig-profile-minimum" type="text" value="-180 -180 -180">
+            <label for="rig-profile-maximum">Maximum XYZ degrees</label><input id="rig-profile-maximum" type="text" value="180 180 180">
+            <button id="rig-profile-limit" type="button">Set joint limits</button>
+            <label for="rig-profile-height">Reference height</label><input id="rig-profile-height" type="number" min="0.01" max="100" step="0.01" value="1.8">
+            <label for="rig-profile-scale">Retarget scale</label><select id="rig-profile-scale"><option value="uniform">Uniform</option><option value="none">None</option></select>
+            <button id="rig-profile-retarget" type="button">Set retarget profile</button>
+            <button id="rig-profile-export" type="button">Export rig profile</button>
+          </fieldset>
+          <fieldset><legend>Clip policy</legend>
+            <label for="override-clip">Clip</label><select id="override-clip"></select>
+            <label for="override-trim-start">Start seconds</label><input id="override-trim-start" type="number" min="0" step="any" value="0">
+            <label for="override-trim-end">End seconds</label><input id="override-trim-end" type="number" min="0" step="any" value="1">
+            <label for="override-loop">Loop</label><input id="override-loop" type="checkbox">
+            <label for="override-root-axes">Root motion</label><select id="override-root-axes"><option value="0">None</option><option value="1">X</option><option value="2">Y</option><option value="4">Z</option><option value="3">XY</option><option value="5">XZ</option><option value="6">YZ</option><option value="7">XYZ</option></select>
+            <button id="override-apply-clip" type="button">Apply clip</button>
+          </fieldset>
+          <fieldset><legend>Joint mask</legend>
+            <label for="override-mask-joint">Joint</label><select id="override-mask-joint"></select>
+            <label for="override-mask-weight">Weight</label><input id="override-mask-weight" type="number" min="0" max="1" step="0.01" value="1">
+            <button id="override-apply-mask" type="button">Apply mask</button>
+          </fieldset>
+          <fieldset><legend>Event marker</legend>
+            <label for="override-event-name">Name</label><input id="override-event-name" type="text" maxlength="64">
+            <label for="override-event-time">Time seconds</label><input id="override-event-time" type="number" min="0" step="any" value="0">
+            <button id="override-add-event" type="button">Add event</button>
+            <label for="override-events">Events</label><select id="override-events"></select>
+            <button id="override-remove-event" type="button">Remove event</button>
+          </fieldset>
+          <button id="override-export" type="button">Export animation artifact</button>
+          <fieldset><legend>Animation Asset editor</legend>
+            <label for="animation-asset-source">Clip / curve / state JSON</label><textarea id="animation-asset-source" rows="8">{"clips":[{"id":"11111111111111111111111111111111","name":"Idle","duration":1,"trimStart":0,"trimEnd":1,"loop":true,"additive":false,"referenceClipId":null,"blendSeconds":0.2,"rootMotionAxes":0,"mask":{},"events":[],"tracks":[{"binding":"hips.position.x","keys":[{"time":0,"value":0,"curve":"linear"},{"time":1,"value":0,"curve":"linear"}]}]}],"retargetProfileId":null,"stateGraphId":null}</textarea>
+            <div class="project-actions"><button id="animation-asset-apply" type="button">Validate &amp; preview</button><button id="animation-asset-export" type="button">Export artifact</button></div>
+            <div id="animation-asset-dope-sheet" aria-label="Animation dope sheet"></div><pre id="animation-asset-curves" aria-label="Animation curves and policies"></pre>
+            <output id="animation-asset-status" role="status" aria-live="polite">Animation Asset editor ready.</output>
+          </fieldset>
+          <fieldset><legend>Audio, font, localization, UI, shader, particle &amp; cinematic assets</legend>
+            <label for="media-asset-source">Authored asset documents</label>
+            <textarea id="media-asset-source" rows="9" spellcheck="false">[{"id":"22222222222222222222222222222222","kind":"audio","name":"Menu Music","payload":{"source":"audio/menu.ogg","loop":true}}]</textarea>
+            <div class="project-actions"><button id="media-asset-apply" type="button">Validate, preview &amp; add to project</button><button id="media-asset-export" type="button">Export artifact</button></div>
+            <output id="media-asset-status" role="status" aria-live="polite">Media Asset editor ready.</output>
+          </fieldset>
+          <output id="override-status" role="status" aria-live="polite" aria-atomic="true">Load an animated rig to edit overrides.</output>
+        </details>
+        <details class="asset-overrides" data-layout-disclosure="assets.physics-editor"><summary>Collider &amp; physics asset</summary>
+          <label for="physics-asset-document">AXPHYS1 document</label><textarea id="physics-asset-document" rows="12" spellcheck="false"></textarea>
+          <div class="project-actions"><button id="physics-asset-validate" type="button">Validate &amp; preview</button><button id="physics-asset-export" type="button">Export</button><button id="physics-asset-publish" type="button">Add to project</button></div>
+          <output id="physics-asset-status" role="status" aria-live="polite">Create or validate a physics asset.</output>
+          <fieldset><legend>Physics runtime inspector</legend><div id="physics-runtime-inspector" role="status" aria-live="polite"></div></fieldset>
+          <fieldset><legend>Renderer quality, LOD &amp; budgets</legend>
+            <label for="render-pipeline-source">Render profile</label><textarea id="render-pipeline-source" rows="8" spellcheck="false">{"tier":"balanced","textureSize":1024,"lodDistances":[10,40,120],"hlodDistance":250,"occlusion":true,"reflections":"probe","probeCount":8,"bloom":0.5,"toneMapping":"aces","frameBudgetMs":16.67,"memoryBudgetMb":1024,"materialCount":12,"proceduralTextureCount":2}</textarea>
+            <button id="render-pipeline-apply" type="button">Validate &amp; preview renderer plan</button>
+            <output id="render-pipeline-status" role="status" aria-live="polite"></output>
+          </fieldset>
+        </details>
+      </section>
+      <div class="divider"></div>
+      <div class="input-guide" aria-label="Viewport controls"><span><b>LEFT DRAG</b> Orbit</span><span><b>MIDDLE DRAG</b> Pan</span><span><b>WHEEL</b> Zoom</span></div>
+      <output id="diagnostics" class="diagnostics" role="status" aria-atomic="true">Initializing WebGL 2…</output>
+      <details id="capability-requests" class="capability-requests"><summary id="capability-requests-summary">Requests 0</summary>
+        <p id="capability-requests-session" role="status">Capability changes are read-only until an authorized session is active.</p>
+        <div id="capability-requests-list" role="list" aria-live="polite"></div>
+      </details>
+      <details id="workbench-problems" class="workbench-problems"><summary id="workbench-problems-summary">Problems 0</summary>
+        <label>Scope <select id="workbench-problems-filter"><option value="all">All</option><option value="project">Project</option><option value="world">World</option><option value="assets">Assets</option><option value="game">Game</option><option value="data">Data</option><option value="runtime">Runtime</option></select></label>
+        <div id="workbench-problems-list" role="list" aria-live="polite"></div>
+      </details>
+      <details id="first-use-checklist" class="first-use-checklist" open><summary>Getting started</summary>
+        <ol id="first-use-checklist-list"></ol><button id="first-use-checklist-dismiss" type="button">Dismiss guide</button>
+      </details>
+      <details><summary>Engine tools</summary><nav aria-label="Engine lifecycle tests"><button id="start-engine" type="button">Start renderer</button><button id="stop-engine" type="button">Stop renderer</button><button id="test-context" type="button">Recover context</button><button id="destroy-engine" class="danger" type="button">Destroy</button></nav></details>
+    </section>
+    <div class="viewport-badge">WEBGL 2 <span>·</span> PBR TIER 2</div>
+  </main>
+  <dialog id="game-flow-dialog" class="game-flow-dialog" aria-labelledby="game-flow-title">
+    <h2 id="game-flow-title">Game ended</h2>
+    <p id="game-flow-message">The current ending has been reached.</p>
+    <div class="project-actions">
+      <button id="game-flow-continue" class="primary" type="button" autofocus>Continue</button>
+      <button id="game-flow-dismiss" type="button">Dismiss</button>
+    </div>
+    <output id="game-flow-status" role="status" aria-live="polite" aria-atomic="true">No ending is active.</output>
+  </dialog>
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("diagnostics").textContent =
+        "Local-file mode is blocked by browser security. Run OPEN_ENGINE.cmd.";
+    } else {
+      import("./dist/src/app/main.js").catch((error) => {
+        document.getElementById("diagnostics").textContent =
+          `Engine startup failed: ${error instanceof Error ? error.message : "unknown error"}`;
+      });
+    }
+  </script>
+</body>
+</html>

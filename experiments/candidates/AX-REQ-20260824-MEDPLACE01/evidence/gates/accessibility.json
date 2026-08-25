@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPGATEWAIVER1",
+  "gate": "accessibility",
+  "subject": {
+    "kind": "capability-request",
+    "subjectId": "AX-REQ-20260824-MEDPLACE01",
+    "subjectSha256": "f0c67be9b88fc0765f003abaf63cfb61e54212e52bc67bc0e70b955a21146d4c",
+    "contractIds": [
+      "AX-WLD-068"
+    ]
+  },
+  "status": "not-applicable",
+  "rationale": "AX-WLD-068 is a non-presentational Scene authoring-command factory with no DOM, focus, layout, animation, rendered text, or audio playback. Its later UI integration must separately pass focusable disabled-reason, receipt, Undo, stale/uncertain outcome, keyboard, pointer, zoom, and responsive browser acceptance before Audio/VFX Place is enabled.",
+  "policyVersion": "AXCAP-POLICY-2"
+}

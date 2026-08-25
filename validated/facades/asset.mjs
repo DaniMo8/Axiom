@@ -1,0 +1,13 @@
+export { analyzeSceneRig } from "../../src/assets/rig-validation.ts";
+export { commitAssetValidationEvidence } from "../../src/assets/asset-validation-evidence.ts";
+export { copyAssetValidationEvidence } from "../../src/assets/asset-validation-evidence.ts";
+export { createAssetPackageRightsEvidence } from "../../src/assets/asset-package-rights-evidence.ts";
+export { createAssetValidationEvidenceAuthority } from "../../src/assets/asset-validation-evidence.ts";
+export { decodeAssetValidationEvidence } from "../../src/assets/asset-validation-evidence.ts";
+export { destroyAssetValidationEvidenceAuthority } from "../../src/assets/asset-validation-evidence.ts";
+export { encodeAssetValidationEvidence } from "../../src/assets/asset-validation-evidence.ts";
+export { repairRigSkinWeights } from "../../src/assets/rig-validation.ts";
+export { replaceAssetValidationEvidence } from "../../src/assets/asset-validation-evidence.ts";
+export { resolveCurrentAssetValidationEvidence } from "../../src/assets/asset-validation-evidence.ts";
+export { verifyAssetPackageRightsEvidence } from "../../src/assets/asset-package-rights-evidence.ts";
+export { createTypedAssetPlacementCapability } from "../../src/assets/typed-asset-placement.ts";

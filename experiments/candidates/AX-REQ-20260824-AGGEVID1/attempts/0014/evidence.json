@@ -1,0 +1,29 @@
+{
+  "format": "AXIOM_ISOLATED_EXPERIMENT_ATTEMPT_V1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "attempt": "0014",
+  "status": "research-only",
+  "semanticOracle": "attempt-0013-v10",
+  "sha256Primitive": "node:crypto.hash-one-shot",
+  "minimumRuntime": "Node.js 20.12.0 or 21.7.0 and later",
+  "silentFallback": false,
+  "smallReadilyAvailableRecommendationBytes": 5242880,
+  "retainedSourceBytes": 0,
+  "rawFixtureOracleLimitation": true,
+  "authenticToolCap015Authority": false,
+  "proxySafetyClaim": false,
+  "benchmark": {
+    "run": "benchmark-run-2026-08-25T0543Z.json",
+    "freshProcesses": 30,
+    "releases": 256,
+    "outputRows": 4096,
+    "budgetMsP95": 25,
+    "fullP95Ms": 44.9251,
+    "activationP95Ms": 0.0969,
+    "decision": "honest-full-load-fail",
+    "peakMemoryMeasured": false
+  },
+  "approval": false,
+  "publication": false,
+  "lifecycleTransition": false
+}

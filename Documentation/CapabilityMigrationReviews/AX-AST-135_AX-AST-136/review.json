@@ -1,0 +1,29 @@
+{
+  "format": "AXCAPMIGREVIEW1",
+  "batchId": "AX-AST-135_AX-AST-136",
+  "contractIds": [
+    "AX-AST-135",
+    "AX-AST-136"
+  ],
+  "bundle": {
+    "path": "Documentation/CapabilityMigrationReviews/AX-AST-135_AX-AST-136/bundle.json",
+    "sha256": "00a2cf1cbb0416b1e233ffc510901f21a7fee2c4ee5108859d59883daa8de6ef"
+  },
+  "reviewer": {
+    "actorId": "/root/manifest_migration_review",
+    "assurance": "codex-independent-subagent",
+    "roles": [
+      "engine-reviewer",
+      "migration-approver"
+    ]
+  },
+  "producerActorId": "/root",
+  "decision": "approved",
+  "rationale": "Independent review recomputed and inspected the exact candidate, gate plan, staged manifests, source, tests, specification, candidate audit artifacts, all eight executed gate receipts, retained logs, and the authorized accessibility waiver. The contracts match current behavior, the asynchronous input race is closed, every applicable gate is supported, and no stale-hash or technical publication blocker remains.",
+  "reviewedAt": "2026-08-23T18:51:57.386Z",
+  "policyVersion": "AXCAP-POLICY-2",
+  "authorization": {
+    "path": "Documentation/CapabilityMigrationReviews/AX-AST-135_AX-AST-136/authorization.json",
+    "sha256": "f006be7a87bd5a09c0206d9d7425028838968838b5fc945e71fd926792908d38"
+  }
+}

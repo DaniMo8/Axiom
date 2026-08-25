@@ -1,0 +1,22 @@
+{
+  "format": "AXIOM_REVIEWED_STANDALONE_BASELINE_MIGRATION_1",
+  "reason": "Capability Requests now expose authenticated identity and assurance, visible disabled-action reasons, and focused copyable canonical receipts.",
+  "review": {
+    "kind": "contract-migration",
+    "decision": "accepted",
+    "actor": "axiom-rewrite-implementation",
+    "silentUpdate": false
+  },
+  "previous": {
+    "artifactBytes": 4447367,
+    "artifactSha256": "57d68e1c6f78216a4cfb28c9c1756553fc1c393ad8d91504517c96cf38244585",
+    "moduleCount": 396,
+    "inputSha256": "01db9560afacab59a5b9e4383225bc3fd6c8a46deeb0bdc5f48ba1959121b160"
+  },
+  "next": {
+    "artifactBytes": 4452770,
+    "artifactSha256": "9efb8695efe1f4ef9fdbb514c5d2f08ec68965146508ca83a42c939c56302f1c",
+    "moduleCount": 396,
+    "inputSha256": "70e836073153dae1c7beafc6ab48ab297845abe7c93cb2955125df826bb9b143"
+  }
+}

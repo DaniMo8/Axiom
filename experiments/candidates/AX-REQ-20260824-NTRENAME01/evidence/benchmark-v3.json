@@ -1,0 +1,18 @@
+{
+  "format": "AXCAPBENCH-EXPERIMENT3",
+  "requestId": "AX-REQ-20260824-NTRENAME01",
+  "scope": "full-handshake-acquire-publish-shutdown-ipc-local-ntfs-alternating-create-replace",
+  "warmupsPerRepeat": 50,
+  "samplesPerRepeat": 300,
+  "repeats": 3,
+  "unit": "ms",
+  "runs": [
+    { "repeat": 0, "samples": 300, "p50": 5.641700000000128, "p95": 7.276000000000295, "p99": 9.753999999999905, "max": 13.349199999999655 },
+    { "repeat": 1, "samples": 300, "p50": 5.320800000000418, "p95": 6.246200000000499, "p99": 9.32930000000033, "max": 13.801699999999983 },
+    { "repeat": 2, "samples": 300, "p50": 5.1030000000000655, "p95": 7.6163999999989755, "p99": 8.60859999999957, "max": 11.032400000000052 }
+  ],
+  "budgetP95": 5,
+  "worstP95": 7.6163999999989755,
+  "passed": false,
+  "durabilityClaim": "none"
+}

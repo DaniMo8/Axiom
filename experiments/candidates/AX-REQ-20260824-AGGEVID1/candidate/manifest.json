@@ -1,0 +1,16 @@
+{
+  "schema": "axiom.validated-capability/v1", "contractId": "AX-TOOL-CAP-032",
+  "exportName": "createAggregateEvidenceReleaseAuthority", "version": "1.0.0", "status": "approved",
+  "workflow": "game", "capability": "aggregate-evidence-release-authority", "boundary": "authoring-command",
+  "source": "src/tooling/aggregate-evidence-release-authority.ts", "facade": "validated/facades/game.mjs",
+  "signature": "createAggregateEvidenceReleaseAuthority(digest): AggregateEvidenceReleaseAuthority",
+  "ownership": "Owns frozen aggregate release and Project-lock handoff identity; mutates no Project or production state.",
+  "allocations": "Cold bounded ownership for 256 releases and 4096 inventory rows each.",
+  "complexity": "O(R * I) cold verification and canonical hashing.",
+  "determinism": "Canonical complete chains derive one aggregate publication hash.",
+  "dependencies": ["AX-TOOL-CAP-015", "AX-TOOL-CAP-029", "AX-PRJ-190"],
+  "compatibility": ["AXIOM_API_1", "ES2022", "AXCAPEVID2", "project-capability-lock-v2"],
+  "errors": ["direct-e", "missing-release", "mixed-release", "substitution", "stale-project-revision"],
+  "performance": { "class": "not-sensitive", "budget": "256 releases and 4096 inventory rows P95 <= 25 ms." },
+  "evidence": [], "deprecation": null
+}

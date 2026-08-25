@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Axiom M25 trigger candidate</title><pre id="result">running</pre>
+<script type="module">
+import { collectTriggerCandidates, createTriggerProgram, destroyTriggerProgram } from "../dist/src/gameplay/trigger-program.js";
+import { appendCausalTraceTree, createCausalTrace, destroyCausalTrace, readCausalTraceSnapshot } from "../dist/src/gameplay/causal-trace.js";
+const id = value => value.toString(16).padStart(32, "0"), count = 100000, keyCount = 10000;
+const definitions = Object.freeze(Array.from({ length: count }, (_, rank) => Object.freeze({ id: id(rank + 1),
+  readKeys: Object.freeze([rank % keyCount]), instantDependencies: Object.freeze(rank === 0 ? []
+    : [Object.freeze({ triggerId: id(rank), delayed: false })]) })));
+let started = performance.now();
+const program = createTriggerProgram(definitions, keyCount), compileMilliseconds = performance.now() - started,
+  output = new Uint32Array(count), samples = [], changed = Object.freeze(Array.from({ length: 100 }, (_, index) => index * 100));
+for (let sample = 0; sample < 30; sample += 1) {
+  started = performance.now(); const candidates = collectTriggerCandidates(program, changed, output);
+  samples.push(performance.now() - started);
+  if (candidates !== 1000) throw new Error(`candidate mismatch ${candidates}`);
+}
+samples.sort((a,b)=>a-b);
+const trace = createCausalTrace(4, 64), tree = start => Object.freeze([Object.freeze({ sequence:start,
+  parentSequence:-1, triggerRank:start, flags:0, payload:"root" }), Object.freeze({ sequence:start+1,
+  parentSequence:start, triggerRank:start+1, flags:0, payload:"child" })]);
+appendCausalTraceTree(trace, tree(10)); appendCausalTraceTree(trace, tree(20)); appendCausalTraceTree(trace, tree(30));
+const traceSnapshot = readCausalTraceSnapshot(trace), result = { compileMilliseconds,
+  p50:samples[14], p95:samples[28], p99:samples[29], candidates:1000, triggerBytes:program.byteLength,
+  traceBytes:trace.byteLength, traceSequences:traceSnapshot.records.map(value=>value.sequence), lostTrees:traceSnapshot.lostTrees };
+destroyCausalTrace(trace); destroyTriggerProgram(program);
+document.querySelector("#result").textContent = JSON.stringify(result);
+</script>

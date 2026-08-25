@@ -1,0 +1,35 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-SEL-001",
+  "exportName": "applyStableSceneSelectionHit",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "scene",
+  "capability": "selection",
+  "boundary": "query",
+  "source": "src/interaction/stable-scene-selection.ts",
+  "facade": "validated/facades/scene.mjs",
+  "signature": "applyStableSceneSelectionHit(bindings, currentSelection, hitSourceNode, mode): StableSceneSelectionResult",
+  "ownership": "Frozen caller-owned inputs; returns a frozen independent selection array.",
+  "allocations": "Allocates one frozen result and selection copy; bounded to 4096 selected IDs.",
+  "complexity": "O(log bindings + selected IDs) with at most 1,000,000 bindings.",
+  "determinism": "Canonical bindings, selection, hit and mode yield an identical result.",
+  "dependencies": [],
+  "compatibility": ["AXIOM_API_1", "standalone"],
+  "errors": ["not-selectable", "selection-capacity", "unknown-source-node"],
+  "performance": {
+    "class": "editor-interactive",
+    "budget": "Bounded binary search plus at most 4096 selected IDs; migration canary retains existing evidence."
+  },
+  "evidence": [
+    {
+      "path": "src/interaction/stable-scene-selection.ts",
+      "sha256": "f8ebf460933a23b9cdb6219eaa82262bcdcfd63755717537acc4d3a58e44f3d2"
+    },
+    {
+      "path": "tests/stable-scene-selection.test.ts",
+      "sha256": "ef9c01b8d0d96fc4eaa3b34320c6abb58d385d2d7d5006271be8b4586d1efe03"
+    }
+  ],
+  "deprecation": null
+}

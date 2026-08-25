@@ -1,0 +1,77 @@
+{
+  "format": "AXCAPREVALIDATECAND1",
+  "reason": "unrecoverable-before",
+  "risk": "unrecoverable-before",
+  "batch": {
+    "contractIds": [
+      "AX-WLD-068"
+    ],
+    "source": "src/world/world-media-emitter-placement.ts"
+  },
+  "recoveryAudit": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter.json",
+    "sha256": "86affd0c7273cd066b20bfcb5b487ff1dc610d0bc8f8e29536f7d8ff7271008b"
+  },
+  "catalog": {
+    "path": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+    "sha256": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254"
+  },
+  "facade": [
+    {
+      "path": "validated/facades/scene.mjs",
+      "sha256": "1c209126bb31d36a9332945c59ebd381ed5fc33ed377226b6b9b12b6699cca48"
+    }
+  ],
+  "importMap": {
+    "path": "validated/import-map.json",
+    "sha256": "78fcdf9a46df34b716fcef2cbc4f56518fb7580be69f662268191474f676f774"
+  },
+  "capabilities": [
+    {
+      "contractId": "AX-WLD-068",
+      "identitySha256": "37907be31e4777e137f12b4cea2c158f288f298879289dcbce40dc314dc22ab7",
+      "publicIdentitySha256": "5860e032b842ffc24f2118f0060fd8cfe88357fa3195dfcbe7c747604b0739c5",
+      "manifest": {
+        "path": "validated/scene/media-emitter-placement/AX-WLD-068/capability.json",
+        "sha256": "0b113f2b9920ce4d7427157af7822fb2c4ad8fc5ea92eba1caa80a2da3b5528d"
+      },
+      "evidence": {
+        "path": "validated/scene/media-emitter-placement/AX-WLD-068/evidence.json",
+        "sha256": "b2a2ec6d50045b14fa1acf914eef536ca9ab7c4cba3de33ebd7447b99ae592dd"
+      },
+      "focusedTests": [
+        "tests/world-media-emitter-placement.test.mjs"
+      ],
+      "artifacts": [
+        {
+          "path": "src/world/world-media-emitter-placement.ts",
+          "priorEvidenceSha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e",
+          "afterSha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e",
+          "recovery": "unchanged"
+        },
+        {
+          "path": "tests/world-media-emitter-placement.test.mjs",
+          "priorEvidenceSha256": "d2e80e32276a2c79f1c09bdb0b347b3db1605734951c4512184f3cc989e2080d",
+          "afterSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "recovery": "unrecoverable"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "src/world/world-media-emitter-placement.ts",
+      "priorEvidenceSha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e",
+      "afterSha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e",
+      "recovery": "unchanged"
+    },
+    {
+      "path": "tests/world-media-emitter-placement.test.mjs",
+      "priorEvidenceSha256": "d2e80e32276a2c79f1c09bdb0b347b3db1605734951c4512184f3cc989e2080d",
+      "afterSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+      "recovery": "unrecoverable"
+    }
+  ],
+  "semanticEquality": "not-established",
+  "requiredDecision": "full-fresh-independent-reapproval"
+}

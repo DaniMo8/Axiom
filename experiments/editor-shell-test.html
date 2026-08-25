@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Axiom editor shell test</title><link rel="stylesheet" href="../styles.css"></head>
+<body><main>
+  <aside class="editor-shell" aria-label="Scene editor">
+    <div class="editor-mode" role="group" aria-label="Play mode">
+      <button id="editor-play" type="button">Play</button><button id="editor-pause" type="button" disabled>Pause</button>
+      <button id="editor-stop" type="button" disabled>Stop</button>
+    </div>
+    <label class="editor-filter-label" for="hierarchy-filter">Scene hierarchy</label>
+    <input id="hierarchy-filter" type="search" placeholder="Filter nodes" autocomplete="off">
+    <div id="scene-hierarchy" class="scene-hierarchy" role="tree" aria-label="Scene hierarchy"></div>
+    <section class="inspector" aria-label="Inspector"><h2>Inspector</h2><dl>
+      <div><dt>Name</dt><dd id="inspector-name">No selection</dd></div><div><dt>Parent</dt><dd id="inspector-parent">—</dd></div>
+      <div><dt>Mesh</dt><dd id="inspector-mesh">—</dd></div><div><dt>Skin</dt><dd id="inspector-skin">—</dd></div>
+      <div><dt>Position</dt><dd id="inspector-translation">—</dd></div>
+    </dl><div class="transform-fields" aria-label="Translation">
+      <label for="inspector-x">X</label><input id="inspector-x" type="number" step="any" disabled>
+      <label for="inspector-y">Y</label><input id="inspector-y" type="number" step="any" disabled>
+      <label for="inspector-z">Z</label><input id="inspector-z" type="number" step="any" disabled>
+      <label for="transform-snap">Snap</label><input id="transform-snap" type="number" min="0" max="1000000" step="0.001" value="0">
+    </div><div class="transform-actions"><button id="transform-undo" type="button" disabled>Undo</button><button id="transform-redo" type="button" disabled>Redo</button></div>
+    </section><output id="editor-status" role="status" aria-live="polite" aria-atomic="true">Editor loading…</output>
+  </aside>
+</main><script type="module">
+  import { loadGlbScene } from "../dist/src/assets/glb-scene.js";
+  import { initializeEditorShell } from "../dist/src/app/editor-shell.js";
+  const scene = await loadGlbScene("../assets/animation.glb");
+  globalThis.editorShell = initializeEditorShell(document, scene, Object.freeze({
+    modeChanged: mode => { globalThis.lastEditorMode = mode; },
+    selectionChanged: node => { globalThis.lastEditorSelection = node; },
+    translationChanged: (node, x, y, z) => { globalThis.lastEditorTranslation = [node, x, y, z]; }
+  }));
+</script></body></html>

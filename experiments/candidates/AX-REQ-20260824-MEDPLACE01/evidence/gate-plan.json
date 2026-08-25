@@ -1,0 +1,61 @@
+{
+  "format": "AXCAPCANDGATEPLAN1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "contractId": "AX-WLD-068",
+  "gates": [
+    {
+      "gate": "governance",
+      "runner": "npm-script",
+      "args": ["governance"],
+      "rationale": "Repository governance checks the staged contract identity, approved dependencies, source style, public surface, and production import policy before approval."
+    },
+    {
+      "gate": "contract",
+      "runner": "candidate-test",
+      "args": ["candidate/tests/world-media-emitter-placement.test.mjs"],
+      "rationale": "The isolated suite exercises exact frozen schemas, dependency-injected factory ownership, typed Audio/VFX composition, bounded batches, and canonical durable outcomes."
+    },
+    {
+      "gate": "failureRollback",
+      "runner": "candidate-test",
+      "args": ["candidate/tests/world-media-emitter-placement.test.mjs"],
+      "rationale": "The suite proves invalid and stale commands allocate no IDs, failed publication leaves authoritative no-outcome, duplicate intents do not publish, and retry remains caller-controlled."
+    },
+    {
+      "gate": "determinism",
+      "runner": "candidate-test",
+      "args": ["candidate/tests/world-media-emitter-placement.test.mjs"],
+      "rationale": "Ordered transforms, exact component defaults, stable generated identities, structural round-trip, and coherent intent lookup are verified from fixed inputs."
+    },
+    {
+      "gate": "playIsolation",
+      "runner": "candidate-test",
+      "args": ["candidate/tests/world-media-emitter-placement.test.mjs"],
+      "rationale": "The candidate owns authoring records only, has no audio, particle, renderer, Play, DOM, or runtime imports, and cosmetic VFX never gains gameplay or physics authority."
+    },
+    {
+      "gate": "standalone",
+      "runner": "npm-script",
+      "args": ["standalone:verify"],
+      "rationale": "The existing standalone artifact must remain byte-reproducible while this non-production candidate remains excluded and runtime media projection is still an explicit future capability."
+    },
+    {
+      "gate": "compatibility",
+      "runner": "npm-script",
+      "args": ["typecheck:all"],
+      "rationale": "Production, test, tooling, and experiment TypeScript authorities compile with the dependency-injected structural Scene boundary and current AXIOM_API_1 dependencies."
+    },
+    {
+      "gate": "securityLicense",
+      "runner": "candidate-test",
+      "args": ["candidate/tests/world-media-emitter-placement.test.mjs"],
+      "rationale": "Project-owned candidate bytes reject mutable adapters, hostile drafts, malformed identities, stale sessions, duplicate intents, and contradictory durable evidence without deep imports."
+    },
+    {
+      "gate": "productionLayout",
+      "runner": "production-layout",
+      "args": [],
+      "rationale": "The exact runtime and test bytes execute after relocation to their declared production targets, with one AX-WLD-068 factory export and every private helper documented."
+    }
+  ]
+}

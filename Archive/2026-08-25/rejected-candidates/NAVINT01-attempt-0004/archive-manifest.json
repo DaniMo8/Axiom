@@ -1,0 +1,14 @@
+{
+  "format": "AXARCHIVE1",
+  "archivedAt": "2026-08-25T03:35:00.000Z",
+  "reason": "NAVINT01 attempt 0004 benchmark passed behaviorally but failed repository governance because its executable source exceeded line-length policy. Attempt 0005 replaces it with style-compliant executable evidence; the exact failed bytes remain recoverable as non-executable text.",
+  "files": [
+    {
+      "originalPath": "experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-projection.v3.benchmark.mjs",
+      "archivePath": "Archive/2026-08-25/rejected-candidates/NAVINT01-attempt-0004/scene-navigation-bake-projection.v3.benchmark.mjs.txt",
+      "sha256": "6ab9f141fa1b3fbe9df00a5febbbf8dd5f8aab9d45d35db3408a166885867b25",
+      "classification": "rejected-executable-evidence"
+    }
+  ],
+  "recovery": "Restore only for historical inspection; do not restore as executable candidate evidence because it fails governance."
+}

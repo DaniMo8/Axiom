@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Axiom M25 browser benchmark</title>
+<body><pre id="result">running</pre>
+<script type="module">
+import {measureTriggerWakeup} from "/dist/experiments/trigger-wakeup-lab.js";
+import {measureCascadeCommit} from "/dist/experiments/trigger-cascade-trace-lab.js";
+import {measureTypedCausalTrace} from "/dist/experiments/trigger-intern-trace-lab.js";
+const wakeups = Array.from({length: 10}, () => measureTriggerWakeup(1000000, 100000, 100, 100));
+const speedups = wakeups.map(value => value.pollingMilliseconds / value.indexedMilliseconds).sort((a,b) => a-b);
+const commits = Array.from({length: 20}, () => measureCascadeCommit());
+const commitTimes = commits.map(value => value.milliseconds).sort((a,b) => a-b);
+const full = measureTriggerWakeup(1000000, 100000, 100000, 5);
+const result = {
+  userAgent: navigator.userAgent,
+  wakeupP50Speedup: speedups[4], wakeupP95Speedup: speedups[9],
+  wakeupExact: wakeups.every(value => value.pollingChecksum === value.indexedChecksum),
+  edgeBytesPerRule: wakeups[0].edgeBytes / wakeups[0].ruleCount,
+  fullFallbackExact: full.indexedChecks === full.pollingChecks && full.indexedChecksum === full.pollingChecksum,
+  fullFallbackRatio: full.indexedMilliseconds / full.pollingMilliseconds,
+  cascadeP50Milliseconds: commitTimes[9], cascadeP95Milliseconds: commitTimes[18],
+  cascadeBytesExact: commits.every(value => value.copiedBytes === value.sourceBytes),
+  trace: measureTypedCausalTrace()
+};
+document.querySelector("#result").textContent = JSON.stringify(result, null, 2);
+</script>
+</body></html>

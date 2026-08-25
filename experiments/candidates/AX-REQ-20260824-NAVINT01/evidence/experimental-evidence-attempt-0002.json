@@ -1,0 +1,78 @@
+{
+  "format": "AXNAVEXPERIMENTATTEMPT1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "attempt": 2,
+  "status": "experimental",
+  "productionImportable": false,
+  "lifecycleAuthority": false,
+  "historicalManifestPreserved": "candidate/manifest.json",
+  "candidateManifest": {
+    "path": "candidate/manifest.v2.json",
+    "sha256": "1386d1b26b8d18b5b715c9a571c17e61316ed9bbf6003674cc2ccf5b93552064"
+  },
+  "artifacts": [
+    {
+      "path": "candidate/src/scene/scene-navigation-bake-plan.ts",
+      "sha256": "3bb2f681fdf627685bb1e7fa3dbf60fac1f993c82aaeb5e8ea1af33d0936f3e0"
+    },
+    {
+      "path": "candidate/src/scene/scene-navigation-bake-projection.ts",
+      "sha256": "209e5df2dda0fd85db27e8b4c0e487044326b904fc9e2340645734cd043e09e8"
+    },
+    {
+      "path": "candidate/tests/scene-navigation-bake-plan.test.mjs",
+      "sha256": "4b052ba714ad44f02a890c3690c84afdf9520d0a28af53d39a0c54b9bfbd53a5"
+    },
+    {
+      "path": "candidate/tests/scene-navigation-bake-projection.test.mjs",
+      "sha256": "2c4840afb66a01fa40a633c6967e9c0513cd12f44b961311a263398cdadaeff5"
+    },
+    {
+      "path": "candidate/tests/scene-navigation-bake-plan.benchmark.mjs",
+      "sha256": "8c4bf9e36c462549b005eb404d88f82e864c8d32e05c1bf365ea8d2afa6b4895"
+    }
+  ],
+  "focusedTests": {
+    "command": "node --test experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-plan.test.mjs experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-projection.test.mjs",
+    "passed": 7,
+    "failed": 0,
+    "claims": [
+      "canonical plan ownership and order independence",
+      "cross-owner product-key fencing",
+      "hostile input and failure atomicity",
+      "explicit current, stale, and unbaked product-key projection",
+      "byte-identical shared UI and agent projection",
+      "projection forgery rejection"
+    ]
+  },
+  "benchmark": {
+    "format": "AXNAVBENCHATTEMPT1",
+    "command": "node experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-plan.benchmark.mjs",
+    "environment": "win32-x64-node-22.21.0",
+    "corpus": {
+      "intentCount": 10000,
+      "bounds": 2000,
+      "surface": 2000,
+      "modifier": 2000,
+      "obstacle": 2000,
+      "link": 2000,
+      "areaCostCount": 32
+    },
+    "warmups": 5,
+    "samples": 30,
+    "unit": "milliseconds",
+    "p50": 102.54489999999987,
+    "p95": 121.11630000000002,
+    "p99": 122.50299999999993,
+    "maximum": 122.50299999999993,
+    "budgetP95": 250,
+    "passed": true,
+    "productKey": "fd985de88c4861262dab597bffadc26ff0fd4ee99bac515333994c66c4136cba"
+  },
+  "limitations": [
+    "This is a local experimental observation, not AXCAPBENCH1 approval evidence.",
+    "The UI and agent parity test proves a shared renderer-neutral projection only; no browser UI or authenticated agent command exists.",
+    "Freshness compares exact planned and active keys but does not materialize, verify, publish, load, or delete derived navigation bytes.",
+    "No Project-v2 round trip, Play isolation, standalone parity, accessibility review, independent review, publication, or adoption is claimed."
+  ]
+}

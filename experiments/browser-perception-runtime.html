@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Axiom M26 perception runtime gate</title>
+<body><output id="result">running</output><script type="module">
+import { allocatePerceptionCandidate, collectPerceptionRequests, createPerceptionScheduler,
+destroyPerceptionScheduler } from "../dist/src/ai/perception-scheduler.js";
+const id = value => value.toString(16).padStart(32, "0"), scheduler = createPerceptionScheduler(10000, 250, 3);
+for (let index = 9999; index >= 0; index -= 1) allocatePerceptionCandidate(scheduler, id(100000 + index), index < 250,
+    Math.imul(index + 1, 2654435761) >>> 16, 0);
+const output = new Float64Array(4000), samples = [];
+for (let tick = 1; tick <= 35; tick += 1) { const start = performance.now();
+    collectPerceptionRequests(scheduler, tick, 4000, output); samples.push(performance.now() - start); }
+const measured = samples.slice(5).sort((a,b)=>a-b), percentile = fraction => measured[Math.ceil(measured.length * fraction) - 1];
+result.value = JSON.stringify({ p50: percentile(.5), p95: percentile(.95), p99: percentile(.99), bytes: scheduler.byteLength,
+    critical: scheduler.criticalCount, violations: scheduler.fairnessViolations, firstHandle: output[0] });
+destroyPerceptionScheduler(scheduler);
+</script></body></html>

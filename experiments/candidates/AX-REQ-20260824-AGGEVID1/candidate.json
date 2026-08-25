@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "domain": "game",
+  "capability": "tool.aggregate-evidence-release-loader-and-project-binding",
+  "status": "experimental",
+  "requestHash": "aeb83eb58cc4e43ac86184a96e0d2983357d3a5877e5e663ec115c5f1d3498a7",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-TOOL-CAP-015",
+    "AX-TOOL-CAP-029",
+    "AX-PRJ-190"
+  ]
+}

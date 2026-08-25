@@ -1,0 +1,10 @@
+{
+  "format": "AXCAPCREATE1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T12:10:00.000Z",
+  "requestHash": "76fe8bdf5a4435bfc9b9f0c25515c4e8e31f04d1bb564ca5b08d1c6821db2c96",
+  "discoveryHash": "c2e674bb87a047b17649938425a0f08b36fc066817f5f416516315ce0a1fdc52",
+  "compositionEvidenceHash": "472633eb6a4baaa46ead783c8d3e4375f760398c73d9e1c6aa30fff3a776b6b5",
+  "status": "requested"
+}

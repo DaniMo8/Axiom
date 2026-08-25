@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Axiom workspace command experiment</title>
+<pre id="result">running</pre>
+<script type="module">
+import { createProjectIdGenerator } from "/dist/src/project/project-identity.js";
+import { encodeProjectFile } from "/dist/src/project/project-document.js";
+import { sha256ProjectBytes } from "/dist/src/project/project-digest.js";
+import { validateProjectEnvelope } from "/dist/src/project/project-envelope.js";
+import { closeProjectWorkspace, commitWorkspaceProjectCommand, createProjectWorkspace,
+    newWorkspaceProject } from "/dist/src/project/project-workspace.js";
+const sha = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.slice().buffer));
+const entropy = bytes => crypto.getRandomValues(bytes), samples = [];
+let verified = 0;
+for (let index = 0; index < 30; index += 1) {
+    const workspace = await createProjectWorkspace(null, null, "aa".repeat(16), 1000 + index, 5000, sha,
+        createProjectIdGenerator(), entropy, "Browser");
+    const current = workspace.project, id = `${(0x01895000 + index).toString(16).padStart(8, "0")}-7b2c-7cc8-98c4-dc0c0c07398f`;
+    const commandId = `${(0x01896000 + index).toString(16).padStart(8, "0")}-7b2c-7cc8-98c4-dc0c0c07398f`;
+    const next = validateProjectEnvelope({ ...current, revision: 1,
+        data: [{ id, name: "Flag", kind: "flag", payload: { value: true } }] });
+    const previousHash = await sha256ProjectBytes(encodeProjectFile(current), sha);
+    const resultHash = await sha256ProjectBytes(encodeProjectFile(next), sha);
+    const command = Object.freeze({ id: commandId, baseRevision: 0, resultRevision: 1, previousHash, resultHash,
+        payload: Object.freeze({ operation: "add-data", id }), inverse: Object.freeze({ operation: "remove-data", id }),
+        checkpointBarrier: false, readIds: Object.freeze([]), writeIds: Object.freeze([id]) });
+    const start = performance.now(), receipt = await commitWorkspaceProjectCommand(workspace, next, command);
+    samples.push(performance.now() - start);
+    if (receipt === null && workspace.project.revision === 1
+        && encodeProjectFile(workspace.project).every((value, offset) => value === encodeProjectFile(next)[offset])) verified += 1;
+    closeProjectWorkspace(workspace);
+}
+samples.sort((left, right) => left - right);
+document.querySelector("#result").textContent = JSON.stringify({ verified,
+    p50: samples[14], p95: samples[28], maximum: samples[29] });
+</script>

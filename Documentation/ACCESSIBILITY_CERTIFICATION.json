@@ -1,0 +1,42 @@
+{
+  "schema": "axiom.accessibility-certification.v2",
+  "updated": "2026-08-14",
+  "implementation": {
+    "keyboardRouting": "pass",
+    "screenReaderSemantics": "pass-static-and-prior-browser",
+    "reducedMotion": "pass",
+    "touchTargets44CssPx": "pass",
+    "touchSemanticAction": "pass",
+    "gamepadSemanticCapture": "pass",
+    "narrowWorldInspector": "pass",
+    "reflow200Percent": "pass"
+  },
+  "certifiedProfile": {
+    "status": "pass",
+    "browserSurface": "Axiom in-app Chromium preview",
+    "operatingSystem": "Windows desktop host",
+    "inputScope": "keyboard plus emulated pointer/touch and synthetic Gamepad API",
+    "viewportCssPx": { "width": 320, "height": 568 },
+    "bodyScrollWidthCssPx": 320,
+    "documentScrollWidthCssPx": 320,
+    "controlCount": 502,
+    "visibleUnlabeledControlCount": 0,
+    "visibleUndersizedTouchTargetCount": 0,
+    "evidence": [
+      "Native controls and authored roving-tab interfaces have executable keyboard routing tests.",
+      "Screen-reader landmarks, names and live status regions have static semantic conformance tests.",
+      "Reduced-motion preference disables continuous CSS animation and transition timing.",
+      "Touch and gamepad authoring use the ordinary semantic input resolver and frozen receipts."
+    ],
+    "limitations": [
+      "The browser-control surface did not synthesize Tab focus movement; keyboard routing is certified by executable DOM tests.",
+      "Physical touch, physical gamepad and budget-GPU behavior are deliberately outside this profile."
+    ]
+  },
+  "externalTargets": {
+    "physicalTouchDevice": "pending-external-target",
+    "physicalGamepad": "pending-external-target",
+    "representativeBudgetGpu": "pending-external-target"
+  },
+  "complete": true
+}

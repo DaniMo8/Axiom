@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Axiom capsule AABB benchmark</title><pre id="result">running</pre>
+<script type="module">
+import {testPhysicsCapsuleAabb} from "../dist/src/physics/analytic-contacts.js";
+const output=new Float64Array(7),samples=[];let checksum=0;
+for(let warm=0;warm<5;warm+=1)for(let i=0;i<20000;i+=1)
+ checksum+=testPhysicsCapsuleAabb(-2,i%5,0,2,0,0,.5,-1,-1,-1,1,1,1,output)+output[0];
+for(let run=0;run<30;run+=1){const start=performance.now();for(let i=0;i<20000;i+=1)
+ checksum+=testPhysicsCapsuleAabb(-2,i%5,0,2,0,0,.5,-1,-1,-1,1,1,1,output)+output[0];
+ samples.push(performance.now()-start);}samples.sort((a,b)=>a-b);const pick=p=>samples[Math.ceil(samples.length*p)-1];
+document.querySelector("#result").textContent=JSON.stringify({p50:pick(.5),p95:pick(.95),p99:pick(.99),checksum},null,2);
+</script>

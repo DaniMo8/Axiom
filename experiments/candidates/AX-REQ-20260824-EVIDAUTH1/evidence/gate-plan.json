@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPCANDGATEPLAN1",
+  "requestId": "AX-REQ-20260824-EVIDAUTH1",
+  "contractId": "AX-TOOL-CAP-031",
+  "gates": [
+    { "gate": "governance", "runner": "npm-script", "args": ["governance"], "rationale": "Governance verifies candidate isolation, approved dependency identity and production import exclusion." },
+    { "gate": "contract", "runner": "candidate-test", "args": ["candidate/tests/explicit-evidence-local-authorization.test.mjs"], "rationale": "Focused tests exercise separate assertion-review and headless accessibility-waiver contracts." },
+    { "gate": "failureRollback", "runner": "candidate-test", "args": ["candidate/tests/explicit-evidence-local-authorization.test.mjs"], "rationale": "Malformed, stale, conflicting and replayed attempts fail before session or subject authority can be reused." },
+    { "gate": "determinism", "runner": "candidate-test", "args": ["candidate/tests/explicit-evidence-local-authorization.test.mjs"], "rationale": "Canonical sorted identities and exact references derive one deterministic subject digest." },
+    { "gate": "playIsolation", "runner": "candidate-test", "args": ["candidate/tests/explicit-evidence-local-authorization.test.mjs"], "rationale": "The tooling candidate owns no Play, runtime-game, DOM, renderer, audio, physics or Project state." },
+    { "gate": "standalone", "runner": "npm-script", "args": ["standalone:verify"], "rationale": "Standalone output must remain reproducible and exclude this local editor authorization tool." },
+    { "gate": "compatibility", "runner": "candidate-test", "args": ["candidate/tests/explicit-evidence-local-authorization.test.mjs"], "rationale": "The relocation-safe test imports the same allowed src/tooling target and consumes AXCAPSESSION1 without modifying its approved contract." },
+    { "gate": "securityLicense", "runner": "candidate-test", "args": ["candidate/tests/explicit-evidence-local-authorization.test.mjs"], "rationale": "Project-owned code rejects hostile shapes, stale sessions, invalid CSRF, role and actor conflicts, malformed hashes and replay without retaining secrets." }
+  ]
+}

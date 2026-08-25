@@ -1,0 +1,61 @@
+{
+  "format": "AXCAPEVIDSEARCHRUN2",
+  "operationId": "AX-EVIDSEARCH-20260824-FORMATTER02",
+  "incidentId": "AX-RECOVERY-20260824-FORMATTER01",
+  "input": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-input.json",
+    "bytes": 7474,
+    "sha256": "70193f0e65e02e0dc066fa7b2ef7a94b0e3ad6d1549a3accdf1867095ba93076"
+  },
+  "searchManifestSha256": "1f9aa2331ed5befe06053cf6bef4f139618fbb390e648ee1e479a85ca3e94ad0",
+  "execution": {
+    "operationId": "AX-EVIDSEARCH-20260824-FORMATTER02",
+    "argv": [
+      "--workspace",
+      ".",
+      "--input",
+      "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-input.json"
+    ],
+    "cwd": "C:\\Users\\DaniMo\\Desktop\\Game Engine",
+    "environment": {
+      "nodeVersion": "v22.21.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "actor": {
+      "actorId": "local-development:recovery-auditor",
+      "role": "recovery-auditor",
+      "assurance": "unauthenticated",
+      "session": "local-development",
+      "authentication": "none"
+    }
+  },
+  "startedAt": "2026-08-24T06:04:32.838Z",
+  "finishedAt": "2026-08-24T06:04:45.206Z",
+  "tool": {
+    "name": "search-explicit-capability-evidence",
+    "version": "2.0.0",
+    "path": "tools/search-explicit-capability-evidence.mjs",
+    "bytes": 7989,
+    "sha256": "a88a2ec4512b7c3e80339e6ec11d0e96f3da04f679400047a171f070afe086c3"
+  },
+  "mutationDetection": {
+    "method": "single-open-handle-read-v1",
+    "checkedSearchFileCount": 6500,
+    "changedFileCount": 0
+  },
+  "exitCode": 0,
+  "stdout": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/stdout.json",
+    "sha256": "a3457a2e1f84e7f3284711f2d38df8c254007e8362519c062db522f5b1213797"
+  },
+  "stderr": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": {
+    "searchedFileCount": 6500,
+    "matchCount": 2,
+    "recoveredCount": 1
+  }
+}

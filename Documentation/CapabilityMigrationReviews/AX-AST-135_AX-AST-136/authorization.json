@@ -1,0 +1,69 @@
+{
+  "format": "AXCAPMIGAUTH1",
+  "action": "approve-migration",
+  "batchId": "AX-AST-135_AX-AST-136",
+  "contractIds": [
+    "AX-AST-135",
+    "AX-AST-136"
+  ],
+  "candidateSha256": "6fca5ab7ed406c44fd791e9423df6d5000ba1f9f79c14595d2c2ea0ec3901a7d",
+  "gatePlanSha256": "0bd5ffa68b676376c8955c7dfed3dac6528612f9cab4d26ea02333f720d73fa7",
+  "manifests": [
+    {
+      "contractId": "AX-AST-135",
+      "sha256": "6e69270d58aefa7574706f0003f5a57db32659a5f93b9eea88ebec8404c08316"
+    },
+    {
+      "contractId": "AX-AST-136",
+      "sha256": "677af5b2532f9bf06be62bf3dcff553e9faa0e6e333931b72d8a20b8e21d9920"
+    }
+  ],
+  "gateReceipts": [
+    {
+      "gate": "compatibility",
+      "sha256": "119872dc65e04c7983af4f8a35f64e1810478fdeb446c9c55b59c79aa0187fbd"
+    },
+    {
+      "gate": "contract",
+      "sha256": "71b669c02b828fbbaf68ee37a03aa10c59b88ebff547b74ee492b8076feb09ea"
+    },
+    {
+      "gate": "determinism",
+      "sha256": "24f314421a8725a10d49145128a6076ea5b6c04c0eec170619b1fc32e74ac6e2"
+    },
+    {
+      "gate": "failureRollback",
+      "sha256": "856e93b2fcc97f9b19234ab47ba8a5c0ea8556a54147469a8f011ac133f219ef"
+    },
+    {
+      "gate": "governance",
+      "sha256": "56adaac3d5df67d8092add4ef0e303eec2cc54ad9a3f74b8adccd3562d189373"
+    },
+    {
+      "gate": "playIsolation",
+      "sha256": "b6e663005a991d2e82fd7f1bac504c2813c2fbacbe1c5e0a9f1cdc145a894588"
+    },
+    {
+      "gate": "securityLicense",
+      "sha256": "9011f2931759c52bfc9779e7d45769e4da96cdcddaec9d744380e82c558132aa"
+    },
+    {
+      "gate": "standalone",
+      "sha256": "c06945056dc1ec3e82dbe1a4feac7683001574d2291434329e3869fc5f9f1356"
+    }
+  ],
+  "reviewer": {
+    "actorId": "/root/manifest_migration_review",
+    "assurance": "codex-independent-subagent",
+    "roles": [
+      "engine-reviewer",
+      "migration-approver"
+    ]
+  },
+  "producerActorId": "/root",
+  "reviewerIndependence": "passed",
+  "decision": "approved",
+  "rationale": "Independent review recomputed the candidate, plan, manifests, implementation, tests, specification, all candidate artifacts, and eight retained gate receipts. Source contracts and evidence match; accessibility is non-applicable because neither capability creates a UI, DOM, presentation, or user interaction surface.",
+  "authorizedAt": "2026-08-23T18:51:57.386Z",
+  "policyVersion": "AXCAP-POLICY-2"
+}

@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "sequence": 3,
+  "from": "contracted",
+  "to": "experimental",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T00:35:00.000Z",
+  "rationale": "The contracted design has been implemented as an isolated non-production candidate. This revision supersedes the preliminary contract evidence with a same-adapter tri-state durable outcome protocol, explicit reconciliation without command reinvocation, authoritative no-outcome-only retry, immutable receipt replay, Unicode-safe intent hashing, stale Asset and Scene fences, hostile-input rejection, and focused failure tests. The candidate remains experimental pending complete gate evidence and independent approval.",
+  "artifactHash": "ff774daf80c7be1db7aef6e4f710fea8f2245e0773fa861b7549f2ce2e02d75b",
+  "evidenceHashes": [
+    "795e774353d3f356892eb447fb7e129b5c70e4b899b218156b9073d475bdceb1",
+    "4dab150e1846f87a7a3a8deb3183dbaa286dd55cdeec5d7f1c1af63fbc309cbd"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

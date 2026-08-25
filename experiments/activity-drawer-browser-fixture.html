@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Axiom Activity drawer candidate</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.45 system-ui, sans-serif; color: CanvasText; background: Canvas; }
+    #activity { inline-size: 100%; max-inline-size: 72rem; margin-inline: auto; padding: 0.75rem; overflow: clip; }
+    #tabs { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: thin; }
+    button { min-block-size: 44px; padding-inline: .75rem; color: inherit; background: Canvas; border: 1px solid ButtonBorder; }
+    [role="tab"][aria-selected="true"] { border-block-end: 4px solid Highlight; font-weight: 700; }
+    #summary, #filters { margin-block: .5rem; }
+    #rows ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; }
+    #rows button, #details button { inline-size: 100%; text-align: start; overflow-wrap: anywhere; }
+    #details { margin-block-start: .75rem; border-block-start: 1px solid ButtonBorder; }
+    output { display: block; min-block-size: 1.5rem; }
+    @media (min-width: 48rem) { #rows button, #details button { inline-size: auto; } }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <section id="activity">
+    <nav id="tabs"></nav><p id="summary"></p><p id="filters"></p>
+    <section id="rows"></section><aside id="details"></aside><output id="status"></output>
+  </section>
+  <script type="module">
+    const parameters = new URLSearchParams(location.search);
+    if (parameters.get("rtl") === "1") document.documentElement.dir = "rtl";
+    if (parameters.get("scale") === "400") document.documentElement.style.fontSize = "64px";
+    import { candidateCreateActivityDrawer, candidateReadActivityDrawer, candidateReplaceActivityProducer }
+      from "../dist-experiments/experiments/activity-drawer-candidate.js";
+    import { candidateMountActivityDrawerUi } from "../dist-experiments/experiments/activity-drawer-ui-candidate.js";
+    const freeze = Object.freeze, projectId = freeze({ kind: "project", value: "01890f72-7b2c-7cc8-98c4-dc0c0c07398f" }),
+      record = freeze({ recordId: "missing-material", sequence: 1, domain: "asset", severity: "error", state: "open",
+        title: "Missing material", message: "The selected mesh has no material assignment.", targetId: null, receiptId: null,
+        playSessionId: null, progressBasisPoints: null, calibration: null, performanceOutcome: null, redaction: "shown",
+        redactionReasonCode: null, actions: freeze([freeze({ kind: "locate", commandId: "problem.locate", enabled: true,
+          disabledReason: null })]) }), drawer = candidateCreateActivityDrawer(projectId, null);
+    candidateReplaceActivityProducer(drawer, 0, freeze({ projectId, producerId: "compiler", producerEpoch: 1,
+      producerGeneration: 0, tab: "problems", authorityRevision: 0, redactionPolicyId: "axiom.redaction",
+      redactionPolicyRevision: 1, redactionPolicyDigest: "a".repeat(64), droppedCount: 0, records: freeze([record]) }));
+    const windowValue = candidateReadActivityDrawer(drawer, freeze({ tab: "problems", domain: "all", severity: "all",
+      text: null, cursor: null, limit: 200 })), order = ["problems", "console", "runtime-watch", "imports", "tasks",
+        "performance", "history"], summaries = freeze(order.map(tab => freeze({ tab,
+          availability: tab === "runtime-watch" ? "unavailable" : "available",
+          reason: tab === "runtime-watch" ? "Play is not running" : null, count: tab === "problems" ? 1 : 0 })));
+    const element = id => document.getElementById(id), hosts = freeze({ root: element("activity"), tablist: element("tabs"),
+      summary: element("summary"), filters: element("filters"), rows: element("rows"), details: element("details"),
+      status: element("status") });
+    window.activityFixture = { drawer, ui: candidateMountActivityDrawerUi(hosts, freeze({ format: "AXDRAWERVIEW1",
+      selectedTab: "problems", domain: "all", severity: "all", filtered: false, selectedStableKey: null,
+      summaries, window: windowValue }), intent => { hosts.status.textContent = JSON.stringify(intent); }) };
+  </script>
+</body>
+</html>

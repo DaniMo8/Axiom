@@ -1,0 +1,10 @@
+{
+  "sequence": 1,
+  "to": "researched",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-25T06:05:00.000Z",
+  "rationale": "Catalog discovery and source review show that approved manifest/evidence loaders validate adjacent facts but do not issue a nominal complete-publication-generation owner or immutable byte leases. AGGEVID1 profiling identifies descriptor/path work as the largest diagnostic phase, while Proxy and raw-fixture authority remain P1 blockers. A new merge-linked owner capability is distinct and required.",
+  "artifactHash": "fd1790e3c3beb039b02d00ce88ae919abb78248c908fd6ef3e2aa735b4d286ab",
+  "evidenceHashes": ["fd1790e3c3beb039b02d00ce88ae919abb78248c908fd6ef3e2aa735b4d286ab"],
+  "policyVersion": "AXCAP-POLICY-2"
+}

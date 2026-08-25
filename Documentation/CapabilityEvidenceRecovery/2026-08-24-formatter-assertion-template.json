@@ -1,0 +1,666 @@
+{
+  "format": "AXCAPASSERTTEMPLATE1",
+  "gateDimensions": {
+    "securityLicense": {
+      "security": {
+        "applicability": "listed assertions that exercise hostile-input, authority-boundary, or substitution resistance"
+      },
+      "license": {
+        "applicableContractIds": [
+          "AX-AST-135",
+          "AX-AST-136"
+        ],
+        "applicability": "listed assertions for these contracts that exercise package-rights semantics; every other securityLicense gate is security-only"
+      }
+    },
+    "compatibility": {
+      "applicability": "module-level import/owner isolation assertions only; function behavior assertions do not claim compatibility"
+    },
+    "accessibility": {
+      "applicability": "headless capabilities require a separately authorized waiver; this template grants none"
+    }
+  },
+  "capabilities": [
+    {
+      "contractId": "AX-ADB-068",
+      "assertions": [
+        {
+          "testName": "AX-ADB-068 reports bounded selected-rig weights without scanning another skin",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "AX-ADB-068 deduplicates shared meshes, permits multiple roots, and follows non-joint ancestors",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "AX-ADB-068 rejects cycles, invalid matrices, brands, ordinals, and influence ranges",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-ADB-068 rejects sparse and accessor-owned input without invoking accessors",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-ADB-068 applies exact zero and normalization thresholds",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "AX-ADB-068 rejects each outer and joint capacity before traversal",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-ADB-068 resolves a large joint chain in linear editor time",
+          "gates": [
+            "contract"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-ADB-069",
+      "assertions": [
+        {
+          "testName": "AX-ADB-069 repairs into independent deterministic Float32 owners",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "testName": "AX-ADB-069 preserves normalized bytes and rejects hostile or excessive inputs",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-ADB-069 uses the greatest lane and stable lowest-lane tie for Float32 residual",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-119",
+      "assertions": [
+        {
+          "testName": "AX-AST-119–126 commit, resolve, canonicalize, replace, and destroy exact evidence",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-120",
+      "assertions": [
+        {
+          "testName": "AX-AST-120/124 reject stale, duplicate, accessor, and noncanonical evidence without publication",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-120/121 own maximum batches, sort snapshots, and reject duplicates atomically",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-120/125 reject revision exhaustion without changing authority",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-120 enforces aggregate authority capacity and permits overwrite at the ceiling",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-120 rejects hostile commit arrays and retains distinct artifact history",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-120 rejects noncanonical or unsafe validator versions without publication",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-121",
+      "assertions": [
+        {
+          "testName": "AX-AST-120/121 own maximum batches, sort snapshots, and reject duplicates atomically",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-121/123 reject accessors, sparse arrays, lone surrogates, and oversized canonical output",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-122",
+      "assertions": [
+        {
+          "testName": "AX-AST-122 resolves the greatest semantic validator version through the indexed current view",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "testName": "AX-AST-122 services 10000 current-evidence reads at maximum authority cardinality",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "AX-AST-122 rejects hostile query coercion before user code executes",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-123",
+      "assertions": [
+        {
+          "testName": "AX-AST-123–125 preserve canonical bytes and replacement failure atomicity",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-121/123 reject accessors, sparse arrays, lone surrogates, and oversized canonical output",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-123/124 accept the exact 16 MiB ceiling, reject one byte above, and retain no byte alias",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-124",
+      "assertions": [
+        {
+          "testName": "AX-AST-120/124 reject stale, duplicate, accessor, and noncanonical evidence without publication",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-123/124 accept the exact 16 MiB ceiling, reject one byte above, and retain no byte alias",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-125",
+      "assertions": [
+        {
+          "testName": "AX-AST-123–125 preserve canonical bytes and replacement failure atomicity",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-120/125 reject revision exhaustion without changing authority",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-126",
+      "assertions": [
+        {
+          "testName": "AX-AST-119–126 commit, resolve, canonicalize, replace, and destroy exact evidence",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-135",
+      "assertions": [
+        {
+          "testName": "AX-AST-135/136 bind canonical ready rights to exact package and source bytes",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "testName": "AX-AST-135 rejects unknown or non-redistributable package rights",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-135/136 snapshot caller bytes before asynchronous hashing",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "AX-AST-135/136 are deterministic and leave ordinary caller inputs unchanged",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "testName": "AX-AST-135 distinguishes missing, stale, and unattributed third-party rights",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-135/136 preserve complete canonical multi-record package order",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-136",
+      "assertions": [
+        {
+          "testName": "AX-AST-136 rejects malformed, non-canonical, and structurally extended evidence",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-136 rejects plan, source, and foreign-record substitutions",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-AST-136 enforces exact evidence byte boundaries and adapter failure atomicity",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-143",
+      "assertions": [
+        {
+          "testName": "prepares digest-bound stable identity and commits one canonical receipt",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "testName": "returns actionable blockers for destination, validation, source, and no active Scene",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "rejects stale Asset and Scene authority before delegation",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "is deterministic across record and field order while rejecting hostile containers",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "rejects forged previews and malformed delegate receipts",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "retries a proven no-outcome failure and reconciles a thrown post-mutation outcome",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "recovers delayed and failed lookups without reinvoking the command",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "rejects reconciliation before attempt, different authority, and malformed tri-state outcomes",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "rejects lone surrogate names before digesting",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "supports every governed Scene-entity kind and separately guides image assignment",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "binds every authority and draft field into the intent digest",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "validates ordered multi-entity outcomes and rejects malformed identity sets",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "passes the bound Scene fence to the command port and actual-session drift creates nothing",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "approved factory exposes the same frozen human and agent boundary",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-SEL-001",
+      "assertions": [
+        {
+          "testName": "AX-SEL-001 maps transient source nodes into replace/add/toggle stable selections",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "testName": "AX-SEL-001 handles misses, unknown and non-selectable hits without ambiguous mutation",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-SEL-001 produces frozen independent deterministic results",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "testName": "AX-SEL-001 rejects malformed ownership and non-canonical inputs",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "AX-SEL-001 preserves a full selection and reports capacity",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-WLD-068",
+      "assertions": [
+        {
+          "testName": "factory owns exact schemas and rejects mutable adapters",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "audio batch is atomic and yields one durable receipt",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "VFX batch is cosmetic, ordered, and one revision",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "testName": "invalid and stale input allocates nothing and publishes nothing",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "lookup distinguishes absent, complete, and incomplete durable authority",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "testName": "duplicate intent cannot publish twice",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "testName": "fake atomic undo and redo preserve durable intent shape",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback"
+          ]
+        },
+        {
+          "testName": "JSON round-trip preserves structural Scene boundary",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "testName": "4096 VFX entities remain one bounded publication",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "testName": "thrown atomic publication leaves no outcome and permits caller-controlled retry",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    }
+  ],
+  "moduleAssertions": [
+    {
+      "modulePath": "src/assets/asset-package-rights-evidence.ts",
+      "testName": "AX-AST-135/136 import closure is Asset-only and editor/runtime-owner independent",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ]
+    },
+    {
+      "modulePath": "src/assets/asset-validation-evidence.ts",
+      "testName": "AX-AST-119–126 remain Asset-owned and independent of editor, Play, renderer, DOM, and platform owners",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ]
+    },
+    {
+      "modulePath": "src/assets/rig-validation.ts",
+      "testName": "AX-ADB-068–069 remain Asset-owned with only a type dependency on gltf-types",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ]
+    },
+    {
+      "modulePath": "src/assets/typed-asset-placement.ts",
+      "testName": "AX-AST-143 remains Asset-owned and independent of editor, Play, renderer, DOM, and platform owners",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ]
+    },
+    {
+      "modulePath": "src/interaction/stable-scene-selection.ts",
+      "testName": "AX-SEL-001 remains Scene-selection-owned with no editor, Play, renderer, DOM, platform, or package dependency",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ]
+    },
+    {
+      "modulePath": "src/world/world-media-emitter-placement.ts",
+      "testName": "AX-WLD-068 remains Scene-authoring-owned without editor, Play, renderer, DOM, audio-runtime, particle-runtime, or platform owners",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ]
+    }
+  ]
+}

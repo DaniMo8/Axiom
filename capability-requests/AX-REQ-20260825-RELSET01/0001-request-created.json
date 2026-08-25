@@ -1,0 +1,10 @@
+{
+  "format": "AXCAPCREATE1",
+  "requestId": "AX-REQ-20260825-RELSET01",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T21:53:23.555Z",
+  "requestHash": "962f3045be4d73c5a6e3db59f514c3826c843caa022f47c47a066c0e5086b1da",
+  "discoveryHash": "2908b3835f6308ab29c919a973fed5a809290bcfbe40579f936e3a5abdf04708",
+  "compositionEvidenceHash": "33123860809bb78f7ecf78d9210bda6985268546d3a6fa439a20e43152cb7c7f",
+  "status": "requested"
+}

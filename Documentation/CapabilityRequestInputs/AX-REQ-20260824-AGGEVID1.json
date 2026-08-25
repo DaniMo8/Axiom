@@ -1,0 +1,32 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "status": "requested",
+  "domain": "game",
+  "capability": "tool.aggregate-evidence-release-loader-and-project-binding",
+  "requestedBy": { "agent": "axiom-rewrite-agent", "projectId": "0198e999-5c00-7000-8000-000000000002", "gameId": "game:creator-workflow" },
+  "problem": "Evidence recovery must load only one complete aggregate release identity derived through final publication bytes, reviewed template bytes, exact output inventory and resulting evidence hash, then bind that aggregate publication hash into a revision-fenced Project capability lock. Direct evidence hashes and mixed or substituted releases must never become authority.",
+  "gameEvidence": [
+    "AX-TOOL-CAP-015 loads individual validated evidence but does not require a recovery release aggregate or derive its publication identity.",
+    "The explicit evidence release-set tooling stages multiple capabilities, while Project adoption currently binds individual publication evidence and could be handed a mixed release set without a dedicated aggregate verifier.",
+    "Recovery policy requires P-final to bind P-template and the exact published output inventory before E can be accepted; accepting E directly loses reproducibility and substitution resistance."
+  ],
+  "catalogSearches": ["aggregate evidence release Project adoption binding", "validated capability evidence", "project capability adoption authorization lock publication"],
+  "compositionAttempts": [{
+    "capabilityIds": ["AX-TOOL-CAP-015", "AX-TOOL-CAP-011", "AX-TOOL-CAP-017"],
+    "blockingConstraints": ["signature", "effects", "dependency", "compatibility"],
+    "rationale": "Individual evidence loading, published capability adoption authorization and Project lock mutation are reusable adjacent boundaries, but none requires a complete aggregate P-final to P-template to output-inventory to E chain or rejects cross-release mixing before issuing a Project-lock binding. This is distinct from EVIDAUTH1, which authenticates reviewers and owns no release or Project identity."
+  }],
+  "contract": {
+    "signature": "createAggregateEvidenceReleaseAuthority(digest): { load(aggregate): AggregateRelease; bindProjectLock(release, projectId, expectedRevision): AggregateProjectBinding }",
+    "failurePolicy": "Reject direct E-only inputs, missing chain members, mutable or accessor-bearing objects, duplicate or unsorted capability IDs, stale Project revisions, inconsistent aggregate IDs, mixed release IDs, substituted P-final/P-template/inventory/evidence hashes, unknown fields and partial adoption before returning any authority. Mutate no Project directly.",
+    "determinism": "Canonical sorted releases derive each E from P-final, P-template and exact output inventory, then derive one aggregate publication hash. Equivalent complete inputs produce byte-identical frozen releases and Project bindings independent of caller object order."
+  },
+  "effects": ["read:capability.aggregate-release", "read:publication.output-inventory", "write:aggregate-evidence-authority", "write:project-lock-binding-handoff"],
+  "performance": { "hotPath": false, "budget": "Cold loading of 256 releases and 4096 output inventory rows P95 <= 25 ms.", "allocationPolicy": "Own bounded canonical hashes, IDs, inventory rows and frozen handoff receipts only; retain no source bytes, Project workspace, editor, runtime, filesystem or callback aliases." },
+  "compatibility": ["AXIOM_API_1", "ES2022", "AXCAPEVID2", "project-capability-lock-v2", "aggregate-release-only"],
+  "fallback": "Keep recovered capabilities non-importable and the Project lock unchanged. Report the missing or mixed aggregate chain; never fall back to a direct E hash or partial release.",
+  "dependencies": ["AX-TOOL-CAP-015", "AX-TOOL-CAP-029", "AX-PRJ-190"],
+  "plannedEvidence": ["contract", "direct-e-rejection", "missing-mixed-substituted-release-matrix", "aggregate-hash-determinism", "project-revision-binding", "failure-rollback", "play-isolation", "standalone-exclusion", "performance-non-hot", "security-license", "accessibility-not-applicable"],
+  "provenance": { "author": "axiom-rewrite-agent", "license": "project-owned" }
+}

@@ -1,0 +1,92 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "playIsolation",
+  "rationale": "The candidate suite executes without Play or runtime owners and permits Scene mutation only through the supplied authoring command adapter.",
+  "subject": {
+    "kind": "capability-request",
+    "subjectId": "AX-REQ-20260824-ASPLACE01",
+    "subjectSha256": "1383eaeb71add3992d0884947703e12e21a97a756956051023d616e635228279",
+    "contractIds": [
+      "AX-AST-143"
+    ]
+  },
+  "invocation": {
+    "runner": "candidate-test",
+    "argv": [
+      "candidate/typed-asset-placement.test.mjs"
+    ],
+    "cwd": "experiments/candidates/AX-REQ-20260824-ASPLACE01",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "candidate",
+      "path": "candidate.json",
+      "sha256": "1383eaeb71add3992d0884947703e12e21a97a756956051023d616e635228279"
+    },
+    {
+      "kind": "publication",
+      "path": "publication.json",
+      "sha256": "cf56e05b18a76b4c9dbcdf912ef4980848d83fa2884659634d305e8268e4e36a"
+    },
+    {
+      "kind": "internalContracts",
+      "path": "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
+      "sha256": "1bfbe39464f1a124e414c217038b55423cd6826fb5abe3f0ac4cb5c2e3d80389"
+    },
+    {
+      "kind": "publicationInput",
+      "path": "publication-input.json",
+      "sha256": "a0617ced89083301a7754b13578de71f16159853b690d1a0d0f9f5315ff67143"
+    },
+    {
+      "kind": "runtime",
+      "path": "candidate/typed-asset-placement.ts",
+      "sha256": "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3"
+    },
+    {
+      "kind": "test",
+      "path": "candidate/typed-asset-placement.test.mjs",
+      "sha256": "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d"
+    },
+    {
+      "kind": "manifest",
+      "path": "candidate/manifest.json",
+      "sha256": "5a44996ce8653675ee4cc16ba9180bb08379cbc1db9946d181544b427569dfae"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "4e62be2f7dac5565f62113fb3a3463eef67815c48d8428f0e77e81f12a3047e2",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "evidence/gates/playIsolation.stdout.txt",
+        "sha256": "4e62be2f7dac5565f62113fb3a3463eef67815c48d8428f0e77e81f12a3047e2"
+      },
+      {
+        "kind": "stderr",
+        "path": "evidence/gates/playIsolation.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "result": {
+    "status": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-08-24T04:00:54.988Z",
+    "finishedAt": "2026-08-24T04:00:55.314Z"
+  },
+  "executionKey": "81c9a579996cf5a2c17afae4df6d31014268a8b206c30be370ba94875fedf017",
+  "resultHash": "30f5e7fd26ab29da002641b8d0b031ce538f53f0216bebd83e9fc0a8d01aad8d"
+}

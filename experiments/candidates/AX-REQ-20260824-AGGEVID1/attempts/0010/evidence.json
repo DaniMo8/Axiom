@@ -1,0 +1,28 @@
+{
+  "format": "AXIOM_ISOLATED_EXPERIMENT_ATTEMPT_V1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "attempt": "0010",
+  "status": "research-only",
+  "kind": "warm-worker-verification-broker",
+  "modes": [0, 1, 2],
+  "canonicalDigestParity": true,
+  "reverseCompletionParity": true,
+  "callerBuffersTransferred": false,
+  "hostResultMetadataBoundToSnapshot": true,
+  "cancellation": "unsupported",
+  "peakMemoryMeasured": false,
+  "benchmark": {
+    "samplesPerMode": 30,
+    "releases": 64,
+    "outputRows": 256,
+    "budgetMsP95": 25,
+    "zeroWorkerWarmP95Ms": 20.6262,
+    "oneWorkerWarmP95Ms": 25.0567,
+    "twoWorkerWarmP95Ms": 34.9193,
+    "oneWorkerStartupMs": 64.1227,
+    "twoWorkerStartupMs": 115.3787,
+    "decision": "worker-modes-fail-unchanged-budget"
+  },
+  "approval": false,
+  "lifecycleTransition": false
+}

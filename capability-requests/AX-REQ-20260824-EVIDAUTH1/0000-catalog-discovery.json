@@ -1,0 +1,258 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-EVIDAUTH1",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "capability lifecycle local session authorization evidence review",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 86,
+      "matches": [
+        {
+          "id": "AX-TOOL-CAP-022",
+          "name": "createCapabilityLifecycleSessionHost",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-lifecycle-session.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:lifecycle",
+            "source:lifecycle",
+            "name:session",
+            "source:session"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-024",
+          "name": "authenticateCapabilityLifecycleSession",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-lifecycle-session.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:lifecycle",
+            "source:lifecycle",
+            "name:session",
+            "source:session"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-025",
+          "name": "destroyCapabilityLifecycleSessionHost",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-lifecycle-session.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:lifecycle",
+            "source:lifecycle",
+            "name:session",
+            "source:session"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-021",
+          "name": "authorizeCapabilityLifecycleAction",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-lifecycle-authorization.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:lifecycle",
+            "source:lifecycle",
+            "source:authorization"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-023",
+          "name": "exchangeCapabilityLifecycleBootstrap",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-lifecycle-session.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:lifecycle",
+            "source:lifecycle",
+            "source:session"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-015",
+          "name": "loadValidatedCapabilityEvidence",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/validated-capability-evidence.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 96,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:evidence",
+            "source:evidence"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-026",
+          "name": "beginCapabilityLifecycleOperation",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-lifecycle-operation.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 96,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:lifecycle",
+            "source:lifecycle"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-027",
+          "name": "completeCapabilityLifecycleOperation",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-lifecycle-operation.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 96,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:lifecycle",
+            "source:lifecycle"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-028",
+          "name": "readCapabilityLifecycleOperation",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-lifecycle-operation.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 96,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:lifecycle",
+            "source:lifecycle"
+          ]
+        },
+        {
+          "id": "AX-APP-511",
+          "name": "confirmCapabilityLifecycleAction",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 88,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:lifecycle"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-EVIDAUTH1",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "a1971fd277d8f8025e950da4256cce9feed72311369f0e479e3f7104aae60b6a"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-TOOL-CAP-021",
+          "AX-TOOL-CAP-022",
+          "AX-TOOL-CAP-023",
+          "AX-TOOL-CAP-024",
+          "AX-TOOL-CAP-025"
+        ],
+        "blockingConstraints": [
+          "ownership",
+          "effects",
+          "dependency",
+          "compatibility"
+        ],
+        "rationale": "Approved lifecycle sessions and action authorization provide local authentication, CSRF, expiry, roles, and evidence fences for ordinary capability transitions. They do not define the two recovery-specific roles, bind the seven exact recovery authorities and affected IDs, separate assertion review from accessibility waiver, or consume each session and subject exactly once. Extending their approved production contract directly would bypass capability review.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-TOOL-CAP-021",
+            "name": "authorizeCapabilityLifecycleAction",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-lifecycle-authorization.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-TOOL-CAP-022",
+            "name": "createCapabilityLifecycleSessionHost",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-lifecycle-session.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-TOOL-CAP-023",
+            "name": "exchangeCapabilityLifecycleBootstrap",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-lifecycle-session.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-TOOL-CAP-024",
+            "name": "authenticateCapabilityLifecycleSession",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-lifecycle-session.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-TOOL-CAP-025",
+            "name": "destroyCapabilityLifecycleSessionHost",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-lifecycle-session.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "5d18131c9409d3b7d25ffd9bb620d33bb0dae108395e385e9808fbb8e602e3ab"
+  }
+}

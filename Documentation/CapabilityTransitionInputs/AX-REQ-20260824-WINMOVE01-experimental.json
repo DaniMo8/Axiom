@@ -1,0 +1,17 @@
+{
+  "sequence": 3,
+  "to": "experimental",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T07:33:00Z",
+  "rationale": "Implemented the contracted Windows-only primitive as an isolated .NET 9.0.306 candidate with direct Kernel32 FlushFileBuffers, GetFileInformationByHandleEx and MoveFileExW REPLACE_EXISTING|WRITE_THROUGH calls. Three adversarial temp-workspace fixtures prove exact publication flags and bytes, stale-hash/alias/reparse rejection with preservation, and stable outcome-unknown decline without retry. The persistent native-host 4 KiB primitive measured 3.4126 ms P95 over 300 samples after 50 warmups against the unchanged 5 ms budget. No native dependency was downloaded and no production module was changed.",
+  "artifactHash": "bf0d1ae48c12de94218415f958c244cc014749611d3de85c6e56d3e05274cc1f",
+  "evidenceHashes": [
+    "f83886b0fa536f00d341b6871e1845f116548b00b1061ef0545afc3935f0f3a0",
+    "083209f4691559bcc9ff1e0bdf88fcb9a3f5372156203ac77292367f0746d959",
+    "fe0fd627a521158fb61054ac04fbe3efb405c9aeab5eb738a3d6d24d179d652c",
+    "fdf83ddb7cd14ccea2dce13ce61425206d2a4c5f97720dad8a48317ac2da09ed",
+    "bf9d40046d2ad32a81e489eef1c05790dc21738f5f243fc65f25a560239119eb",
+    "0d90e0c383c49825831834f57624c07103c3b8c685b215797e8a3caaff98dda2"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

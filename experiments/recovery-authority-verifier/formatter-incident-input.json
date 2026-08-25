@@ -1,0 +1,46 @@
+{
+  "format": "AXCAPEVIDRECOVERYVERIFYINPUT1",
+  "incidentId": "AX-RECOVERY-20260824-FORMATTER01",
+  "audit": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter.json",
+    "sha256": "adce0ddd3aa2ebbbbcab78fc36f6f6637799b74c7cde59fc3aa530fe5ce46553"
+  },
+  "artifactPaths": [
+    "src/assets/asset-package-rights-evidence.ts",
+    "src/assets/asset-validation-evidence.ts",
+    "src/assets/rig-validation.ts",
+    "src/assets/typed-asset-placement.ts",
+    "src/interaction/stable-scene-selection.ts",
+    "src/world/world-media-emitter-placement.ts",
+    "tests/asset-package-rights-evidence.test.ts",
+    "tests/asset-package-rights-isolation.test.mjs",
+    "tests/asset-validation-evidence-isolation.test.mjs",
+    "tests/asset-validation-evidence.test.ts",
+    "tests/rig-validation-isolation.test.mjs",
+    "tests/rig-validation.test.ts",
+    "tests/stable-scene-selection.test.ts",
+    "tests/typed-asset-placement.test.mjs",
+    "tests/world-media-emitter-placement.test.mjs"
+  ],
+  "affectedContractIds": [
+    "AX-ADB-068",
+    "AX-ADB-069",
+    "AX-AST-119",
+    "AX-AST-120",
+    "AX-AST-121",
+    "AX-AST-122",
+    "AX-AST-123",
+    "AX-AST-124",
+    "AX-AST-125",
+    "AX-AST-126",
+    "AX-AST-135",
+    "AX-AST-136",
+    "AX-AST-143",
+    "AX-SEL-001",
+    "AX-WLD-068"
+  ],
+  "excludedActorIds": [
+    "local-development:recovery-auditor"
+  ],
+  "verificationTime": "2026-08-24T16:30:00.000Z"
+}

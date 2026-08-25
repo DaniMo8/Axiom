@@ -1,0 +1,146 @@
+{
+  "format": "AXCAPREVALIDATECAND1",
+  "reason": "unrecoverable-before",
+  "risk": "unrecoverable-before",
+  "batch": {
+    "contractIds": [
+      "AX-AST-135",
+      "AX-AST-136"
+    ],
+    "source": "src/assets/asset-package-rights-evidence.ts"
+  },
+  "recoveryAudit": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter.json",
+    "sha256": "86affd0c7273cd066b20bfcb5b487ff1dc610d0bc8f8e29536f7d8ff7271008b"
+  },
+  "catalog": {
+    "path": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+    "sha256": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254"
+  },
+  "facade": [
+    {
+      "path": "validated/facades/asset.mjs",
+      "sha256": "f9bea3dbcfa0fe77621014a8553b80826a7f9f30188928cbcb47acc29fc438e4"
+    }
+  ],
+  "importMap": {
+    "path": "validated/import-map.json",
+    "sha256": "78fcdf9a46df34b716fcef2cbc4f56518fb7580be69f662268191474f676f774"
+  },
+  "capabilities": [
+    {
+      "contractId": "AX-AST-135",
+      "identitySha256": "52c96dd790469b8f746f5f11e72e7698a96a4bdad1ea3d53da9ea61c0cc04897",
+      "publicIdentitySha256": "58b8c2309c91e5ad2b46120740efcf059c771b80035fe98f2f189acb49c55256",
+      "manifest": {
+        "path": "validated/asset/package-rights/AX-AST-135/capability.json",
+        "sha256": "6e69270d58aefa7574706f0003f5a57db32659a5f93b9eea88ebec8404c08316"
+      },
+      "evidence": {
+        "path": "validated/asset/package-rights/AX-AST-135/evidence.json",
+        "sha256": "0913aacbab1880fa346e90cf825327241f33acf9c18f5f9fff502b250103d6ab"
+      },
+      "focusedTests": [
+        "tests/asset-package-rights-evidence.test.ts",
+        "tests/asset-package-rights-isolation.test.mjs"
+      ],
+      "artifacts": [
+        {
+          "path": "src/assets/asset-package-rights-evidence.ts",
+          "priorEvidenceSha256": "ce59443ca18e78438591d0fd7c0eb5d75f4910748835ff12eacaf3999e8f2df1",
+          "afterSha256": "2f9fcc6d5a5143929c6ba3bc18e982872e67c569c823e1894b55a79a11d512d5",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "tests/asset-package-rights-evidence.test.ts",
+          "priorEvidenceSha256": "672d710fcdc7e74d77685e18d78023b6eb5dfe25ef36df1578c3b564d5dbb068",
+          "afterSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "tests/asset-package-rights-isolation.test.mjs",
+          "priorEvidenceSha256": "8a850c75a2e1eaa9f2196f08688d8f73c63fe0bbec0990fa1e93142a77d847ef",
+          "afterSha256": "c1c988c55f19834ed430bb1e928c8e561e3ffb857f1cba3dafa6a83b2dd428c8",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "Documentation/ASSET_WORKSPACE_SPECIFICATION.md",
+          "priorEvidenceSha256": "9e017160e6eb305ff717ded2ca0ba81da9fee67d686759dcb74a1daec295d5d4",
+          "afterSha256": "9e017160e6eb305ff717ded2ca0ba81da9fee67d686759dcb74a1daec295d5d4",
+          "recovery": "unchanged"
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-136",
+      "identitySha256": "b31be996348dc8553cba1561c22f96241209acb1b0ffb010a44891caaa4053ef",
+      "publicIdentitySha256": "58b8c2309c91e5ad2b46120740efcf059c771b80035fe98f2f189acb49c55256",
+      "manifest": {
+        "path": "validated/asset/package-rights/AX-AST-136/capability.json",
+        "sha256": "677af5b2532f9bf06be62bf3dcff553e9faa0e6e333931b72d8a20b8e21d9920"
+      },
+      "evidence": {
+        "path": "validated/asset/package-rights/AX-AST-136/evidence.json",
+        "sha256": "f301f55b0cc1a9cdb936be30553f9dca2d0c6d5ff468c1804ffd7f1b5e00325a"
+      },
+      "focusedTests": [
+        "tests/asset-package-rights-evidence.test.ts",
+        "tests/asset-package-rights-isolation.test.mjs"
+      ],
+      "artifacts": [
+        {
+          "path": "src/assets/asset-package-rights-evidence.ts",
+          "priorEvidenceSha256": "ce59443ca18e78438591d0fd7c0eb5d75f4910748835ff12eacaf3999e8f2df1",
+          "afterSha256": "2f9fcc6d5a5143929c6ba3bc18e982872e67c569c823e1894b55a79a11d512d5",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "tests/asset-package-rights-evidence.test.ts",
+          "priorEvidenceSha256": "672d710fcdc7e74d77685e18d78023b6eb5dfe25ef36df1578c3b564d5dbb068",
+          "afterSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "tests/asset-package-rights-isolation.test.mjs",
+          "priorEvidenceSha256": "8a850c75a2e1eaa9f2196f08688d8f73c63fe0bbec0990fa1e93142a77d847ef",
+          "afterSha256": "c1c988c55f19834ed430bb1e928c8e561e3ffb857f1cba3dafa6a83b2dd428c8",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "Documentation/ASSET_WORKSPACE_SPECIFICATION.md",
+          "priorEvidenceSha256": "9e017160e6eb305ff717ded2ca0ba81da9fee67d686759dcb74a1daec295d5d4",
+          "afterSha256": "9e017160e6eb305ff717ded2ca0ba81da9fee67d686759dcb74a1daec295d5d4",
+          "recovery": "unchanged"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Documentation/ASSET_WORKSPACE_SPECIFICATION.md",
+      "priorEvidenceSha256": "9e017160e6eb305ff717ded2ca0ba81da9fee67d686759dcb74a1daec295d5d4",
+      "afterSha256": "9e017160e6eb305ff717ded2ca0ba81da9fee67d686759dcb74a1daec295d5d4",
+      "recovery": "unchanged"
+    },
+    {
+      "path": "src/assets/asset-package-rights-evidence.ts",
+      "priorEvidenceSha256": "ce59443ca18e78438591d0fd7c0eb5d75f4910748835ff12eacaf3999e8f2df1",
+      "afterSha256": "2f9fcc6d5a5143929c6ba3bc18e982872e67c569c823e1894b55a79a11d512d5",
+      "recovery": "unrecoverable"
+    },
+    {
+      "path": "tests/asset-package-rights-evidence.test.ts",
+      "priorEvidenceSha256": "672d710fcdc7e74d77685e18d78023b6eb5dfe25ef36df1578c3b564d5dbb068",
+      "afterSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+      "recovery": "unrecoverable"
+    },
+    {
+      "path": "tests/asset-package-rights-isolation.test.mjs",
+      "priorEvidenceSha256": "8a850c75a2e1eaa9f2196f08688d8f73c63fe0bbec0990fa1e93142a77d847ef",
+      "afterSha256": "c1c988c55f19834ed430bb1e928c8e561e3ffb857f1cba3dafa6a83b2dd428c8",
+      "recovery": "unrecoverable"
+    }
+  ],
+  "semanticEquality": "not-established",
+  "requiredDecision": "full-fresh-independent-reapproval"
+}

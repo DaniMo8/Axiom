@@ -1,0 +1,58 @@
+{
+  "format": "AXCAPPUB1",
+  "requestId": "AX-REQ-20260824-EVIDAUTH1",
+  "contractId": "AX-TOOL-CAP-031",
+  "exportName": "createExplicitEvidenceAuthorizationCeremony",
+  "version": "1.0.0",
+  "domain": "game",
+  "files": [
+    {
+      "kind": "runtime",
+      "source": "publication/runtime.ts",
+      "target": "src/tooling/explicit-evidence-local-authorization.ts",
+      "sha256": "a80921ac943a9ed54a3c99db5f2f86c25333ee727ad84fae3aeb9c10a52b279c"
+    },
+    {
+      "kind": "test",
+      "source": "publication/test.mjs",
+      "target": "tests/explicit-evidence-local-authorization.test.mjs",
+      "sha256": "775d9df32ab0e335631fb633593df6a766c06aaeca59cf77a57ecc63bfa7bbb7"
+    },
+    {
+      "kind": "manifest",
+      "source": "publication/manifest.json",
+      "target": "validated/game/explicit-evidence-local-authorization-ceremony/AX-TOOL-CAP-031/capability.json",
+      "sha256": "7ac93eabf0b15c0442293ffec19aacd6e85c1380560d6875abd5ce37ac35f74f"
+    },
+    {
+      "kind": "facade",
+      "source": "publication/game.mjs",
+      "target": "validated/facades/game.mjs",
+      "sha256": "b8027d689d6c7db413bfd3f9eb0a0328b8a32634fec1e12b4900531e1c035be6"
+    },
+    {
+      "kind": "registry",
+      "source": "publication/registry.md",
+      "target": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "f5a42785628fe2ee137674d494f0deb1839cbb5c0b5211211ad047ff799d1111"
+    },
+    {
+      "kind": "catalog",
+      "source": "publication/catalog.json",
+      "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+      "sha256": "26bf8eda939e304e45afc70079ac4e5b2f6b45eb62eb397711ec91066793493b"
+    },
+    {
+      "kind": "import-map",
+      "source": "publication/import-map.json",
+      "target": "validated/import-map.json",
+      "sha256": "55fb86f9806e6fae8b681724ed14c79c4a522cc751e28a75574a8d9918b75571"
+    },
+    {
+      "kind": "allowlist",
+      "source": "publication/allowlist.json",
+      "target": "production-modules.json",
+      "sha256": "f6652eb13b6d86e8259f43a78f99ef7d5789ba3bda40da53cc37cb879243fcd2"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "format": "AXCAPSCAFFOLD1",
+  "requestId": "AX-REQ-20260824-ACTDRAW01",
+  "actor": "axiom-rewrite-shell-agent",
+  "timestamp": "2026-08-24T17:30:00.000Z",
+  "requestHash": "5b760c146f859f273484c743e81c23768a2d13abbad8935a723c68042b039443",
+  "candidatePath": "experiments/candidates/AX-REQ-20260824-ACTDRAW01",
+  "status": "experimental"
+}

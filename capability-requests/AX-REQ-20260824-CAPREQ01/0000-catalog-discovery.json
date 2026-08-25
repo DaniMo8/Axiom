@@ -1,0 +1,215 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-CAPREQ01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "project capability requirement ledger unresolved retry policy",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 42,
+      "matches": [
+        {
+          "id": "AX-EVT-027",
+          "name": "createEventRetryPolicy",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/event-retry-policy.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 96,
+          "reasons": [
+            "name:retry",
+            "source:retry",
+            "name:policy",
+            "source:policy"
+          ]
+        },
+        {
+          "id": "AX-EVT-030",
+          "name": "destroyEventRetryPolicy",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/event-retry-policy.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 96,
+          "reasons": [
+            "name:retry",
+            "source:retry",
+            "name:policy",
+            "source:policy"
+          ]
+        },
+        {
+          "id": "AX-APP-473",
+          "name": "initializeCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-474",
+          "name": "replaceCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-475",
+          "name": "setCapabilityRequestsUiPublisher",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-476",
+          "name": "destroyCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-511",
+          "name": "confirmCapabilityLifecycleAction",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-RDY-002",
+          "name": "createEngineCapabilityRegistry",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/engine-capability-registry.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-RDY-003",
+          "name": "resolveDemoCapabilityProviders",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/engine-capability-registry.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-RDY-004",
+          "name": "destroyEngineCapabilityRegistry",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/engine-capability-registry.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-CAPREQ01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "f0d9b1af22af67ec49f8dce45e296feb89b92ec1e1679e2d8a4bc18b992862ed"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-APP-473",
+          "AX-RDY-002",
+          "AX-EVT-027"
+        ],
+        "blockingConstraints": [
+          "ownership",
+          "effects",
+          "fallback",
+          "dependency"
+        ],
+        "rationale": "The nearest approved functions own the Capability Requests presentation, an in-memory engine capability registry, and Event retry policy. None owns a canonical Project-v2 requirement record, stable authored targets, Save/Open persistence, deterministic Play/Build gates, or reviewed non-executing retry authorization. Composing their transient owners cannot create missing durable Project authority without a new validated contract.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-APP-473",
+            "name": "initializeCapabilityRequestsUi",
+            "domain": "game",
+            "capability": "app",
+            "source": "src/app/capability-requests-ui.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-RDY-002",
+            "name": "createEngineCapabilityRegistry",
+            "domain": "game",
+            "capability": "gameplay",
+            "source": "src/gameplay/engine-capability-registry.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-EVT-027",
+            "name": "createEventRetryPolicy",
+            "domain": "game",
+            "capability": "gameplay",
+            "source": "src/gameplay/event-retry-policy.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "64483e00594aea5ed5eb890debcd6f8ac3063f72520074dacfd1954cc9763873"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "sequence": 14,
+  "from": "verified",
+  "to": "approved",
+  "actor": "subagent:placement-programmer",
+  "timestamp": "2026-08-24T04:30:00.000Z",
+  "rationale": "Independent production-surface review approved the exact factory-only runtime, public-boundary behavior tests, governed internal contracts, staged publication, and fresh executable receipts. The relocation gate now verifies the declared production export and every private helper before approval, closing both defects found by prior post-publication governance runs.",
+  "artifactHash": "5c1f92d6a0132d0b8aa8985419e0fda00faa8ad7d405b56d5b97fc2a88432722",
+  "evidenceHashes": [
+    "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3",
+    "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d",
+    "27c3527549d06efcad56bc40a0cb0947b15b95d2d497070b802841bca6012ab5",
+    "2ebc18797526124c6c9fb7ffd6e68b8c09c495be0ac2882f934ec1bad8fe5e61",
+    "32dcba1368eafcb01f8637a75019336770e4d3d99300ac7aa181e2e54d9065c4",
+    "52232e1be7cd8d780ab9429e053190b537b275786d8b2a549026c47d6be1751e",
+    "54257cad4a4bee1e634be31067c564b5b741ec0012ae3610b0370e09ceaae627",
+    "5a44996ce8653675ee4cc16ba9180bb08379cbc1db9946d181544b427569dfae",
+    "64e918888b9422cb2c77a8278267e7453d18c0ae36d722cff6fad1b48ed7faf0",
+    "69b7f256ad16498af496a9b8f38b99d0c4b0e4d24e9498586fb85d340418262a",
+    "b89ef87921981107a929c7c8901d96f4e9edab8254513e5125eb317b40f5a0c3",
+    "b9faec9fdddc1490d2e70f14b89de7c11f291478f788d8d0d37dff1e70d24bf5",
+    "f0448c63c6c168a3f8985d841f1690201c9a3fec1253fb2d2ac45878e40b9d7b",
+    "f5383b02192be30ab66f1bc05a2f101ca217516e49971017f772a0c8ab63c2fb",
+    "fd75b5850caa54a2abba39124547700149102a568cbe6862a07f3caa295a57c8"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

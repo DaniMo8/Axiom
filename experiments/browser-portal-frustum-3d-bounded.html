@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>M28 bounded 3D portal-frustum browser evidence</title>
+<pre id="result">running</pre>
+<script type="module">
+  import {
+    compareBoundedPortalFrustum3d,
+    compareNonParallelPortalFrustum3d,
+    measureBoundedPortalFrustum3d,
+    measurePortalPlaneCrossing3d,
+  } from "/dist/experiments/portal-frustum-3d-bounded-lab.js?v=3";
+  const comparisonStarted = performance.now();
+  const comparison = compareBoundedPortalFrustum3d(2_000);
+  const comparisonMilliseconds = performance.now() - comparisonStarted;
+  const nonParallelStarted = performance.now();
+  const nonParallel = compareNonParallelPortalFrustum3d(3_000);
+  const nonParallelMilliseconds = performance.now() - nonParallelStarted;
+  document.querySelector("#result").textContent = JSON.stringify({
+    hot: measureBoundedPortalFrustum3d(10_000),
+    comparison,
+    comparisonMilliseconds,
+    nonParallel,
+    nonParallelMilliseconds,
+    planeCrossing: measurePortalPlaneCrossing3d(),
+  }, null, 2);
+</script>

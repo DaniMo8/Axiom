@@ -1,0 +1,18 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-MEDPROJ01",
+  "sequence": 3,
+  "from": "contracted",
+  "to": "experimental",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T15:20:00.000Z",
+  "rationale": "The isolated AX-WLD-069 candidate now implements exactly one annotated factory with no imports. It compiles deeply owned canonical Audio/VFX lanes, resource deduplication, explicit blockers and warnings, aggregate budgets, readiness and digest without platform or editor ownership. Nine focused tests cover field binding, order determinism, blocker classes, warnings, budget boundaries, disabled emitters, hostile containers, invalid normalized VFX products and DOM/Audio/GPU/source-byte isolation; experiment type checking passes. Production import remains forbidden pending full governed gates and independent review.",
+  "artifactHash": "cfb7b1bacb654651990adc27ebd061044670d737fbc322ae587e43c436406960",
+  "evidenceHashes": [
+    "1c981565b728ccf46c489af1f57cc0e6b4236941fdacaa4be9b1279ef21fc5e0",
+    "2890eb8500c65db2b7c131908d092af2b37714e256880ef5b2146d37d8cd689a",
+    "cfb7b1bacb654651990adc27ebd061044670d737fbc322ae587e43c436406960",
+    "d4780989d4af7953abd502c60d3b6b96d3919c3c78e0b7b058cc30ff3dab44b0"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

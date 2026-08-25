@@ -1,0 +1,6 @@
+{
+  "format": "AXCAPPUBINPUT1",
+  "runtime": { "source": "candidate/src/project/project-capability-requirement-ledger.ts", "target": "src/project/project-capability-requirement-ledger.ts" },
+  "test": { "source": "candidate/tests/project-capability-requirement-ledger.test.ts", "target": "tests/project-capability-requirement-ledger.test.ts" },
+  "manifest": { "source": "candidate/manifest.json", "target": "validated/game/project-capability-requirement-ledger/AX-PRJ-191/capability.json" }
+}

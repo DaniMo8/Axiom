@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: creates append-only deterministic attempts and rejects stale sequences
+ok 1 - creates append-only deterministic attempts and rejects stale sequences
+  ---
+  duration_ms: 2.988
+  type: 'test'
+  ...
+# Subtest: retains failed attempts and selects the newest complete passing fresh attempt
+ok 2 - retains failed attempts and selects the newest complete passing fresh attempt
+  ---
+  duration_ms: 22.2779
+  type: 'test'
+  ...
+# Subtest: rejects stale, mixed, duplicate, incomplete, and tampered evidence
+ok 3 - rejects stale, mixed, duplicate, incomplete, and tampered evidence
+  ---
+  duration_ms: 1.65
+  type: 'test'
+  ...
+# Subtest: interruption recovery resumes only a fresh open attempt without replay
+ok 4 - interruption recovery resumes only a fresh open attempt without replay
+  ---
+  duration_ms: 2.2345
+  type: 'test'
+  ...
+# Subtest: imports legacy receipts at read-only sequence zero
+ok 5 - imports legacy receipts at read-only sequence zero
+  ---
+  duration_ms: 0.8336
+  type: 'test'
+  ...
+# Subtest: enforces hostile bounds
+ok 6 - enforces hostile bounds
+  ---
+  duration_ms: 0.455
+  type: 'test'
+  ...
+# Subtest: relocated approved factory owns the bounded append-only ledger
+ok 7 - relocated approved factory owns the bounded append-only ledger
+  ---
+  duration_ms: 3.5475
+  type: 'test'
+  ...
+# Subtest: publishes a real file-backed attempt without mutable replacement
+ok 8 - publishes a real file-backed attempt without mutable replacement
+  ---
+  duration_ms: 25.0306
+  type: 'test'
+  ...
+# Subtest: recovers a process interruption after durable staging and before publication
+ok 9 - recovers a process interruption after durable staging and before publication
+  ---
+  duration_ms: 122.2588
+  type: 'test'
+  ...
+# Subtest: rejects tampered staged bytes without publishing them
+ok 10 - rejects tampered staged bytes without publishing them
+  ---
+  duration_ms: 127.5847
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 475.9779

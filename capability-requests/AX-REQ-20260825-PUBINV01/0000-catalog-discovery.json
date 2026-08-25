@@ -1,0 +1,212 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260825-PUBINV01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "validated capability evidence manifests",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 37,
+      "matches": [
+        {
+          "id": "AX-TOOL-CAP-015",
+          "name": "loadValidatedCapabilityEvidence",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/validated-capability-evidence.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:validated",
+            "source:validated",
+            "name:capability",
+            "source:capability",
+            "name:evidence",
+            "source:evidence"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-003",
+          "name": "loadValidatedCapabilityManifests",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/validated-capability-manifest.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 136,
+          "reasons": [
+            "name:validated",
+            "source:validated",
+            "name:capability",
+            "source:capability",
+            "name:manifests"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-008",
+          "name": "verifyCapabilityCandidateEvidence",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-request.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 88,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:evidence"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-014",
+          "name": "evaluateValidatedCapabilityCompositions",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-discovery.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 88,
+          "reasons": [
+            "name:validated",
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-019",
+          "name": "composeCapabilityEvidenceComparison",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-request.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 88,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:evidence"
+          ]
+        },
+        {
+          "id": "AX-APP-473",
+          "name": "initializeCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-474",
+          "name": "replaceCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-475",
+          "name": "setCapabilityRequestsUiPublisher",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-476",
+          "name": "destroyCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-511",
+          "name": "confirmCapabilityLifecycleAction",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260825-PUBINV01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "b6dca5474a6768766338a26ac770556e45b87b70c1c8955c6b1afaecf345f92f"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-TOOL-CAP-003",
+          "AX-TOOL-CAP-015"
+        ],
+        "blockingConstraints": [
+          "signature",
+          "ownership",
+          "effects",
+          "dependency",
+          "compatibility"
+        ],
+        "rationale": "These approved or catalogued functions validate adjacent manifest, evidence and Project facts, but their returned frozen records are structurally forgeable and expose no nominal one-use complete-membership owner, immutable byte lease, publication-generation fence or release-once ledger. This request is merge-linked supporting work for AGGEVID1 rather than a replacement for aggregate composition.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-TOOL-CAP-003",
+            "name": "loadValidatedCapabilityManifests",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/validated-capability-manifest.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-TOOL-CAP-015",
+            "name": "loadValidatedCapabilityEvidence",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/validated-capability-evidence.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "38ecc39460b2773b4a5cfe6cf1a1a0518182b9d85199d20b892b1f340a2b4478"
+  }
+}

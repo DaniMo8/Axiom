@@ -1,0 +1,12 @@
+{
+  "format": "AXIOM_ISOLATED_EXPERIMENT_ATTEMPT_V1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "attempt": "0008",
+  "status": "research-only",
+  "kind": "differential-corpus",
+  "oracle": "attempt-0003-v3",
+  "candidate": "attempt-0007-v7",
+  "resourceTierComplete": false,
+  "approval": false,
+  "lifecycleTransition": false
+}

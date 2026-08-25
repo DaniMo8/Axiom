@@ -1,0 +1,13 @@
+{
+  "sequence": 2,
+  "to": "contracted",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T18:32:00Z",
+  "rationale": "Contracted a one-use synchronous x64 local-NTFS boundary retaining staged and destination-directory handles through NtSetInformationFile, byte-exact layout and NTSTATUS/IO_STATUS_BLOCK agreement, exact prior/published/foreign reconciliation, diagnostic-only Win32 mapping, bounded allocations, and refusal of path fallback or undocumented strict durability.",
+  "artifactHash": "e24020bb21fb8c864e5873cde62a5009c9de4477019cc91c98f9d243be4bba2e",
+  "evidenceHashes": [
+    "e24020bb21fb8c864e5873cde62a5009c9de4477019cc91c98f9d243be4bba2e",
+    "7e61a788da77e96814eceac56b91fe9f043818c148f6d919f7b45d816c96938d"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "axiom.pool-workflow-acceptance/1",
+  "date": "2026-08-21",
+  "complete": true,
+  "workflow": [
+    {
+      "step": "Blender validate",
+      "evidence": "Axiom Workbench operator executed in Blender 5.1 and reported zero duplicate IDs, 65 joints and no unweighted production mesh vertices."
+    },
+    {
+      "step": "Blender export",
+      "evidence": "Deterministic builder exported an editable 263-object BLEND and Axiom GLB with three authentic skins and fifteen semantic clips."
+    },
+    {
+      "step": "Axiom review",
+      "evidence": "Visible Assets panel reported Ready · 3 authentic skins · 15 clips without JSON or DOM-text inference in the command authority."
+    },
+    {
+      "step": "Axiom import",
+      "evidence": "Visible Load pool in Axiom used the ordinary candidate-first Asset Library import and viewport replacement path."
+    },
+    {
+      "step": "Axiom presentation",
+      "evidence": "Selection and Advance presentation share the semantic race owner and publish exact actor, phase, clip, surface, camera and progress records."
+    },
+    {
+      "step": "Persistence and recovery",
+      "evidence": "Imported source uses the ordinary project Asset Library journal; patch preview rejects stale revision/digest before atomic commit."
+    },
+    {
+      "step": "Visual acceptance",
+      "evidence": "Wide and close Blender renders show the detailed pool and three non-T-pose swimmers; Axiom rendered 252/252 draws and 59,056 triangles with no console errors."
+    }
+  ],
+  "followUps": []
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Axiom M23 instancing benchmark</title></head>
+<body><h1>Axiom M23 instancing benchmark</h1><pre id="result">Running…</pre><canvas id="canvas" width="64" height="64"></canvas>
+<script type="module">
+const canvas = document.querySelector("#canvas"), result = document.querySelector("#result");
+const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, depth: false, stencil: false });
+if (gl === null) throw new Error("WebGL2 unavailable");
+const compile = (type, source) => { const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader)); return shader; };
+const vertex = compile(gl.VERTEX_SHADER, `#version 300 es
+layout(location=0) in vec2 position;layout(location=1) in vec4 i0;layout(location=2) in vec4 i1;
+layout(location=3) in vec4 i2;layout(location=4) in vec4 i3;uniform mat4 model;uniform bool instanced;
+void main(){mat4 transform=instanced?mat4(i0,i1,i2,i3):model;gl_Position=transform*vec4(position,0,1);}`);
+const fragment = compile(gl.FRAGMENT_SHADER, `#version 300 es
+precision mediump float;out vec4 color;void main(){color=vec4(1);}`), program = gl.createProgram();
+gl.attachShader(program, vertex); gl.attachShader(program, fragment); gl.linkProgram(program);
+if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+const vertices = gl.createBuffer(), indices = gl.createBuffer(), vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+gl.bindBuffer(gl.ARRAY_BUFFER, vertices); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-.5,-.5,.5,-.5,0,.5]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indices);
+gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array([0,1,2]), gl.STATIC_DRAW); gl.useProgram(program); gl.viewport(0,0,64,64);
+const instanceBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,instanceBuffer);gl.bufferData(gl.ARRAY_BUFFER,128*64,gl.DYNAMIC_DRAW);
+for(let column=0;column<4;column+=1){gl.enableVertexAttribArray(1+column);gl.vertexAttribPointer(1+column,4,gl.FLOAT,false,64,column*16);
+    gl.vertexAttribDivisor(1+column,1);}const model=gl.getUniformLocation(program,"model"),instanced=gl.getUniformLocation(program,"instanced");
+const matrices=new Float32Array(128*16);for(let instance=0;instance<128;instance+=1){const offset=instance*16;
+    matrices[offset]=1;matrices[offset+5]=1;matrices[offset+10]=1;matrices[offset+12]=(instance&7)*.001;matrices[offset+15]=1;}
+const median = values => { values.sort((a,b)=>a-b); return values[values.length>>1]; }, rows = [];
+for (const count of [1,2,3,4,6,8,12,16,24,32,64,128]) { const ordinary = [], instancedTimes = [], groups = 100;
+    for (let repetition=0; repetition<15; repetition+=1) { let start=performance.now();
+        gl.uniform1i(instanced,0);for (let group=0; group<groups; group+=1) for (let draw=0; draw<count; draw+=1){
+            gl.uniformMatrix4fv(model,false,matrices,draw*16,16);gl.drawElements(gl.TRIANGLES,3,gl.UNSIGNED_SHORT,0);}gl.finish();ordinary.push((performance.now()-start)/groups);
+        start=performance.now();gl.uniform1i(instanced,1);for (let group=0; group<groups; group+=1){gl.bindBuffer(gl.ARRAY_BUFFER,instanceBuffer);
+            gl.bufferSubData(gl.ARRAY_BUFFER,0,matrices,0,count*16);gl.drawElementsInstanced(gl.TRIANGLES,3,gl.UNSIGNED_SHORT,0,count);}gl.finish();
+        instancedTimes.push((performance.now()-start)/groups); }
+    ordinary.splice(0,3); instancedTimes.splice(0,3); const ordinaryMs=median(ordinary), instancedMs=median(instancedTimes);
+    rows.push({count,ordinaryMs,instancedMs,improvement:(ordinaryMs-instancedMs)/ordinaryMs}); }
+result.textContent=JSON.stringify({userAgent:navigator.userAgent,rows},null,2);
+</script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Axiom terrain LOD benchmark</title></head>
+<body><output id="result">pending</output><script type="module">
+import {createTerrainLodSelector,destroyTerrainLodSelector,updateTerrainLodBlocks,writeActiveTerrainLodBlocks}
+from "../dist/src/terrain/terrain-lod.js";
+const capacity=4096,selector=createTerrainLodSelector(Object.freeze({capacity,viewportScale:800,thresholdPixels:1,hysteresisRatio:.1})),
+updates=Object.freeze(Array.from({length:capacity},(_,block)=>Object.freeze({block,geometricError:block%5===0?2:.1,
+distance:50+(Math.imul(block,7919)>>>0)%1951}))),output=new Uint32Array(capacity),samples=[];
+updateTerrainLodBlocks(selector,updates);for(let run=0;run<30;run+=1){const start=performance.now();writeActiveTerrainLodBlocks(selector,output);
+samples.push(performance.now()-start);}samples.sort((a,b)=>a-b);const at=value=>samples[Math.ceil(samples.length*value)-1],result={capacity,
+active:selector.activeCount,bytes:selector.byteLength,p50:at(.5),p95:at(.95),p99:at(.99)};destroyTerrainLodSelector(selector);
+document.querySelector("#result").textContent=JSON.stringify(result);</script></body></html>

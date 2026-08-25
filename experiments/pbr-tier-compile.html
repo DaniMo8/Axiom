@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Phase 5B PBR tier compile gate</title></head>
+<body>
+  <canvas id="surface" width="32" height="32"></canvas>
+  <output id="result">running</output>
+  <script type="module">
+    import { createPbrProgram, destroyPbrProgram } from "../dist/src/gpu/pbr-resources.js";
+    const gl = document.querySelector("#surface").getContext("webgl2");
+    const result = document.querySelector("#result");
+    if (gl === null) throw new Error("WebGL2 unavailable");
+    try {
+      const owner = createPbrProgram(gl);
+      gl.useProgram(owner.program);
+      for (let tier = 0; tier <= 2; tier += 1) gl.uniform1i(owner.qualityTierLocation, tier);
+      const error = gl.getError();
+      destroyPbrProgram(gl, owner);
+      result.textContent = `compile-pass error=${error} destroyed=${owner.program === null}`;
+    } catch (error) {
+      result.textContent = `compile-fail ${error instanceof Error ? error.message : "unknown"}`;
+    }
+  </script>
+</body>
+</html>

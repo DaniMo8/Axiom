@@ -1,0 +1,14 @@
+{
+  "format": "AXIOM_DOCUMENTATION_ARCHIVE1",
+  "archivedOn": "2026-08-24",
+  "reason": "Dated audits and feedback are historical evidence, not current product guidance.",
+  "entries": [
+    { "original": "Documentation/DEMO_PROGRAMMER_USABILITY_REVIEW_2026-08-14.json", "archived": "Documentation/archive/historical/DEMO_PROGRAMMER_USABILITY_REVIEW_2026-08-14.json", "bytes": 2731, "sha256": "ce09b77a3d0e5c6015bae5f9db1cecb679af6e539badb31cf2ddc48f5ae34410" },
+    { "original": "Documentation/DEMO_REBUILD_FINAL_ACCEPTANCE_2026-08-14.json", "archived": "Documentation/archive/historical/DEMO_REBUILD_FINAL_ACCEPTANCE_2026-08-14.json", "bytes": 2056, "sha256": "681c4e46fcd7e130a603f77ffd6997a46a507c413efd2fcb2c540fe95df2f48d" },
+    { "original": "Documentation/DEMO_REBUILD_PREFLIGHT_2026-08-14.json", "archived": "Documentation/archive/historical/DEMO_REBUILD_PREFLIGHT_2026-08-14.json", "bytes": 1031, "sha256": "8d958568af18a544fa75faaa32b65c8aa7a30e702b248b8259449f74c1592dc8" },
+    { "original": "Documentation/FINAL_QA_ASSESSMENT_2026-08-13.md", "archived": "Documentation/archive/historical/FINAL_QA_ASSESSMENT_2026-08-13.md", "bytes": 6338, "sha256": "fec29a5e1f5e313ad78973e552a5dae73cb1060dfb8960a58a588dcb537b5f9b" },
+    { "original": "Documentation/LIGHT_OVERLAP_EVIDENCE_2026-08-14.md", "archived": "Documentation/archive/historical/LIGHT_OVERLAP_EVIDENCE_2026-08-14.md", "bytes": 834, "sha256": "223a0acc9e6d9e1161817625295d39dafa550fb145a3656644a0d0d84c6971a6" },
+    { "original": "Documentation/ROADMAP_RESIDUAL_AUDIT_2026-08-14.md", "archived": "Documentation/archive/historical/ROADMAP_RESIDUAL_AUDIT_2026-08-14.md", "bytes": 1667, "sha256": "7b61a5d2fd9dc07c324c6b5336fe51b508a5576aaa4498e4f97c8912e7f29a08" },
+    { "original": "Documentation/SWIMMING_PROGRAMMER_FEEDBACK_2026-08-20.json", "archived": "Documentation/archive/historical/SWIMMING_PROGRAMMER_FEEDBACK_2026-08-20.json", "bytes": 2247, "sha256": "44a63395f236eebd06fd3019eddeceb6aa39506d6859bbca03b5cb97892a41f8" }
+  ]
+}

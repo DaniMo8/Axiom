@@ -1,0 +1,90 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "productionLayout",
+  "rationale": "The exact runtime and test bytes execute after relocation to their declared production targets, with one AX-WLD-068 factory export and every private helper documented.",
+  "subject": {
+    "kind": "capability-request",
+    "subjectId": "AX-REQ-20260824-MEDPLACE01",
+    "subjectSha256": "f0c67be9b88fc0765f003abaf63cfb61e54212e52bc67bc0e70b955a21146d4c",
+    "contractIds": [
+      "AX-WLD-068"
+    ]
+  },
+  "invocation": {
+    "runner": "production-layout",
+    "argv": [],
+    "cwd": "<isolated-production-layout>",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "candidate",
+      "path": "candidate.json",
+      "sha256": "f0c67be9b88fc0765f003abaf63cfb61e54212e52bc67bc0e70b955a21146d4c"
+    },
+    {
+      "kind": "publication",
+      "path": "publication.json",
+      "sha256": "314668f67232d107efe6bd3722d2ce155bff91bfba3f8bd03dd84e7e14c5f571"
+    },
+    {
+      "kind": "internalContracts",
+      "path": "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
+      "sha256": "ab055c4422fcb97d8ab7c20b5b180327e883a376c5a53fadfb049c67989030c9"
+    },
+    {
+      "kind": "publicationInput",
+      "path": "publication-input.json",
+      "sha256": "1b7c7c12bcca668c9e87df3fea5d376e2d7502493794068492aa6ca6aaae4beb"
+    },
+    {
+      "kind": "runtime",
+      "path": "candidate/src/world/world-media-emitter-placement.ts",
+      "sha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e"
+    },
+    {
+      "kind": "test",
+      "path": "candidate/tests/world-media-emitter-placement.test.mjs",
+      "sha256": "d2e80e32276a2c79f1c09bdb0b347b3db1605734951c4512184f3cc989e2080d"
+    },
+    {
+      "kind": "manifest",
+      "path": "candidate/manifest.json",
+      "sha256": "0b113f2b9920ce4d7427157af7822fb2c4ad8fc5ea92eba1caa80a2da3b5528d"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "702f13168e085e1805a49a1382e44b468780163765af8e1df3e611f80ee3fbc8",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "evidence/gates/productionLayout.stdout.txt",
+        "sha256": "702f13168e085e1805a49a1382e44b468780163765af8e1df3e611f80ee3fbc8"
+      },
+      {
+        "kind": "stderr",
+        "path": "evidence/gates/productionLayout.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "result": {
+    "status": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-08-24T04:30:20.582Z",
+    "finishedAt": "2026-08-24T04:30:20.808Z"
+  },
+  "executionKey": "7f2c23b507a605dd8981c6b57cdd3947b991e781f4f42f60eb99b5b069014d75",
+  "resultHash": "ced19b0af2b78c3e9880c7dcb9aacd050159ae1a85cde2ab12d4fd7917217def"
+}

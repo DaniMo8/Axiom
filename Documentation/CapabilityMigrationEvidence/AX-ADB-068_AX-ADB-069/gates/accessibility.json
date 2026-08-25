@@ -1,0 +1,20 @@
+{
+  "format": "AXCAPGATEWAIVER1",
+  "gate": "accessibility",
+  "subject": {
+    "kind": "migration-batch",
+    "subjectId": "AX-ADB-068_AX-ADB-069",
+    "subjectSha256": "4f8266d74cbb345879096863076a000abffcd66193f8ca6c3ae35a5be3fe6a2c",
+    "contractIds": [
+      "AX-ADB-068",
+      "AX-ADB-069"
+    ]
+  },
+  "status": "not-applicable",
+  "rationale": "AX-ADB-068 and AX-ADB-069 are non-presentational Asset analysis and repair boundaries. They create no UI, DOM, focus, input, animation, audio, layout, or user-visible text; the Rig editor remains responsible for accessible presentation.",
+  "policyVersion": "AXCAP-POLICY-2",
+  "reviewAuthorization": {
+    "path": "Documentation/CapabilityMigrationReviews/AX-ADB-068_AX-ADB-069/authorization.json",
+    "sha256": "69499c002c2606e40828139d482ee5e0478269ecf9c7ce30423155d7b196b107"
+  }
+}

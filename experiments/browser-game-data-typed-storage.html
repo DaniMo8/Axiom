@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Axiom M24 typed storage</title><pre id="result">running</pre>
+<script type="module">
+import { measureTypedGameDataStorage } from "/dist-experiments/experiments/game-data-typed-storage-lab.js";
+try { document.querySelector("#result").textContent=JSON.stringify({ok:true,...measureTypedGameDataStorage()}); }
+catch(error) { document.querySelector("#result").textContent=JSON.stringify({ok:false,error:error instanceof Error?error.message:String(error)}); }
+</script>

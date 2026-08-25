@@ -1,0 +1,13 @@
+{
+  "sequence": 2,
+  "to": "contracted",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-25T06:10:00.000Z",
+  "rationale": "The contract consumes only nominal approved dependency owners and a captured publication generation, issues one same-factory complete-membership owner with bounded immutable byte leases and Project-lock snapshot authority, rejects forgery/replay/staleness/partial membership, preserves standalone reconstruction, and retains the unchanged cold owner-plus-aggregate 25 ms P95 gate.",
+  "artifactHash": "8506db650cf91aad5bfc5a5722b558c176256d49732fa6d90082520844c938ae",
+  "evidenceHashes": [
+    "8506db650cf91aad5bfc5a5722b558c176256d49732fa6d90082520844c938ae",
+    "fd1790e3c3beb039b02d00ce88ae919abb78248c908fd6ef3e2aa735b4d286ab"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

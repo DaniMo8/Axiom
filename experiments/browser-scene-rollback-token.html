@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Axiom scene rollback token experiment</title>
+<pre id="result">running</pre>
+<script type="module">
+import { createSceneRollbackToken, decodeSceneRollbackToken,
+    encodeSceneRollbackToken } from "/dist/src/scene-flow/scene-rollback-token.js";
+const adapter = bytes => crypto.subtle.digest("SHA-256", bytes);
+const flags = Object.freeze(Array.from({ length: 1024 }, (_, index) => Object.freeze({
+    id: `flag.${index.toString(36).padStart(3, "0")}`, value: (index & 1) === 0,
+})));
+const token = createSceneRollbackToken("01890f3e-7b2c-7cc8-98c4-dc0c0c07398f", 42, flags);
+const encodeSamples = [], decodeSamples = [];
+let checksum = 0, bytes = 0;
+for (let repetition = 0; repetition < 100; repetition += 1) {
+    const encodeStart = performance.now(), encoded = await encodeSceneRollbackToken(token, adapter);
+    encodeSamples.push(performance.now() - encodeStart);
+    const decodeStart = performance.now();
+    const decoded = await decodeSceneRollbackToken(encoded, adapter);
+    decodeSamples.push(performance.now() - decodeStart);
+    bytes = encoded.byteLength;
+    checksum = (checksum + decoded.flags.length + encoded[0]) >>> 0;
+}
+encodeSamples.sort((left, right) => left - right);
+decodeSamples.sort((left, right) => left - right);
+document.querySelector("#result").textContent = JSON.stringify({ bytes, checksum,
+    encodeP50: encodeSamples[49], encodeP95: encodeSamples[94], encodeMaximum: encodeSamples[99],
+    decodeP50: decodeSamples[49], decodeP95: decodeSamples[94], decodeMaximum: decodeSamples[99],
+    exact: checksum === 114700 });
+</script>

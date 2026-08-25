@@ -1,0 +1,528 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "aggregate evidence release Project adoption binding",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 30,
+      "matches": [
+        {
+          "id": "AX-AI-010",
+          "name": "compileAuthoredAiBindings",
+          "domain": "game",
+          "capability": "ai",
+          "source": "src/ai/authored-ai-bindings.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:binding",
+            "source:binding"
+          ]
+        },
+        {
+          "id": "AX-AI-012",
+          "name": "destroyAuthoredAiBindings",
+          "domain": "game",
+          "capability": "ai",
+          "source": "src/ai/authored-ai-bindings.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:binding",
+            "source:binding"
+          ]
+        },
+        {
+          "id": "AX-APP-241",
+          "name": "initializeInputBindingUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/input-binding-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:binding",
+            "source:binding"
+          ]
+        },
+        {
+          "id": "AX-APP-242",
+          "name": "destroyInputBindingUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/input-binding-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:binding",
+            "source:binding"
+          ]
+        },
+        {
+          "id": "AX-APP-243",
+          "name": "initializeHudBindingUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/hud-binding-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:binding",
+            "source:binding"
+          ]
+        },
+        {
+          "id": "AX-APP-244",
+          "name": "destroyHudBindingUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/hud-binding-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:binding",
+            "source:binding"
+          ]
+        },
+        {
+          "id": "AX-APP-354",
+          "name": "applyHudBindingDraft",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/hud-binding-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:binding",
+            "source:binding"
+          ]
+        },
+        {
+          "id": "AX-TBU-001",
+          "name": "initializeTypedDataBindingEditorUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/typed-data-binding-editor-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:binding",
+            "source:binding"
+          ]
+        },
+        {
+          "id": "AX-TBU-002",
+          "name": "readTypedDataBindingEditorDefinitions",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/typed-data-binding-editor-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:binding",
+            "source:binding"
+          ]
+        },
+        {
+          "id": "AX-TBU-003",
+          "name": "replaceTypedDataBindingEditorDefinitions",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/typed-data-binding-editor-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:binding",
+            "source:binding"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "validated capability evidence",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 37,
+      "matches": [
+        {
+          "id": "AX-TOOL-CAP-015",
+          "name": "loadValidatedCapabilityEvidence",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/validated-capability-evidence.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:validated",
+            "source:validated",
+            "name:capability",
+            "source:capability",
+            "name:evidence",
+            "source:evidence"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-003",
+          "name": "loadValidatedCapabilityManifests",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/validated-capability-manifest.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 96,
+          "reasons": [
+            "name:validated",
+            "source:validated",
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-008",
+          "name": "verifyCapabilityCandidateEvidence",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-request.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 88,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:evidence"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-014",
+          "name": "evaluateValidatedCapabilityCompositions",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-discovery.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 88,
+          "reasons": [
+            "name:validated",
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-019",
+          "name": "composeCapabilityEvidenceComparison",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-request.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 88,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:evidence"
+          ]
+        },
+        {
+          "id": "AX-APP-473",
+          "name": "initializeCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-474",
+          "name": "replaceCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-475",
+          "name": "setCapabilityRequestsUiPublisher",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-476",
+          "name": "destroyCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-511",
+          "name": "confirmCapabilityLifecycleAction",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "project capability adoption authorization lock publication",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 44,
+      "matches": [
+        {
+          "id": "AX-TOOL-CAP-013",
+          "name": "prepareCapabilityPublication",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 96,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:publication",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-018",
+          "name": "recoverCapabilityPublication",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 96,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "name:publication",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-010",
+          "name": "publishApprovedCapability",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 56,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-011",
+          "name": "adoptPublishedCapability",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 56,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-017",
+          "name": "adoptPublishedCapabilityV2",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 56,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-021",
+          "name": "authorizeCapabilityLifecycleAction",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-lifecycle-authorization.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 56,
+          "reasons": [
+            "name:capability",
+            "source:capability",
+            "source:authorization"
+          ]
+        },
+        {
+          "id": "AX-APP-473",
+          "name": "initializeCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-474",
+          "name": "replaceCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-475",
+          "name": "setCapabilityRequestsUiPublisher",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        },
+        {
+          "id": "AX-APP-476",
+          "name": "destroyCapabilityRequestsUi",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/capability-requests-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:capability",
+            "source:capability"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-AGGEVID1",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "d2befbedfdcf96c72e4d0814edf4fde2adf609cca4fa250effd52788974aa43b",
+      "f3ae9040d8336730d3d26247c58c4d1d07e276623bb061b3a5ea20e3d0ed883b",
+      "8fe44892931ab2d542871dfa4e4293af2a1ff0e1324c20381df64de78ba79045"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-TOOL-CAP-015",
+          "AX-TOOL-CAP-011",
+          "AX-TOOL-CAP-017"
+        ],
+        "blockingConstraints": [
+          "signature",
+          "effects",
+          "dependency",
+          "compatibility"
+        ],
+        "rationale": "Individual evidence loading, published capability adoption authorization and Project lock mutation are reusable adjacent boundaries, but none requires a complete aggregate P-final to P-template to output-inventory to E chain or rejects cross-release mixing before issuing a Project-lock binding. This is distinct from EVIDAUTH1, which authenticates reviewers and owns no release or Project identity.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-TOOL-CAP-015",
+            "name": "loadValidatedCapabilityEvidence",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/validated-capability-evidence.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-TOOL-CAP-011",
+            "name": "adoptPublishedCapability",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-publication.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-TOOL-CAP-017",
+            "name": "adoptPublishedCapabilityV2",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-publication.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "3b55157c35bafd43861d94566eef053a2ddd0042475000d89e9df150a05e6c46"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-CAPREQ01",
+  "sequence": 1,
+  "from": "requested",
+  "to": "researched",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T00:01:00Z",
+  "rationale": "Reviewed existing Project-v2, stable-ID, Problems, readiness, Play, Build, and capability-adoption authorities; none owns the durable unavailable-intent ledger.",
+  "artifactHash": "6b64743798895c5b80f515c6718665d90c034ac721cd986141c56b9adaa19dc7",
+  "evidenceHashes": [
+    "6b64743798895c5b80f515c6718665d90c034ac721cd986141c56b9adaa19dc7"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "sequence": 2,
+  "from": "researched",
+  "to": "contracted",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T00:10:00.000Z",
+  "rationale": "The reviewed contract is a two-stage typed placement boundary: prepare copies authoritative Asset state and creates a SHA-256 intent-bound preview; commit consumes an authentic preview through a governed Scene command adapter with durable outcome reconciliation. The contract fixes placeable destination policy, binds the complete placement draft plus Asset generation/source/artifact/validation and Scene identity/revision, rejects stale authority before mutation, prevents replay, and returns a canonical Entity receipt. This transition supersedes the request's preliminary signature without modifying its historical bytes.",
+  "artifactHash": "e8ef16bf03d5cc24599c2bec5a99f2fa7a672257c09c0ee3b9badf9d0ae23821",
+  "evidenceHashes": [
+    "98e4645f4faba97c0c172b11c0cee9948f91e9b811fa9889e0eab19ab23d324f",
+    "e907dd9f1f0b181ac5af37f92b49166cbe719bc28d44975a093ed4e9e3c5f62a"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

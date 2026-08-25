@@ -1,0 +1,89 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-EVIDAUTH1",
+  "status": "requested",
+  "domain": "game",
+  "capability": "tool.explicit-evidence-local-authorization-ceremony",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Explicit evidence recovery needs two independently authenticated, one-use local-development decisions: an exact assertion-attribution review and a separate headless accessibility not-applicable waiver. Existing lifecycle sessions authenticate local principals but no approved capability binds this recovery subject or prevents cross-role receipt replay.",
+  "gameEvidence": [
+    "The formatter recovery assertion map is deliberately review-pending and its headless accessibility row is waiver-required; neither may be elevated by an unauthenticated recommendation.",
+    "The existing release-set planner accepts too little reviewer authority, so a scoped ceremony must bind the exact recovery artifacts and deny capability approval, audit eligibility, publication, and portable authority.",
+    "Governance correctly rejected a direct production tools export, requiring this reusable authorization behavior to remain isolated until independently verified and approved."
+  ],
+  "catalogSearches": [
+    "capability lifecycle local session authorization evidence review"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-TOOL-CAP-021",
+        "AX-TOOL-CAP-022",
+        "AX-TOOL-CAP-023",
+        "AX-TOOL-CAP-024",
+        "AX-TOOL-CAP-025"
+      ],
+      "blockingConstraints": [
+        "ownership",
+        "effects",
+        "dependency",
+        "compatibility"
+      ],
+      "rationale": "Approved lifecycle sessions and action authorization provide local authentication, CSRF, expiry, roles, and evidence fences for ordinary capability transitions. They do not define the two recovery-specific roles, bind the seven exact recovery authorities and affected IDs, separate assertion review from accessibility waiver, or consume each session and subject exactly once. Extending their approved production contract directly would bypass capability review."
+    }
+  ],
+  "contract": {
+    "signature": "createExplicitEvidenceAuthorizationCeremony(): Ceremony; authorizeExplicitEvidenceRecovery(ceremony, authenticatedSession, context, attempt, now): AssertionReviewReceipt | AccessibilityWaiverReceipt",
+    "failurePolicy": "Reject foreign ceremonies, mutable or malformed sessions and contexts, stale or insufficiently reauthenticated sessions, invalid CSRF, wrong dedicated role, unsorted or duplicate capability IDs, malformed artifact references, reviewer conflicts with formatter/preparer/gate/publisher actors, cross-decision actor reuse, session replay, and subject replay before issuing a receipt. Issue no file or production mutation.",
+    "determinism": "The one-use subject digest is canonical over the decision kind, sorted affected capability IDs, and exact recovery references. Equivalent frozen inputs produce the same subject identity; receipt identity and authorization time remain explicit session authority."
+  },
+  "effects": [
+    "read:authenticated-local-session",
+    "read:explicit-evidence-recovery-authority",
+    "write:in-memory-one-use-authorization-ledger",
+    "write:scoped-review-or-waiver-receipt"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Cold reviewer action only: validate at most 256 affected capability IDs, 7 artifact references, and 256 excluded gate actors in under 10 ms on the governed reference desktop.",
+    "allocationPolicy": "Own only bounded sets for consumed session IDs, subject hashes, and two decision actors plus frozen receipt metadata. Retain no cookie, CSRF token, bootstrap token, source bytes, filesystem handle, UI owner, Project owner, or portable credential."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "AXCAPSESSION1-input",
+    "local-development-only",
+    "non-portable-receipts",
+    "downstream-verifier-update-required"
+  ],
+  "fallback": "Keep the assertion map review-pending, keep accessibility waiver-required, keep the recovery audit ineligible, and do not release or publish affected capabilities. An unauthenticated recommendation remains advisory only.",
+  "dependencies": [
+    "AX-TOOL-CAP-022",
+    "AX-TOOL-CAP-023",
+    "AX-TOOL-CAP-024",
+    "AX-TOOL-CAP-025"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "hostile-input",
+    "role-and-actor-independence",
+    "expiry-and-reauthentication",
+    "csrf",
+    "session-and-subject-replay",
+    "exact-artifact-and-capability-binding",
+    "separate-accessibility-waiver",
+    "non-portability",
+    "play-isolation",
+    "standalone-explicit-exclusion",
+    "performance-non-hot",
+    "security-license"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-agent",
+    "license": "project-owned"
+  }
+}

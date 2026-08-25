@@ -1,0 +1,24 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-WINMOVE01",
+  "domain": "game",
+  "capability": "platform.windows-durable-atomic-replace",
+  "status": "experimental",
+  "requestHash": "83fd53178f9979aa444db6b48448e5d8bfd90298cfaa8dce6473331c514d0f9d",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "entrypoints": [
+    "candidate/native-host/Program.cs"
+  ],
+  "tests": [
+    "candidate/tests/winmove-host.test.mjs"
+  ],
+  "benchmarks": [
+    "candidate/winmove-host.benchmark.mjs"
+  ],
+  "approvedDependencies": [
+    "AX-TOOL-CAP-026",
+    "AX-TOOL-CAP-027",
+    "AX-TOOL-CAP-028"
+  ]
+}

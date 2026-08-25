@@ -1,0 +1,1159 @@
+{
+  "format": "AXCAPASSERTMAP1",
+  "status": "review-pending",
+  "authority": {
+    "template": {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-assertion-template.json",
+      "sha256": "30cd48b2419d9fcd63055c5c89bbd028994b03628c94ff730bdff07c42a544cf"
+    },
+    "generator": {
+      "path": "tools/build-formatter-assertion-map.mjs",
+      "sha256": "e1d5956da57a1c47894fb896ef75552b292a39c7833534b2f9493d05a3509491"
+    }
+  },
+  "gateDimensions": {
+    "securityLicense": {
+      "security": {
+        "applicability": "listed assertions that exercise hostile-input, authority-boundary, or substitution resistance"
+      },
+      "license": {
+        "applicableContractIds": [
+          "AX-AST-135",
+          "AX-AST-136"
+        ],
+        "applicability": "listed assertions for these contracts that exercise package-rights semantics; every other securityLicense gate is security-only"
+      }
+    },
+    "compatibility": {
+      "applicability": "module-level import/owner isolation assertions only; function behavior assertions do not claim compatibility"
+    },
+    "accessibility": {
+      "applicability": "headless capabilities require a separately authorized waiver; this template grants none"
+    }
+  },
+  "capabilities": [
+    {
+      "contractId": "AX-ADB-068",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-ADB-068-FUNCTION-001",
+          "declarationSha256": "50ceb6381b1f0dc46037786a87a650b09ec6765dea4998682e2f1d28a366e545",
+          "testPath": "tests/rig-validation.test.ts",
+          "testSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "testName": "AX-ADB-068 reports bounded selected-rig weights without scanning another skin",
+          "locator": "line:13",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-ADB-068-FUNCTION-002",
+          "declarationSha256": "50ceb6381b1f0dc46037786a87a650b09ec6765dea4998682e2f1d28a366e545",
+          "testPath": "tests/rig-validation.test.ts",
+          "testSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "testName": "AX-ADB-068 deduplicates shared meshes, permits multiple roots, and follows non-joint ancestors",
+          "locator": "line:23",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-ADB-068-FUNCTION-003",
+          "declarationSha256": "50ceb6381b1f0dc46037786a87a650b09ec6765dea4998682e2f1d28a366e545",
+          "testPath": "tests/rig-validation.test.ts",
+          "testSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "testName": "AX-ADB-068 rejects cycles, invalid matrices, brands, ordinals, and influence ranges",
+          "locator": "line:28",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-ADB-068-FUNCTION-004",
+          "declarationSha256": "50ceb6381b1f0dc46037786a87a650b09ec6765dea4998682e2f1d28a366e545",
+          "testPath": "tests/rig-validation.test.ts",
+          "testSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "testName": "AX-ADB-068 rejects sparse and accessor-owned input without invoking accessors",
+          "locator": "line:39",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-ADB-068-FUNCTION-005",
+          "declarationSha256": "50ceb6381b1f0dc46037786a87a650b09ec6765dea4998682e2f1d28a366e545",
+          "testPath": "tests/rig-validation.test.ts",
+          "testSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "testName": "AX-ADB-068 applies exact zero and normalization thresholds",
+          "locator": "line:54",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-ADB-068-FUNCTION-006",
+          "declarationSha256": "50ceb6381b1f0dc46037786a87a650b09ec6765dea4998682e2f1d28a366e545",
+          "testPath": "tests/rig-validation.test.ts",
+          "testSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "testName": "AX-ADB-068 rejects each outer and joint capacity before traversal",
+          "locator": "line:64",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-ADB-068-FUNCTION-007",
+          "declarationSha256": "50ceb6381b1f0dc46037786a87a650b09ec6765dea4998682e2f1d28a366e545",
+          "testPath": "tests/rig-validation.test.ts",
+          "testSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "testName": "AX-ADB-068 resolves a large joint chain in linear editor time",
+          "locator": "line:116",
+          "gates": [
+            "contract"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-ADB-069",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-ADB-069-FUNCTION-001",
+          "declarationSha256": "44bf764b0aa1365afac7c7d8f94ed074ca1fb01c78108d6a3663d91067ff82f4",
+          "testPath": "tests/rig-validation.test.ts",
+          "testSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "testName": "AX-ADB-069 repairs into independent deterministic Float32 owners",
+          "locator": "line:71",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-ADB-069-FUNCTION-002",
+          "declarationSha256": "44bf764b0aa1365afac7c7d8f94ed074ca1fb01c78108d6a3663d91067ff82f4",
+          "testPath": "tests/rig-validation.test.ts",
+          "testSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "testName": "AX-ADB-069 preserves normalized bytes and rejects hostile or excessive inputs",
+          "locator": "line:83",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-ADB-069-FUNCTION-003",
+          "declarationSha256": "44bf764b0aa1365afac7c7d8f94ed074ca1fb01c78108d6a3663d91067ff82f4",
+          "testPath": "tests/rig-validation.test.ts",
+          "testSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "testName": "AX-ADB-069 uses the greatest lane and stable lowest-lane tie for Float32 residual",
+          "locator": "line:107",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-119",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-119-FUNCTION-001",
+          "declarationSha256": "47f3dc87bd230474e0421a5f6da5f094710025bf509eae00c64c693a4baed027",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-119–126 commit, resolve, canonicalize, replace, and destroy exact evidence",
+          "locator": "line:14",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-120",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-120-FUNCTION-001",
+          "declarationSha256": "32776007a5b34ae69594bdd64d98c982873457493536f3ac4aad5a19bbbdadab",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-120/124 reject stale, duplicate, accessor, and noncanonical evidence without publication",
+          "locator": "line:28",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-120-FUNCTION-002",
+          "declarationSha256": "32776007a5b34ae69594bdd64d98c982873457493536f3ac4aad5a19bbbdadab",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-120/121 own maximum batches, sort snapshots, and reject duplicates atomically",
+          "locator": "line:42",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-120-FUNCTION-003",
+          "declarationSha256": "32776007a5b34ae69594bdd64d98c982873457493536f3ac4aad5a19bbbdadab",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-120/125 reject revision exhaustion without changing authority",
+          "locator": "line:75",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-120-FUNCTION-004",
+          "declarationSha256": "32776007a5b34ae69594bdd64d98c982873457493536f3ac4aad5a19bbbdadab",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-120 enforces aggregate authority capacity and permits overwrite at the ceiling",
+          "locator": "line:84",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-120-FUNCTION-005",
+          "declarationSha256": "32776007a5b34ae69594bdd64d98c982873457493536f3ac4aad5a19bbbdadab",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-120 rejects hostile commit arrays and retains distinct artifact history",
+          "locator": "line:158",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-120-FUNCTION-006",
+          "declarationSha256": "32776007a5b34ae69594bdd64d98c982873457493536f3ac4aad5a19bbbdadab",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-120 rejects noncanonical or unsafe validator versions without publication",
+          "locator": "line:200",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-121",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-121-FUNCTION-001",
+          "declarationSha256": "216e65bcd9833c4b2cec239b53a5d885dc8966633f947c6a50973a8b79c22f8c",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-120/121 own maximum batches, sort snapshots, and reject duplicates atomically",
+          "locator": "line:42",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-121-FUNCTION-002",
+          "declarationSha256": "216e65bcd9833c4b2cec239b53a5d885dc8966633f947c6a50973a8b79c22f8c",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-121/123 reject accessors, sparse arrays, lone surrogates, and oversized canonical output",
+          "locator": "line:107",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-122",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-122-FUNCTION-001",
+          "declarationSha256": "5efb37c7dd0a79a7ecc38d2503547d75c4b6925553ea9ad8517cbdbcba0b0537",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-122 resolves the greatest semantic validator version through the indexed current view",
+          "locator": "line:131",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-122-FUNCTION-002",
+          "declarationSha256": "5efb37c7dd0a79a7ecc38d2503547d75c4b6925553ea9ad8517cbdbcba0b0537",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-122 services 10000 current-evidence reads at maximum authority cardinality",
+          "locator": "line:144",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-122-FUNCTION-003",
+          "declarationSha256": "5efb37c7dd0a79a7ecc38d2503547d75c4b6925553ea9ad8517cbdbcba0b0537",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-122 rejects hostile query coercion before user code executes",
+          "locator": "line:192",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-123",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-123-FUNCTION-001",
+          "declarationSha256": "cd6fbd683bace5d6412f0cd64b7664cf26fec986c2bc78e2ae8afaf005a73c93",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-123–125 preserve canonical bytes and replacement failure atomicity",
+          "locator": "line:58",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-123-FUNCTION-002",
+          "declarationSha256": "cd6fbd683bace5d6412f0cd64b7664cf26fec986c2bc78e2ae8afaf005a73c93",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-121/123 reject accessors, sparse arrays, lone surrogates, and oversized canonical output",
+          "locator": "line:107",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-123-FUNCTION-003",
+          "declarationSha256": "cd6fbd683bace5d6412f0cd64b7664cf26fec986c2bc78e2ae8afaf005a73c93",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-123/124 accept the exact 16 MiB ceiling, reject one byte above, and retain no byte alias",
+          "locator": "line:209",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-124",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-124-FUNCTION-001",
+          "declarationSha256": "c16fc24f4a66b76dedc51da5f860c259cdd8133bb6f63f342e211a76972ddf85",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-120/124 reject stale, duplicate, accessor, and noncanonical evidence without publication",
+          "locator": "line:28",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-124-FUNCTION-002",
+          "declarationSha256": "c16fc24f4a66b76dedc51da5f860c259cdd8133bb6f63f342e211a76972ddf85",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-123/124 accept the exact 16 MiB ceiling, reject one byte above, and retain no byte alias",
+          "locator": "line:209",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-125",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-125-FUNCTION-001",
+          "declarationSha256": "e8c31971a042b0f818a8fb1840ef0e0f35d3714725f2ea3b776fdaedd613d3c1",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-123–125 preserve canonical bytes and replacement failure atomicity",
+          "locator": "line:58",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-125-FUNCTION-002",
+          "declarationSha256": "e8c31971a042b0f818a8fb1840ef0e0f35d3714725f2ea3b776fdaedd613d3c1",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-120/125 reject revision exhaustion without changing authority",
+          "locator": "line:75",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-126",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-126-FUNCTION-001",
+          "declarationSha256": "546be3a47476159bdf635cb01cf49135127bb8532c821618004ce38d2f365681",
+          "testPath": "tests/asset-validation-evidence.test.ts",
+          "testSha256": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+          "testName": "AX-AST-119–126 commit, resolve, canonicalize, replace, and destroy exact evidence",
+          "locator": "line:14",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-135",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-135-FUNCTION-001",
+          "declarationSha256": "f87c83e7fbd66e9c26d65dcedc64c6a349d86b7504abb72b1d45157b6ac5fb79",
+          "testPath": "tests/asset-package-rights-evidence.test.ts",
+          "testSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "testName": "AX-AST-135/136 bind canonical ready rights to exact package and source bytes",
+          "locator": "line:42",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-135-FUNCTION-002",
+          "declarationSha256": "f87c83e7fbd66e9c26d65dcedc64c6a349d86b7504abb72b1d45157b6ac5fb79",
+          "testPath": "tests/asset-package-rights-evidence.test.ts",
+          "testSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "testName": "AX-AST-135 rejects unknown or non-redistributable package rights",
+          "locator": "line:53",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-135-FUNCTION-003",
+          "declarationSha256": "f87c83e7fbd66e9c26d65dcedc64c6a349d86b7504abb72b1d45157b6ac5fb79",
+          "testPath": "tests/asset-package-rights-evidence.test.ts",
+          "testSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "testName": "AX-AST-135/136 snapshot caller bytes before asynchronous hashing",
+          "locator": "line:83",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-135-FUNCTION-004",
+          "declarationSha256": "f87c83e7fbd66e9c26d65dcedc64c6a349d86b7504abb72b1d45157b6ac5fb79",
+          "testPath": "tests/asset-package-rights-evidence.test.ts",
+          "testSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "testName": "AX-AST-135/136 are deterministic and leave ordinary caller inputs unchanged",
+          "locator": "line:112",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-135-FUNCTION-005",
+          "declarationSha256": "f87c83e7fbd66e9c26d65dcedc64c6a349d86b7504abb72b1d45157b6ac5fb79",
+          "testPath": "tests/asset-package-rights-evidence.test.ts",
+          "testSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "testName": "AX-AST-135 distinguishes missing, stale, and unattributed third-party rights",
+          "locator": "line:137",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-135-FUNCTION-006",
+          "declarationSha256": "f87c83e7fbd66e9c26d65dcedc64c6a349d86b7504abb72b1d45157b6ac5fb79",
+          "testPath": "tests/asset-package-rights-evidence.test.ts",
+          "testSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "testName": "AX-AST-135/136 preserve complete canonical multi-record package order",
+          "locator": "line:146",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-136",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-136-FUNCTION-001",
+          "declarationSha256": "df5c43cecbe71e7aa85a04198232c72963799704c83067e3248ff969c2092acb",
+          "testPath": "tests/asset-package-rights-evidence.test.ts",
+          "testSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "testName": "AX-AST-136 rejects malformed, non-canonical, and structurally extended evidence",
+          "locator": "line:60",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-136-FUNCTION-002",
+          "declarationSha256": "df5c43cecbe71e7aa85a04198232c72963799704c83067e3248ff969c2092acb",
+          "testPath": "tests/asset-package-rights-evidence.test.ts",
+          "testSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "testName": "AX-AST-136 rejects plan, source, and foreign-record substitutions",
+          "locator": "line:70",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-136-FUNCTION-003",
+          "declarationSha256": "df5c43cecbe71e7aa85a04198232c72963799704c83067e3248ff969c2092acb",
+          "testPath": "tests/asset-package-rights-evidence.test.ts",
+          "testSha256": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+          "testName": "AX-AST-136 enforces exact evidence byte boundaries and adapter failure atomicity",
+          "locator": "line:125",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-AST-143",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-001",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "prepares digest-bound stable identity and commits one canonical receipt",
+          "locator": "line:26",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-002",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "returns actionable blockers for destination, validation, source, and no active Scene",
+          "locator": "line:42",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-003",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "rejects stale Asset and Scene authority before delegation",
+          "locator": "line:54",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-004",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "is deterministic across record and field order while rejecting hostile containers",
+          "locator": "line:62",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-005",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "rejects forged previews and malformed delegate receipts",
+          "locator": "line:81",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-006",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "retries a proven no-outcome failure and reconciles a thrown post-mutation outcome",
+          "locator": "line:87",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-007",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "recovers delayed and failed lookups without reinvoking the command",
+          "locator": "line:101",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-008",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "rejects reconciliation before attempt, different authority, and malformed tri-state outcomes",
+          "locator": "line:122",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-009",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "rejects lone surrogate names before digesting",
+          "locator": "line:132",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-010",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "supports every governed Scene-entity kind and separately guides image assignment",
+          "locator": "line:137",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-011",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "binds every authority and draft field into the intent digest",
+          "locator": "line:143",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-012",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "validates ordered multi-entity outcomes and rejects malformed identity sets",
+          "locator": "line:155",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-013",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "passes the bound Scene fence to the command port and actual-session drift creates nothing",
+          "locator": "line:168",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-AST-143-FUNCTION-014",
+          "declarationSha256": "15734d95a28f22fd0cb93ee7d607365de18d6925175ae7c5396e28167009faf9",
+          "testPath": "tests/typed-asset-placement.test.mjs",
+          "testSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "testName": "approved factory exposes the same frozen human and agent boundary",
+          "locator": "line:182",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-SEL-001",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-SEL-001-FUNCTION-001",
+          "declarationSha256": "35eb37717e7e05583db50ef2b694ab5f824b81c302e667ca62133a3b32fc45a3",
+          "testPath": "tests/stable-scene-selection.test.ts",
+          "testSha256": "652abfb7cf20750be054cc6879ebf4cdd867f1bb8aca3df88b4debddb52888dc",
+          "testName": "AX-SEL-001 maps transient source nodes into replace/add/toggle stable selections",
+          "locator": "line:11",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-SEL-001-FUNCTION-002",
+          "declarationSha256": "35eb37717e7e05583db50ef2b694ab5f824b81c302e667ca62133a3b32fc45a3",
+          "testPath": "tests/stable-scene-selection.test.ts",
+          "testSha256": "652abfb7cf20750be054cc6879ebf4cdd867f1bb8aca3df88b4debddb52888dc",
+          "testName": "AX-SEL-001 handles misses, unknown and non-selectable hits without ambiguous mutation",
+          "locator": "line:21",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-SEL-001-FUNCTION-003",
+          "declarationSha256": "35eb37717e7e05583db50ef2b694ab5f824b81c302e667ca62133a3b32fc45a3",
+          "testPath": "tests/stable-scene-selection.test.ts",
+          "testSha256": "652abfb7cf20750be054cc6879ebf4cdd867f1bb8aca3df88b4debddb52888dc",
+          "testName": "AX-SEL-001 produces frozen independent deterministic results",
+          "locator": "line:27",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-SEL-001-FUNCTION-004",
+          "declarationSha256": "35eb37717e7e05583db50ef2b694ab5f824b81c302e667ca62133a3b32fc45a3",
+          "testPath": "tests/stable-scene-selection.test.ts",
+          "testSha256": "652abfb7cf20750be054cc6879ebf4cdd867f1bb8aca3df88b4debddb52888dc",
+          "testName": "AX-SEL-001 rejects malformed ownership and non-canonical inputs",
+          "locator": "line:35",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-SEL-001-FUNCTION-005",
+          "declarationSha256": "35eb37717e7e05583db50ef2b694ab5f824b81c302e667ca62133a3b32fc45a3",
+          "testPath": "tests/stable-scene-selection.test.ts",
+          "testSha256": "652abfb7cf20750be054cc6879ebf4cdd867f1bb8aca3df88b4debddb52888dc",
+          "testName": "AX-SEL-001 preserves a full selection and reports capacity",
+          "locator": "line:41",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    },
+    {
+      "contractId": "AX-WLD-068",
+      "assertions": [
+        {
+          "scope": "function",
+          "assertionId": "AX-WLD-068-FUNCTION-001",
+          "declarationSha256": "a9c04fbab5dff45580a4813ec719a89d967eeed423493d07413fc8af517b8c39",
+          "testPath": "tests/world-media-emitter-placement.test.mjs",
+          "testSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "testName": "factory owns exact schemas and rejects mutable adapters",
+          "locator": "line:41",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-WLD-068-FUNCTION-002",
+          "declarationSha256": "a9c04fbab5dff45580a4813ec719a89d967eeed423493d07413fc8af517b8c39",
+          "testPath": "tests/world-media-emitter-placement.test.mjs",
+          "testSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "testName": "audio batch is atomic and yields one durable receipt",
+          "locator": "line:47",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-WLD-068-FUNCTION-003",
+          "declarationSha256": "a9c04fbab5dff45580a4813ec719a89d967eeed423493d07413fc8af517b8c39",
+          "testPath": "tests/world-media-emitter-placement.test.mjs",
+          "testSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "testName": "VFX batch is cosmetic, ordered, and one revision",
+          "locator": "line:54",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-WLD-068-FUNCTION-004",
+          "declarationSha256": "a9c04fbab5dff45580a4813ec719a89d967eeed423493d07413fc8af517b8c39",
+          "testPath": "tests/world-media-emitter-placement.test.mjs",
+          "testSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "testName": "invalid and stale input allocates nothing and publishes nothing",
+          "locator": "line:61",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-WLD-068-FUNCTION-005",
+          "declarationSha256": "a9c04fbab5dff45580a4813ec719a89d967eeed423493d07413fc8af517b8c39",
+          "testPath": "tests/world-media-emitter-placement.test.mjs",
+          "testSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "testName": "lookup distinguishes absent, complete, and incomplete durable authority",
+          "locator": "line:72",
+          "gates": [
+            "contract"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-WLD-068-FUNCTION-006",
+          "declarationSha256": "a9c04fbab5dff45580a4813ec719a89d967eeed423493d07413fc8af517b8c39",
+          "testPath": "tests/world-media-emitter-placement.test.mjs",
+          "testSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "testName": "duplicate intent cannot publish twice",
+          "locator": "line:81",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-WLD-068-FUNCTION-007",
+          "declarationSha256": "a9c04fbab5dff45580a4813ec719a89d967eeed423493d07413fc8af517b8c39",
+          "testPath": "tests/world-media-emitter-placement.test.mjs",
+          "testSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "testName": "fake atomic undo and redo preserve durable intent shape",
+          "locator": "line:87",
+          "gates": [
+            "contract",
+            "determinism",
+            "failureRollback"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-WLD-068-FUNCTION-008",
+          "declarationSha256": "a9c04fbab5dff45580a4813ec719a89d967eeed423493d07413fc8af517b8c39",
+          "testPath": "tests/world-media-emitter-placement.test.mjs",
+          "testSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "testName": "JSON round-trip preserves structural Scene boundary",
+          "locator": "line:96",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-WLD-068-FUNCTION-009",
+          "declarationSha256": "a9c04fbab5dff45580a4813ec719a89d967eeed423493d07413fc8af517b8c39",
+          "testPath": "tests/world-media-emitter-placement.test.mjs",
+          "testSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "testName": "4096 VFX entities remain one bounded publication",
+          "locator": "line:104",
+          "gates": [
+            "contract",
+            "determinism"
+          ]
+        },
+        {
+          "scope": "function",
+          "assertionId": "AX-WLD-068-FUNCTION-010",
+          "declarationSha256": "a9c04fbab5dff45580a4813ec719a89d967eeed423493d07413fc8af517b8c39",
+          "testPath": "tests/world-media-emitter-placement.test.mjs",
+          "testSha256": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+          "testName": "thrown atomic publication leaves no outcome and permits caller-controlled retry",
+          "locator": "line:110",
+          "gates": [
+            "contract",
+            "failureRollback",
+            "securityLicense"
+          ]
+        }
+      ]
+    }
+  ],
+  "moduleAssertions": [
+    {
+      "scope": "module",
+      "assertionId": "AX-AST-135_AX-AST-136-MODULE-ISOLATION",
+      "modulePath": "src/assets/asset-package-rights-evidence.ts",
+      "declarationSha256": "2f9fcc6d5a5143929c6ba3bc18e982872e67c569c823e1894b55a79a11d512d5",
+      "testPath": "tests/asset-package-rights-isolation.test.mjs",
+      "testSha256": "c1c988c55f19834ed430bb1e928c8e561e3ffb857f1cba3dafa6a83b2dd428c8",
+      "testName": "AX-AST-135/136 import closure is Asset-only and editor/runtime-owner independent",
+      "locator": "line:5",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ],
+      "contractIds": [
+        "AX-AST-135",
+        "AX-AST-136"
+      ]
+    },
+    {
+      "scope": "module",
+      "assertionId": "AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126-MODULE-ISOLATION",
+      "modulePath": "src/assets/asset-validation-evidence.ts",
+      "declarationSha256": "0e2457b69f171537d4ecbdb237af423bcabcc050a9b425c3425fa2738849cd10",
+      "testPath": "tests/asset-validation-evidence-isolation.test.mjs",
+      "testSha256": "b5215e8f5aad6185794ab7cabd8fdbe7cb2a21adb3d4f6509d901244640bf32b",
+      "testName": "AX-AST-119–126 remain Asset-owned and independent of editor, Play, renderer, DOM, and platform owners",
+      "locator": "line:5",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ],
+      "contractIds": [
+        "AX-AST-119",
+        "AX-AST-120",
+        "AX-AST-121",
+        "AX-AST-122",
+        "AX-AST-123",
+        "AX-AST-124",
+        "AX-AST-125",
+        "AX-AST-126"
+      ]
+    },
+    {
+      "scope": "module",
+      "assertionId": "AX-ADB-068_AX-ADB-069-MODULE-ISOLATION",
+      "modulePath": "src/assets/rig-validation.ts",
+      "declarationSha256": "199c7c587920531bc540783e599ec6cbcf89f93c06649b0c7eeba9fc1ec3c67e",
+      "testPath": "tests/rig-validation-isolation.test.mjs",
+      "testSha256": "2829117b593d5cfc9da2a8383154a658d3892e106192a6fed5bcb236eef267d3",
+      "testName": "AX-ADB-068–069 remain Asset-owned with only a type dependency on gltf-types",
+      "locator": "line:5",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ],
+      "contractIds": [
+        "AX-ADB-068",
+        "AX-ADB-069"
+      ]
+    },
+    {
+      "scope": "module",
+      "assertionId": "AX-AST-143-MODULE-ISOLATION",
+      "modulePath": "src/assets/typed-asset-placement.ts",
+      "declarationSha256": "9add50fcb8d1acc7d7eec200e69663d299c8959f29860794811c72f98abc4ce1",
+      "testPath": "tests/typed-asset-placement-isolation.test.mjs",
+      "testSha256": "1ff55a9b0b8bf59ff608cecaa0fbaa3912006def5e3a9f7981be5e14781b20bb",
+      "testName": "AX-AST-143 remains Asset-owned and independent of editor, Play, renderer, DOM, and platform owners",
+      "locator": "line:5",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ],
+      "contractIds": [
+        "AX-AST-143"
+      ]
+    },
+    {
+      "scope": "module",
+      "assertionId": "AX-SEL-001-MODULE-ISOLATION",
+      "modulePath": "src/interaction/stable-scene-selection.ts",
+      "declarationSha256": "ebd49496132f56990846e46080bb7e145ad589616b5c90f4e87a3981dacb4682",
+      "testPath": "tests/stable-scene-selection-isolation.test.mjs",
+      "testSha256": "a09def49b4fd5fabf66203c5ec6c97d9c3fa90e7395f2f0aa89ef6ad7ee382fd",
+      "testName": "AX-SEL-001 remains Scene-selection-owned with no editor, Play, renderer, DOM, platform, or package dependency",
+      "locator": "line:5",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ],
+      "contractIds": [
+        "AX-SEL-001"
+      ]
+    },
+    {
+      "scope": "module",
+      "assertionId": "AX-WLD-068-MODULE-ISOLATION",
+      "modulePath": "src/world/world-media-emitter-placement.ts",
+      "declarationSha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e",
+      "testPath": "tests/world-media-emitter-placement-isolation.test.mjs",
+      "testSha256": "40dfa25c6dc5ee6b2c828ef92b387c884cb46e5460da1fb412008a2c06eb583f",
+      "testName": "AX-WLD-068 remains Scene-authoring-owned without editor, Play, renderer, DOM, audio-runtime, particle-runtime, or platform owners",
+      "locator": "line:5",
+      "gates": [
+        "compatibility",
+        "playIsolation"
+      ],
+      "contractIds": [
+        "AX-WLD-068"
+      ]
+    }
+  ],
+  "globalAssertions": [],
+  "waivers": [
+    {
+      "scope": "waiver",
+      "gate": "accessibility",
+      "status": "waiver-required",
+      "subject": "all-headless-affected-capabilities",
+      "receipt": null
+    }
+  ],
+  "review": null
+}

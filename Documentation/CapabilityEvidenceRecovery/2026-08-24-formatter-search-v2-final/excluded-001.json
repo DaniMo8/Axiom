@@ -1,0 +1,50 @@
+{
+  "format": "AXCAPEVIDSEARCHEXCLUDED1",
+  "operationId": "AX-EVIDSEARCH-20260824-FORMATTER02",
+  "exclusion": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2",
+    "reason": "Superseded v2 evidence is excluded as a recovery candidate and separately inventoried."
+  },
+  "files": [
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/excluded-000.json",
+      "bytes": 2462,
+      "sha256": "5a4fc1a5aba0a91d12f8c3beca50e201d9dbce269f6610a4ff6627ee7011e7e5"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/excluded-001.json",
+      "bytes": 305,
+      "sha256": "3cbdd428d1c8d8f2450c63b84f63d83005062a6c6ff87f8e42ee1b95ac0f041c"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/excluded-002.json",
+      "bytes": 25861,
+      "sha256": "f388dbba55fd2b796549ef4ade8ee7c2fa2b3c3812d7e8d888318e482f0704b3"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/inventory.json",
+      "bytes": 1360522,
+      "sha256": "a8a163ac4e4a79494d4c8cbe0f42630305dd8d34cee5ac59086c8387508a3d72"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/search-manifest.json",
+      "bytes": 10308,
+      "sha256": "1f9aa2331ed5befe06053cf6bef4f139618fbb390e648ee1e479a85ca3e94ad0"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/search-run-receipt.json",
+      "bytes": 2059,
+      "sha256": "8f13b3ec3023f0cf741cc2df6aef09a21c95c31c30874d8bad35d96d0ba55148"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/stdout.json",
+      "bytes": 9184,
+      "sha256": "a3457a2e1f84e7f3284711f2d38df8c254007e8362519c062db522f5b1213797"
+    }
+  ]
+}

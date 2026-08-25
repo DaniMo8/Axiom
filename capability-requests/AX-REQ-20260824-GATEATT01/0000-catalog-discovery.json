@@ -1,0 +1,202 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-GATEATT01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "candidate gate attempt retry recovery append-only receipt",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 20,
+      "matches": [
+        {
+          "id": "AX-EVT-027",
+          "name": "createEventRetryPolicy",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/event-retry-policy.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:retry",
+            "source:retry"
+          ]
+        },
+        {
+          "id": "AX-EVT-030",
+          "name": "destroyEventRetryPolicy",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/event-retry-policy.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:retry",
+            "source:retry"
+          ]
+        },
+        {
+          "id": "AX-APP-326",
+          "name": "composeRuntimeDocumentPlayReceipt",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/runtime-document-launch.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:receipt"
+          ]
+        },
+        {
+          "id": "AX-APP-339",
+          "name": "requestWorkbenchRecoveryCheckpoint",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/workbench-qol-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:recovery"
+          ]
+        },
+        {
+          "id": "AX-APP-340",
+          "name": "copyWorkbenchRecoveryHistory",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/workbench-qol-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:recovery"
+          ]
+        },
+        {
+          "id": "AX-DIA-006",
+          "name": "appendTelemetryTrace",
+          "domain": "game",
+          "capability": "diagnostics",
+          "source": "src/diagnostics/telemetry-store.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:append"
+          ]
+        },
+        {
+          "id": "AX-EVT-031",
+          "name": "serviceAuthoredEventRuntimeWithRetry",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/authored-event-runtime.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:retry"
+          ]
+        },
+        {
+          "id": "AX-INP-014",
+          "name": "appendSemanticInputTrace",
+          "domain": "game",
+          "capability": "input",
+          "source": "src/input/semantic-input-trace.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:append"
+          ]
+        },
+        {
+          "id": "AX-PER-002",
+          "name": "allocatePerceptionCandidate",
+          "domain": "game",
+          "capability": "ai",
+          "source": "src/ai/perception-scheduler.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:candidate"
+          ]
+        },
+        {
+          "id": "AX-PER-003",
+          "name": "updatePerceptionCandidate",
+          "domain": "game",
+          "capability": "ai",
+          "source": "src/ai/perception-scheduler.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:candidate"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-GATEATT01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "3e6930338becc7c39e40ffa282268a457e1d2dc69345216a31909ff88083bee7"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-EVT-027",
+          "AX-APP-326",
+          "AX-APP-339"
+        ],
+        "blockingConstraints": [
+          "ownership",
+          "effects",
+          "compatibility"
+        ],
+        "rationale": "The nearest approved functions own gameplay retry, Play receipts, and editor checkpoint recovery; none owns append-only executable candidate-gate attempts, content-addressed directories, stale-input rejection, or exact reviewed-attempt selection.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-EVT-027",
+            "name": "createEventRetryPolicy",
+            "domain": "game",
+            "capability": "gameplay",
+            "source": "src/gameplay/event-retry-policy.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-APP-326",
+            "name": "composeRuntimeDocumentPlayReceipt",
+            "domain": "game",
+            "capability": "app",
+            "source": "src/app/runtime-document-launch.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-APP-339",
+            "name": "requestWorkbenchRecoveryCheckpoint",
+            "domain": "game",
+            "capability": "app",
+            "source": "src/app/workbench-qol-ui.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "18aa1057f7350c2719525db70b368f2eca1ccc91c541bef46a02de2f0c265149"
+  }
+}

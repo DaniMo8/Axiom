@@ -1,0 +1,15 @@
+{
+  "format": "AXWINMOVEBENCH1",
+  "authority": "independent-review",
+  "scope": "full adapter including IPC",
+  "resultP95Ms": 6.1284,
+  "budgetMs": 5,
+  "passed": false,
+  "retention": "immutable failed measurement",
+  "decision": "performance-gate-failed",
+  "limitations": [
+    "The earlier 3.4126 ms candidate measurement was primitive host elapsed time and excluded IPC.",
+    "No P50, P99, maximum, run-to-run variance, or reproducible build binding accompanied the earlier result.",
+    "Performance cannot cure the unresolved path-identity race or protocol/authority gaps."
+  ]
+}

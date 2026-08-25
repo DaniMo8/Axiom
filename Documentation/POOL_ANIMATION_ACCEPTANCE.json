@@ -1,0 +1,188 @@
+{
+  "schema": "axiom.pool-animation-acceptance/1",
+  "rigs": 3,
+  "jointsPerRig": 65,
+  "samples": [
+    {
+      "actor": 1,
+      "role": "Idle",
+      "frames": [
+        1,
+        30,
+        60
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Idle.001"
+    },
+    {
+      "actor": 1,
+      "role": "Walk",
+      "frames": [
+        1,
+        16,
+        30
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Walk.001"
+    },
+    {
+      "actor": 1,
+      "role": "Dive",
+      "frames": [
+        1,
+        22,
+        42
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Dive.001"
+    },
+    {
+      "actor": 1,
+      "role": "Swim",
+      "frames": [
+        1,
+        18,
+        36
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Swim.001"
+    },
+    {
+      "actor": 1,
+      "role": "GetOut",
+      "frames": [
+        1,
+        26,
+        52
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_GetOut.001"
+    },
+    {
+      "actor": 2,
+      "role": "Idle",
+      "frames": [
+        1,
+        30,
+        60
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Idle.002"
+    },
+    {
+      "actor": 2,
+      "role": "Walk",
+      "frames": [
+        1,
+        16,
+        30
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Walk.002"
+    },
+    {
+      "actor": 2,
+      "role": "Dive",
+      "frames": [
+        1,
+        22,
+        42
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Dive.002"
+    },
+    {
+      "actor": 2,
+      "role": "Swim",
+      "frames": [
+        1,
+        18,
+        36
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Swim.002"
+    },
+    {
+      "actor": 2,
+      "role": "GetOut",
+      "frames": [
+        1,
+        26,
+        52
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_GetOut.002"
+    },
+    {
+      "actor": 3,
+      "role": "Idle",
+      "frames": [
+        1,
+        30,
+        60
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Idle.003"
+    },
+    {
+      "actor": 3,
+      "role": "Walk",
+      "frames": [
+        1,
+        16,
+        30
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Walk.003"
+    },
+    {
+      "actor": 3,
+      "role": "Dive",
+      "frames": [
+        1,
+        22,
+        42
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Dive.003"
+    },
+    {
+      "actor": 3,
+      "role": "Swim",
+      "frames": [
+        1,
+        18,
+        36
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_Swim.003"
+    },
+    {
+      "actor": 3,
+      "role": "GetOut",
+      "frames": [
+        1,
+        26,
+        52
+      ],
+      "finitePose": true,
+      "loop": false,
+      "action": "Quaternius_GetOut.003"
+    }
+  ],
+  "passed": true
+}

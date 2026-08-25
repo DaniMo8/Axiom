@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "sequence": 12,
+  "from": "approved",
+  "to": "experimental",
+  "actor": "production-governance-verifier",
+  "timestamp": "2026-08-24T03:45:00.000Z",
+  "rationale": "The first post-publication production governance run proved that four test-oriented implementation helpers were unintentionally exported and eleven private helpers lacked governed internal contracts. The intended factory remained correct and all fourteen behavioral tests passed, but the production surface was broader than the approved single-function contract. All AX-AST-143 production targets were removed, generated indexes restored, and this approval is revoked append-only pending a factory-only runtime surface and a governance-aware relocation gate.",
+  "artifactHash": "512f35c6699b13aeff05e756eeda2cb65872f48e64d93ca67bd0c947c9999107",
+  "evidenceHashes": [
+    "0f146ce733745d25548921cc66647960ec778171a709d881cebfb6eca7de601f",
+    "f491ffd3ece7875896cc2f4c5ec5fef566de6148817ca9547f00dfa6ee3670f0"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

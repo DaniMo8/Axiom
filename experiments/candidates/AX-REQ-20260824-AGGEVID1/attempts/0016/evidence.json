@@ -1,0 +1,21 @@
+{
+  "format": "AXIOM_ISOLATED_EXPERIMENT_ATTEMPT_V1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "attempt": "0016",
+  "status": "research-only-profiling-lab",
+  "semanticOracle": "attempt-0015-v12",
+  "instrumentedTimeAuthority": "diagnostic-only",
+  "freshProcessInterleavedHarness": true,
+  "memorySampling": "endpoint-delta-not-peak",
+  "digestParityRequired": true,
+  "rawFixtureOracleLimitation": true,
+  "authenticToolCap015Authority": false,
+  "proxySafetyClaim": false,
+  "profileRun": "profile-run-2026-08-25T0555Z.json",
+  "dominantMeasuredPhase": "descriptor-path-preflight",
+  "dominantPhaseP95Ms": 19.3289,
+  "budgetPassClaim": false,
+  "approval": false,
+  "publication": false,
+  "lifecycleTransition": false
+}

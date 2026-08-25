@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8"><title>Axiom indoor generator UI experiment</title>
+<main>
+  <label for="indoor-seed">Seed</label><input id="indoor-seed" type="number" min="0" max="4294967295" step="1" value="1">
+  <label for="indoor-room-count">Rooms</label><input id="indoor-room-count" type="number" min="2" max="128" step="1" value="16">
+  <label for="indoor-scene-name">Scene name</label><input id="indoor-scene-name" type="text" maxlength="256" value="Generated Blockout">
+  <button id="indoor-preview" type="button">Preview</button><button id="indoor-save" type="button" disabled>Save to project</button>
+  <output id="indoor-generator-status" role="status" aria-live="polite" aria-atomic="true">Choose settings, then preview.</output>
+  <pre id="result">running</pre>
+</main>
+<script type="module">
+import { initializeIndoorGeneratorUi } from "/dist/src/app/indoor-generator-ui.js";
+const calls = [];
+const ui = initializeIndoorGeneratorUi(document, {
+    preview: async settings => { calls.push({ kind: "preview", ...settings }); await new Promise(resolve => setTimeout(resolve, 2000));
+        return Object.freeze({ roomCount: settings.roomCount, elapsedMilliseconds: 2000, message: "Preview ready" }); },
+    save: async settings => { calls.push({ kind: "save", ...settings }); await new Promise(resolve => setTimeout(resolve, 100));
+        return Object.freeze({ roomCount: settings.roomCount, elapsedMilliseconds: 100, message: "Saved" }); },
+});
+globalThis.ui = ui; globalThis.calls = calls;
+setInterval(() => { document.querySelector("#result").textContent = JSON.stringify({ busy: ui.busy,
+    previewReady: ui.previewReady, calls, status: document.querySelector("#indoor-generator-status").textContent,
+    previewDisabled: document.querySelector("#indoor-preview").disabled, saveDisabled: document.querySelector("#indoor-save").disabled }); }, 10);
+</script>

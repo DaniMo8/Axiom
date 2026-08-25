@@ -1,0 +1,10 @@
+schema_version = "1.0.0"
+id = "axiom_workbench"
+version = "1.1.0"
+name = "Axiom Workbench"
+tagline = "Validate and round-trip Axiom scenes"
+maintainer = "Axiom"
+type = "add-on"
+blender_version_min = "4.3.0"
+license = ["SPDX:MIT"]
+

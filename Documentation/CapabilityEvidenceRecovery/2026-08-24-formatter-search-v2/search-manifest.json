@@ -1,0 +1,258 @@
+{
+  "format": "AXCAPEVIDSEARCH2",
+  "incidentId": "AX-RECOVERY-20260824-FORMATTER01",
+  "input": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-input.json",
+    "bytes": 7474,
+    "sha256": "70193f0e65e02e0dc066fa7b2ef7a94b0e3ad6d1549a3accdf1867095ba93076"
+  },
+  "roots": [
+    "."
+  ],
+  "exclusions": [
+    {
+      "path": "Archive/2026-08-24/failed-preparation",
+      "reason": "Superseded post-incident preparation packets are not recovery candidates; their complete tree is separately inventoried for verification.",
+      "inventory": {
+        "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/excluded-000.json",
+        "sha256": "5a4fc1a5aba0a91d12f8c3beca50e201d9dbce269f6610a4ff6627ee7011e7e5",
+        "fileCount": 7,
+        "totalBytes": 42739
+      }
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2",
+      "reason": "Self-generated evidence is excluded from its own candidate search.",
+      "inventory": {
+        "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/excluded-001.json",
+        "sha256": "3cbdd428d1c8d8f2450c63b84f63d83005062a6c6ff87f8e42ee1b95ac0f041c",
+        "fileCount": 0,
+        "totalBytes": 0
+      }
+    },
+    {
+      "path": "node_modules",
+      "reason": "Installed third-party dependencies are excluded by recovery-authority policy; their complete tree is separately inventoried.",
+      "inventory": {
+        "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/excluded-002.json",
+        "sha256": "f388dbba55fd2b796549ef4ade8ee7c2fa2b3c3812d7e8d888318e482f0704b3",
+        "fileCount": 139,
+        "totalBytes": 23626486
+      }
+    }
+  ],
+  "inventory": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2/inventory.json",
+    "sha256": "a8a163ac4e4a79494d4c8cbe0f42630305dd8d34cee5ac59086c8387508a3d72",
+    "fileCount": 6500,
+    "totalBytes": 336916594
+  },
+  "queries": [
+    {
+      "path": "src/assets/asset-package-rights-evidence.ts",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "ce59443ca18e78438591d0fd7c0eb5d75f4910748835ff12eacaf3999e8f2df1",
+        "incidentFormatted": "2f9fcc6d5a5143929c6ba3bc18e982872e67c569c823e1894b55a79a11d512d5",
+        "finalCurrent": "2f9fcc6d5a5143929c6ba3bc18e982872e67c569c823e1894b55a79a11d512d5",
+        "recovered": null
+      }
+    },
+    {
+      "path": "src/assets/asset-validation-evidence.ts",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "4541f59df504aea2d042690a27d2c3e0a3d17e23182867f6a0c24cde279d0588",
+        "incidentFormatted": "0e2457b69f171537d4ecbdb237af423bcabcc050a9b425c3425fa2738849cd10",
+        "finalCurrent": "0e2457b69f171537d4ecbdb237af423bcabcc050a9b425c3425fa2738849cd10",
+        "recovered": null
+      }
+    },
+    {
+      "path": "src/assets/rig-validation.ts",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "f75b9b977cdecc8eed622648caa2257affd1bd64228bb69f45263b67b0584c9b",
+        "incidentFormatted": "199c7c587920531bc540783e599ec6cbcf89f93c06649b0c7eeba9fc1ec3c67e",
+        "finalCurrent": "199c7c587920531bc540783e599ec6cbcf89f93c06649b0c7eeba9fc1ec3c67e",
+        "recovered": null
+      }
+    },
+    {
+      "path": "src/assets/typed-asset-placement.ts",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3",
+        "incidentFormatted": "9add50fcb8d1acc7d7eec200e69663d299c8959f29860794811c72f98abc4ce1",
+        "finalCurrent": "9add50fcb8d1acc7d7eec200e69663d299c8959f29860794811c72f98abc4ce1",
+        "recovered": null
+      }
+    },
+    {
+      "path": "src/interaction/stable-scene-selection.ts",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "f8ebf460933a23b9cdb6219eaa82262bcdcfd63755717537acc4d3a58e44f3d2",
+        "incidentFormatted": "ebd49496132f56990846e46080bb7e145ad589616b5c90f4e87a3981dacb4682",
+        "finalCurrent": "ebd49496132f56990846e46080bb7e145ad589616b5c90f4e87a3981dacb4682",
+        "recovered": null
+      }
+    },
+    {
+      "path": "src/world/world-media-emitter-placement.ts",
+      "availability": "known-recovered",
+      "hashes": {
+        "prior": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e",
+        "incidentFormatted": "a221ddcca54a28177c0322bdaf179fed4c39ca5380eb0a21c49846122e166176",
+        "finalCurrent": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e",
+        "recovered": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e"
+      },
+      "recoveredPath": "Archive/2026-08-24/capability-publication-attempts/AX-REQ-20260824-MEDPLACE01/publication-attempt-0001/publication/runtime.ts"
+    },
+    {
+      "path": "tests/asset-package-rights-evidence.test.ts",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "672d710fcdc7e74d77685e18d78023b6eb5dfe25ef36df1578c3b564d5dbb068",
+        "incidentFormatted": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+        "finalCurrent": "3c7e057a14e00ac64b01925d0aed99a8a4a1f8ccc292bb1da184381a158f6d96",
+        "recovered": null
+      }
+    },
+    {
+      "path": "tests/asset-package-rights-isolation.test.mjs",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "8a850c75a2e1eaa9f2196f08688d8f73c63fe0bbec0990fa1e93142a77d847ef",
+        "incidentFormatted": "c1c988c55f19834ed430bb1e928c8e561e3ffb857f1cba3dafa6a83b2dd428c8",
+        "finalCurrent": "c1c988c55f19834ed430bb1e928c8e561e3ffb857f1cba3dafa6a83b2dd428c8",
+        "recovered": null
+      }
+    },
+    {
+      "path": "tests/asset-validation-evidence-isolation.test.mjs",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "86370455c45721eb19966eb890b1b80edf1c1cf2009de63734990ad5ffb4bc14",
+        "incidentFormatted": "b5215e8f5aad6185794ab7cabd8fdbe7cb2a21adb3d4f6509d901244640bf32b",
+        "finalCurrent": "b5215e8f5aad6185794ab7cabd8fdbe7cb2a21adb3d4f6509d901244640bf32b",
+        "recovered": null
+      }
+    },
+    {
+      "path": "tests/asset-validation-evidence.test.ts",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "19e20823f95eb068dde8b71d328e0dfb7d76684a5565b2b65e35a7eea37ff4ad",
+        "incidentFormatted": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+        "finalCurrent": "f251ebba6341211030a3389d9497f0a9e867fb35eeac984b0e4f9c693ff22449",
+        "recovered": null
+      }
+    },
+    {
+      "path": "tests/rig-validation-isolation.test.mjs",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "d40176da414b2105a002f25e426fb299b50643e71fe43c99188c8544bfd42484",
+        "incidentFormatted": "2829117b593d5cfc9da2a8383154a658d3892e106192a6fed5bcb236eef267d3",
+        "finalCurrent": "2829117b593d5cfc9da2a8383154a658d3892e106192a6fed5bcb236eef267d3",
+        "recovered": null
+      }
+    },
+    {
+      "path": "tests/rig-validation.test.ts",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "393c332f27f9f2de096af106764458fb141f8bf69ede820939eef2c7a88f9b9c",
+        "incidentFormatted": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+        "finalCurrent": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+        "recovered": null
+      }
+    },
+    {
+      "path": "tests/stable-scene-selection.test.ts",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "ef9c01b8d0d96fc4eaa3b34320c6abb58d385d2d7d5006271be8b4586d1efe03",
+        "incidentFormatted": "652abfb7cf20750be054cc6879ebf4cdd867f1bb8aca3df88b4debddb52888dc",
+        "finalCurrent": "652abfb7cf20750be054cc6879ebf4cdd867f1bb8aca3df88b4debddb52888dc",
+        "recovered": null
+      }
+    },
+    {
+      "path": "tests/typed-asset-placement.test.mjs",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d",
+        "incidentFormatted": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+        "finalCurrent": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+        "recovered": null
+      }
+    },
+    {
+      "path": "tests/world-media-emitter-placement.test.mjs",
+      "availability": "unavailable-prior",
+      "hashes": {
+        "prior": "d2e80e32276a2c79f1c09bdb0b347b3db1605734951c4512184f3cc989e2080d",
+        "incidentFormatted": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+        "finalCurrent": "c79ee24aee73bab178433e8447cd0533d0b245ba58e9104bc0b4521926eb369e",
+        "recovered": null
+      }
+    }
+  ],
+  "tool": {
+    "name": "search-explicit-capability-evidence",
+    "version": "2.0.0",
+    "path": "tools/search-explicit-capability-evidence.mjs",
+    "bytes": 7989,
+    "sha256": "a88a2ec4512b7c3e80339e6ec11d0e96f3da04f679400047a171f070afe086c3"
+  },
+  "git": {
+    "available": false,
+    "attempts": [
+      {
+        "command": [
+          "git",
+          "rev-parse",
+          "--show-toplevel"
+        ],
+        "exitCode": 128,
+        "stdout": "",
+        "stderr": "fatal: not a git repository (or any of the parent directories): .git"
+      },
+      {
+        "command": [
+          "git",
+          "rev-parse",
+          "--verify",
+          "HEAD"
+        ],
+        "exitCode": 128,
+        "stdout": "",
+        "stderr": "fatal: not a git repository (or any of the parent directories): .git"
+      }
+    ]
+  },
+  "execution": {
+    "operationId": "AX-EVIDSEARCH-20260824-FORMATTER02",
+    "argv": [
+      "--workspace",
+      ".",
+      "--input",
+      "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-input.json"
+    ],
+    "cwd": "C:\\Users\\DaniMo\\Desktop\\Game Engine",
+    "environment": {
+      "nodeVersion": "v22.21.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "actor": {
+      "actorId": "local-development:recovery-auditor",
+      "role": "recovery-auditor",
+      "assurance": "unauthenticated",
+      "session": "local-development",
+      "authentication": "none"
+    }
+  }
+}

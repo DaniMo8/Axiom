@@ -1,0 +1,143 @@
+{
+  "format": "AXIOM_RESEARCH_CANDIDATE_SKELETON_V1",
+  "status": "research-contract-only",
+  "date": "2026-08-25",
+  "requestId": null,
+  "capabilityId": null,
+  "approval": null,
+  "publication": null,
+  "productionImportable": false,
+  "catalogDiscoveryAuthoritative": false,
+  "governanceBlocker": "catalog verification reports stale AX-AST-135 evidence",
+  "proposedBoundary": {
+    "name": "Project-v2 schema adapter registry and enumeration owner",
+    "contractVersion": 1,
+    "owners": [
+      "ProjectSchemaAdapterRegistryOwner",
+      "ProjectSchemaEnumerationOwner",
+      "BlockedEnumerationOwner"
+    ],
+    "conceptualOperations": [
+      "issueProjectSchemaAdapterRegistryOwner",
+      "enumerateProjectSchemaClosure",
+      "inspectProjectSchemaEnumerationOwner",
+      "destroyProjectSchemaEnumerationOwner"
+    ],
+    "forbiddenExports": [
+      "registerAdapter",
+      "registerCallback",
+      "acceptCallerEnumeration",
+      "acceptCallerDigest"
+    ]
+  },
+  "registryKey": [
+    "domain",
+    "schemaId",
+    "schemaVersion"
+  ],
+  "authenticIssuance": {
+    "source": "authentic adopted adapter release-set owner",
+    "resolver": "trusted exact-artifact resolver",
+    "nominality": "module-private owner state",
+    "projectCallbacksAllowed": false,
+    "testFixtureIssuerProductionImportable": false
+  },
+  "inputFences": [
+    "same exact Project ID",
+    "one authentic owner for Game, Scene, Asset and Data",
+    "exact domain revisions and index digests",
+    "exact document revisions, generations and payload digests",
+    "exact registry contract version and digest",
+    "all owners live and jointly reservable"
+  ],
+  "adapterInput": [
+    "projectId",
+    "domain",
+    "domainRevision",
+    "domainIndexDigest",
+    "documentId",
+    "documentRevision",
+    "documentGeneration",
+    "schemaId",
+    "schemaVersion",
+    "canonicalPayloadDigest",
+    "canonicalPayloadByteLength",
+    "worker-owned canonical payload lease",
+    "host cancellation checkpoint"
+  ],
+  "adapterOutput": {
+    "resources": [
+      "id",
+      "owningDocumentId",
+      "fieldPath",
+      "resourceRole"
+    ],
+    "references": [
+      "source",
+      "target",
+      "fieldPath",
+      "semantic",
+      "required-or-optional policy"
+    ],
+    "blobUses": [
+      "source",
+      "sha256",
+      "fieldPath",
+      "role",
+      "mimeConstraint",
+      "required-or-optional policy",
+      "provenancePolicy"
+    ]
+  },
+  "unknownPolicy": {
+    "critical": "blocked enumeration; no edit, Play, Build, export or composition",
+    "optional": "exact opaque round-trip plus completeness finding; reachable opaque content blocks Play, Build and export",
+    "nearestVersionFallback": false,
+    "zeroOutgoingUsesInference": false
+  },
+  "globalRules": {
+    "rawIdCollision": "reject duplicate raw value across every stable-ID kind and domain",
+    "directions": {
+      "game": ["game", "scene", "asset", "data"],
+      "scene": ["scene", "asset", "data"],
+      "asset": ["asset"],
+      "data": ["data"]
+    },
+    "blobReachability": "only canonical schema-emitted blob uses",
+    "provenance": "verified later against authentic BlobSet and provenance owners"
+  },
+  "researchLimits": {
+    "registryBindings": 4096,
+    "documents": 262144,
+    "resources": 300000,
+    "references": 1000000,
+    "blobUses": 1000000,
+    "uniqueBlobDigests": 262144,
+    "fieldPathUtf8Bytes": 512,
+    "documentBytes": 16777216,
+    "enumerationIndexMemoryBytesTarget": 67108864
+  },
+  "execution": {
+    "uiThread": false,
+    "workerRequired": true,
+    "failureAtomicReservation": true,
+    "automaticRetry": false,
+    "checkpointEveryRecords": 4096,
+    "checkpointEveryBytes": 4194304,
+    "cancelP95Milliseconds": 50,
+    "cancelMaximumMilliseconds": 100
+  },
+  "requiredScaleEvidenceReferences": [1000, 10000, 100000, 1000000],
+  "requiredEvidenceClasses": [
+    "authenticity and forgery",
+    "getter-count-zero and mutation isolation",
+    "cross-domain collision and direction",
+    "unknown schema and version",
+    "revision and index staleness",
+    "blob use and provenance conflict",
+    "permutation determinism and slow oracle",
+    "worker, cancellation and late-result suppression",
+    "exact limits, maximum-plus-one, peak memory and retained heap"
+  ],
+  "nextStep": "after catalog recovery, repeat discovery before creating any request or experiment"
+}

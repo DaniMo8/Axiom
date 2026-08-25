@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>M24 project game-data integration</title><pre id="result">running</pre>
+<script type="module">
+import {createProjectIdGenerator} from "../dist/src/project/project-identity.js";
+import {closeProjectWorkspace,commitWorkspaceGameData,copyWorkspaceGameData,createProjectWorkspace,exportWorkspaceProject,
+openWorkspaceProject} from "../dist/src/project/project-workspace.js";
+const sha=async bytes=>new Uint8Array(await crypto.subtle.digest("SHA-256",bytes.slice().buffer)),entropy=bytes=>crypto.getRandomValues(bytes),
+bytes=new TextEncoder().encode('{"format":"AXDAT1","schema":[],"owners":[]}'),entryId="01890f70-7b2c-7cc8-98c4-dc0c0c07398f",
+commandId="01890f71-7b2c-7cc8-98c4-dc0c0c07398f",samples=[];
+for(let run=0;run<30;run++){const workspace=await createProjectWorkspace(null,null,"aa".repeat(16),1000+run,5000,sha,
+createProjectIdGenerator(),entropy,"Browser data"),start=performance.now();await commitWorkspaceGameData(workspace,bytes,entryId,commandId);
+const portable=exportWorkspaceProject(workspace),reopened=await createProjectWorkspace(null,null,"bb".repeat(16),2000+run,5000,sha,
+createProjectIdGenerator(),entropy,"Replacement");await openWorkspaceProject(reopened,portable.bytes,3000+run);
+const copied=copyWorkspaceGameData(reopened);samples.push(performance.now()-start);if(copied?.entryId!==entryId||copied.bytes.some((v,i)=>v!==bytes[i]))throw new Error("round trip mismatch");
+closeProjectWorkspace(reopened);closeProjectWorkspace(workspace);}
+const sorted=[...samples].sort((a,b)=>a-b),p=value=>sorted[Math.ceil(sorted.length*value)-1];
+document.querySelector("#result").textContent=JSON.stringify({runs:30,p50:p(.5),p95:p(.95),p99:p(.99),byteLength:bytes.byteLength,exact:true});
+</script>

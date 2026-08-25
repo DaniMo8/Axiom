@@ -1,0 +1,378 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "catalogHash": "f96c37b24d06173695a43de4c2ca9b85c9994d0cd644b9c0db3f477c5089d36e",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "typed asset reference picker",
+      "domain": "asset",
+      "catalogHash": "f96c37b24d06173695a43de4c2ca9b85c9994d0cd644b9c0db3f477c5089d36e",
+      "totalMatches": 339,
+      "matches": [
+        {
+          "id": "AX-ADB-001",
+          "name": "createAssetDependencyGraph",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-dependency-graph.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset"
+          ]
+        },
+        {
+          "id": "AX-ADB-002",
+          "name": "writeAssetTopologicalOrder",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-dependency-graph.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset"
+          ]
+        },
+        {
+          "id": "AX-ADB-003",
+          "name": "collectAssetInvalidation",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-dependency-graph.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset"
+          ]
+        },
+        {
+          "id": "AX-ADB-004",
+          "name": "destroyAssetDependencyGraph",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-dependency-graph.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset"
+          ]
+        },
+        {
+          "id": "AX-ADB-005",
+          "name": "sha256AssetBytes",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-source-store.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset"
+          ]
+        },
+        {
+          "id": "AX-ADB-006",
+          "name": "createAssetSourceStore",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-source-store.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset"
+          ]
+        },
+        {
+          "id": "AX-ADB-007",
+          "name": "acquireAssetSource",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-source-store.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset"
+          ]
+        },
+        {
+          "id": "AX-ADB-008",
+          "name": "copyAssetSourceBytes",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-source-store.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset"
+          ]
+        },
+        {
+          "id": "AX-ADB-009",
+          "name": "releaseAssetSource",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-source-store.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset"
+          ]
+        },
+        {
+          "id": "AX-ADB-010",
+          "name": "destroyAssetSourceStore",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-source-store.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "asset place active scene revision receipt",
+      "domain": "asset",
+      "catalogHash": "f96c37b24d06173695a43de4c2ca9b85c9994d0cd644b9c0db3f477c5089d36e",
+      "totalMatches": 339,
+      "matches": [
+        {
+          "id": "AX-AST-139",
+          "name": "createAssetPackageImportReceipt",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-package-import-receipt.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 152,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:receipt",
+            "source:receipt"
+          ]
+        },
+        {
+          "id": "AX-AST-140",
+          "name": "encodeAssetPackageImportReceipt",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-package-import-receipt.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 152,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:receipt",
+            "source:receipt"
+          ]
+        },
+        {
+          "id": "AX-AST-141",
+          "name": "decodeAssetPackageImportReceipt",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-package-import-receipt.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 152,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:receipt",
+            "source:receipt"
+          ]
+        },
+        {
+          "id": "AX-AST-142",
+          "name": "verifyAssetPackageImportReceipt",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-package-import-receipt.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 152,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:receipt",
+            "source:receipt"
+          ]
+        },
+        {
+          "id": "AX-ADB-056",
+          "name": "analyzeAssetSceneBudget",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-budget-analysis.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:scene"
+          ]
+        },
+        {
+          "id": "AX-ADB-057",
+          "name": "evaluateAssetSceneBudget",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-budget-analysis.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:scene"
+          ]
+        },
+        {
+          "id": "AX-ADB-086",
+          "name": "copyAssetDerivedCacheReceipts",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-derived-cache.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:receipt"
+          ]
+        },
+        {
+          "id": "AX-AST-115",
+          "name": "replaceAssetSmartCollections",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-smart-collections.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:place"
+          ]
+        },
+        {
+          "id": "AX-APP-053",
+          "name": "bindAssetOverrideScene",
+          "domain": "asset",
+          "capability": "app",
+          "source": "src/app/asset-override-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 112,
+          "reasons": [
+            "name:asset",
+            "domain:asset",
+            "source:asset",
+            "name:scene"
+          ]
+        },
+        {
+          "id": "AX-APP-056",
+          "name": "clearAssetOverrideScene",
+          "domain": "asset",
+          "capability": "app",
+          "source": "src/app/asset-override-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 112,
+          "reasons": [
+            "name:asset",
+            "domain:asset",
+            "source:asset",
+            "name:scene"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-ASPLACE01",
+    "catalogHash": "f96c37b24d06173695a43de4c2ca9b85c9994d0cd644b9c0db3f477c5089d36e",
+    "searchHashes": [
+      "58e2848831facd16a946f688f4f7b38297f5e7f05fcfda4146e34e4d050e713c",
+      "243d5a49e81f520611acdec6c3a3b41c856fbc1be285cf11ffb7a7dfe676d4fb"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [],
+        "blockingConstraints": [
+          "no-approved-match"
+        ],
+        "rationale": "Existing Asset selection and Scene placement functions can be dependencies, but no approved boundary validates and receipts their typed cross-workspace handoff.",
+        "result": "cannot-compose",
+        "components": []
+      }
+    ],
+    "evidenceHash": "5abd0ccc16efe5f66e467d56294555026796e9948953ef820f1170e45c1b7f7b"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPCANDGATEPLAN1",
+  "requestId": "AX-REQ-20260824-CAPREQ01",
+  "contractId": "AX-PRJ-191",
+  "gates": [
+    { "gate": "governance", "runner": "npm-script", "args": ["governance"], "rationale": "Repository governance proves production exclusion and current approved dependency integrity." },
+    { "gate": "contract", "runner": "candidate-test", "args": ["candidate/project-capability-requirement-ledger.test.mjs"], "rationale": "Isolated tests exercise ownership, limits, persistence, projections and retry policy." },
+    { "gate": "failureRollback", "runner": "candidate-test", "args": ["candidate/project-capability-requirement-ledger.test.mjs"], "rationale": "Revision failure and abort preserve prior authority." },
+    { "gate": "determinism", "runner": "candidate-test", "args": ["candidate/project-capability-requirement-ledger.test.mjs"], "rationale": "Canonical round-trip and sorted gate output are verified." },
+    { "gate": "playIsolation", "runner": "candidate-test", "args": ["candidate/project-capability-requirement-ledger.test.mjs"], "rationale": "Static closure excludes runtime/editor execution and automatic replay." },
+    { "gate": "standalone", "runner": "npm-script", "args": ["standalone:verify"], "rationale": "Current standalone remains reproducible with candidate excluded." },
+    { "gate": "compatibility", "runner": "candidate-test", "args": ["candidate/project-capability-requirement-ledger.test.mjs"], "rationale": "Project extension, stable targets and exact lock compatibility are tested." },
+    { "gate": "securityLicense", "runner": "candidate-test", "args": ["candidate/project-capability-requirement-ledger.test.mjs"], "rationale": "Project-owned source rejects hostile bounds and candidate imports." }
+  ]
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Axiom prefab render residency experiment</title>
+<canvas id="canvas" width="320" height="240"></canvas>
+<output id="diagnostics"></output>
+<pre id="result">running</pre>
+<script id="experiment-source" type="text/plain">
+import { assignIndoorSceneEntityIds, createIndoorBlockoutScene, createIndoorGenerationRecipe,
+    createIndoorPrefabDecodedSourcePlan, createIndoorPrefabEntityMappings, createIndoorPrefabResidentScene,
+    createIndoorPrefabSceneInstantiation,
+    destroyIndoorBlockoutScene, destroyIndoorPrefabDecodedSourcePlan, destroyIndoorPrefabResidentScene,
+    destroyIndoorPrefabSceneInstantiation, destroyIndoorScenePlan, takeIndoorPrefabResidentScene,
+    createIndoorScenePlan, generateIndoorLayout, readIndoorScenePlanSnapshot }
+    from "../dist/src/generation/indoor-generation.js?residency=2";
+import { createSceneEngine, destroySceneEngine, startSceneEngine, testSceneContextRecovery }
+    from "../dist/src/app/scene-engine.js?residency=2";
+const freezeRows = rows => Object.freeze(rows.map(row => Object.freeze(row)));
+try {
+    const stage = async text => { document.querySelector("#result").textContent = text;
+        await new Promise(resolve => setTimeout(resolve, 0)); };
+    await stage("recipe");
+    const prefabId = "0123456789abcdef0123456789abcdef";
+    const recipe = createIndoorGenerationRecipe(freezeRows([
+        { id: "first", requiredCapabilities: 0, acquiredKey: -1, requiredKey: -1 },
+        { id: "second", requiredCapabilities: 0, acquiredKey: -1, requiredKey: -1 }
+    ]), freezeRows([{ from: 0, to: 1 }]), freezeRows([{ id: "room.all",
+        capabilities: 0xffffffff, socketMask: 63 }]), Object.freeze([]), 0, 1);
+    const generated = generateIndoorLayout(recipe, 7);
+    await stage("plan");
+    const plan = createIndoorScenePlan(recipe, generated,
+        freezeRows([{ archetypeId: "room.all", prefabId }]));
+    const snapshot = readIndoorScenePlanSnapshot(plan);
+    const assigned = assignIndoorSceneEntityIds(plan, freezeRows(snapshot.rooms.map((room, index) => ({
+        provenance: room.provenance,
+        entityId: `${(0x01910000 + index).toString(16).padStart(8, "0")}-7b2c-7cc8-98c4-dc0c0c07398f` }))));
+    const blockout = createIndoorBlockoutScene(assigned), base = blockout.scene;
+    const sourceNodes = Object.freeze(Array.from({ length: 5000 }, (_, index) => {
+        const x = index % 100, z = Math.floor(index / 100), angle = index % 4 * Math.PI * .5;
+        const rotation = new Float32Array([0, Math.sin(angle * .5), 0, Math.cos(angle * .5)]);
+        const scale = new Float32Array([index % 2 === 0 ? 1 : -1, 1, 1]);
+        const localMatrix = new Float32Array([Math.cos(angle) * scale[0], 0, -Math.sin(angle) * scale[0], 0,
+            0, 1, 0, 0, Math.sin(angle), 0, Math.cos(angle), 0, x, 0, z, 1]);
+        return Object.freeze({ parent: -1, mesh: 0, skin: -1, localMatrix,
+            translation: new Float32Array([x, 0, z]), rotation, scale });
+    }));
+    const sourceScene = Object.freeze({ ...base, nodes: sourceNodes,
+        roots: Uint32Array.from({ length: sourceNodes.length }, (_value, index) => index) });
+    const source = createIndoorPrefabDecodedSourcePlan(prefabId, sourceScene);
+    await stage("nested");
+    const bindings = freezeRows([{ prefabId, plan: source.plan }]);
+    const mappings = createIndoorPrefabEntityMappings(assigned, bindings, (_provenance, _key, ordinal) =>
+        `${(0x10000000 + ordinal).toString(16)}-7b2c-8cc8-98c4-dc0c0c07398f`);
+    const compiled = createIndoorPrefabSceneInstantiation(assigned, bindings, mappings);
+    await stage("compose");
+    const start = performance.now(), owner = createIndoorPrefabResidentScene(compiled, Object.freeze([source]));
+    const elapsedMs = performance.now() - start;
+    const residentScene = owner.scene, primitive = residentScene.meshes[0].primitives[0];
+    const residentBytes = owner.byteLength, residentSourceCount = owner.sourceCount;
+    const canvas = document.querySelector("#canvas"), diagnostics = document.querySelector("#diagnostics");
+    const renderScene = takeIndoorPrefabResidentScene(owner);
+    const engine = createSceneEngine(canvas, diagnostics, renderScene, null, null, prefabId);
+    startSceneEngine(engine);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const pixels = new Uint8Array(engine.gl.drawingBufferWidth * engine.gl.drawingBufferHeight * 4);
+    engine.gl.readPixels(0, 0, engine.gl.drawingBufferWidth, engine.gl.drawingBufferHeight,
+        engine.gl.RGBA, engine.gl.UNSIGNED_BYTE, pixels);
+    const visiblePixels = pixels.reduce((count, value, index) => count + (index % 4 !== 3 && value !== 0 ? 1 : 0), 0);
+    const recoveryRequested = testSceneContextRecovery(engine, 0);
+    await new Promise(resolve => setTimeout(resolve, 750));
+    const recovered = !engine.contextLost && engine.gl.getError() === engine.gl.NO_ERROR;
+    destroySceneEngine(engine); destroyIndoorPrefabResidentScene(owner);
+    destroyIndoorPrefabSceneInstantiation(compiled); destroyIndoorPrefabDecodedSourcePlan(source);
+    destroyIndoorBlockoutScene(blockout); destroyIndoorScenePlan(plan);
+    document.querySelector("#result").textContent = JSON.stringify({ pass: residentScene.nodes.length === 10002
+        && primitive.vertices === blockout.scene.meshes[0].primitives[0].vertices && visiblePixels > 0 && recovered,
+        elapsedMs, nodes: residentScene.nodes.length, byteLength: residentBytes,
+        sharedVertexBytes: primitive.vertices.byteLength, sourceCount: residentSourceCount,
+        negativeScale: residentScene.nodes[2].scale[0], visiblePixels, recoveryRequested, recovered,
+        diagnostics: diagnostics.textContent });
+} catch (error) {
+    document.querySelector("#result").textContent = JSON.stringify({ pass: false, error: String(error), stack: error.stack });
+}
+</script>
+<script type="module" src="./browser-prefab-render-residency-loader.js"></script>

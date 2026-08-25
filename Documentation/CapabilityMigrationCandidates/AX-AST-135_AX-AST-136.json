@@ -1,0 +1,126 @@
+{
+  "format": "AXCAPMIGCAND1",
+  "catalogHash": "38200952864430b536f89d562e8300f0670a5946533f477433a23956980bdf43",
+  "audit": {
+    "path": "Documentation/VALIDATED_CAPABILITY_MIGRATION_AUDIT.json",
+    "sha256": "b0fd161b0261f62374f94fc973becdf4041ce885cb00f7194762e1017aed1b1f"
+  },
+  "batch": {
+    "contractIds": [
+      "AX-AST-135",
+      "AX-AST-136"
+    ],
+    "source": "src/assets/asset-package-rights-evidence.ts"
+  },
+  "artifacts": [
+    {
+      "kind": "implementation",
+      "path": "src/assets/asset-package-rights-evidence.ts",
+      "sha256": "ce59443ca18e78438591d0fd7c0eb5d75f4910748835ff12eacaf3999e8f2df1"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-package-import-destination.test.ts",
+      "sha256": "d4f1ef2d61239931e263f7144400879bf4342ebda59db5f20df734344c422993"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-package-import-transaction.test.ts",
+      "sha256": "41491d28a869c32e3b4b9bf684ddcf89c3f19187e5517c5baf302270107f28ae"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-package-import-ui.test.ts",
+      "sha256": "f87d1f81a6e67288bcce62a2be9742ae35346d69a8fc66b5546a23ff3bbbf04d"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-package-rights-evidence.test.ts",
+      "sha256": "672d710fcdc7e74d77685e18d78023b6eb5dfe25ef36df1578c3b564d5dbb068"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-package-rights-isolation.test.mjs",
+      "sha256": "8a850c75a2e1eaa9f2196f08688d8f73c63fe0bbec0990fa1e93142a77d847ef"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/capability-migration-candidate.test.mjs",
+      "sha256": "90da89dd2e5886a968ac74992820bbdfaad7edc9fb63c4cd0577837b0e107fbd"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/capability-migration-review.test.mjs",
+      "sha256": "46bbf51a1c751713dde831914013c4ef7729d41b49fdca43438af077a056f379"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "af3331b9b21aaf04e89e52bb04631453f05c396e6b4d5aefc7e6cd418d2bce0e"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/ASSET_WORKSPACE_SPECIFICATION.md",
+      "sha256": "9e017160e6eb305ff717ded2ca0ba81da9fee67d686759dcb74a1daec295d5d4"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
+      "sha256": "c923b0e8e16a05c699735772327981e2065feee1898054c0de47207e7c2eb215"
+    }
+  ],
+  "capabilities": [
+    {
+      "contractId": "AX-AST-135",
+      "exportName": "createAssetPackageRightsEvidence",
+      "provisional": {
+        "workflow": "asset",
+        "capability": "assets"
+      },
+      "review": {
+        "version": null,
+        "workflow": null,
+        "capability": null,
+        "boundary": null,
+        "signature": null,
+        "ownership": null,
+        "allocations": null,
+        "complexity": null,
+        "determinism": null,
+        "dependencies": null,
+        "compatibility": null,
+        "errors": null,
+        "performance": null,
+        "deprecation": null,
+        "functionSpecificTests": null,
+        "applicableGates": null
+      }
+    },
+    {
+      "contractId": "AX-AST-136",
+      "exportName": "verifyAssetPackageRightsEvidence",
+      "provisional": {
+        "workflow": "asset",
+        "capability": "assets"
+      },
+      "review": {
+        "version": null,
+        "workflow": null,
+        "capability": null,
+        "boundary": null,
+        "signature": null,
+        "ownership": null,
+        "allocations": null,
+        "complexity": null,
+        "determinism": null,
+        "dependencies": null,
+        "compatibility": null,
+        "errors": null,
+        "performance": null,
+        "deprecation": null,
+        "functionSpecificTests": null,
+        "applicableGates": null
+      }
+    }
+  ]
+}

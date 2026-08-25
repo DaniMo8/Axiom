@@ -1,0 +1,21 @@
+{
+  "format": "AXIOM_REVIEWED_GOLDEN_HASH_MIGRATION_1",
+  "scope": "AX-PRJ-150 project manifest v2 golden corpus",
+  "reason": "Project Manifest v2 now makes startSceneId and the exact capabilityLock part of portable build authority. Canonical package bytes therefore change while normalized runtime and standalone traces remain pinned and unchanged.",
+  "review": {
+    "kind": "contract-migration",
+    "decision": "accepted",
+    "actor": "axiom-rewrite-implementation",
+    "prohibitsSilentBaselineUpdates": true
+  },
+  "changes": [
+    { "name": "empty", "previousSha256": "81dedd5d443174623a9ca43cd573d110c6fb34c8df86e014c9d09d254c8f61ae", "nextSha256": "fba0ae36756ff2c5b1e1a30baabc76ef33eae9610185a96a354930a54b2f6781" },
+    { "name": "fps", "previousSha256": "4b8751a8e9157f899d5a7d769ffb7eb92e9b3021313ade29819e3f7495772dc5", "nextSha256": "4cd8473eec0da2fc2f1de39922bcaf4df5daee48f64a72cee40c7f18755aafbf" },
+    { "name": "strategy", "previousSha256": "aa1a7c8a5e81984c94fb83bf255b4d49fc4de5bf9f77ea9faaf3dd6160a88081", "nextSha256": "adc5c7fdbcec66150fbd7fb480147352b74e18f2e5abcc518984561be94b52e8" },
+    { "name": "rpg", "previousSha256": "026a52a6b0149e7d5f87816fb21c3d198eabcba1b28e3e5fb0e0cb69982925c5", "nextSha256": "4d1a248e1639d37180c4815b66303d95e79b728d2dca15f1beeaadd76e2dffa6" },
+    { "name": "bowling", "previousSha256": "097a9fdf2918f0e386319b0591a5c75ca5e38f2541b31c553d56dc9a421c3609", "nextSha256": "2270f575e86cd0a82359dbc2b940b2310275896edab40b5d98fdee09d1bcc98b" },
+    { "name": "terrain", "previousSha256": "1a9dacf4bda7732de9e1db52d76ccfa0a9b71ed9c15b11945a87fdc0131ab3ff", "nextSha256": "7b4882039f33a1884116d7a9d040c6e19315f6b36040a21e179e1d26b6430d15" },
+    { "name": "animation", "previousSha256": "6c21ed806f1c199ebe85864be0b9bfba99427b0e3f20f4d0ef30e745d60bb66d", "nextSha256": "eeb11a7d0a72ee51a566080b737826d8a970c701eacf6153945d0361b05aeb60" },
+    { "name": "blender", "previousSha256": "3d2d7943d4f7cea7cca28795852dc4bab4936844476856c95fb48d2c894d921f", "nextSha256": "a60280cce0ebfaf7057ff1d88e8168b4e82b9139c1ac84f5673ce1e505f49a70" }
+  ]
+}

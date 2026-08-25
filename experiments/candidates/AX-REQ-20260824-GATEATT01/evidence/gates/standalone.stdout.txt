@@ -1,0 +1,4 @@
+
+> axiom-3d-engine@0.1.0 standalone:verify
+> node tools/build-standalone.mjs --verify
+

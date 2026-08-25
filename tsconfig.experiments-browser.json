@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist-experiments",
+    "noEmit": false,
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": ["experiments/game-data-schema-candidate.ts", "experiments/game-data-typed-storage-lab.ts",
+    "experiments/game-data-typed-store-candidate.ts", "experiments/game-data-sparse-pools-lab.ts",
+    "experiments/project-selection-descriptor-candidate.ts", "experiments/project-navigation-candidate.ts",
+    "experiments/project-route-registry-candidate.ts", "experiments/editor-layout-migration-candidate.ts",
+    "experiments/editor-layout-ui-candidate.ts", "experiments/activity-drawer-candidate.ts",
+    "experiments/activity-drawer-ui-candidate.ts"]
+}

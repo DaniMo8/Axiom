@@ -1,0 +1,23 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-PRJ-191",
+  "exportName": "createRequirementLedger",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "game",
+  "capability": "project-capability-requirement-ledger",
+  "boundary": "authoring-command",
+  "source": "src/project/project-capability-requirement-ledger.ts",
+  "facade": "validated/facades/game.mjs",
+  "signature": "createRequirementLedger(revision, records): CapabilityRequirementLedger",
+  "ownership": "Owns frozen bounded requirement records and retains no runtime, editor, candidate or callback authority.",
+  "allocations": "Cold bounded allocation for at most 4096 records, 64 targets and constraints per record, and 16 MiB encoded bytes.",
+  "complexity": "O(R log R) construction and projection for at most 4096 records.",
+  "determinism": "Canonical stable-ID ordering produces byte-identical ledgers, gates and receipts.",
+  "dependencies": ["AX-PRJ-136", "AX-PRJ-137", "AX-PRJ-145", "AX-PRJ-146", "AX-PRJ-147", "AX-PRJ-163", "AX-PRJ-164", "AX-PRJ-172", "AX-PRJ-175", "AX-PRJ-176", "AX-PRJ-177", "AX-PRJ-190", "AX-APP-276", "AX-APP-284"],
+  "compatibility": ["AXIOM_API_1", "ES2022", "project-manifest-v2-extension-required"],
+  "errors": ["hostile-input", "stale-revision", "invalid-transition", "stale-target", "missing-capability-lock"],
+  "performance": { "class": "not-sensitive", "budget": "4096-record projection P95 <= 25 ms." },
+  "evidence": [],
+  "deprecation": null
+}

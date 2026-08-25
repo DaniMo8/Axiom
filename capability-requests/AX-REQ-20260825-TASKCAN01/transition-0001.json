@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260825-TASKCAN01",
+  "sequence": 1,
+  "from": "requested",
+  "to": "researched",
+  "actor": "axiom-rewrite-shell-agent",
+  "timestamp": "2026-08-25T00:10:00.000Z",
+  "rationale": "Catalog and source audits show AX-WRK-008 and AX-WRK-015 can serve as pinned scheduler adapters but cannot compose a Project/task preview, one-use dispatch receipt or cross-domain reconciliation protocol. Their false outcomes are ambiguous. AX-APP-335 only invalidates Asset UI work and cannot prove manager commit or activation rollback. The selected gap is therefore a bounded coordinator over private registered approved adapters, not another scheduler and not drawer-owned callbacks.",
+  "artifactHash": "f3323fddf7cb461beb1d6cb91fae305790c6cac72b0b4cc64d52ae65ba689b0d",
+  "evidenceHashes": [
+    "dd615340479931b51f209efd79568137e9486cc7c176b3c1b662f9e8b00d0644",
+    "6d2977f50ba61ecff60e50c22958f257d93fe9673e9218cd108e2a6761183b4d"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

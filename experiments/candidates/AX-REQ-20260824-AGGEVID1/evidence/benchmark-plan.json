@@ -1,0 +1,6 @@
+{
+  "format": "AXCAPBENCHPLAN1", "requestId": "AX-REQ-20260824-AGGEVID1", "contractId": "AX-TOOL-CAP-032",
+  "runner": "candidate-benchmark", "script": "candidate/aggregate-evidence-release-authority.benchmark.mjs",
+  "metric": "aggregate-load-256-releases-4096-outputs-p95", "unit": "ms", "direction": "lower-is-better",
+  "warmupCount": 10, "sampleCount": 50, "tolerancePercent": 0
+}

@@ -1,0 +1,25 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "sequence": 4,
+  "from": "experimental",
+  "to": "verified",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T13:10:00.000Z",
+  "rationale": "All nine governed gates pass and independently verify against the exact mirrored candidate, staged production set, dependency lock, and AX-WLD-068 contract. The factory has no imports, relocates unchanged, exposes one function, documents every private helper, publishes Audio/VFX batches atomically, rejects stale and hostile input before ID allocation, preserves durable tri-state reconciliation, remains Play-isolated, and leaves the standalone build byte-reproducible. Accessibility is explicitly non-applicable to the headless command and remains mandatory for later UI adoption.",
+  "artifactHash": "314668f67232d107efe6bd3722d2ce155bff91bfba3f8bd03dd84e7e14c5f571",
+  "evidenceHashes": [
+    "014971c2ae70a780aadd7f98aa4df0c30ab0864373197d0b9366d3b80a564fe6",
+    "07e3f8e52a4420b01c08035e37893b64cc29d8599fbee7072f30c9b6d20037c1",
+    "381ed4090769e91a0dfb767bcba22f67c9046bf65b84de4fdb4f7e8a663d1c5c",
+    "4fd9d3ee695081bc195a571a9a24675b1e172d77873715a8ddd9ccfcb8378758",
+    "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e",
+    "5caee2d577609ba742d61450cd949232a6a3863fb3034b8c69cdeb6f0a50a2e1",
+    "79df071791424f73820173aac95ca09f125cd6428bbd8bf9548d7209739c758b",
+    "878faa8b4e6d34d66f616cc5dac084b2f12dbabd3f1fb500f5786df9bad1cb60",
+    "cd752523206bd58f9a18f4fb1fa8912bb337002becd9fa36c9fb9939d044e7ef",
+    "d2e80e32276a2c79f1c09bdb0b347b3db1605734951c4512184f3cc989e2080d",
+    "d83acfb81385948866d2f9b1cd5fc823a0873a349971e2ac96fade1ef1303271"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

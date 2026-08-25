@@ -1,0 +1,31 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-ADB-069",
+  "exportName": "repairRigSkinWeights",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "asset",
+  "capability": "rig-validation",
+  "boundary": "compiler",
+  "source": "src/assets/rig-validation.ts",
+  "facade": "validated/facades/asset.mjs",
+  "signature": "repairRigSkinWeights(source: SkinAttributes, jointCount: number): RigWeightRepairResult",
+  "ownership": "Copies joints and weights before validation, retains no caller aliases, and returns frozen shells containing independently owned mutable typed-array products.",
+  "allocations": "Allocates one bounded validation snapshot for each input array, one independent output array of each type, and frozen result shells.",
+  "complexity": "O(V) time and O(V) owned space for at most 1,048,575 four-influence vertices.",
+  "determinism": "Fixed lane order, Math.fround normalization, greatest-weight residual assignment, and lowest-lane tie breaking produce identical output bytes.",
+  "dependencies": [],
+  "compatibility": ["AXIOM_API_1", "ES2022", "standalone"],
+  "errors": ["capacity-exceeded", "foreign-structural-input", "invalid-influence", "normalization-failed"],
+  "performance": {
+    "class": "cold-worker",
+    "budget": "Outside frame and tick paths; bounded to 1,048,575 vertices and 65,535 joint ordinals."
+  },
+  "evidence": [
+    {"path": "src/assets/rig-validation.ts", "sha256": "f75b9b977cdecc8eed622648caa2257affd1bd64228bb69f45263b67b0584c9b"},
+    {"path": "tests/rig-validation.test.ts", "sha256": "393c332f27f9f2de096af106764458fb141f8bf69ede820939eef2c7a88f9b9c"},
+    {"path": "tests/rig-validation-isolation.test.mjs", "sha256": "d40176da414b2105a002f25e426fb299b50643e71fe43c99188c8544bfd42484"},
+    {"path": "Documentation/RIG_VALIDATION_SPECIFICATIONS.md", "sha256": "e7ac3b5f21f3ab13f8b251f5d554fd388d54ab90240d5bfaf1b90d9d3dda999c"}
+  ],
+  "deprecation": null
+}

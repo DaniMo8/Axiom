@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Axiom prefab project edit experiment</title><pre id="result">running</pre>
+<script type="module">
+import { applyIndoorSceneProjectEdit, assignIndoorSceneEntityIds, createIndoorGenerationRecipe, createIndoorPrefabEntityMappings,
+ createIndoorPrefabProjectEdit, createIndoorPrefabSceneInstantiationWithOverrides, createIndoorScenePlan, generateIndoorLayout,
+ readIndoorScenePlanSnapshot, readIndoorSceneProjectCommand } from "/dist/src/generation/indoor-generation.js";
+import { createPrefabTemplate } from "/dist/src/entity/prefab-template.js";
+import { createNestedPrefabPlan } from "/dist/src/entity/nested-prefab-plan.js";
+import { validateProjectEnvelope } from "/dist/src/project/project-envelope.js";
+const rows=value=>Object.freeze(value.map(entry=>Object.freeze(entry))), prefabId="0123456789abcdef0123456789abcdef";
+const recipe=createIndoorGenerationRecipe(rows([{id:"start",requiredCapabilities:0,acquiredKey:-1,requiredKey:-1},
+ {id:"goal",requiredCapabilities:0,acquiredKey:-1,requiredKey:-1}]),rows([{from:0,to:1}]),
+ rows([{id:"room.all",capabilities:0xffffffff,socketMask:63}]),Object.freeze([]),0,1);
+const plan=createIndoorScenePlan(recipe,generateIndoorLayout(recipe,3),rows([{archetypeId:"room.all",prefabId}]));
+const planSnapshot=readIndoorScenePlanSnapshot(plan),assigned=assignIndoorSceneEntityIds(plan,Object.freeze(planSnapshot.rooms.map((room,index)=>
+ Object.freeze({provenance:room.provenance,entityId:`018c000${index}-7b2c-7cc8-98c4-dc0c0c07398f`}))));
+const template=createPrefabTemplate(prefabId,rows([{localId:"10000000000000000000000000000000",parentLocalId:null,
+ componentMask:1,translation:Object.freeze([0,0,0])}])),nested=createNestedPrefabPlan(prefabId,Object.freeze([template]),Object.freeze([]));
+let identity=0x018d0000;const bindings=rows([{prefabId,plan:nested}]),mappings=createIndoorPrefabEntityMappings(assigned,bindings,()=>
+ `${(identity++).toString(16).padStart(8,"0")}-7b2c-7cc8-98c4-dc0c0c07398f`);
+const overrides=rows([{provenance:mappings[0].provenance,key:mappings[0].key,field:"componentMask",value:7}]);
+const compiled=createIndoorPrefabSceneInstantiationWithOverrides(assigned,bindings,mappings,overrides),assetId="01890f40-7b2c-7cc8-98c4-dc0c0c07398f";
+const project=validateProjectEnvelope({magic:"AXIOM_PROJECT",schemaVersion:1,projectId:"01890f3e-7b2c-7cc8-98c4-dc0c0c07398f",revision:0,
+ worlds:[],assets:[{id:assetId,name:"Room",kind:"prefab",payload:{sourceKey:prefabId}}],scenes:[],gameplay:[],data:[],extensions:{},blobs:[]});
+const sha=async bytes=>crypto.subtle.digest("SHA-256",bytes.slice().buffer),started=performance.now();
+const edit=await createIndoorPrefabProjectEdit(project,assigned,compiled,"01890f41-7b2c-7cc8-98c4-dc0c0c07398f","Browser Prefab",
+ "01890f42-7b2c-7cc8-98c4-dc0c0c07398f",sha),forward=applyIndoorSceneProjectEdit(edit,"forward"),command=readIndoorSceneProjectCommand(edit);
+document.querySelector("#result").textContent=JSON.stringify({elapsedMilliseconds:performance.now()-started,revision:forward.revision,
+ kind:forward.scenes[0].kind,mappingCount:forward.scenes[0].payload.mappings.length,overrideCount:forward.scenes[0].payload.overrides.length,
+ readIds:command.readIds,writeCount:command.writeIds.length});
+</script>

@@ -1,0 +1,55 @@
+{
+  "format": "AXCAPEVIDSEARCHEXCLUDED1",
+  "operationId": "AX-EVIDSEARCH-20260824-FORMATTER02",
+  "exclusion": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final",
+    "reason": "Superseded hardened v2 evidence is excluded as a recovery candidate and separately inventoried."
+  },
+  "files": [
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final/excluded-000.json",
+      "bytes": 2462,
+      "sha256": "5a4fc1a5aba0a91d12f8c3beca50e201d9dbce269f6610a4ff6627ee7011e7e5"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final/excluded-001.json",
+      "bytes": 2113,
+      "sha256": "73c34e27faa87cc34430b853f77faae11428b23b5632d9ce580b0dd950d2492d"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final/excluded-002.json",
+      "bytes": 311,
+      "sha256": "817e13daa5b81b1df2b02ce88b5273a2a1641714a8233feeb4d78c95bee805c5"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final/excluded-003.json",
+      "bytes": 25861,
+      "sha256": "f388dbba55fd2b796549ef4ade8ee7c2fa2b3c3812d7e8d888318e482f0704b3"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final/inventory.json",
+      "bytes": 1370319,
+      "sha256": "c9fb214aa0d6888bc9c3f417e9510b8bfaf683ec6cb93ca69c31d642776dc781"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final/search-manifest.json",
+      "bytes": 10830,
+      "sha256": "2ff82aa62500a76de92e703ecbcda244193e9c848c07955ffee201c25687e201"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final/search-run-receipt.json",
+      "bytes": 2341,
+      "sha256": "05df03aad0ddc1538f877bc4aa11aa454f26af82d8a2712e71895fa4c05dc5a6"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final/stdout.json",
+      "bytes": 9184,
+      "sha256": "4239081fe0e5537786c1e5813ab46f72d3599672f540252b57440b67560041e2"
+    }
+  ]
+}

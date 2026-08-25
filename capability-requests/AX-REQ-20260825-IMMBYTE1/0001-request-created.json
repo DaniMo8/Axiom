@@ -1,0 +1,10 @@
+{
+  "format": "AXCAPCREATE1",
+  "requestId": "AX-REQ-20260825-IMMBYTE1",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T21:53:24.555Z",
+  "requestHash": "eb1f8c1525a13c69e944edfe26b173eed44beca66e9ed733bcebdbafacd503a1",
+  "discoveryHash": "07f4d6509d22aba95c3fe3e4f04f779930979b6ab4d093c71aa1a5d42b697896",
+  "compositionEvidenceHash": "a35e9ef4801e61e17b882644e56fdf946cf608aff18d8532590fb174a197188b",
+  "status": "requested"
+}

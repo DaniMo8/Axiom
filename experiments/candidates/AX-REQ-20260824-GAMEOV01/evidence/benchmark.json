@@ -1,0 +1,16 @@
+{
+  "schema": "axiom.game-overview-benchmark/1",
+  "runner": "node --experimental-strip-types experiments/candidates/AX-REQ-20260824-GAMEOV01/tests/benchmark.mjs",
+  "environment": "Windows, Node.js 22.21.0, 2026-08-24 workspace",
+  "corpus": {
+    "blockers": 4096,
+    "recentScenes": 64
+  },
+  "warmups": 50,
+  "samples": 200,
+  "unit": "ms",
+  "p95": 7.666699999999992,
+  "budgetP95": 10,
+  "pass": true,
+  "note": "Cold editor projection; this is candidate evidence, not an approved baseline or production performance claim."
+}

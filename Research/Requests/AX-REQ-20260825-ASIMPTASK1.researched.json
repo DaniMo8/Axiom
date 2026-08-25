@@ -1,0 +1,13 @@
+{
+  "sequence": 1,
+  "to": "researched",
+  "actor": "axiom-rewrite-asset-agent",
+  "timestamp": "2026-08-25T00:55:00.000Z",
+  "rationale": "Catalog, source and specialist audits show the current Asset UI cancel invalidates only a logical operation token, while approved import-manager prepare/commit/abort functions begin below asynchronous source reading and do not cover activation or durable task identity. The required authority must span those phases, preserve any committed Asset receipt, distinguish cancellation request from proof and reconcile unknown outcomes without re-importing or cancelling again.",
+  "artifactHash": "f3323fddf7cb461beb1d6cb91fae305790c6cac72b0b4cc64d52ae65ba689b0d",
+  "evidenceHashes": [
+    "196afaa8f3910b00e0a3b240d3d4de74398adbc8988a2263f92f21ebf45a5bfc",
+    "002b2619ae6f342f62731da9262ea33c9f9854beb5e5a6583a0de05f82d53e74"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

@@ -1,0 +1,19 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-NTRENAME01",
+  "sequence": 3,
+  "from": "contracted",
+  "to": "experimental",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T18:33:00Z",
+  "rationale": "Isolated source-only x64 experiment proved retained-root NtSetInformationFile success and exact NTSTATUS/IO_STATUS_BLOCK plus handle-relative identity/hash reconciliation across five focused hostile tests. Full adapter P95 was 6.2958 ms against the unchanged 5 ms budget, so the candidate is experimental evidence only and is explicitly blocked from verified.",
+  "artifactHash": "983b442222d309d2367f042e65e0f35484f957ee90c1e2cd68c879941fa63b49",
+  "evidenceHashes": [
+    "983b442222d309d2367f042e65e0f35484f957ee90c1e2cd68c879941fa63b49",
+    "9a9ea15b1efcc63ca22702870e5af21fa42337d06f07a3cc8d34e5894f3bae88",
+    "8a8bf4f4fa0c9f845621f5644407953ea5e4410eb87f4104372d26485e127c47",
+    "b0ca829af29f6cd3cba95b55755d91c0dc36e53c3c90252adf73b314862954dc",
+    "bec445b313e9d2407c1b862215237477c5e736222b5a4c90a88fc58ea736ec69"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

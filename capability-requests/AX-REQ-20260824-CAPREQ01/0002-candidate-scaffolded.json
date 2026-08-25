@@ -1,0 +1,9 @@
+{
+  "format": "AXCAPSCAFFOLD1",
+  "requestId": "AX-REQ-20260824-CAPREQ01",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T00:00:00Z",
+  "requestHash": "8786dd61984ac62e709b0f66e1138a794b8487a95e608eaa46ace870f1278c0b",
+  "candidatePath": "experiments/candidates/AX-REQ-20260824-CAPREQ01",
+  "status": "experimental"
+}

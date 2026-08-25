@@ -1,0 +1,58 @@
+{
+  "format": "AXCAPPUB1",
+  "requestId": "AX-REQ-20260824-GATEATT01",
+  "contractId": "AX-TOOL-CAP-030",
+  "exportName": "createCapabilityGateAttemptLedger",
+  "version": "1.0.0",
+  "domain": "game",
+  "files": [
+    {
+      "kind": "runtime",
+      "source": "publication/runtime.ts",
+      "target": "src/tooling/capability-gate-attempt-ledger.ts",
+      "sha256": "8850b42360c13d39a33c059a086f271a251070dbb6d27c04cff2fa2b2bbf30b2"
+    },
+    {
+      "kind": "test",
+      "source": "publication/test.mjs",
+      "target": "tests/capability-gate-attempt-ledger.test.mjs",
+      "sha256": "4b184a8acc2c8172443ca223cc5a02de074e26c68ac0d130a87cb7a434e1697e"
+    },
+    {
+      "kind": "manifest",
+      "source": "publication/manifest.json",
+      "target": "validated/game/candidate-gate-attempt-ledger/AX-TOOL-CAP-030/capability.json",
+      "sha256": "4c7e4ab87633fc9bc22a2df4aac62f707e16b7ca67dbdc79667d8a6b96a20a0e"
+    },
+    {
+      "kind": "facade",
+      "source": "publication/game.mjs",
+      "target": "validated/facades/game.mjs",
+      "sha256": "0135ecc235c8bfce6c649ab3c4a26af55382cded201fe3f4cb1b4457fbb02a46"
+    },
+    {
+      "kind": "registry",
+      "source": "publication/registry.md",
+      "target": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "ab72bda65d98fc752dbc6e72946b534605408a9c5ebce98755331b692ea61638"
+    },
+    {
+      "kind": "catalog",
+      "source": "publication/catalog.json",
+      "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+      "sha256": "b90e3c87ec3b4a292fe0a6ea847d04878b2cf07da7231a77d5b12baf6d08736a"
+    },
+    {
+      "kind": "import-map",
+      "source": "publication/import-map.json",
+      "target": "validated/import-map.json",
+      "sha256": "b91647a2a7f930641458e2a6b4381321fe9b5332fa4ce37f21e77ea0aaef2592"
+    },
+    {
+      "kind": "allowlist",
+      "source": "publication/allowlist.json",
+      "target": "production-modules.json",
+      "sha256": "701959cf9adb8b8603b2febf6623995809a042207f69a4d6ae697e6553fa704d"
+    }
+  ]
+}

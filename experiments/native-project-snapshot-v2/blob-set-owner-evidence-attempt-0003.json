@@ -1,0 +1,69 @@
+{
+  "format": "AXBLOBSETEXPERIMENT1",
+  "attempt": 3,
+  "status": "isolated-experimental",
+  "productionImportable": false,
+  "lifecycleAuthority": false,
+  "supersedes": {
+    "path": "experiments/native-project-snapshot-v2/blob-set-owner-evidence-attempt-0002.json",
+    "reason": "Attempt 0003 closes the final-review getter-count-zero flaw in reachable and blob-input array indices. Attempts 0001 and 0002 remain retained unchanged."
+  },
+  "artifacts": [
+    {
+      "path": "experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.ts",
+      "sha256": "c521af94b5defc544c9aab9041564bcffa5c3a29d4fe3a7f9351f2e754f74713"
+    },
+    {
+      "path": "experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.test.ts",
+      "sha256": "d3d7cc6d3a62abf6ee1a951537b60bd9efa357ef9fa39c424a7b53e6ad2c33b3"
+    },
+    {
+      "path": "experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.benchmark.ts",
+      "sha256": "22416aa033097b0aa6d5b977693eaf6369fbafd3f982b95624efa0b24cdc91c3"
+    },
+    {
+      "path": "experiments/native-project-snapshot-v2/BLOB_SET_OWNER_EXPERIMENT.md",
+      "sha256": "2e2019ee782cb4119dc6cc4bd76fe4ea2453ba30985af9e5a93b33ab9f2f0d89"
+    },
+    {
+      "path": "experiments/native-project-snapshot-v2/BLOB_SET_BROKER_RESERVATION_ASSESSMENT_2026-08-25.md",
+      "sha256": "73bb41c0bf7abfa14e55950cf13e59a15e613cd9fb7147f726b0edfc1c995450"
+    }
+  ],
+  "hostileBoundaryCorrection": {
+    "arrays": ["reachableDigests", "inputs", "expectedReachableDigests"],
+    "algorithm": "inspect all own property descriptors; require exactly canonical indices plus length; require every index to be an enumerable data descriptor; copy descriptor values into a fresh frozen array",
+    "getterInvocationCount": 0,
+    "focusedCases": ["reachable index zero accessor", "blob input index zero accessor"]
+  },
+  "focusedTests": {
+    "command": "node --test experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.test.ts",
+    "passed": 8,
+    "failed": 0
+  },
+  "benchmark": {
+    "command": "node experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.benchmark.ts",
+    "environment": "local-current-node-runtime",
+    "corpus": { "blobs": 1, "bytes": 67108864, "chunkBytes": 65536, "payloadChunks": 1024,
+      "digestOperations": { "payload": 1, "descriptorSet": 1 } },
+    "warmups": 2,
+    "samples": 10,
+    "unit": "milliseconds",
+    "p50": 187.86499999999978,
+    "p95": 233.31460000000015,
+    "maximum": 233.31460000000015,
+    "throughputMiBPerSecondP95": 274.3077372783356
+  },
+  "brokerAssessment": {
+    "viable": true,
+    "publicSequentialConsumeSafe": false,
+    "requiredShape": "one private cross-type broker reserves all four Domain owners and one Blob owner, performs every fallible validation/allocation, then synchronously moves private states through non-exported no-throw commit closures",
+    "registrationEscapeAvoidance": "co-locate subordinate state machines with the broker or capture private broker closures once in factory-created modules; do not export secret symbols, commit tokens, callbacks, or consumed DTO authority",
+    "implementationStatus": "not implemented in this attempt"
+  },
+  "limitations": [
+    "The injected hasher is not authenticated or approved and provenance digests remain unverified metadata.",
+    "This is chunked hashing with coexisting caller/private copies, not streaming storage, cancellation, or near-1-GiB memory evidence.",
+    "The private cross-type broker, schema-owned reachability, typed closure, package inventory, persistence, recovery, Play, Build, standalone, cross-platform, approval, publication, and adoption remain absent."
+  ]
+}

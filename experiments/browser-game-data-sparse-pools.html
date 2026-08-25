@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Axiom M24 sparse pools</title><pre id="result">running</pre>
+<script type="module">
+import { measureGameDataSparsePools } from "/dist-experiments/experiments/game-data-sparse-pools-lab.js";
+try { document.querySelector("#result").textContent=JSON.stringify({ok:true,...measureGameDataSparsePools()}); }
+catch(error) { document.querySelector("#result").textContent=JSON.stringify({ok:false,error:error instanceof Error?error.message:String(error)}); }
+</script>

@@ -1,0 +1,13 @@
+{
+  "format": "AXCAPBENCHPLAN1",
+  "requestId": "AX-REQ-20260824-EVIDAUTH1",
+  "contractId": "AX-TOOL-CAP-031",
+  "runner": "candidate-benchmark",
+  "script": "candidate/explicit-evidence-local-authorization.benchmark.mjs",
+  "metric": "maximum-bound-cold-authorization-p95",
+  "unit": "ms",
+  "direction": "lower-is-better",
+  "warmupCount": 20,
+  "sampleCount": 100,
+  "tolerancePercent": 0
+}

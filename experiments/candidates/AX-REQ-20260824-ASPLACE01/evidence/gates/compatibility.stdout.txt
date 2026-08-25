@@ -1,0 +1,20 @@
+
+> axiom-3d-engine@0.1.0 typecheck:all
+> npm run build && npm run typecheck:tests && npm run typecheck:tools && npm run typecheck:experiments
+
+
+> axiom-3d-engine@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> axiom-3d-engine@0.1.0 typecheck:tests
+> tsc -p tsconfig.tests.json
+
+
+> axiom-3d-engine@0.1.0 typecheck:tools
+> tsc -p tsconfig.tools.json
+
+
+> axiom-3d-engine@0.1.0 typecheck:experiments
+> tsc -p tsconfig.experiments.json
+

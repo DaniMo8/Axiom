@@ -1,0 +1,85 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-NTRENAME01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "platform.windows-nt-handle-relative-atomic-replace",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "WINMOVE01 proved that closing a verified staged handle before a path-based rename leaves an ancestor-substitution race. WINHANDLE01 retained both handles but SetFileInformationByHandle(FileRenameInfo) returned ERROR_INVALID_PARAMETER 87 for non-null RootDirectory on the tested host while the absolute-path control succeeded. A merge-linked native experiment must call NtSetInformationFile(FileRenameInformation) on the retained staged handle with the retained destination-directory RootDirectory handle without claiming approval or strict durability.",
+  "gameEvidence": [
+    "Merge predecessor AX-REQ-20260824-WINMOVE01 remains failure evidence: MoveFileExW consumes mutable path authority after the verified staged handle is closed.",
+    "Merge predecessor AX-REQ-20260824-WINHANDLE01 remains failure evidence: its source-only oracle proved the x64 structure and absolute-path control but reproduced Win32 error 87 only for non-null RootDirectory plus a relative leaf.",
+    "Microsoft documents NtSetInformationFile(FileRenameInformation) as operating on a file handle opened with DELETE access and FILE_RENAME_INFORMATION as carrying ReplaceIfExists, RootDirectory, byte-counted UTF-16 FileName, and same-volume rules.",
+    "Primary documentation identifies the NTSTATUS result and IO_STATUS_BLOCK completion status but does not establish namespace power-loss durability for this user-mode experiment."
+  ],
+  "catalogSearches": [
+    "NtSetInformationFile FileRenameInformation RootDirectory staged handle atomic replace",
+    "Windows NTSTATUS handle relative rename retained directory authority",
+    "FILE_RENAME_INFORMATION NTFS same volume write through"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [],
+      "blockingConstraints": [
+        "no-approved-match",
+        "ownership",
+        "effects",
+        "compatibility",
+        "fallback"
+      ],
+      "rationale": "No approved capability consumes a retained staged-file handle and retained destination-directory handle through NtSetInformationFile with exact NTSTATUS/IO_STATUS_BLOCK reconciliation. WINMOVE01 and WINHANDLE01 are merge-linked negative evidence, not approved dependencies or safe composition options."
+    }
+  ],
+  "contract": {
+    "signature": "createWindowsNtHandleRelativeReplaceAdapter(nativeHost): WindowsNtHandleRelativeReplaceAdapter; adapter.publish(operationAuthority, stagedHandle, destinationDirectoryHandle, destinationLeaf, expected): NtReplaceReceipt",
+    "failurePolicy": "Reject non-Windows, unsupported OS build, non-NTFS or remote/UNC/device authorities, absolute or noncanonical leaves, separators/traversal/streams, cross-volume identity, reparse/mount/hardlink ambiguity, missing DELETE access, stale file IDs or hashes, replay, NTSTATUS/IO_STATUS_BLOCK disagreement, unsupported status mapping, and any prior/published/foreign reconciliation ambiguity. Retain evidence and refuse path-based fallback.",
+    "determinism": "One bounded operation binds OS build, NTFS volume serial, staged and destination-directory handles and file IDs, optional prior destination ID/hash, canonical leaf, request nonce, and candidate/tool hashes. The staged handle is opened FILE_FLAG_WRITE_THROUGH and flushed, NtSetInformationFile(FileRenameInformation=10) receives a byte-exact FILE_RENAME_INFORMATION with ReplaceIfExists=true and retained RootDirectory, and completion is accepted only when returned NTSTATUS equals IO_STATUS_BLOCK.Status and final handle-relative identity/hash reconciliation classifies exactly published or prior."
+  },
+  "effects": [
+    "read:platform.windows-native-handle-authority",
+    "read:filesystem-volume-file-and-directory-identity",
+    "write:filesystem-nt-handle-relative-namespace",
+    "read:ntstatus-and-filesystem-reconciliation"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Bounded editor/publication adapter P95 <= 5 ms over 300 local NTFS samples after 50 warmups; timing evidence cannot establish crash durability.",
+    "allocationPolicy": "One isolated native host, one operation at a time, one retained staged handle and destination-directory handle, one bounded FILE_RENAME_INFORMATION buffer for a 255 UTF-16 leaf, fixed IO_STATUS_BLOCK and identity records, and no polling, retry loop, or unbounded queue."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "Windows-10-1607-x64-or-later-explicitly-probed",
+    "local-NTFS-same-volume-only",
+    "ntdll-NtSetInformationFile-FileRenameInformation-10",
+    "FILE_FLAG_WRITE_THROUGH-staged-handle",
+    "strict-power-loss-durability-not-established"
+  ],
+  "fallback": "Decline and preserve the staged artifact and predecessor failure evidence. Never fall back to MoveFileExW, SetFileInformationByHandle absolute paths, ReplaceFileW, path-based rename, automatic retry after uncertain NTSTATUS, non-NTFS/remote execution, or a strict durability claim.",
+  "dependencies": [
+    "AX-TOOL-CAP-026",
+    "AX-TOOL-CAP-027",
+    "AX-TOOL-CAP-028"
+  ],
+  "plannedEvidence": [
+    "primary-Microsoft-NtSetInformationFile-and-FILE_RENAME_INFORMATION-research",
+    "WINMOVE01-and-WINHANDLE01-merge-failure-links",
+    "byte-layout-and-IO_STATUS_BLOCK-oracle",
+    "exact-NTSTATUS-to-stable-error-mapping",
+    "OS-build-and-local-NTFS-scope-probe",
+    "retained-root-and-staged-handle-race-harness",
+    "hardlink-reparse-mount-UNC-and-cross-volume-refusal",
+    "prior-published-foreign-reconciliation",
+    "write-through-handle-observation-without-strict-durability-claim",
+    "native-supply-chain-security-review",
+    "bounded-performance-and-allocation-evidence",
+    "accessibility-not-applicable"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-agent",
+    "license": "project-owned"
+  }
+}

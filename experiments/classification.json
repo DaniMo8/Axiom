@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "authority": "axiom-experiment-evidence-classification",
+  "controlFiles": [
+    "classification.json",
+    "README.md"
+  ],
+  "categories": {
+    "active-benchmark": {
+      "description": "Runnable measurement evidence named by an experiment:* package script.",
+      "location": "experiments/",
+      "selection": "package-script-reference"
+    },
+    "test-oracle": {
+      "description": "Deterministic corpus or candidate retained because an automated test imports it.",
+      "location": "experiments/",
+      "selection": "test-import-reference-without-package-script-reference"
+    },
+    "browser-fixture": {
+      "description": "Human- or automation-loadable browser evidence; JavaScript sidecars inherit this classification.",
+      "location": "experiments/",
+      "selection": "extension-html-or-js"
+    },
+    "rejected-candidate": {
+      "description": "A rejected capability candidate retained as non-production evidence.",
+      "location": "experiments/rejected/",
+      "selection": "path-prefix-rejected"
+    },
+    "retired-evidence": {
+      "description": "Superseded but historically useful evidence frozen against mutation.",
+      "location": "experiments/frozen/ or an explicitly justified legacy location",
+      "selection": "unreferenced-path-prefix-frozen-or-explicit"
+    }
+  },
+  "precedence": [
+    "rejected-candidate",
+    "browser-fixture",
+    "active-benchmark",
+    "test-oracle",
+    "retired-evidence"
+  ],
+  "candidatePolicy": {
+    "workingPrefix": "candidates/",
+    "rejectedPrefix": "rejected/",
+    "workingCandidatesRequireRequestIdDirectory": true,
+    "workingCandidatesAreNotEvidence": true
+  },
+  "explicitClassifications": {
+    "native-project-composition-broker-v3/prepare-atomic-composition.ts": {
+      "category": "test-oracle",
+      "reason": "This isolated semantic subject proves preparation-before-reservation ordering without granting Project authority or approval."
+    },
+    "native-project-composition-broker-v3/prepare-atomic-composition.test.ts": {
+      "category": "test-oracle",
+      "reason": "This hostile oracle retains the prepare-atomic fixed-transition contract and its explicit JavaScript limits."
+    },
+    "native-project-composition-broker-v3/README.md": {
+      "category": "test-oracle",
+      "reason": "This scope record prevents the v3 semantic miniature from being mistaken for lifecycle or production evidence."
+    },
+    "native-project-composition-broker-v2/co-located-native-project-composition.ts": {
+      "category": "test-oracle",
+      "reason": "This unregistered co-located authority experiment is retained only to test fixed-assignment joint commit without exported subordinate mutation authority."
+    },
+    "native-project-composition-broker-v2/co-located-native-project-composition.test.ts": {
+      "category": "test-oracle",
+      "reason": "This oracle preserves late-invalid, replay, destruction, post-registration cleanup, aggregation, and source-shape invariants for the co-located experiment."
+    },
+    "native-project-composition-broker-v2/README.md": {
+      "category": "test-oracle",
+      "reason": "This limitations record prevents the co-located experiment from being mistaken for approved cross-module owner compatibility or lifecycle authority."
+    },
+    "native-project-composition-broker/native-project-composition-broker.benchmark.ts": {
+      "category": "active-benchmark",
+      "reason": "This preliminary isolated benchmark measures joint owner reservation, release, nominal commit, and warm composed lookup overhead only."
+    },
+    "native-project-composition-broker/native-project-composition-broker.test.ts": {
+      "category": "test-oracle",
+      "reason": "This hostile oracle preserves four-domain plus BlobSet all-or-none binding, late-failure release, nominal authority, replay, and destruction behavior."
+    },
+    "native-project-composition-broker/native-project-composition-broker.ts": {
+      "category": "test-oracle",
+      "reason": "This unregistered broker implementation is retained solely as the subject of its adjacent deterministic cross-owner composition oracle."
+    },
+    "native-project-composition-broker/README.md": {
+      "category": "test-oracle",
+      "reason": "This scope record prevents the cross-owner broker experiment from being mistaken for typed closure, publication, lifecycle, or approval authority."
+    },
+    "native-project-composition-broker/native-project-composition-broker.ts": {
+      "category": "test-oracle",
+      "reason": "This isolated cross-type broker prototype is retained only for hostile atomic-reservation research and grants no Project composition or production authority."
+    },
+    "native-project-composition-broker/native-project-composition-broker.test.ts": {
+      "category": "test-oracle",
+      "reason": "This focused oracle exercises the isolated broker's joint reservation, release, same-Project fences, replay, and nominal composed-owner behavior."
+    },
+    "native-project-composition-broker/README.md": {
+      "category": "test-oracle",
+      "reason": "This scope record prevents the isolated native composition broker prototype from being mistaken for approved lifecycle, publication, or Project authority."
+    },
+    "native-domain-snapshot-owner/native-domain-snapshot-owner.benchmark.ts": {
+      "category": "active-benchmark",
+      "reason": "This preliminary isolated benchmark measures exact document-byte ownership and atomic reservation without granting production or lifecycle authority."
+    },
+    "native-domain-snapshot-owner/native-domain-snapshot-owner.test.ts": {
+      "category": "test-oracle",
+      "reason": "This hostile oracle preserves canonical bytes, typed root and non-root descriptors, and all-or-none reservation behavior for the isolated domain owner."
+    },
+    "native-domain-snapshot-owner/native-domain-snapshot-owner.ts": {
+      "category": "test-oracle",
+      "reason": "This unregistered DomainSnapshotOwner implementation is retained only as the subject of its adjacent deterministic hostile test oracle."
+    },
+    "native-domain-snapshot-owner/README.md": {
+      "category": "test-oracle",
+      "reason": "This scope record documents the isolated domain-byte authority experiment and prevents it from being mistaken for approved composition-root authority."
+    },
+    "native-project-snapshot-v2/native-project-snapshot-v2.benchmark.ts": {
+      "category": "active-benchmark",
+      "reason": "This unregistered R1 research benchmark measures canonical native Project-v2 metadata ownership without granting lifecycle or production authority."
+    },
+    "native-project-snapshot-v2/native-project-snapshot-v2.test.ts": {
+      "category": "test-oracle",
+      "reason": "This hostile round-trip oracle preserves the exact isolated AXPROJECTSNAPSHOT2 research contract and its rejection boundaries."
+    },
+    "native-project-snapshot-v2/native-project-snapshot-v2.ts": {
+      "category": "test-oracle",
+      "reason": "This isolated native snapshot candidate is retained solely as the implementation subject of its adjacent deterministic hostile oracle."
+    },
+    "native-project-snapshot-v2/README.md": {
+      "category": "test-oracle",
+      "reason": "This scope record prevents the unregistered native snapshot research lab from being mistaken for PRJDOC, production, or approval authority."
+    },
+    "native-project-snapshot-v2/native-project-v2-blob-set-owner.ts": {
+      "category": "test-oracle",
+      "reason": "This isolated BlobSetOwner implementation is retained only as the subject of its hostile ownership, reachability, transfer, and adapter-isolation oracle."
+    },
+    "native-project-snapshot-v2/native-project-v2-blob-set-owner.test.ts": {
+      "category": "test-oracle",
+      "reason": "This deterministic hostile oracle verifies exact blob bytes, reachability, one-use state transfer, failure atomicity, detachment, collision, and hasher isolation."
+    },
+    "native-project-snapshot-v2/native-project-v2-blob-set-owner.benchmark.ts": {
+      "category": "active-benchmark",
+      "reason": "This isolated benchmark measures chunked hashing and private ownership of one 64 MiB blob without granting Project, package, or production authority."
+    },
+    "native-project-snapshot-v2/BLOB_SET_OWNER_EXPERIMENT.md": {
+      "category": "test-oracle",
+      "reason": "This scope and limitations record prevents the BlobSetOwner experiment from being mistaken for streaming storage, composition-root, lifecycle, or publication authority."
+    },
+    "native-project-snapshot-v2/blob-set-owner-evidence-attempt-0001.json": {
+      "category": "active-benchmark",
+      "reason": "This append-only local evidence attempt binds the exact isolated BlobSetOwner artifacts, hostile test outcome, and 64 MiB chunked benchmark observation."
+    },
+    "native-project-snapshot-v2/blob-set-owner-evidence-attempt-0002.json": {
+      "category": "active-benchmark",
+      "reason": "This append-only successor binds the governance-formatted BlobSetOwner source while preserving attempt 0001 and its preliminary review history."
+    },
+    "native-project-snapshot-v2/blob-set-owner-evidence-attempt-0003.json": {
+      "category": "active-benchmark",
+      "reason": "This append-only successor binds getter-count-zero array boundaries, the expanded hostile oracle, refreshed chunk benchmark, and broker reservation assessment."
+    },
+    "native-project-snapshot-v2/BLOB_SET_BROKER_RESERVATION_ASSESSMENT_2026-08-25.md": {
+      "category": "test-oracle",
+      "reason": "This research assessment records why only a private cross-type broker with preallocated no-throw transfer cells can jointly consume Domain and Blob owners."
+    },
+    "data-resource-browser-v0-4-benchmark-evidence.json": {
+      "category": "active-benchmark",
+      "reason": "Three retained independent 30-process series bind the accessor-safe v0.4 Data browser candidate to its unchanged performance gates."
+    },
+    "data-resource-browser-v0-3-benchmark-evidence.json": {
+      "category": "active-benchmark",
+      "reason": "Two retained independent 30-process series establish reproducible compile margin for the isolated v0.3 Data browser candidate without changing its contract."
+    },
+    "data-resource-browser-benchmark-evidence.json": {
+      "category": "active-benchmark",
+      "reason": "Retained raw 30-process percentile evidence for the isolated indexed Data browser candidate and its unchanged performance contract."
+    },
+    "accessibility-conformance-corpus-benchmark.ts": {
+      "category": "active-benchmark",
+      "reason": "This isolated cold-tool benchmark measures the maximum contracted cross-workflow accessibility conformance corpus without granting production authority."
+    },
+    "data-resource-browser-benchmark.mjs": {
+      "category": "active-benchmark",
+      "reason": "The isolated Data browser review uses this process-isolated orchestrator to retain raw 100,000-resource performance samples."
+    },
+    "data-resource-browser-benchmark.ts": {
+      "category": "active-benchmark",
+      "reason": "This worker measures one exact Data browser corpus in a fresh process for the independent candidate performance review."
+    },
+    "asset-import-batch-lab.ts": {
+      "category": "active-benchmark",
+      "reason": "The atomic package-import specification cites this reproducible A/B measurement directly."
+    },
+    "milestone14-attribute-qem-lab.ts": {
+      "category": "retired-evidence",
+      "reason": "Superseded milestone-14 research retained beside its frozen implementation evidence."
+    },
+    "milestone14-skin-lod-lab.ts": {
+      "category": "retired-evidence",
+      "reason": "Superseded milestone-14 research retained beside its frozen implementation evidence."
+    },
+    "release-set-publication-executor.mjs": {
+      "category": "test-oracle",
+      "reason": "The release-set executor test resolves this isolated oracle through a dynamic path join that static reference discovery cannot parse."
+    },
+    "reviewed-retry-ui-guard/candidate.mjs": {
+      "category": "test-oracle",
+      "reason": "This isolated non-production oracle proves that request display text cannot authorize a Project-bound reviewed retry while the governed capability remains pending."
+    },
+    "reviewed-retry-ui-guard/candidate.test.mjs": {
+      "category": "test-oracle",
+      "reason": "This focused experiment-local test retains the hostile missing-authority and complete-authority cases for the pending reviewed-retry UI contract."
+    },
+    "project-schema-enumeration-owner/project-schema-enumeration-owner.ts": {
+      "category": "rejected-candidate",
+      "reason": "Attempt 0001 is preserved as rejected evidence after independent review found caller-criticality, accessor, canonicality, ownership, and constraint flaws."
+    },
+    "project-schema-enumeration-owner/project-schema-enumeration-owner.test.ts": {
+      "category": "rejected-candidate",
+      "reason": "These focused hostile tests retain determinism, nominality, collision, direction, unknown-schema, and getter-zero evidence."
+    },
+    "project-schema-enumeration-owner/README.md": {
+      "category": "rejected-candidate",
+      "reason": "This experiment README records the exact research scope and material worker, provenance, composition, and approval omissions."
+    },
+    "project-schema-enumeration-owner/classification.json": {
+      "category": "rejected-candidate",
+      "reason": "This local classification makes the experiment's non-approved, non-published, non-production status explicit and durable."
+    },
+    "project-schema-enumeration-owner/attempt-0002/project-schema-enumeration-owner-v2.ts": {
+      "category": "test-oracle",
+      "reason": "Corrected attempt 0002 is an isolated oracle for registry-owned policy, canonical bytes, document ownership, global closure, and limit rules."
+    },
+    "project-schema-enumeration-owner/attempt-0002/project-schema-enumeration-owner-v2.test.ts": {
+      "category": "test-oracle",
+      "reason": "Attempt 0002 regressions cover every independently reviewed correctness flaw without asserting lifecycle eligibility."
+    },
+    "project-schema-enumeration-owner/attempt-0002/README.md": {
+      "category": "test-oracle",
+      "reason": "The corrected-attempt README records the exact fixed boundaries and material remaining authority omissions."
+    },
+    "project-schema-enumeration-owner/attempt-0002/evidence.json": {
+      "category": "test-oracle",
+      "reason": "Append-only attempt evidence records rejection of attempt 0001 and the non-approved classification of attempt 0002."
+    },
+    "project-schema-enumeration-owner/attempt-0003/project-schema-enumeration-owner-v3.ts": {
+      "category": "test-oracle", "reason": "Append-only attempt 0003 probes stricter ownership, semantic uniqueness, bounded input, and retained lookup rules."
+    },
+    "project-schema-enumeration-owner/attempt-0003/project-schema-enumeration-owner-v3.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0003 regressions retain the independently reviewed strict-boundary and owner-domain corrections."
+    },
+    "project-schema-enumeration-owner/attempt-0003/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0003 documentation records corrected scope and all material authority and scale omissions."
+    },
+    "project-schema-enumeration-owner/attempt-0003/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0003 evidence explicitly denies approval and lifecycle eligibility while preserving missing scale evidence."
+    },
+    "project-schema-enumeration-owner/attempt-0004/project-schema-enumeration-owner-v4.ts": {
+      "category": "test-oracle", "reason": "Append-only attempt 0004 probes retained-graph bounds, strict digest authority, missing-target direction, and deep projection isolation."
+    },
+    "project-schema-enumeration-owner/attempt-0004/project-schema-enumeration-owner-v4.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0004 regressions retain direction, mutation, deep-freeze, and exact hostile shape evidence."
+    },
+    "project-schema-enumeration-owner/attempt-0004/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0004 documentation distinguishes bounded non-streaming parsing from still-missing platform authorities."
+    },
+    "project-schema-enumeration-owner/attempt-0004/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0004 evidence explicitly records research-only status and denies lifecycle eligibility."
+    },
+    "project-schema-enumeration-owner/attempt-0005/project-schema-enumeration-owner-v5.ts": {
+      "category": "test-oracle", "reason": "Self-contained attempt 0005 probes single-parse bounded retention, Project-bound digesting, private lookup, and readiness ownership."
+    },
+    "project-schema-enumeration-owner/attempt-0005/project-schema-enumeration-owner-v5.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0005 regressions retain Project collision, mutation isolation, placement invariant, and descriptor-safe array evidence."
+    },
+    "project-schema-enumeration-owner/attempt-0005/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0005 documentation accurately records bounded JSON temporary allocation and intrinsic authority omissions."
+    },
+    "project-schema-enumeration-owner/attempt-0005/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0005 evidence denies approval, lifecycle eligibility, and unavailable scale evidence."
+    },
+    "project-schema-enumeration-owner/attempt-0006/REGRESSION_MATRIX.md": {
+      "category": "test-oracle", "reason": "Attempt 0006 regression matrix freezes every invariant lost across attempts 0002 through 0005 before replacement implementation."
+    },
+    "project-schema-enumeration-owner/attempt-0006/project-schema-enumeration-owner-v6.ts": {
+      "category": "test-oracle", "reason": "Self-contained attempt 0006 restores the complete 17-row ownership and closure invariant matrix."
+    },
+    "project-schema-enumeration-owner/attempt-0006/project-schema-enumeration-owner-v6.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0006 has one explicitly named focused regression for every frozen matrix row M01 through M17."
+    },
+    "project-schema-enumeration-owner/attempt-0006/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0006 documentation preserves bounded temporary parsing and all intrinsic authority omissions."
+    },
+    "project-schema-enumeration-owner/attempt-0006/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0006 evidence denies approval, lifecycle eligibility and unavailable performance evidence."
+    },
+    "project-schema-enumeration-owner/attempt-0007/project-schema-enumeration-owner-v7.ts": {
+      "category": "test-oracle", "reason": "Attempt 0007 probes pre-parse registry policy, opaque byte ownership, canonical per-document indexing, and provenance obligations."
+    },
+    "project-schema-enumeration-owner/attempt-0007/project-schema-enumeration-owner-v7.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0007 expands undercovered matrix rows with permutation, opaque, fence, identity, root, and blob-source subcases."
+    },
+    "project-schema-enumeration-owner/attempt-0007/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0007 documentation accurately separates retained obligations from deferred authentic authority."
+    },
+    "project-schema-enumeration-owner/attempt-0007/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0007 evidence denies approval, lifecycle eligibility, provenance verification, and performance claims."
+    },
+    "project-schema-enumeration-owner/attempt-0008/project-schema-enumeration-owner-v8.ts": {
+      "category": "test-oracle", "reason": "Attempt 0008 unifies known and opaque byte, identity, aggregate, ordering, root, and provenance-obligation fences."
+    },
+    "project-schema-enumeration-owner/attempt-0008/project-schema-enumeration-owner-v8.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0008 expands hostile SAB, subclass, opaque order, payload digest, global collision, root, and provenance tests."
+    },
+    "project-schema-enumeration-owner/attempt-0008/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0008 documentation records uniform branch ownership and intrinsic external authority omissions."
+    },
+    "project-schema-enumeration-owner/attempt-0008/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0008 evidence denies approval, lifecycle eligibility, provenance verification, and performance claims."
+    },
+    "project-schema-enumeration-owner/attempt-0009/project-schema-enumeration-owner-v9.ts": {
+      "category": "test-oracle", "reason": "Attempt 0009 probes unified document/resource identity, source fences, strict arrays and bytes, and bounded Project identity."
+    },
+    "project-schema-enumeration-owner/attempt-0009/project-schema-enumeration-owner-v9.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0009 adds opaque placement, document/resource collision, source fence, adornment, detachment, and Project ID regressions."
+    },
+    "project-schema-enumeration-owner/attempt-0009/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0009 documentation records the reduced byte ceiling, Proxy limitation, and syntactic provenance scope."
+    },
+    "project-schema-enumeration-owner/attempt-0009/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0009 evidence denies approval, lifecycle eligibility, Proxy safety, and provenance verification."
+    },
+    "project-schema-enumeration-owner/attempt-0010/project-schema-enumeration-owner-v10.ts": {
+      "category": "test-oracle", "reason": "Attempt 0010 probes nonempty domain roots, intrinsic detached-byte distinction, and complete finding source fences."
+    },
+    "project-schema-enumeration-owner/attempt-0010/project-schema-enumeration-owner-v10.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0010 adds rootless, attached zero-length, detached storage, and finding-fence regressions."
+    },
+    "project-schema-enumeration-owner/attempt-0010/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0010 documentation records the intrinsic zero-length distinction and external authority omissions."
+    },
+    "project-schema-enumeration-owner/attempt-0010/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0010 evidence denies approval and lifecycle authority while recording attached empty opaque support."
+    },
+    "project-schema-enumeration-owner/attempt-0011/project-schema-enumeration-owner-v11.ts": {
+      "category": "test-oracle", "reason": "Attempt 0011 separates semantic and authored-byte digests and enforces typed roots, resource fences, and RFC6901 paths."
+    },
+    "project-schema-enumeration-owner/attempt-0011/project-schema-enumeration-owner-v11.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0011 adds ref/blob permutation, root cardinality, resource fence, and multi-segment path regressions."
+    },
+    "project-schema-enumeration-owner/attempt-0011/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0011 documentation distinguishes semantic closure identity from exact authored-byte authority."
+    },
+    "project-schema-enumeration-owner/attempt-0011/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0011 evidence denies approval and lifecycle eligibility while recording digest-layer separation."
+    },
+    "project-schema-enumeration-owner/attempt-0012/project-schema-enumeration-owner-v12.ts": {
+      "category": "test-oracle", "reason": "Attempt 0012 names semantic/exact digests, moves roots into registry policy, and validates bounded Unicode pointers."
+    },
+    "project-schema-enumeration-owner/attempt-0012/project-schema-enumeration-owner-v12.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0012 adds findings permutation, registry-root, same-kind document, and Unicode pointer regressions."
+    },
+    "project-schema-enumeration-owner/attempt-0012/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0012 documentation defines the semantic/exact digest split and explicit empty-pointer policy."
+    },
+    "project-schema-enumeration-owner/attempt-0012/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0012 evidence denies lifecycle authority while recording named digest and pointer policies."
+    },
+    "project-schema-enumeration-owner/attempt-0013/project-schema-enumeration-owner-v13.ts": {
+      "category": "test-oracle", "reason": "Attempt 0013 separates structural finding detail and tightens Unicode pointer control and NFC policy."
+    },
+    "project-schema-enumeration-owner/attempt-0013/project-schema-enumeration-owner-v13.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0013 adds opaque fence semantics, schema-version semantics, C1, bidi and NFC regressions."
+    },
+    "project-schema-enumeration-owner/attempt-0013/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0013 documentation defines fence-free finding semantics and reject-non-NFC pointer policy."
+    },
+    "project-schema-enumeration-owner/attempt-0013/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0013 evidence denies approval and lifecycle eligibility while recording semantic detail policy."
+    },
+    "project-schema-enumeration-owner/attempt-0014/project-schema-enumeration-owner-v14.ts": {
+      "category": "test-oracle", "reason": "Attempt 0014 enforces use-site identity and adds typed digest, readiness, finding and bounded lookup projections."
+    },
+    "project-schema-enumeration-owner/attempt-0014/project-schema-enumeration-owner-v14.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0014 adds path ambiguity, forged/accessor query, readiness, purpose mixup and Unicode policy regressions."
+    },
+    "project-schema-enumeration-owner/attempt-0014/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0014 documentation explains typed digest limits and explicit confusable/noncharacter policy."
+    },
+    "project-schema-enumeration-owner/attempt-0014/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0014 evidence denies lifecycle authority while recording bounded query and digest-purpose scope."
+    },
+    "project-schema-enumeration-owner/attempt-0015/project-schema-enumeration-owner-v15.ts": {
+      "category": "test-oracle", "reason": "Attempt 0015 adds exhaustive purpose validation, precomputed readiness categories, and registry multiplicity policy."
+    },
+    "project-schema-enumeration-owner/attempt-0015/project-schema-enumeration-owner-v15.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0015 adds foreign-purpose, simultaneous-blocker, stable-count and allowed/rejected multiplicity regressions."
+    },
+    "project-schema-enumeration-owner/attempt-0015/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0015 documentation defines precomputed readiness and immutable per-domain multiplicity scope."
+    },
+    "project-schema-enumeration-owner/attempt-0015/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0015 evidence denies lifecycle authority while recording exhaustive purpose and readiness behavior."
+    },
+    "project-schema-enumeration-owner/attempt-0016/project-schema-enumeration-owner-v16.ts": {
+      "category": "test-oracle", "reason": "Attempt 0016 adds canonical complete resource, reference and blob use-site indexes with defensive array queries."
+    },
+    "project-schema-enumeration-owner/attempt-0016/project-schema-enumeration-owner-v16.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0016 tests allowed multiplicity, canonical order, isolation, missing keys and hostile IDs."
+    },
+    "project-schema-enumeration-owner/attempt-0016/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0016 documents complete multi-use query behavior and retained external gaps."
+    },
+    "project-schema-enumeration-owner/attempt-0016/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0016 evidence denies lifecycle authority while recording canonical defensive multi-use queries."
+    },
+    "project-schema-enumeration-owner/attempt-0017/project-schema-enumeration-owner-v17.ts": {
+      "category": "test-oracle", "reason": "Attempt 0017 replaces quadratic grouped indexing with private linear buckets frozen once."
+    },
+    "project-schema-enumeration-owner/attempt-0017/project-schema-enumeration-owner-v17.test.ts": {
+      "category": "test-oracle", "reason": "Attempt 0017 preserves the complete closure and hostile-query regression corpus."
+    },
+    "project-schema-enumeration-owner/attempt-0017/benchmark-worker.mjs": {
+      "category": "test-oracle", "reason": "Fresh-process helper for the typed active benchmark measures one isolated scale sample."
+    },
+    "project-schema-enumeration-owner/attempt-0017/benchmark.mjs": {
+      "category": "test-oracle", "reason": "Retained prototype orchestrator; the governed package entry uses the typed benchmark."
+    },
+    "project-schema-enumeration-owner/attempt-0017/benchmark.ts": {
+      "category": "active-benchmark", "reason": "Orchestrates provisional 1k, 10k and 100k scale samples and deterministic digest checks."
+    },
+    "project-schema-enumeration-owner/attempt-0017/README.md": {
+      "category": "test-oracle", "reason": "Attempt 0017 documents linear bucket ownership, provisional evidence and missing cancellation."
+    },
+    "project-schema-enumeration-owner/attempt-0017/evidence.json": {
+      "category": "test-oracle", "reason": "Attempt 0017 denies lifecycle authority and calibrated performance claims."
+    }
+  },
+  "referenceRoots": {
+    "testOracles": ["tests"],
+    "activeBenchmarks": ["package.json"]
+  }
+}

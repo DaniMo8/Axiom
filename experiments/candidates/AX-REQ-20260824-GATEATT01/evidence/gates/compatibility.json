@@ -1,0 +1,87 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "compatibility",
+  "rationale": "Windows-safe rename recovery and legacy sequence-zero reads are explicit compatibility behavior.",
+  "subject": {
+    "kind": "capability-request",
+    "subjectId": "AX-REQ-20260824-GATEATT01",
+    "subjectSha256": "62290dfadec9e00d5bdf163641ad852effedf6ba1f0b73ddffdb31102b269486",
+    "contractIds": [
+      "AX-TOOL-CAP-030"
+    ]
+  },
+  "invocation": {
+    "runner": "candidate-test",
+    "argv": [
+      "candidate/tests/capability-gate-attempt-store.test.mjs"
+    ],
+    "cwd": "experiments/candidates/AX-REQ-20260824-GATEATT01",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "candidate",
+      "path": "candidate.json",
+      "sha256": "62290dfadec9e00d5bdf163641ad852effedf6ba1f0b73ddffdb31102b269486"
+    },
+    {
+      "kind": "publication",
+      "path": "publication.json",
+      "sha256": "7e48d827ce7394be5856981cc45c2cc40125e5b612ad0f97bcee6a197cd8c5f7"
+    },
+    {
+      "kind": "publicationInput",
+      "path": "publication-input.json",
+      "sha256": "dec9f6f9606d6e53c8a71a9df21d58fa8efb207d1eba416326759abd2b9b68c5"
+    },
+    {
+      "kind": "runtime",
+      "path": "candidate/src/tooling/capability-gate-attempt-ledger.ts",
+      "sha256": "60ea7e555258db6f0cbedf20a66c4b38c3bc3ea26529e1d53ace55d0fae42f55"
+    },
+    {
+      "kind": "test",
+      "path": "candidate/tests/capability-gate-attempt-ledger-publication.test.mjs",
+      "sha256": "4b184a8acc2c8172443ca223cc5a02de074e26c68ac0d130a87cb7a434e1697e"
+    },
+    {
+      "kind": "manifest",
+      "path": "candidate/manifest.json",
+      "sha256": "4c7e4ab87633fc9bc22a2df4aac62f707e16b7ca67dbdc79667d8a6b96a20a0e"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "d358da77bdae9b32ed24930c93a420d9dcd0726ba027fbf9936750be0337f28c",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "evidence/gates/compatibility.stdout.txt",
+        "sha256": "d358da77bdae9b32ed24930c93a420d9dcd0726ba027fbf9936750be0337f28c"
+      },
+      {
+        "kind": "stderr",
+        "path": "evidence/gates/compatibility.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "result": {
+    "status": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-08-24T06:28:57.999Z",
+    "finishedAt": "2026-08-24T06:28:58.457Z"
+  },
+  "executionKey": "ee87cad5e9bb950eb1612e715e3ba0cd14719d2897b0e298fb5ba680c826cb75",
+  "resultHash": "140b46255e6646dfec90fe7ef1224c5cade929e487eecc0c6509980b14997277"
+}

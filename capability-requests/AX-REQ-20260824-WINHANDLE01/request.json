@@ -1,0 +1,83 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-WINHANDLE01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "platform.windows-handle-relative-atomic-replace",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "WINMOVE01 cannot preserve verified object identity across a path-based MoveFileExW call. A replacement experiment must keep the staged file handle open and rename relative to an already verified destination-directory handle through SetFileInformationByHandle(FileRenameInfo), while honestly separating race resistance from unproven strict power-loss durability.",
+  "gameEvidence": [
+    "Merge predecessor AX-REQ-20260824-WINMOVE01 is experimental failure evidence: its verified staged handle is closed before path-based MoveFileExW, leaving an unprovable pathname substitution window.",
+    "Microsoft FILE_RENAME_INFO provides ReplaceIfExists and a RootDirectory handle for a relative destination name, allowing the rename to operate on the already-open staged object and within an already-open destination directory authority.",
+    "Microsoft SetFileInformationByHandle documentation provides no write-through flag or documented guarantee that rename namespace metadata is on persistent media when it returns."
+  ],
+  "catalogSearches": [
+    "SetFileInformationByHandle FileRenameInfo RootDirectory durable rename",
+    "handle relative atomic replace Windows volume identity",
+    "FILE_RENAME_INFO ReplaceIfExists write through"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [],
+      "blockingConstraints": [
+        "no-approved-match",
+        "ownership",
+        "effects",
+        "compatibility",
+        "fallback"
+      ],
+      "rationale": "No approved capability accepts both an open staged-file handle and verified destination-directory handle for handle-relative replacement, final identity reconciliation, and explicit strict-durability classification. WINMOVE01 is not composable because its path-based mutation is the race being replaced."
+    }
+  ],
+  "contract": {
+    "signature": "createWindowsHandleRelativeReplaceAdapter(nativeHost): WindowsHandleRelativeReplaceAdapter; adapter.publish(rootAuthority, stagedHandle, destinationDirectoryHandle, relativeName, expected): ReplaceReceipt",
+    "failurePolicy": "Reject non-Windows or remote filesystems, UNC/device/absolute destination names, separators or traversal in the relative leaf, reparse/mount/volume ambiguity, mismatched volume identities, hardlink aliasing, stale staged/destination/root identities or hashes, unsupported filesystems, sharing/ACL/native failures, replay, or uncertain post-state. Preserve handles and return prior/published/foreign reconciliation without automatic consequential retry.",
+    "determinism": "A versioned bounded operation binds one-use operation ID, root authority, staged file ID/hash, destination directory ID/volume, optional prior destination ID/hash, and one canonical relative leaf. After FlushFileBuffers on the staged handle, SetFileInformationByHandle(FileRenameInfo) uses ReplaceIfExists=true and RootDirectory=the verified directory handle. Final reconciliation reopens relative to that authority and proves final file ID/hash and staged-link state."
+  },
+  "effects": [
+    "read:platform.windows-handle-authority",
+    "read:filesystem-volume-and-file-identity",
+    "write:filesystem-handle-relative-namespace",
+    "read:filesystem-reconciliation"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Full bounded adapter including IPC P95 <= 5 ms over 300 samples after 50 warmups; performance passing cannot establish strict power-loss durability.",
+    "allocationPolicy": "At most one bounded resident native host if independently contracted, 1 MiB request/receipt frames, 32767 UTF-16 path authority, 255 UTF-16 destination leaf, fixed handle/identity records, and no polling or unbounded queue."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "Windows-10-1607-or-later",
+    "local-same-volume-filesystem-only",
+    "SetFileInformationByHandle-FileRenameInfo",
+    "strict-power-loss-durability-unproven"
+  ],
+  "fallback": "Decline publication and retain the flushed staged handle/file. Do not fall back to WINMOVE01, MoveFileExW, path-based rename, ReplaceFileW, or a claim of strict power-loss durability. If no independently verified directory durability policy exists, classify success only as handle-race-resistant atomic namespace replacement, insufficient for strict durable authorization.",
+  "dependencies": [
+    "AX-TOOL-CAP-026",
+    "AX-TOOL-CAP-027",
+    "AX-TOOL-CAP-028"
+  ],
+  "plannedEvidence": [
+    "primary-source-research",
+    "WINMOVE01-merge-link",
+    "handle-authority-contract",
+    "volume-and-local-filesystem-proof",
+    "rename-race-harness",
+    "hardlink-reparse-mount-UNC-tests",
+    "prior-published-foreign-reconciliation",
+    "directory-durability-research",
+    "power-interruption-matrix",
+    "native-supply-chain-review",
+    "full-adapter-performance",
+    "accessibility-not-applicable"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-agent",
+    "license": "project-owned"
+  }
+}

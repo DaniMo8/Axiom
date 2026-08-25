@@ -1,0 +1,12 @@
+{
+  "format": "AXCANDIDATEBENCH1",
+  "requestId": "AX-REQ-20260824-DIRBUILD01",
+  "candidateSourceHash": "d2f960b208b3286270c027c01e0e94f49cef59502fd8a605f71fbcdf05ad86c3",
+  "testSourceHash": "5c480eb649f003b1c7a769a223e08567af1395345000c9c5e301622db385d154",
+  "corpus": "2,000 reachable one-byte resources; Node SHA-256 adapter; two warmups and 20 measured cold compilations",
+  "metric": "wall-clock P95 milliseconds",
+  "budget": 50,
+  "measured": 35.845,
+  "passed": true,
+  "limitations": "Measures pure plan compilation on this Windows development host. It does not measure filesystem publication, browser boot, runtime behavior, large-resource hashing throughput, cancellation, or crash recovery."
+}

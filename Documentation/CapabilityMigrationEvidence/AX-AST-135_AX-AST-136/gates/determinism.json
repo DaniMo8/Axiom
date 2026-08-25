@@ -1,0 +1,113 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "determinism",
+  "rationale": "Prove repeated equivalent inputs produce byte-identical evidence and equal frozen receipts in canonical package order.",
+  "subject": {
+    "kind": "migration-batch",
+    "subjectId": "AX-AST-135_AX-AST-136",
+    "subjectSha256": "6fca5ab7ed406c44fd791e9423df6d5000ba1f9f79c14595d2c2ea0ec3901a7d",
+    "contractIds": [
+      "AX-AST-135",
+      "AX-AST-136"
+    ]
+  },
+  "invocation": {
+    "runner": "node-test",
+    "argv": [
+      "tests/asset-package-rights-evidence.test.ts"
+    ],
+    "cwd": ".",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "implementation",
+      "path": "src/assets/asset-package-rights-evidence.ts",
+      "sha256": "ce59443ca18e78438591d0fd7c0eb5d75f4910748835ff12eacaf3999e8f2df1"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-package-import-destination.test.ts",
+      "sha256": "d4f1ef2d61239931e263f7144400879bf4342ebda59db5f20df734344c422993"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-package-import-transaction.test.ts",
+      "sha256": "41491d28a869c32e3b4b9bf684ddcf89c3f19187e5517c5baf302270107f28ae"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-package-import-ui.test.ts",
+      "sha256": "f87d1f81a6e67288bcce62a2be9742ae35346d69a8fc66b5546a23ff3bbbf04d"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-package-rights-evidence.test.ts",
+      "sha256": "672d710fcdc7e74d77685e18d78023b6eb5dfe25ef36df1578c3b564d5dbb068"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-package-rights-isolation.test.mjs",
+      "sha256": "8a850c75a2e1eaa9f2196f08688d8f73c63fe0bbec0990fa1e93142a77d847ef"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/capability-migration-candidate.test.mjs",
+      "sha256": "90da89dd2e5886a968ac74992820bbdfaad7edc9fb63c4cd0577837b0e107fbd"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/capability-migration-review.test.mjs",
+      "sha256": "46bbf51a1c751713dde831914013c4ef7729d41b49fdca43438af077a056f379"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "af3331b9b21aaf04e89e52bb04631453f05c396e6b4d5aefc7e6cd418d2bce0e"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/ASSET_WORKSPACE_SPECIFICATION.md",
+      "sha256": "9e017160e6eb305ff717ded2ca0ba81da9fee67d686759dcb74a1daec295d5d4"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
+      "sha256": "c923b0e8e16a05c699735772327981e2065feee1898054c0de47207e7c2eb215"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "ad6319613aa0b3e19449c70dab6e2e8c3a577a0d7222e630cae4b912b8d613d7",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/determinism.stdout.txt",
+        "sha256": "ad6319613aa0b3e19449c70dab6e2e8c3a577a0d7222e630cae4b912b8d613d7"
+      },
+      {
+        "kind": "stderr",
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-135_AX-AST-136/gates/determinism.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "result": {
+    "status": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-08-23T18:58:21.732Z",
+    "finishedAt": "2026-08-23T18:58:21.980Z"
+  },
+  "executionKey": "bcd075f7dbf5c3012241a57a4505a8282b9ee1a1c46736a35fece53b8f92ff52",
+  "resultHash": "a4934db8ba4f868b4a59fe88f211102a9287e35ef0715683d3a3c862991c6f76"
+}

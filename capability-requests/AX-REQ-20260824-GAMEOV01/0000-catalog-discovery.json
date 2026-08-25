@@ -1,0 +1,317 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-GAMEOV01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "game overview readiness play start scene checklist last build",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 672,
+      "matches": [
+        {
+          "id": "AX-CRS-002",
+          "name": "startTimedScoreCourse",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/timed-score-course.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "capability:game",
+            "domain:game",
+            "source:game",
+            "capability:play",
+            "source:play",
+            "name:start"
+          ]
+        },
+        {
+          "id": "AX-CRS-005",
+          "name": "restartTimedScoreCourse",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/timed-score-course.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "capability:game",
+            "domain:game",
+            "source:game",
+            "capability:play",
+            "source:play",
+            "name:start"
+          ]
+        },
+        {
+          "id": "AX-EVT-049",
+          "name": "createAuthoredEventPlayOwner",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/authored-event-play-owner.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "capability:game",
+            "domain:game",
+            "source:game",
+            "name:play",
+            "capability:play",
+            "source:play"
+          ]
+        },
+        {
+          "id": "AX-EVT-052",
+          "name": "serviceAuthoredEventPlayOwner",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/authored-event-play-owner.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "capability:game",
+            "domain:game",
+            "source:game",
+            "name:play",
+            "capability:play",
+            "source:play"
+          ]
+        },
+        {
+          "id": "AX-EVT-053",
+          "name": "destroyAuthoredEventPlayOwner",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/authored-event-play-owner.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "capability:game",
+            "domain:game",
+            "source:game",
+            "name:play",
+            "capability:play",
+            "source:play"
+          ]
+        },
+        {
+          "id": "AX-PLY-005",
+          "name": "createComponentPlayOwner",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/component-play-owner.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "capability:game",
+            "domain:game",
+            "source:game",
+            "name:play",
+            "capability:play",
+            "source:play"
+          ]
+        },
+        {
+          "id": "AX-PLY-006",
+          "name": "destroyComponentPlayOwner",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/component-play-owner.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "capability:game",
+            "domain:game",
+            "source:game",
+            "name:play",
+            "capability:play",
+            "source:play"
+          ]
+        },
+        {
+          "id": "AX-PLY-007",
+          "name": "createNavigationPlayOwner",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/navigation-play-owner.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "capability:game",
+            "domain:game",
+            "source:game",
+            "name:play",
+            "capability:play",
+            "source:play"
+          ]
+        },
+        {
+          "id": "AX-PLY-008",
+          "name": "destroyNavigationPlayOwner",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/navigation-play-owner.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "capability:game",
+            "domain:game",
+            "source:game",
+            "name:play",
+            "capability:play",
+            "source:play"
+          ]
+        },
+        {
+          "id": "AX-PLY-009",
+          "name": "createCombatPlayOwner",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/combat-play-owner.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "capability:game",
+            "domain:game",
+            "source:game",
+            "name:play",
+            "capability:play",
+            "source:play"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "project manifest quality target recent scenes build receipt projection",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 5,
+      "matches": [
+        {
+          "id": "AX-TOOL-BLD-001",
+          "name": "buildStandaloneAxiom",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/build-standalone.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:build",
+            "source:build"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-003",
+          "name": "loadValidatedCapabilityManifests",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/validated-capability-manifest.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:manifest",
+            "source:manifest"
+          ]
+        },
+        {
+          "id": "AX-APP-326",
+          "name": "composeRuntimeDocumentPlayReceipt",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/runtime-document-launch.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:receipt"
+          ]
+        },
+        {
+          "id": "AX-APP-450",
+          "name": "rebuildNavigationGridDirtyCells",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/navigation-grid-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:build"
+          ]
+        },
+        {
+          "id": "AX-TOOL-BLD-002",
+          "name": "verifyStandaloneRelease",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/build-standalone.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 8,
+          "reasons": [
+            "source:build"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-GAMEOV01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "a5e8589715d4702e664d77fa9bce7265c1f76656bae8996b2fa31509ba50e2aa",
+      "3c2d9a6147710a9018bacd6200634a19da616ce5abc0aceb30dd4a761a1fa903"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-APP-326",
+          "AX-TOOL-BLD-001"
+        ],
+        "blockingConstraints": [
+          "signature",
+          "effects",
+          "ownership"
+        ],
+        "rationale": "The only relevant recorded near matches expose a Play receipt and editor build tooling; neither accepts the complete Project/Game authority snapshot nor returns a bounded overview. Other approved primitives remain authoritative inputs, but composing them separately in each presentation client would duplicate Game Overview gating, labels, ordering, and defensive ownership rather than provide one reusable UI/agent projection.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-APP-326",
+            "name": "composeRuntimeDocumentPlayReceipt",
+            "domain": "game",
+            "capability": "app",
+            "source": "src/app/runtime-document-launch.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-TOOL-BLD-001",
+            "name": "buildStandaloneAxiom",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/build-standalone.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "6dba7fe5fc0273414bedac62114ae63d49d75bc3ce73bf7b965f8df2a2f70d4a"
+  }
+}

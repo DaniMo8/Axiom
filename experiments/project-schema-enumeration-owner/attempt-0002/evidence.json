@@ -1,0 +1,18 @@
+{
+  "format": "AXIOM_ISOLATED_EXPERIMENT_ATTEMPT_V1",
+  "attempt": "0002",
+  "status": "corrected-research-only",
+  "supersedesForResearch": "attempt-0001",
+  "attempt0001Disposition": "rejected-evidence-preserved",
+  "approval": false,
+  "publication": false,
+  "lifecycleEligible": false,
+  "productionImportable": false,
+  "omissions": [
+    "platform digest authority",
+    "provenance and BlobSet authority",
+    "worker and cancellation",
+    "transactional composition",
+    "performance evidence"
+  ]
+}

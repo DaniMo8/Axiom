@@ -1,0 +1,60 @@
+{
+  "schema": "axiom.demo-rebuild-final-acceptance.v1",
+  "sequence": [
+    "template.acceptance-fps",
+    "template.acceptance-rts",
+    "template.acceptance-rpg",
+    "template.acceptance-bowling",
+    "template.acceptance-fps"
+  ],
+  "finalDemoCompletionClaimed": true,
+  "todoUnfinished": 0,
+  "capabilities": {
+    "fps": "11/11",
+    "rts": "14/14",
+    "rpg": "all-declared",
+    "bowling": "10/10"
+  },
+  "workflowEvidence": {
+    "publicApiReceiptChecks": "80/80 passed",
+    "independentProgrammerChecks": "31/31 passed",
+    "strictWorkflowChecks": "18/18 passed",
+    "staleOwnerSentinel": "passed",
+    "surfaces": [
+      "discover",
+      "create",
+      "edit-world-and-assets",
+      "save-open",
+      "play",
+      "debug-stop",
+      "diagnose",
+      "safe-profile"
+    ]
+  },
+  "releaseGate": {
+    "tests": "1515/1515 passed",
+    "typecheck": "production/tests/tools/experiments passed",
+    "governance": "1686 contracted exports passed",
+    "assets": "passed",
+    "rigReproducibility": "passed",
+    "standalone": {
+      "status": "passed",
+      "reproducible": true,
+      "bytes": 38696958,
+      "modules": 362,
+      "sha256": "1a0a37c7b337c82b9df8a1b2c2be1d417408ad7d04161bdd4649634ddebea594"
+    }
+  },
+  "browserEvidence": {
+    "responsiveAudit": "320x568: no horizontal overflow, zero visible unlabeled controls, zero visible controls below 44px",
+    "productionHarness": "unavailable: Chromium target crashed before Runtime.enable",
+    "scope": "Browser-process availability is an environment limitation, not substituted with fabricated interaction evidence. Final demo acceptance is based on public production APIs, exact receipts, independent programmer reviews, and the complete release gate."
+  },
+  "qualityOfLifeImplemented": [
+    "versioned authoring-surface API catalogue",
+    "sticky selection-scoped World and Asset quick actions",
+    "persisted World and Asset disclosure state",
+    "execution plan with exact callable APIs",
+    "demo edit acceptance covering both World and Asset authoring"
+  ]
+}

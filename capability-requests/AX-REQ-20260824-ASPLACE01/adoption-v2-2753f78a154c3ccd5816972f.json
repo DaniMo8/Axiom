@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPADOPTV2",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "projectPath": "games/axiom-editor",
+  "projectId": "0198e999-5c00-7000-8000-000000000002",
+  "contractId": "AX-AST-143",
+  "version": "1.0.0",
+  "publicationHash": "cf56e05b18a76b4c9dbcdf912ef4980848d83fa2884659634d305e8268e4e36a",
+  "evidenceHash": "fd279fce747b4549ed06fdf2ec87e2e56eb208780512f9b5a1a0e58d0cd12292",
+  "priorRevision": 0,
+  "resultRevision": 1,
+  "lockHash": "a8085a3f23767192e680efa6596b275f2cef30856d7eb9efd1217e9f107c2b18",
+  "actor": "agent:codex-root",
+  "timestamp": "2026-08-24T12:00:00.000Z"
+}

@@ -1,0 +1,29 @@
+{
+  "format": "AXCAPMIGREVIEW1",
+  "batchId": "AX-ADB-068_AX-ADB-069",
+  "contractIds": [
+    "AX-ADB-068",
+    "AX-ADB-069"
+  ],
+  "bundle": {
+    "path": "Documentation/CapabilityMigrationReviews/AX-ADB-068_AX-ADB-069/bundle.json",
+    "sha256": "f441141ca89535b91b8c28dc23b59c907a32d72752a45d5d7271f7f34edbc0df"
+  },
+  "reviewer": {
+    "actorId": "/root/migration_next_batch",
+    "assurance": "codex-independent-subagent",
+    "roles": [
+      "engine-reviewer",
+      "migration-approver"
+    ]
+  },
+  "producerActorId": "/root",
+  "decision": "approved",
+  "rationale": "Independent review withheld approval across three revisions until the exact final implementation preserved the legacy public ceiling and weight domain, contained hostile ownership, resolved hierarchy and selected meshes linearly, documented truthful allocation and determinism contracts, passed focused large-chain and adversarial tests, and passed all eight executable gates with an explicit reproducible standalone migration.",
+  "reviewedAt": "2026-08-23T20:26:30.385Z",
+  "policyVersion": "AXCAP-POLICY-2",
+  "authorization": {
+    "path": "Documentation/CapabilityMigrationReviews/AX-ADB-068_AX-ADB-069/authorization.json",
+    "sha256": "69499c002c2606e40828139d482ee5e0478269ecf9c7ce30423155d7b196b107"
+  }
+}

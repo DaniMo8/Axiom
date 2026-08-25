@@ -1,0 +1,89 @@
+{
+  "format": "AXCAPREVALIDATECAND1",
+  "reason": "unrecoverable-before",
+  "risk": "unrecoverable-before",
+  "batch": {
+    "contractIds": [
+      "AX-AST-143"
+    ],
+    "source": "src/assets/typed-asset-placement.ts"
+  },
+  "recoveryAudit": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter.json",
+    "sha256": "86affd0c7273cd066b20bfcb5b487ff1dc610d0bc8f8e29536f7d8ff7271008b"
+  },
+  "catalog": {
+    "path": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+    "sha256": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254"
+  },
+  "facade": [
+    {
+      "path": "validated/facades/asset.mjs",
+      "sha256": "f9bea3dbcfa0fe77621014a8553b80826a7f9f30188928cbcb47acc29fc438e4"
+    }
+  ],
+  "importMap": {
+    "path": "validated/import-map.json",
+    "sha256": "78fcdf9a46df34b716fcef2cbc4f56518fb7580be69f662268191474f676f774"
+  },
+  "capabilities": [
+    {
+      "contractId": "AX-AST-143",
+      "identitySha256": "b9323b40e5d0829f6d013a07497a7a3748d052ee267c18e0da0801065d5187f4",
+      "publicIdentitySha256": "768fa195ffb82a3229e50da4c3602fdd425a1187e05f068b4011b058f463d2aa",
+      "manifest": {
+        "path": "validated/asset/typed-scene-placement/AX-AST-143/capability.json",
+        "sha256": "5a44996ce8653675ee4cc16ba9180bb08379cbc1db9946d181544b427569dfae"
+      },
+      "evidence": {
+        "path": "validated/asset/typed-scene-placement/AX-AST-143/evidence.json",
+        "sha256": "fd279fce747b4549ed06fdf2ec87e2e56eb208780512f9b5a1a0e58d0cd12292"
+      },
+      "focusedTests": [
+        "tests/typed-asset-placement.test.mjs"
+      ],
+      "artifacts": [
+        {
+          "path": "src/assets/typed-asset-placement.ts",
+          "priorEvidenceSha256": "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3",
+          "afterSha256": "9add50fcb8d1acc7d7eec200e69663d299c8959f29860794811c72f98abc4ce1",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "tests/typed-asset-placement.test.mjs",
+          "priorEvidenceSha256": "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d",
+          "afterSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "Documentation/TYPED_ASSET_PLACEMENT_SPECIFICATION.md",
+          "priorEvidenceSha256": "5b9d7a03f5de003d070b18758eeb56845230d74d5251bd3a8bd1293e2f1503d3",
+          "afterSha256": "5b9d7a03f5de003d070b18758eeb56845230d74d5251bd3a8bd1293e2f1503d3",
+          "recovery": "unchanged"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Documentation/TYPED_ASSET_PLACEMENT_SPECIFICATION.md",
+      "priorEvidenceSha256": "5b9d7a03f5de003d070b18758eeb56845230d74d5251bd3a8bd1293e2f1503d3",
+      "afterSha256": "5b9d7a03f5de003d070b18758eeb56845230d74d5251bd3a8bd1293e2f1503d3",
+      "recovery": "unchanged"
+    },
+    {
+      "path": "src/assets/typed-asset-placement.ts",
+      "priorEvidenceSha256": "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3",
+      "afterSha256": "9add50fcb8d1acc7d7eec200e69663d299c8959f29860794811c72f98abc4ce1",
+      "recovery": "unrecoverable"
+    },
+    {
+      "path": "tests/typed-asset-placement.test.mjs",
+      "priorEvidenceSha256": "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d",
+      "afterSha256": "a2c4a1c505be388724ccb812ce9f9e7567d32ee38bcddfc56475e5733bb58cee",
+      "recovery": "unrecoverable"
+    }
+  ],
+  "semanticEquality": "not-established",
+  "requiredDecision": "full-fresh-independent-reapproval"
+}

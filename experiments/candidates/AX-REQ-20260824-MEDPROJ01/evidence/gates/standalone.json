@@ -1,0 +1,92 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "standalone",
+  "rationale": "The current standalone remains reproducible while the candidate stays excluded; separate packaging is an explicit blocker before media output.",
+  "subject": {
+    "kind": "capability-request",
+    "subjectId": "AX-REQ-20260824-MEDPROJ01",
+    "subjectSha256": "964a159683ebf5643e1770e0ffed7fab0e3ad7a7fbb5731b451fb167f697b962",
+    "contractIds": [
+      "AX-WLD-069"
+    ]
+  },
+  "invocation": {
+    "runner": "npm-script",
+    "argv": [
+      "standalone:verify"
+    ],
+    "cwd": ".",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "candidate",
+      "path": "candidate.json",
+      "sha256": "964a159683ebf5643e1770e0ffed7fab0e3ad7a7fbb5731b451fb167f697b962"
+    },
+    {
+      "kind": "publication",
+      "path": "publication.json",
+      "sha256": "346ef5a15109c49be74a830b41b023013bd5b04369ea7919c3613ff17c87d95c"
+    },
+    {
+      "kind": "internalContracts",
+      "path": "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
+      "sha256": "4db354dc0f9ddd309ad30253691a9eefe9644bac106731e8c606732e33889261"
+    },
+    {
+      "kind": "publicationInput",
+      "path": "publication-input.json",
+      "sha256": "8dd5b1b6626b53cc9b01c12b60ba0d0a1c7069bb87e32ee991d525acdb92ee5b"
+    },
+    {
+      "kind": "runtime",
+      "path": "candidate/src/world/scene-media-emitter-projection.ts",
+      "sha256": "1f4ffd37fa648675f1f04be57dff3e8d8d6555f59ecbdfc285f48ef3f0c2c66c"
+    },
+    {
+      "kind": "test",
+      "path": "candidate/tests/scene-media-emitter-projection.test.mjs",
+      "sha256": "3bc98abd38e034efa6a860351b5c11531c2f23693a5c99806add887dbaefdd20"
+    },
+    {
+      "kind": "manifest",
+      "path": "candidate/manifest.json",
+      "sha256": "32dc1967f5503cf0f05502a2c16c2968bcadf59e7c5a29c3bc82d252b1a7f3b2"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "2fe9b54b1649d86bdbdbc66ee147962811a775c40392e405a58af3c173935af3",
+    "stderrSha256": "c0e3bf1e5189346d8aee043ecec9503e0d1b322e12fb2776d40e60f75615cedb",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "evidence/gates/standalone.stdout.txt",
+        "sha256": "2fe9b54b1649d86bdbdbc66ee147962811a775c40392e405a58af3c173935af3"
+      },
+      {
+        "kind": "stderr",
+        "path": "evidence/gates/standalone.stderr.txt",
+        "sha256": "c0e3bf1e5189346d8aee043ecec9503e0d1b322e12fb2776d40e60f75615cedb"
+      }
+    ]
+  },
+  "result": {
+    "status": "failed",
+    "exitCode": 1,
+    "startedAt": "2026-08-24T04:58:39.607Z",
+    "finishedAt": "2026-08-24T04:58:40.070Z"
+  },
+  "executionKey": "915b11f816bd638c1ff5d0ca8eefd34fd2d1f532f96be9684f6325e2cf64a290",
+  "resultHash": "3a39ab928df571f64a0048e6e11e2842d82f5f02a4990a9a34362c4e648aabde"
+}

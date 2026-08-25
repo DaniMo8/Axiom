@@ -1,0 +1,38 @@
+{
+  "format": "AXDRAWERBENCHATTEMPTS1",
+  "requestId": "AX-REQ-20260824-ACTDRAW01",
+  "candidateSourceHash": "aa2038fc61ab8e7805c744be9f1aba42f0f438fe664ae8ca74333d2d14d5c850",
+  "benchmarkSourceHash": "008114f7c8e69ac6cbce2703f761368210d2127067de184926358f3c23ea283b",
+  "host": {
+    "runtime": "v22.21.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "budgets": {
+    "replace4096RecordsP95Ms": 100,
+    "query65536Return200P95Ms": 50,
+    "status": "provisional-until-independent-calibration"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "implementation": "materialize-and-sort-all-matches",
+      "samplesAfterWarmup": 30,
+      "replacementP95Ms": 49.9062,
+      "queryP95Ms": 280.0489,
+      "decision": "failed-query-budget",
+      "disposition": "retained-negative-evidence"
+    },
+    {
+      "attempt": 2,
+      "implementation": "scan-all-and-retain-bounded-top-window",
+      "samplesAfterWarmup": 30,
+      "replacementP95Ms": 60.0962,
+      "replacementMaximumMs": 67.2773,
+      "queryP95Ms": 7.4864,
+      "queryMaximumMs": 13.7379,
+      "decision": "within-provisional-single-host-budget",
+      "disposition": "candidate-evidence-not-approval"
+    }
+  ]
+}

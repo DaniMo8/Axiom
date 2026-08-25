@@ -1,0 +1,72 @@
+{
+  "format": "AXCAPGATEPLAN1",
+  "batchId": "AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126",
+  "candidate": "Documentation/CapabilityMigrationCandidates/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126.json",
+  "gates": [
+    {
+      "gate": "governance",
+      "runner": "npm-script",
+      "args": [
+        "governance"
+      ],
+      "rationale": "Verify all production imports remain approved and every exported production function remains contracted."
+    },
+    {
+      "gate": "contract",
+      "runner": "node-test",
+      "args": [
+        "tests/asset-validation-evidence.test.ts"
+      ],
+      "rationale": "Exercise authority creation, revision-fenced commits, current lookup, snapshots, codecs, replacement, and teardown contracts."
+    },
+    {
+      "gate": "failureRollback",
+      "runner": "node-test",
+      "args": [
+        "tests/asset-validation-evidence.test.ts"
+      ],
+      "rationale": "Prove stale revisions, hostile data, aggregate capacity, byte limits, and failed replacement publish no partial authority state."
+    },
+    {
+      "gate": "determinism",
+      "runner": "node-test",
+      "args": [
+        "tests/asset-validation-evidence.test.ts"
+      ],
+      "rationale": "Prove insertion-order and locale-independent snapshots, canonical bytes, semantic version precedence, and exact round trips."
+    },
+    {
+      "gate": "playIsolation",
+      "runner": "node-test",
+      "args": [
+        "tests/asset-validation-evidence-isolation.test.mjs",
+        "tests/asset-validation-evidence.test.ts"
+      ],
+      "rationale": "Verify Asset-only ownership without editor, Project, Play, renderer, DOM, platform, or runtime-owner dependencies."
+    },
+    {
+      "gate": "standalone",
+      "runner": "npm-script",
+      "args": [
+        "standalone:verify"
+      ],
+      "rationale": "Verify the capability remains compatible with the reproducible standalone module graph and editor evidence does not create editor-state dependence."
+    },
+    {
+      "gate": "compatibility",
+      "runner": "npm-script",
+      "args": [
+        "typecheck:all"
+      ],
+      "rationale": "Compile production, tests, tools, and experiments against the pinned TypeScript and Node-compatible API surface."
+    },
+    {
+      "gate": "securityLicense",
+      "runner": "node-test",
+      "args": [
+        "tests/asset-validation-evidence.test.ts"
+      ],
+      "rationale": "Exercise accessors, sparse arrays, malformed UTF-8, lone surrogates, noncanonical bytes, invalid IDs, closed owners, and exact resource ceilings."
+    }
+  ]
+}

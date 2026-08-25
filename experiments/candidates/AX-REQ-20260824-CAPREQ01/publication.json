@@ -1,0 +1,58 @@
+{
+  "format": "AXCAPPUB1",
+  "requestId": "AX-REQ-20260824-CAPREQ01",
+  "contractId": "AX-PRJ-191",
+  "exportName": "createRequirementLedger",
+  "version": "1.0.0",
+  "domain": "game",
+  "files": [
+    {
+      "kind": "runtime",
+      "source": "publication/runtime.ts",
+      "target": "src/project/project-capability-requirement-ledger.ts",
+      "sha256": "414dbca239a46d26a8670311f8008a6aa0df41e0d89946ddb4aea4950dca9b2d"
+    },
+    {
+      "kind": "test",
+      "source": "publication/test.mjs",
+      "target": "tests/project-capability-requirement-ledger.test.ts",
+      "sha256": "b3fbb1a5b7ae71459b8c38c5e750a15eb0be574db8a0585f148974877a502944"
+    },
+    {
+      "kind": "manifest",
+      "source": "publication/manifest.json",
+      "target": "validated/game/project-capability-requirement-ledger/AX-PRJ-191/capability.json",
+      "sha256": "c62fd27d601feb921be0f08dc97c0cda991aae2eb95f79a0e031184b9c1a48f7"
+    },
+    {
+      "kind": "facade",
+      "source": "publication/game.mjs",
+      "target": "validated/facades/game.mjs",
+      "sha256": "6f0a2c65c4f92614698faa8934dca8afcbec1cc957908e09c2db5d80ced554fb"
+    },
+    {
+      "kind": "registry",
+      "source": "publication/registry.md",
+      "target": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "b5e31c077ef61b96e0b17dbadd777cba71d22fb17887610fd8490056d9bfe71e"
+    },
+    {
+      "kind": "catalog",
+      "source": "publication/catalog.json",
+      "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+      "sha256": "3036a4b5a9ac879d95d18a1bec5a8ac7340874b0a2341cd9fed0db79d7098f0a"
+    },
+    {
+      "kind": "import-map",
+      "source": "publication/import-map.json",
+      "target": "validated/import-map.json",
+      "sha256": "d89174c94648252ff5ee325ac88ac13e4df5de4d3bc2fa3e045ea1cccb13af1b"
+    },
+    {
+      "kind": "allowlist",
+      "source": "publication/allowlist.json",
+      "target": "production-modules.json",
+      "sha256": "11d240680f36790a8a39c4cf7ab52b3a57c2a6ff6cd55f2dd8c7ec25fac50b9f"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPCANDGATEPLAN1",
+  "requestId": "AX-REQ-20260824-GATEATT01",
+  "contractId": "AX-TOOL-CAP-030",
+  "gates": [
+    { "gate": "governance", "runner": "npm-script", "args": ["governance"], "rationale": "Repository governance checks identity, approved dependencies, production exclusion, and current immutable lifecycle evidence." },
+    { "gate": "contract", "runner": "candidate-test", "args": ["candidate/capability-gate-attempt-ledger.test.mjs", "candidate/tests/capability-gate-attempt-store.test.mjs"], "rationale": "Isolated fixtures exercise the immutable ledger and real append-only filesystem publication boundary." },
+    { "gate": "failureRollback", "runner": "candidate-test", "args": ["candidate/tests/capability-gate-attempt-store.test.mjs"], "rationale": "A killed writer leaves only staged evidence; recovery validates exact bytes before publication and tampering remains unpromoted." },
+    { "gate": "determinism", "runner": "candidate-test", "args": ["candidate/capability-gate-attempt-ledger.test.mjs"], "rationale": "Canonical gate ordering, binding hashes, sequences, content hashes, and selection are deterministic." },
+    { "gate": "playIsolation", "runner": "candidate-test", "args": ["candidate/capability-gate-attempt-ledger.test.mjs"], "rationale": "Tooling owns no Play state and recovery never invokes a gate or consequential command." },
+    { "gate": "standalone", "runner": "npm-script", "args": ["standalone:verify"], "rationale": "Standalone output remains reproducible and statically excludes the editor-only candidate tooling." },
+    { "gate": "compatibility", "runner": "candidate-test", "args": ["candidate/tests/capability-gate-attempt-store.test.mjs"], "rationale": "Windows-safe rename recovery and legacy sequence-zero reads are explicit compatibility behavior." },
+    { "gate": "securityLicense", "runner": "candidate-test", "args": ["candidate/capability-gate-attempt-ledger.test.mjs", "candidate/tests/capability-gate-attempt-store.test.mjs", "candidate/tests/capability-gate-attempt-ledger-publication.test.mjs"], "rationale": "Project-owned source rejects escaping paths, hostile bounds, stale bindings, mixed receipts, and tampered bytes; the exact approved factory is relocation-tested separately." }
+  ]
+}

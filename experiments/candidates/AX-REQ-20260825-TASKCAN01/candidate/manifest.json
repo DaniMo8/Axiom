@@ -1,0 +1,24 @@
+{
+  "format": "AXCANDPKG1",
+  "requestId": "AX-REQ-20260825-TASKCAN01",
+  "status": "experimental",
+  "productionImportable": false,
+  "files": [
+    {
+      "path": "runtime/task-cancellation-adapter-broker-candidate.ts",
+      "sha256": "8ee3026212bbff895e2ba98dc2070818100e10881985263b330f3f1f30211d65"
+    },
+    {
+      "path": "runtime/task-cancellation-coordinator-candidate.ts",
+      "sha256": "692983b1cb6c49790d26f8bdab8bada5e97b14a18e2cf9e1e4da9080f38ab247"
+    },
+    {
+      "path": "runtime/task-cancellation-coordinator-benchmark.ts",
+      "sha256": "df5cdca70bb56e03b1c01989806e7fe1d740b182b3839b744e3508b856133817"
+    },
+    {
+      "path": "tests/task-cancellation-coordinator-candidate.test.ts",
+      "sha256": "7343ff29cf78853a2e1bdbea9d1ea2b9967ea94305e42b0af8151c9e3d9e9d20"
+    }
+  ]
+}

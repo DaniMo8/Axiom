@@ -1,0 +1,87 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "securityLicense",
+  "rationale": "Project-owned source rejects hostile bounds and candidate imports.",
+  "subject": {
+    "kind": "capability-request",
+    "subjectId": "AX-REQ-20260824-CAPREQ01",
+    "subjectSha256": "4d873edde6a020c929cff6b2509cf4d48e142f4ffa5cbadafb08bf4a691f2a8a",
+    "contractIds": [
+      "AX-PRJ-191"
+    ]
+  },
+  "invocation": {
+    "runner": "candidate-test",
+    "argv": [
+      "candidate/project-capability-requirement-ledger.test.mjs"
+    ],
+    "cwd": "experiments/candidates/AX-REQ-20260824-CAPREQ01",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "candidate",
+      "path": "candidate.json",
+      "sha256": "4d873edde6a020c929cff6b2509cf4d48e142f4ffa5cbadafb08bf4a691f2a8a"
+    },
+    {
+      "kind": "publication",
+      "path": "publication.json",
+      "sha256": "2d93a2c06a467bc25ae0caab29566754ed4dc472d062e9402dcc6d36d7549c59"
+    },
+    {
+      "kind": "publicationInput",
+      "path": "publication-input.json",
+      "sha256": "76a40eb6534850352478163a1a817d4000efbe2cd5481c5bcd7cd77dfffff9bc"
+    },
+    {
+      "kind": "runtime",
+      "path": "candidate/src/project/project-capability-requirement-ledger.ts",
+      "sha256": "bc16e6e1ab8713c4d452cb9e6349c851aef5f4e1cd9c30f65bf1faf0d8d97f15"
+    },
+    {
+      "kind": "test",
+      "path": "candidate/tests/project-capability-requirement-ledger.test.ts",
+      "sha256": "b3fbb1a5b7ae71459b8c38c5e750a15eb0be574db8a0585f148974877a502944"
+    },
+    {
+      "kind": "manifest",
+      "path": "candidate/manifest.json",
+      "sha256": "c62fd27d601feb921be0f08dc97c0cda991aae2eb95f79a0e031184b9c1a48f7"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "e5eca76e7f8d1f386217153e707f5ceefc5232a43ac9d8c81a6c8a4a18866602",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "evidence/gates/securityLicense.stdout.txt",
+        "sha256": "e5eca76e7f8d1f386217153e707f5ceefc5232a43ac9d8c81a6c8a4a18866602"
+      },
+      {
+        "kind": "stderr",
+        "path": "evidence/gates/securityLicense.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "result": {
+    "status": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-08-24T06:08:39.383Z",
+    "finishedAt": "2026-08-24T06:08:39.607Z"
+  },
+  "executionKey": "7fdffb9d03653da76613f62005032fd4dbba3a8307db8feb09f3b586e318b7ad",
+  "resultHash": "9af377bdf92ffaa42032d022c491a2aa2f25f4dcc380d8ffa0f26c99eaf53bf1"
+}

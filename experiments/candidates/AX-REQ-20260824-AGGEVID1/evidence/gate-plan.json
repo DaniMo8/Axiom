@@ -1,0 +1,13 @@
+{
+  "format": "AXCAPCANDGATEPLAN1", "requestId": "AX-REQ-20260824-AGGEVID1", "contractId": "AX-TOOL-CAP-032",
+  "gates": [
+    { "gate": "governance", "runner": "npm-script", "args": ["governance"], "rationale": "Verifies candidate isolation and approved dependencies." },
+    { "gate": "contract", "runner": "candidate-test", "args": ["candidate/tests/aggregate-evidence-release-authority.test.mjs"], "rationale": "Exercises complete aggregate loading and Project handoff." },
+    { "gate": "failureRollback", "runner": "candidate-test", "args": ["candidate/tests/aggregate-evidence-release-authority.test.mjs"], "rationale": "Direct, missing, mixed and substituted releases return no authority." },
+    { "gate": "determinism", "runner": "candidate-test", "args": ["candidate/tests/aggregate-evidence-release-authority.test.mjs"], "rationale": "Canonical chains derive exact aggregate hashes." },
+    { "gate": "playIsolation", "runner": "candidate-test", "args": ["candidate/tests/aggregate-evidence-release-authority.test.mjs"], "rationale": "Tooling owns no Play state." },
+    { "gate": "standalone", "runner": "npm-script", "args": ["standalone:verify"], "rationale": "Standalone excludes editor tooling." },
+    { "gate": "compatibility", "runner": "candidate-test", "args": ["candidate/tests/aggregate-evidence-release-authority.test.mjs"], "rationale": "Binds AXCAPEVID2 and Project lock v2 handoff." },
+    { "gate": "securityLicense", "runner": "candidate-test", "args": ["candidate/tests/aggregate-evidence-release-authority.test.mjs"], "rationale": "Project-owned code rejects substitutions and unsafe paths." }
+  ]
+}

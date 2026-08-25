@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>M28 portal aperture browser benchmark</title>
+<pre id="result">running</pre>
+<script type="module">
+  import {
+    measureApertureClippingCorpus,
+    measureBranchingApertureCorpus,
+    measureDisjointApertureTraversal,
+  } from "/dist/experiments/portal-aperture-clipping-lab.js?v=2";
+  const samples = [];
+  let corpus;
+  for (let index = 0; index < 100; index += 1) {
+    const started = performance.now();
+    corpus = measureApertureClippingCorpus();
+    samples.push(performance.now() - started);
+  }
+  samples.sort((left, right) => left - right);
+  document.querySelector("#result").textContent = JSON.stringify({
+    corpus,
+    branching: measureBranchingApertureCorpus(),
+    traversalOnly: measureDisjointApertureTraversal(10_000),
+    runs: samples.length,
+    p50Milliseconds: samples[Math.floor(samples.length * 0.5)],
+    p95Milliseconds: samples[Math.floor(samples.length * 0.95)],
+    maximumMilliseconds: samples.at(-1),
+  }, null, 2);
+</script>

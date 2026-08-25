@@ -1,0 +1,22 @@
+{
+  "format": "AXIOM_REVIEWED_STANDALONE_BASELINE_MIGRATION_1",
+  "reason": "The editor now projects authenticated Capability Request permissions, uses evidence/creation action fences, requires reviewed approve/decline rationale, and refreshes server authority without optimistic state.",
+  "review": {
+    "kind": "contract-migration",
+    "decision": "accepted",
+    "actor": "axiom-rewrite-implementation",
+    "silentUpdate": false
+  },
+  "previous": {
+    "artifactBytes": 4433279,
+    "artifactSha256": "ac91d964f5452d9bb79b8a7cf90312b3d30ffbeaa82301964d25256f41d729f9",
+    "moduleCount": 396,
+    "inputSha256": "eaad97f34c77e399ad0858d9c4aedf4f00c00f7d829759a83728f1f02336020f"
+  },
+  "next": {
+    "artifactBytes": 4442487,
+    "artifactSha256": "d9b1ff89427df151ba511c0bab63a12d4800ea2ba6b51ff8748665a0aee96270",
+    "moduleCount": 396,
+    "inputSha256": "2220a88d2cbe25a20a87fd4bdf2b8064b84bd5c5b1476f0d496f67c1c57683ed"
+  }
+}

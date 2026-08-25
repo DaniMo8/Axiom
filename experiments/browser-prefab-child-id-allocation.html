@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Axiom prefab child-ID allocation experiment</title><pre id="result">running</pre>
+<script type="module">
+import { assignIndoorSceneEntityIds, createIndoorGenerationRecipe, createIndoorPrefabEntityMappings,
+    createIndoorPrefabSceneInstantiationWithOverrides, createIndoorScenePlan, generateIndoorLayout,
+    readIndoorPrefabInstanceOverrides, readIndoorPrefabSceneSnapshot, readIndoorScenePlanSnapshot } from "/dist/src/generation/indoor-generation.js";
+import { createPrefabTemplate } from "/dist/src/entity/prefab-template.js";
+import { createNestedPrefabPlan } from "/dist/src/entity/nested-prefab-plan.js";
+const freezeRows = rows => Object.freeze(rows.map(row => Object.freeze(row)));
+const prefabId = "0123456789abcdef0123456789abcdef";
+const nodes = freezeRows(Array.from({length:10},(_,index)=>({id:`ceiling.${index}`,requiredCapabilities:0,acquiredKey:-1,requiredKey:-1})));
+const edges = freezeRows(Array.from({length:9},(_,index)=>({from:index,to:index+1})));
+const recipe = createIndoorGenerationRecipe(nodes, edges, freezeRows([{id:"room.all",capabilities:0xffffffff,socketMask:63}]),
+    Object.freeze([]),0,9), layout = generateIndoorLayout(recipe,7);
+const plan = createIndoorScenePlan(recipe,layout,freezeRows([{archetypeId:"room.all",prefabId}]));
+const snapshot = readIndoorScenePlanSnapshot(plan), assigned = assignIndoorSceneEntityIds(plan,Object.freeze(snapshot.rooms.map((room,index)=>
+    Object.freeze({provenance:room.provenance,entityId:`${(0x01900000+index).toString(16).padStart(8,"0")}-7b2c-7cc8-98c4-dc0c0c07398f`}))));
+const descriptors = Array.from({length:9999},(_,index)=>({localId:index.toString(16).padStart(32,"0"),parentLocalId:null,
+    componentMask:index&255,translation:Object.freeze([index%10,0,0])}));
+const template = createPrefabTemplate(prefabId,freezeRows(descriptors)), nested = createNestedPrefabPlan(prefabId,Object.freeze([template]),Object.freeze([]));
+let identity=0x02000000; const started=performance.now();
+const mappings=createIndoorPrefabEntityMappings(assigned,freezeRows([{prefabId,plan:nested}]),()=>
+    `${(identity++).toString(16).padStart(8,"0")}-7b2c-8cc8-98c4-dc0c0c07398f`);
+const override=freezeRows([{provenance:mappings[0].provenance,key:mappings[0].key,field:"translation.x",value:9}]);
+const compiled=createIndoorPrefabSceneInstantiationWithOverrides(assigned,freezeRows([{prefabId,plan:nested}]),mappings,override);
+const compiledSnapshot=readIndoorPrefabSceneSnapshot(compiled), overridden=compiledSnapshot.descriptors.find(value=>value.id===mappings[0].entityId);
+document.querySelector("#result").textContent=JSON.stringify({count:mappings.length,total:mappings.length+assigned.rooms.length,
+    elapsedMilliseconds:performance.now()-started,compiledBytes:compiled.byteLength,overrideX:overridden.translation[0],
+    consumed:readIndoorPrefabInstanceOverrides(compiled),first:mappings[0],last:mappings.at(-1)});
+</script>

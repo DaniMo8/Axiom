@@ -1,0 +1,10 @@
+{
+  "sequence": 1,
+  "to": "researched",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T21:58:30.000Z",
+  "rationale": "Repository research confirms CAP013 prepares individual publication plans and CAP018 recovers individual active journals, while AXCAPRELEASESETPUBLICATION1 is planning evidence without authentic aggregate generation, journal identity, stable release IDs or target lengths. A distinct nominal complete-set owner is required and cannot be synthesized from evidence hashes or enumeration.",
+  "artifactHash": "48a5368bcdf97331a9abdb6923501439ea91f9bdd8bc1bac3560571c39817772",
+  "evidenceHashes": ["48a5368bcdf97331a9abdb6923501439ea91f9bdd8bc1bac3560571c39817772"],
+  "policyVersion": "AXCAP-POLICY-2"
+}

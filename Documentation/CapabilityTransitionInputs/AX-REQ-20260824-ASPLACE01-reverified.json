@@ -1,0 +1,14 @@
+{
+  "sequence": 7,
+  "to": "verified",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T01:35:00.000Z",
+  "rationale": "The corrected canonical authoring-command manifest is now bound to the unchanged independently reviewed implementation and fourteen-test contract. Focused runtime tests, experiment typechecking, lifecycle regression, and tool typechecking pass. Fresh publication staging, executable gates, review authorization, and approval will be regenerated from these exact bytes.",
+  "artifactHash": "759a8ee320c93a17b75e843c7fc64cb49dd0628fbd2d282f56c3c3dd171acc26",
+  "evidenceHashes": [
+    "4a9a0155797f8ca610c790843e9bf5524a1b6ce593a723ecfeb046b37b646ae2",
+    "5b9d7a03f5de003d070b18758eeb56845230d74d5251bd3a8bd1293e2f1503d3",
+    "bec74063398891952a4b43d8c67d16d02aa6f880c5b4e3bd744c5bc206f591e4"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

@@ -1,0 +1,51 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260825-IMMBYTE1",
+  "status": "requested",
+  "domain": "game",
+  "capability": "tool.acquire-immutable-publication-byte-source-owner",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Approved capability evidence exposes validated paths and hashes but no approved function opens race-fenced editor files or standalone package spans and returns nominal immutable byte leases. Reading a validated pathname later cannot prove that the opened bytes are the same object that was validated.",
+  "gameEvidence": [
+    "PUBINV01 attempt 0008 proves byte, storage and settlement limits for private experimental copies, while authentic adapter analysis shows CAP015 paths/hashes alone are vulnerable to replacement between validation and read.",
+    "The PUBINV01 contract explicitly requires an injected approved platform byte owner and forbids raw filesystem handles or caller callbacks.",
+    "Catalog search for immutable publication bytes returns publication prepare/recover/publish functions but no root-scoped opened-handle or standalone package-span owner."
+  ],
+  "catalogSearches": ["immutable publication bytes"],
+  "compositionAttempts": [
+    {
+      "capabilityIds": ["AX-TOOL-CAP-013", "AX-TOOL-CAP-018"],
+      "blockingConstraints": ["signature", "ownership", "effects", "compatibility"],
+      "rationale": "Publication prepare/recovery can identify durable targets but does not return an immutable opened-byte owner binding root/package generation, object identity, length and digest across editor and standalone platforms."
+    }
+  ],
+  "contract": {
+    "signature": "acquireImmutablePublicationByteSourceOwner(rootOrPackageAuthority, completeReleaseSetOwner): ImmutablePublicationByteSourceOwner; copyPublicationByteLease(owner, targetId): Uint8Array; releaseImmutablePublicationByteSource(owner): SettlementReceipt",
+    "failurePolicy": "Reject escaping, replaced, resized, detached, stale-generation, hash/length-mismatched, partial, replayed or unsupported sources before lease issuance. Settle every opened handle, package reservation and private copy exactly once on failure, cancellation or release.",
+    "determinism": "A lease is bound to the exact target identity and release-set generation. Editor implementations bind an opened object identity; standalone implementations bind immutable package generation and offset/length. Paths alone never authorize bytes."
+  },
+  "effects": [
+    "read:root-scoped-opened-publication-files",
+    "read:immutable-standalone-package-spans",
+    "write:nominal-immutable-byte-source-owner",
+    "write:bounded-byte-leases"
+  ],
+  "performance": {
+    "hotPath": true,
+    "budget": "Acquire and hash/copy the 256-release/4096-target corpus within the combined PUBINV01+AGGEVID1 P95 <= 25 ms gate for representative payloads; large-payload throughput and cold open costs are reported separately.",
+    "allocationPolicy": "At most 64 MiB per target and 1 GiB aggregate. Preflight counts and checked lengths before copying; prefer immutable mapped/package spans where supported and expose bounded defensive copies otherwise."
+  },
+  "compatibility": ["AXIOM_API_1", "ES2022", "editor-root-authority", "standalone-package-generation", "no-blender-required"],
+  "fallback": "Use a bounded private defensive copy after an opened-handle identity/hash fence when immutable mapping is unavailable. If no race-safe platform primitive exists, decline and keep the release non-importable.",
+  "dependencies": ["AX-TOOL-CAP-013", "AX-TOOL-CAP-018", "AX-REQ-20260825-RELSET01", "AX-REQ-20260825-PUBINV01"],
+  "plannedEvidence": [
+    "contract", "opened-object-replacement-races", "package-generation-and-span-bounds",
+    "hash-length-aliasing", "lease-ledger-and-cancellation", "editor-standalone-parity",
+    "large-payload-throughput", "security-license", "accessibility-not-applicable"
+  ],
+  "provenance": { "author": "axiom-rewrite-agent", "license": "project-owned" }
+}

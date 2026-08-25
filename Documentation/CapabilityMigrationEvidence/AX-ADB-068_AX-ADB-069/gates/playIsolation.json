@@ -1,0 +1,89 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "playIsolation",
+  "rationale": "Verify Asset-only ownership with no editor, Project, Play, renderer, DOM, platform, storage, or render-loop coupling.",
+  "subject": {
+    "kind": "migration-batch",
+    "subjectId": "AX-ADB-068_AX-ADB-069",
+    "subjectSha256": "4f8266d74cbb345879096863076a000abffcd66193f8ca6c3ae35a5be3fe6a2c",
+    "contractIds": [
+      "AX-ADB-068",
+      "AX-ADB-069"
+    ]
+  },
+  "invocation": {
+    "runner": "node-test",
+    "argv": [
+      "tests/rig-validation-isolation.test.mjs",
+      "tests/rig-validation.test.ts"
+    ],
+    "cwd": ".",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "implementation",
+      "path": "src/assets/rig-validation.ts",
+      "sha256": "f75b9b977cdecc8eed622648caa2257affd1bd64228bb69f45263b67b0584c9b"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/rig-validation-isolation.test.mjs",
+      "sha256": "d40176da414b2105a002f25e426fb299b50643e71fe43c99188c8544bfd42484"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/rig-validation.test.ts",
+      "sha256": "393c332f27f9f2de096af106764458fb141f8bf69ede820939eef2c7a88f9b9c"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "af3331b9b21aaf04e89e52bb04631453f05c396e6b4d5aefc7e6cd418d2bce0e"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
+      "sha256": "62f9cc4ffe47115b3febb16076e5dee830feab4d37c9e706547f8226ea4773f6"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/RIG_VALIDATION_SPECIFICATIONS.md",
+      "sha256": "e7ac3b5f21f3ab13f8b251f5d554fd388d54ab90240d5bfaf1b90d9d3dda999c"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "f6afe32ccd3159629a2ebd1b2b1dad57b77cd46225b49ad81c0f8b6529d281db",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "Documentation/CapabilityMigrationEvidence/AX-ADB-068_AX-ADB-069/gates/playIsolation.stdout.txt",
+        "sha256": "f6afe32ccd3159629a2ebd1b2b1dad57b77cd46225b49ad81c0f8b6529d281db"
+      },
+      {
+        "kind": "stderr",
+        "path": "Documentation/CapabilityMigrationEvidence/AX-ADB-068_AX-ADB-069/gates/playIsolation.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "result": {
+    "status": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-08-23T20:24:45.864Z",
+    "finishedAt": "2026-08-23T20:24:46.295Z"
+  },
+  "executionKey": "8ccf15fee9f296185bea064f51b0ffd60f6d780c39a3e403a01345e4abacb72f",
+  "resultHash": "3f246e06d750d00c730737e3e96456d599ccec58405a3a6e0e7735640a84a126"
+}

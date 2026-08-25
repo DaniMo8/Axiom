@@ -1,0 +1,14 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "domain": "asset",
+  "capability": "asset.typed-scene-placement",
+  "status": "experimental",
+  "requestHash": "81d20d8d2268b456af774c463c5afc4cdfcaeff49a836944bb0b7d60cc04f731",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-APP-412",
+    "AX-APP-481"
+  ]
+}

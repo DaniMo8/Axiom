@@ -1,0 +1,20 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-GAMEOV01",
+  "sequence": 3,
+  "from": "contracted",
+  "to": "experimental",
+  "actor": "axiom-rewrite-game-agent",
+  "timestamp": "2026-08-24T18:55:00.000Z",
+  "rationale": "The isolated candidate implements the contracted pure Game Overview projection. Five focused tests prove shared UI/agent action states, missing-start-Scene gating, honest Play isolation, build exclusion during Play, deep source ownership, hostile and incoherent input rejection, determinism, and zero input mutation. Experiment typechecking, experiment classification, and governance pass. The maximum 4,096-blocker and 64-recent-Scene corpus measured 7.667 ms P95 against the declared 10 ms budget. No verification transition, approval, publication, adoption, production import, or catalog change is claimed.",
+  "artifactHash": "fc6d2d3fc398504d562f8e7725a2ad4e3e55cffb6a7f445afed609ba9087f72a",
+  "evidenceHashes": [
+    "1cee08385510d56140e4bd12b46a537d21ea3e705e899b605244d762012328ca",
+    "58823d5331cdae282470d88593187cb5bbf438426bde0e7b2db56bfaa595c47d",
+    "5a0d008021a296b4a52c7e4b6a198a180eb73d27654e763badb97b966031b561",
+    "65ab1109669c1db2d3d1ea475cdf98ea890385b7205a125dd58e4a2fa7f2e021",
+    "fc6d2d3fc398504d562f8e7725a2ad4e3e55cffb6a7f445afed609ba9087f72a",
+    "fe09e6c61e0aebe7fd2cc5e57a1b3186ec259f4e4e2520980069f6190f7a7e30"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

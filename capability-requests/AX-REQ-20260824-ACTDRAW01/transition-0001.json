@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-ACTDRAW01",
+  "sequence": 1,
+  "from": "requested",
+  "to": "researched",
+  "actor": "axiom-rewrite-shell-agent",
+  "timestamp": "2026-08-24T17:35:00.000Z",
+  "rationale": "Approved catalog searches across Game, Scene, Asset and Data found only specialized worker, authored-event, transform and Asset-import cancellation functions. The programmer and UX reviews establish that the missing boundary is a bounded, redacted, Project-wide projection over independent authorities, not another task scheduler, receipt composer, diagnostics owner or undo stack.",
+  "artifactHash": "4bd06c4a62a5308bfcf90b53c53bc25fc79b599346f80067795c35175be2733e",
+  "evidenceHashes": [
+    "9efb5fb14743ed47ddf3ea0e4e6150e452cc69804b73138f7e109bdc04ad4b67",
+    "391f3931048a82537f46b6a7f67096bc2ccd696fab319125b50d298779badce6"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

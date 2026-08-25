@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPPUBINPUT1",
+  "runtime": {
+    "source": "candidate/src/world/world-media-emitter-placement.ts",
+    "target": "src/world/world-media-emitter-placement.ts"
+  },
+  "test": {
+    "source": "candidate/tests/world-media-emitter-placement.test.mjs",
+    "target": "tests/world-media-emitter-placement.test.mjs"
+  },
+  "manifest": {
+    "source": "candidate/manifest.json",
+    "target": "validated/scene/media-emitter-placement/AX-WLD-068/capability.json"
+  }
+}

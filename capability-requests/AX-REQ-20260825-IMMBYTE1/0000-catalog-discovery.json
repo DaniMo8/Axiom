@@ -1,0 +1,128 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260825-IMMBYTE1",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "immutable publication bytes",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 5,
+      "matches": [
+        {
+          "id": "AX-TOOL-CAP-013",
+          "name": "prepareCapabilityPublication",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:publication",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-018",
+          "name": "recoverCapabilityPublication",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:publication",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-010",
+          "name": "publishApprovedCapability",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 8,
+          "reasons": [
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-011",
+          "name": "adoptPublishedCapability",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 8,
+          "reasons": [
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-017",
+          "name": "adoptPublishedCapabilityV2",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 8,
+          "reasons": [
+            "source:publication"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260825-IMMBYTE1",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "24cc3140803af1874d18e082fcd974181b279cc331028239578107fa652d4066"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-TOOL-CAP-013",
+          "AX-TOOL-CAP-018"
+        ],
+        "blockingConstraints": [
+          "signature",
+          "ownership",
+          "effects",
+          "compatibility"
+        ],
+        "rationale": "Publication prepare/recovery can identify durable targets but does not return an immutable opened-byte owner binding root/package generation, object identity, length and digest across editor and standalone platforms.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-TOOL-CAP-013",
+            "name": "prepareCapabilityPublication",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-publication.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-TOOL-CAP-018",
+            "name": "recoverCapabilityPublication",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-publication.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "a35e9ef4801e61e17b882644e56fdf946cf608aff18d8532590fb174a197188b"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260825-TASKCAN01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "project.task-cancellation-coordinator",
+  "requestedBy": {
+    "agent": "axiom-rewrite-shell-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Game-building agents and creators need one Project-bound preview, single-dispatch receipt and read-only reconciliation protocol for cancelling heterogeneous background tasks without exposing scheduler owners, confusing a request with confirmed cancellation, replaying an adapter call or claiming rollback after publication.",
+  "gameEvidence": [
+    "The shared Activity Tasks surface must show queued, running, cancel-requested, committing, terminal, stale and unknown states honestly.",
+    "Approved worker cancellation functions return booleans whose false case cannot distinguish missing, settled, published or already-cancelled work.",
+    "The approved Asset-library UI cancel invalidates a logical UI operation but cannot prove that an import-manager commit or activation effect did not already occur."
+  ],
+  "catalogSearches": [
+    "cancel worker job"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-WRK-008",
+        "AX-WRK-015"
+      ],
+      "blockingConstraints": [
+        "ownership",
+        "effects",
+        "compatibility",
+        "fallback"
+      ],
+      "rationale": "The approved queue and browser-worker cancellation functions own their schedulers and can be adapters, but neither provides Project/task stable identity, a reviewed preview, one-use dispatch fencing, durable normalized receipts, unknown-outcome reconciliation, cross-domain limitations or UI/agent parity. Their false results remain ambiguous and cannot be composed into a truthful terminal outcome."
+    }
+  ],
+  "contract": {
+    "signature": "createProjectTaskCancellationCoordinator(config): { preview(target), dispatch(preview), reconcile(requestId), readReceipt(requestId), destroy() }",
+    "failurePolicy": "Public inputs contain frozen scalar projections and stable IDs only. Dispatch consumes one nominal preview, re-reads the exact task incarnation/revision, calls one registered approved adapter at most once and records stale, cancelled, cancel-requested, not-cancelled or unknown. Adapter false, void, owner closure or exceptions never become confirmed cancellation. Reconcile is read-only and never dispatches again.",
+    "determinism": "Preview and receipt identity bind Project, task, producer/authority, adapter capability/version, task incarnation, aggregate/producer/authority/task revisions, observed publication phase, requested effect and explicit non-effects. Equivalent observations produce equivalent canonical receipt material."
+  },
+  "effects": [
+    "read:project.task-ledger",
+    "read:task.authority-observation",
+    "invoke:approved.task-cancellation-adapter-once",
+    "write:project.task-cancellation-receipt"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Preview and receipt normalization must each complete within 5 ms P95 for the maximum bounded scalar observation; reconciliation excludes external adapter latency and must complete local validation within 5 ms P95.",
+    "allocationPolicy": "Retain a bounded nominal preview/receipt ledger and consumed-preview tombstones. Never retain DOM nodes, scheduler owners in public values, raw exception text, source bytes, task payloads or unbounded progress history."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "project-v2-required",
+    "adapter-capability-and-version-pinned",
+    "standalone-editor-task-coordinator-excluded"
+  ],
+  "fallback": "Keep the task visible with its authoritative state and disabled cancellation reason. If dispatch or observation is ambiguous, show Unknown with Reconcile only. Never retry the adapter, infer cancellation from counts or discard an existing terminal receipt.",
+  "dependencies": [
+    "AX-WRK-008",
+    "AX-WRK-015",
+    "AX-PRJ-136"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "single-dispatch",
+    "stale-race",
+    "adapter-true-false-throw",
+    "unknown-reconciliation",
+    "producer-incarnation-replay",
+    "publication-boundary",
+    "hostile-input",
+    "bounded-ledger",
+    "performance",
+    "ui-agent-parity",
+    "asset-import-explicit-blocker",
+    "standalone-exclusion"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-shell-agent",
+    "license": "project-owned"
+  }
+}

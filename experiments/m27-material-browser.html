@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Axiom M27 material solvers</title>
+<body><pre id="result">running</pre><script type="module">
+import {compareMaterialSolvers} from "/dist/experiments/physics-material-solver-lab.js";
+const samples=Array.from({length:10},()=>compareMaterialSolvers());
+const sequential=samples.map(value=>value.sequential.milliseconds).sort((a,b)=>a-b);
+const xpbd=samples.map(value=>value.xpbd.milliseconds).sort((a,b)=>a-b);
+const boundary=compareMaterialSolvers(2048,600);
+document.querySelector("#result").textContent=JSON.stringify({userAgent:navigator.userAgent,
+ sequentialP50:sequential[4],sequentialP95:sequential[9],xpbdP50:xpbd[4],xpbdP95:xpbd[9],
+ exact:samples.every(value=>value.sequential.stateHash===value.xpbd.stateHash),boundary},null,2);
+</script></body></html>

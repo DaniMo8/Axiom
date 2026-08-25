@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "sequence": 1,
+  "from": "requested",
+  "to": "researched",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T07:25:00.000Z",
+  "rationale": "Catalog and source review distinguished individual evidence loading and individual Project adoption from the missing aggregate-only authority. AX-TOOL-CAP-015 validates one evidence record; AX-TOOL-CAP-011/017/029 and AX-PRJ-190 govern adjacent adoption handoffs. None derives or requires the complete P-final to P-template to output-inventory to E chain across one release set. EVIDAUTH1 authenticates reviewers and is intentionally separate from this release identity boundary.",
+  "artifactHash": "20faff9ff127df7f951b4b34bc3a6b8f3434c61b8bd77a01d967ab02bbb777a0",
+  "evidenceHashes": [
+    "20faff9ff127df7f951b4b34bc3a6b8f3434c61b8bd77a01d967ab02bbb777a0"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

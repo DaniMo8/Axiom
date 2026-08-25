@@ -1,0 +1,416 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-WINMOVE01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "Windows MoveFileEx WRITE_THROUGH durable atomic replace",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 25,
+      "matches": [
+        {
+          "id": "AX-AGU-002",
+          "name": "replaceAnimationStateGraphUiDraft",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/animation-state-graph-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-165",
+          "name": "replaceEventAuthoringNodes",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/event-authoring-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-166",
+          "name": "replaceDataAuthoringSnapshot",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/data-authoring-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-169",
+          "name": "replaceNarrativeAuthoringNodes",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/narrative-authoring-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-278",
+          "name": "replaceWorkbenchProblems",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/workbench-problems.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-327",
+          "name": "replaceWorkbenchAuthorityStatuses",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/workbench-qol-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-355",
+          "name": "replaceGameAiCoordinatorAuthoredProgram",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/game-ai-coordinator.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-369",
+          "name": "replaceRuntimeDocumentPlayAuthorities",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/runtime-document-launch.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-397",
+          "name": "replaceEventRuntimeRowNodes",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/event-runtime-row-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-409",
+          "name": "replaceNarrativeAuthoringDetails",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/narrative-authoring-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "ReplaceFile FlushFileBuffers write-through rename",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 7,
+      "matches": [
+        {
+          "id": "AX-EDT-008",
+          "name": "writePlayComponentValue",
+          "domain": "game",
+          "capability": "editor",
+          "source": "src/editor/play-component-fork.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-EDT-015",
+          "name": "writeEditorPlayValue",
+          "domain": "game",
+          "capability": "editor",
+          "source": "src/editor/editor-document-session.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-GIZ-001",
+          "name": "writeRayAxisClosestParameters",
+          "domain": "game",
+          "capability": "interaction",
+          "source": "src/interaction/transform-gizmo.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-INP-004",
+          "name": "writeInputSnapshot",
+          "domain": "game",
+          "capability": "input",
+          "source": "src/input/input-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-INP-010",
+          "name": "writeSemanticInputSnapshot",
+          "domain": "game",
+          "capability": "input",
+          "source": "src/input/semantic-input-resolver.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-INP-015",
+          "name": "writeSemanticInputTraceRecord",
+          "domain": "game",
+          "capability": "input",
+          "source": "src/input/semantic-input-trace.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-NET-002",
+          "name": "writeCommandFrame",
+          "domain": "game",
+          "capability": "network",
+          "source": "src/network/command-frame.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "platform durable namespace publication adapter",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 10,
+      "matches": [
+        {
+          "id": "AX-TOOL-CAP-013",
+          "name": "prepareCapabilityPublication",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:publication",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-018",
+          "name": "recoverCapabilityPublication",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:publication",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-PLT-001",
+          "name": "acquireWebGL2Context",
+          "domain": "game",
+          "capability": "platform",
+          "source": "src/platform/webgl-platform.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "capability:platform",
+            "source:platform"
+          ]
+        },
+        {
+          "id": "AX-PLT-002",
+          "name": "resizeDrawingBuffer",
+          "domain": "game",
+          "capability": "platform",
+          "source": "src/platform/webgl-platform.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "capability:platform",
+            "source:platform"
+          ]
+        },
+        {
+          "id": "AX-TIM-001",
+          "name": "advanceFixedClock",
+          "domain": "game",
+          "capability": "platform",
+          "source": "src/platform/fixed-clock.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "capability:platform",
+            "source:platform"
+          ]
+        },
+        {
+          "id": "AX-TIM-002",
+          "name": "createFixedClock",
+          "domain": "game",
+          "capability": "platform",
+          "source": "src/platform/fixed-clock.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "capability:platform",
+            "source:platform"
+          ]
+        },
+        {
+          "id": "AX-EVT-022",
+          "name": "prepareDataEffectLane",
+          "domain": "game",
+          "capability": "gameplay",
+          "source": "src/gameplay/data-effect-lane-adapter.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 8,
+          "reasons": [
+            "source:adapter"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-010",
+          "name": "publishApprovedCapability",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 8,
+          "reasons": [
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-011",
+          "name": "adoptPublishedCapability",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 8,
+          "reasons": [
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-017",
+          "name": "adoptPublishedCapabilityV2",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 8,
+          "reasons": [
+            "source:publication"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-WINMOVE01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "0c1492e7ddc4caa144053ed3601f0a3b00517c9d3edd05c0b600db0cbdffe9e2",
+      "d849f96f09421ecf40b446ff9ed98d98eb6a1cd897ba30f1a06e4689b7bacea1",
+      "2a0d2e8a9df2ebe168cbe90618b9c2df682aca2267973578eba6dcc703ba82bf"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [],
+        "blockingConstraints": [
+          "no-approved-match",
+          "compatibility",
+          "effects",
+          "performance"
+        ],
+        "rationale": "The formatter performs atomic replacement and the lifecycle journal owns durable intent/results, but none exposes a Windows write-through namespace move or proves MoveFileExW/FlushFileBuffers semantics. Composition through fsync plus Node rename retains the measured metadata-publication gap.",
+        "result": "cannot-compose",
+        "components": []
+      }
+    ],
+    "evidenceHash": "bf2ad4c740f5b98c9425621c16463e3fd85d9c9a5016b2e1cafdf42f247bb171"
+  }
+}

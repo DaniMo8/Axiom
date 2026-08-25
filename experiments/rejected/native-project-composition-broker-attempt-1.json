@@ -1,0 +1,16 @@
+{
+  "format": "AXEXPERIMENTREJECTION1",
+  "attempt": "native-project-composition-broker-attempt-1",
+  "date": "2026-08-25",
+  "disposition": "rejected",
+  "reason": "Cross-type atomicity was not established. Exported unchecked ForBroker transitions remained authority bypasses; the Domain transition still used iterator machinery and a WeakMap lookup; absolute post-first-transition no-throw behavior was not proved; and cleanup aggregation after inactive composition registration was absent.",
+  "artifacts": {
+    "broker": "95314049bfc481304a1f0d154b8acfe0132dd067136fcb4acc13de653fdc9c1a",
+    "tests": "898f292386fa2504f435b5fa075a9c9be4043fcb925fa000a1cfbaa003517ba9",
+    "benchmark": "7b54fdbf5d1c18a6ef23cd2b7e454bad4ed10578c740729faa191db0969d98fe",
+    "readme": "4cd3f9fc2608bf10f72f4b9a03b42f77777ce753a2282458e3236988292c3c15",
+    "domainOwner": "ccb36b764580fbae4ba149902b51877a2b2653f387e7a0f475ba59acc5cd64c4",
+    "blobOwner": "bcac78e5bf3591ee4ea88e4aec28604fd84c3c816910a5cb50fc2c1b13a4612e"
+  },
+  "authority": "No approval, lifecycle, publication, adoption, or atomicity claim survives this rejection."
+}

@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-WINMOVE01",
+  "sequence": 1,
+  "from": "requested",
+  "to": "researched",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T07:31:00Z",
+  "rationale": "Catalog refresh stopped on the existing explicit-evidence incident, and the last valid catalog plus approved registry expose no Windows write-through namespace primitive. Primary Microsoft and Node documentation distinguishes MoveFileEx WRITE_THROUGH from unsupported ReplaceFile WRITE_THROUGH and Node's flagless rename API. No native dependency was selected or installed.",
+  "artifactHash": "b27a121f7736178df9b576ea39cc80cc04c12cc4a3cc35e0d9f0ead996e5dd40",
+  "evidenceHashes": [
+    "b27a121f7736178df9b576ea39cc80cc04c12cc4a3cc35e0d9f0ead996e5dd40"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

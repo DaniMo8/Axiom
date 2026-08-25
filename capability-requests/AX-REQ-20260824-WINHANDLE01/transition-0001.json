@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-WINHANDLE01",
+  "sequence": 1,
+  "from": "requested",
+  "to": "researched",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T08:01:00Z",
+  "rationale": "Primary Microsoft documentation confirms handle-based FileRenameInfo with ReplaceIfExists and relative RootDirectory authority, distinguishing this request from WINMOVE01's path race. It exposes no write-through rename flag or strict namespace persistence guarantee, so research explicitly retains strict power-loss durability as unproven.",
+  "artifactHash": "a63bd1ba94dbe2c6ec01d8ce510b2481550fcd2d53b7da3f39e5ac09715a7a34",
+  "evidenceHashes": [
+    "a63bd1ba94dbe2c6ec01d8ce510b2481550fcd2d53b7da3f39e5ac09715a7a34"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

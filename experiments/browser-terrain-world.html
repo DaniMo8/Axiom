@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Axiom terrain world benchmark</title></head><body><pre id="result">running</pre>
+<script type="module">import {allocateTerrainChunk,applyTerrainEdits,createTerrainWorld,destroyTerrainWorld,sampleTerrainHeight,
+writeTerrainChunkHeights} from "../dist/src/terrain/terrain-world.js";const runs=[],world=createTerrainWorld(Object.freeze({seed:10948649,
+ resolution:65,spacing:1,chunkCapacity:64,editCapacity:65536})),handles=[];for(let z=0;z<8;z+=1)for(let x=0;x<8;x+=1)
+ handles.push(allocateTerrainChunk(world,x,z));const edits=Object.freeze(Array.from({length:10000},(_,index)=>Object.freeze({globalX:index%512,
+ globalZ:Math.floor(index/512),deltaMillimetres:index%17-8})));applyTerrainEdits(world,edits);const output=new Int32Array(4225);let checksum=0;
+for(let run=0;run<30;run+=1){const start=performance.now();for(let index=0;index<10000;index+=1)checksum+=sampleTerrainHeight(world,
+ Math.floor(index/1250),0,index%65,(index*7)%65);for(const handle of handles)writeTerrainChunkHeights(world,handle,output);runs.push(performance.now()-start);}
+runs.sort((a,b)=>a-b);const result={p50:runs[14],p95:runs[28],p99:runs[29],bytes:world.byteLength,checksum};destroyTerrainWorld(world);
+document.querySelector("#result").textContent=JSON.stringify(result,null,2);</script></body></html>

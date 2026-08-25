@@ -1,0 +1,10 @@
+{
+  "format": "AXCAPCREATE1",
+  "requestId": "AX-REQ-20260824-GAMEOV01",
+  "actor": "axiom-rewrite-game-agent",
+  "timestamp": "2026-08-24T18:30:00.000Z",
+  "requestHash": "e17d78eaa8f0510c207cd4aa27011427032c016b2ee20df5bd6cca42162c6640",
+  "discoveryHash": "6033f66b40f294774d3e85519be96f3507978f833e393c81726e44c6bff96246",
+  "compositionEvidenceHash": "6dba7fe5fc0273414bedac62114ae63d49d75bc3ce73bf7b965f8df2a2f70d4a",
+  "status": "requested"
+}

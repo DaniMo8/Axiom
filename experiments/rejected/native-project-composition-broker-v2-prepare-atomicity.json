@@ -1,0 +1,11 @@
+{
+  "format": "AXEXPERIMENTREJECTION1",
+  "attempt": "native-project-composition-broker-v2",
+  "date": "2026-08-25",
+  "disposition": "rejected",
+  "reason": "Commit shape was accepted only in isolation. Preparation marks five source states reserved before later allocation, freezing, WeakMap registration, and failpoint property access; a throw at any later site can strand authentic owners.",
+  "acceptedEvidence": "The post-first-transition commit pattern remains useful research evidence but grants no composition authority.",
+  "requiredSuccessor": "Snapshot hostile request and failpoint data before source inspection; validate while all sources are live; preallocate and register inactive composition and preparation records before reservation; make reservation an unrolled terminal state flip with no later throwing work.",
+  "platformLimit": "ECMAScript has no general trap-free Proxy detection. A successor may prove getters and array species are not executed, and that Proxy traps cannot cause reservation, but must not claim that descriptor inspection itself cannot invoke Proxy traps.",
+  "authority": "No approval, lifecycle eligibility, publication, adoption, or preparation atomicity claim survives this rejection."
+}

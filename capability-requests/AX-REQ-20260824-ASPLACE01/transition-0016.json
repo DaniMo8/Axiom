@@ -1,0 +1,19 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "sequence": 16,
+  "from": "experimental",
+  "to": "verified",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T05:00:00.000Z",
+  "rationale": "Publication preparation now emits evidenceSchema v2 in the catalog and safely supports idempotent same-request republication only when the existing registry, catalog identity, source, name, and version match exactly. Foreign or ambiguous identities remain rejected. Publication lifecycle tests, candidate review regression, factory behavior, UI conformance, typechecking, catalog verification, and governance pass; fresh staging and gate receipts will bind these corrected tools and canonical production state.",
+  "artifactHash": "5a44996ce8653675ee4cc16ba9180bb08379cbc1db9946d181544b427569dfae",
+  "evidenceHashes": [
+    "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3",
+    "1e7c003dfab4c5daf13f0fe919c8cce24e21c8a0036180aa95646f9fe9bb1808",
+    "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d",
+    "66eb389cd11c48f13babc3b97fb81405b452963495a95c9df0f389fb5ed3a1e4",
+    "edb3d7c3376da07d76c51d4ae118e3bc43b9b4b28ef4960788b7fb377b621ac8"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

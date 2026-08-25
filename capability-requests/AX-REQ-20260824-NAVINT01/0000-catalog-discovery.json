@@ -1,0 +1,77 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "authored navigation grid",
+      "domain": "scene",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 2,
+      "matches": [
+        {
+          "id": "AX-ENT-020",
+          "name": "instantiateAuthoredPrefab",
+          "domain": "scene",
+          "capability": "entity",
+          "source": "src/entity/prefab-authoring.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:authored"
+          ]
+        },
+        {
+          "id": "AX-SCN-003",
+          "name": "createReferenceGridScene",
+          "domain": "scene",
+          "capability": "scene",
+          "source": "src/scene/scene-graph.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:grid"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-NAVINT01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "b711027193611bebe05e5468ef370a2644aa8eb1715f5395b17068125881f0f1"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-SCN-003"
+        ],
+        "blockingConstraints": [
+          "ownership",
+          "effects",
+          "compatibility",
+          "determinism"
+        ],
+        "rationale": "The only Scene-domain near match creates a reference display grid; it owns no walkable intent, modifiers, links, bake inputs, product identity, or navigation semantics. AX-NAV-014/015 were also inspected directly but the legacy catalog classifies them outside the Scene search, and they produce runtime mesh authority from a caller-created grid rather than preserving Scene authoring intent.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-SCN-003",
+            "name": "createReferenceGridScene",
+            "domain": "scene",
+            "capability": "scene",
+            "source": "src/scene/scene-graph.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "4d161ab2c3959ae28a7a1c2387a96af3371503ded6070b32efe7a7ee442c2c55"
+  }
+}

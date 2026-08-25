@@ -1,0 +1,25 @@
+{
+  "sequence": 8,
+  "to": "approved",
+  "actor": "subagent:ui-todo-priority",
+  "timestamp": "2026-08-24T01:50:00.000Z",
+  "rationale": "Independent re-review approved the exact corrected authoring-command manifest and freshly generated publication bundle. All eight executable gates and the accessibility waiver bind the current source, tests, manifest, publication plan, and reviewer authorization; no production target has yet been mutated.",
+  "artifactHash": "442f77e922fac19169fe6927f7e37ff7b0e368b48e13ad6a98ccbc1fbe704082",
+  "evidenceHashes": [
+    "197155b855f86fea3c12b2a56a5d41a26eee57eb21072694380826defca03d21",
+    "32000ad326923a07d81dced9f632688c507429e9c0a2419bfdbd5a4c7ff58d20",
+    "49d75714e0c1a03af9869526800bbbdb279e92d6d80cabc4166857252bb6a0ae",
+    "4a3212f7475ce24dc62d87ec7720c2ef7cc33273b14a18e72fb48d2f01cd3b2c",
+    "4a9a0155797f8ca610c790843e9bf5524a1b6ce593a723ecfeb046b37b646ae2",
+    "5363dfbe705d7de155f260ea2e47da099ad081c0bf9d6c29f0948a51b957b043",
+    "60c4767b24c679aebbe3e20c1b8158d7ff2419e800ef86ddb837acf29e46e786",
+    "759a8ee320c93a17b75e843c7fc64cb49dd0628fbd2d282f56c3c3dd171acc26",
+    "8bf43cf57baaef113a57fd646e824259f426325ff42d0a3f1775f43eafdfb04e",
+    "ad7e7c79a3744789c7c5234408a2918da3e06a1d6feb4e7e09dd5eca22879b5f",
+    "bec74063398891952a4b43d8c67d16d02aa6f880c5b4e3bd744c5bc206f591e4",
+    "da95eeb78f394f4b3817789fce1ce9e789f4f83cae3ba9ae6dbcf695c49d3434",
+    "de3077a8d1403ac1e1048f76aa11f1c0cf3999473121942ba06ec4f01008a556",
+    "f6eb705040c217f3f3509c5fb2bef291d252c460cf8c71728a2152d3d721a982"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

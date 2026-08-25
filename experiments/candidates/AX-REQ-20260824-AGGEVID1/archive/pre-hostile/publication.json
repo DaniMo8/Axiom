@@ -1,0 +1,58 @@
+{
+  "format": "AXCAPPUB1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "contractId": "AX-TOOL-CAP-032",
+  "exportName": "createAggregateEvidenceReleaseAuthority",
+  "version": "1.0.0",
+  "domain": "game",
+  "files": [
+    {
+      "kind": "runtime",
+      "source": "publication/runtime.ts",
+      "target": "src/tooling/aggregate-evidence-release-authority.ts",
+      "sha256": "ae55e3444801f57d0b52a49153ce90a2bdcd1c97166d8a20c4cae145d5892535"
+    },
+    {
+      "kind": "test",
+      "source": "publication/test.mjs",
+      "target": "tests/aggregate-evidence-release-authority.test.mjs",
+      "sha256": "cd34fd6f720b8ec6c3adeacbaa89c5b539138c10357c669030aeca1bc3a17014"
+    },
+    {
+      "kind": "manifest",
+      "source": "publication/manifest.json",
+      "target": "validated/game/aggregate-evidence-release-authority/AX-TOOL-CAP-032/capability.json",
+      "sha256": "1f195834ca38360275d1cf719df34ebea3ea75e2c2a53cf2d772477ed895f738"
+    },
+    {
+      "kind": "facade",
+      "source": "publication/game.mjs",
+      "target": "validated/facades/game.mjs",
+      "sha256": "f8ec2955520586086f0c7d393afc2a8e7d357b20faa8d035fdfcf1a2ad39dce8"
+    },
+    {
+      "kind": "registry",
+      "source": "publication/registry.md",
+      "target": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "ff482455e0b0eed0c21224a627bde801d24065c1ce935373661df52f99f9323c"
+    },
+    {
+      "kind": "catalog",
+      "source": "publication/catalog.json",
+      "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+      "sha256": "21ed0fba87f634b65db980e586e8cc5296229f6a13883a0648e6b5ea0cfb9896"
+    },
+    {
+      "kind": "import-map",
+      "source": "publication/import-map.json",
+      "target": "validated/import-map.json",
+      "sha256": "71a371772a201d0fbb05ca4b7c9f4894c12212db41d8891896de0a781dbe2a0f"
+    },
+    {
+      "kind": "allowlist",
+      "source": "publication/allowlist.json",
+      "target": "production-modules.json",
+      "sha256": "6b68576e7f08f85afff3c8ca7e44dd9e8d8606edac0ae6371ab2423c6fed4b9b"
+    }
+  ]
+}

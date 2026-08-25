@@ -1,0 +1,10 @@
+{
+  "sequence": 1,
+  "to": "researched",
+  "actor": "axiom-rewrite-standalone-agent",
+  "timestamp": "2026-08-24T22:15:00.000Z",
+  "rationale": "Catalog and source audit found approved canonical IR and single-file HTML, but no directory output compiler. Reproducible Builds, W3C SRI, and CSP guidance support timestamp/path-free products, per-file integrity, and explicit same-origin fetch policy. The selected boundary is a pure plan compiler; transaction writing and browser runtime remain separate.",
+  "artifactHash": "7d4f1ed1c62393792e231f0755a759bd59f1df91005eec7b9f61db57fc842620",
+  "evidenceHashes": ["5a3e07cc1115fa291144f7c97d4ed1319f926629740341b996f7123f3abb9bb6"],
+  "policyVersion": "AXCAP-POLICY-2"
+}

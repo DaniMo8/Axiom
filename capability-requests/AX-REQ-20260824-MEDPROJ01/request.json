@@ -1,0 +1,84 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-MEDPROJ01",
+  "status": "requested",
+  "domain": "scene",
+  "capability": "runtime.scene-media-emitter-projection",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Games that author Audio Source and cosmetic VFX Emitter entities through AX-WLD-068 need one deterministic, data-only projection that resolves stable Asset IDs, emits separate runtime lanes and resource requirements, and blocks Play or Build explicitly when media products or budgets are unresolved.",
+  "gameEvidence": [
+    "AX-WLD-068 now authors atomic typed media entities, but the editor correctly keeps Place unavailable because those components have no Play or standalone projection.",
+    "AX-WLD-025 projects transforms and component masks but does not resolve media Asset generations, products, settings, resource bytes, or build readiness.",
+    "The Audio graph can consume a verified product, while the current particle owner supports only one field and standalone packaging embeds no project media bytes; silent omission would create dishonest output."
+  ],
+  "catalogSearches": [
+    "media emitter placement runtime"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-WLD-068"
+      ],
+      "blockingConstraints": [
+        "ownership",
+        "effects",
+        "compatibility"
+      ],
+      "rationale": "The approved placement definition authors media components but intentionally owns no runtime projection, Asset-product resolution, cross-lane readiness decision, or standalone resource ledger."
+    }
+  ],
+  "contract": {
+    "signature": "createSceneMediaEmitterProjectionCompiler(digest): { compile(scene, assets, limits): Promise<SceneMediaEmitterProjection> }",
+    "failurePolicy": "Reject hostile, duplicate, excessive, unsafe, or digest-failing authority before returning output. Return deterministic typed blockers for authored-content failures and require Play and Build consumers to reject the complete projection while any blocker exists. Never decode Audio, allocate particles, infer a fallback, publish partial runtime state, or retain editor/source owners.",
+    "determinism": "For the same frozen Scene, media Asset generation/products, limits, and digest adapter, emit byte-equivalent canonically ordered Audio lanes, VFX lanes, resource requirements, Problems, budgets, readiness flags, and projection digest independent of non-authoritative input order."
+  },
+  "effects": [
+    "read:scene.authority",
+    "read:asset.runtime-products",
+    "write:runtime.projection",
+    "write:build.requirements",
+    "write:problems.media"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Cold compilation is O(E+A+P log P), at most 100,000 Scene entities and 100,000 Asset records; target 100 ms for 10,000/10,000 and hard maximum 750 ms for 100,000/100,000 on the governed reference desktop.",
+    "allocationPolicy": "Own and deeply freeze only canonical lanes, Problems, and resource descriptors; copy no encoded media bytes and retain no Scene, Asset, DOM, AudioContext, GPU, preview, or editor aliases; cap canonical digest input at 64 MiB."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "scene-v2-round-trip-required",
+    "compiled-game-ir-extension-required",
+    "standalone-resource-packager-required",
+    "audio-and-vfx-materializers-separately-governed"
+  ],
+  "fallback": "With blockers, preserve authored media entities and their stable IDs, show speaker or bounds diagnostics and actionable Problems, but emit no sound or particles. Captions remain independent. Standalone publication fails before replacing the last valid build; no silent media omission is permitted.",
+  "dependencies": [
+    "AX-WLD-025",
+    "AX-WLD-068",
+    "AX-AST-105",
+    "AX-AUD-004",
+    "AX-AUD-006"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "failure-rollback",
+    "determinism",
+    "hostile-input",
+    "media-blocker-matrix",
+    "resource-deduplication",
+    "budget-boundaries",
+    "play-isolation",
+    "standalone-explicit-blocker",
+    "performance",
+    "accessibility-not-applicable"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-agent",
+    "license": "project-owned"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "sequence": 3,
+  "to": "experimental",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T12:40:00.000Z",
+  "rationale": "The contracted boundary is implemented as a self-contained factory-only candidate with frozen dependency adapters and no production imports. Ten focused tests cover exact schemas, Audio and cosmetic VFX batches, 4,096-entity atomic publication, stale and hostile rejection before ID allocation, durable tri-state lookup, duplicate prevention, Undo/Redo shape, structural round-trip, and caller-controlled retry after proven no-outcome. The candidate remains non-production pending nine governed gates and independent review.",
+  "artifactHash": "6e7ea0b09c12ee9a17c7b17ae1a5435bb048f168ac8e831f09112fe481594151",
+  "evidenceHashes": [
+    "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e",
+    "617612634af6baec8c145b7a888738fbb5750544331585ddfc0a9c8433f4b493",
+    "dcb0962eade17dd31dc04a05a097ee88f6c291c5b33d379511e64220c967879a"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

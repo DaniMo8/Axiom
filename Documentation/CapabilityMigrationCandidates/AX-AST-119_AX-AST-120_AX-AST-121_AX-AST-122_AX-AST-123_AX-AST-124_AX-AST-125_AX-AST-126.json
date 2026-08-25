@@ -1,0 +1,253 @@
+{
+  "format": "AXCAPMIGCAND1",
+  "catalogHash": "31a0485cef5320dd48709d4b7875c10d500ae1538e7d4d7d099fe5cc0743fa19",
+  "audit": {
+    "path": "Documentation/VALIDATED_CAPABILITY_MIGRATION_AUDIT.json",
+    "sha256": "9a7731ac63dfe16f274b5a6aac087af70218a79ee253cdf79b53dbf9342652f2"
+  },
+  "batch": {
+    "contractIds": [
+      "AX-AST-119",
+      "AX-AST-120",
+      "AX-AST-121",
+      "AX-AST-122",
+      "AX-AST-123",
+      "AX-AST-124",
+      "AX-AST-125",
+      "AX-AST-126"
+    ],
+    "source": "src/assets/asset-validation-evidence.ts"
+  },
+  "artifacts": [
+    {
+      "kind": "implementation",
+      "path": "src/assets/asset-validation-evidence.ts",
+      "sha256": "4541f59df504aea2d042690a27d2c3e0a3d17e23182867f6a0c24cde279d0588"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-validation-evidence.test.ts",
+      "sha256": "19e20823f95eb068dde8b71d328e0dfb7d76684a5565b2b65e35a7eea37ff4ad"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "af3331b9b21aaf04e89e52bb04631453f05c396e6b4d5aefc7e6cd418d2bce0e"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
+      "sha256": "e00aab0b3eea146c822b34f52bb98286b57300556f0ecff1bd0b67ffde6c7fa2"
+    }
+  ],
+  "capabilities": [
+    {
+      "contractId": "AX-AST-119",
+      "exportName": "createAssetValidationEvidenceAuthority",
+      "provisional": {
+        "workflow": "asset",
+        "capability": "assets"
+      },
+      "review": {
+        "version": null,
+        "workflow": null,
+        "capability": null,
+        "boundary": null,
+        "signature": null,
+        "ownership": null,
+        "allocations": null,
+        "complexity": null,
+        "determinism": null,
+        "dependencies": null,
+        "compatibility": null,
+        "errors": null,
+        "performance": null,
+        "deprecation": null,
+        "functionSpecificTests": null,
+        "applicableGates": null
+      }
+    },
+    {
+      "contractId": "AX-AST-120",
+      "exportName": "commitAssetValidationEvidence",
+      "provisional": {
+        "workflow": "asset",
+        "capability": "assets"
+      },
+      "review": {
+        "version": null,
+        "workflow": null,
+        "capability": null,
+        "boundary": null,
+        "signature": null,
+        "ownership": null,
+        "allocations": null,
+        "complexity": null,
+        "determinism": null,
+        "dependencies": null,
+        "compatibility": null,
+        "errors": null,
+        "performance": null,
+        "deprecation": null,
+        "functionSpecificTests": null,
+        "applicableGates": null
+      }
+    },
+    {
+      "contractId": "AX-AST-121",
+      "exportName": "copyAssetValidationEvidence",
+      "provisional": {
+        "workflow": "asset",
+        "capability": "assets"
+      },
+      "review": {
+        "version": null,
+        "workflow": null,
+        "capability": null,
+        "boundary": null,
+        "signature": null,
+        "ownership": null,
+        "allocations": null,
+        "complexity": null,
+        "determinism": null,
+        "dependencies": null,
+        "compatibility": null,
+        "errors": null,
+        "performance": null,
+        "deprecation": null,
+        "functionSpecificTests": null,
+        "applicableGates": null
+      }
+    },
+    {
+      "contractId": "AX-AST-122",
+      "exportName": "resolveCurrentAssetValidationEvidence",
+      "provisional": {
+        "workflow": "asset",
+        "capability": "assets"
+      },
+      "review": {
+        "version": null,
+        "workflow": null,
+        "capability": null,
+        "boundary": null,
+        "signature": null,
+        "ownership": null,
+        "allocations": null,
+        "complexity": null,
+        "determinism": null,
+        "dependencies": null,
+        "compatibility": null,
+        "errors": null,
+        "performance": null,
+        "deprecation": null,
+        "functionSpecificTests": null,
+        "applicableGates": null
+      }
+    },
+    {
+      "contractId": "AX-AST-123",
+      "exportName": "encodeAssetValidationEvidence",
+      "provisional": {
+        "workflow": "asset",
+        "capability": "assets"
+      },
+      "review": {
+        "version": null,
+        "workflow": null,
+        "capability": null,
+        "boundary": null,
+        "signature": null,
+        "ownership": null,
+        "allocations": null,
+        "complexity": null,
+        "determinism": null,
+        "dependencies": null,
+        "compatibility": null,
+        "errors": null,
+        "performance": null,
+        "deprecation": null,
+        "functionSpecificTests": null,
+        "applicableGates": null
+      }
+    },
+    {
+      "contractId": "AX-AST-124",
+      "exportName": "decodeAssetValidationEvidence",
+      "provisional": {
+        "workflow": "asset",
+        "capability": "assets"
+      },
+      "review": {
+        "version": null,
+        "workflow": null,
+        "capability": null,
+        "boundary": null,
+        "signature": null,
+        "ownership": null,
+        "allocations": null,
+        "complexity": null,
+        "determinism": null,
+        "dependencies": null,
+        "compatibility": null,
+        "errors": null,
+        "performance": null,
+        "deprecation": null,
+        "functionSpecificTests": null,
+        "applicableGates": null
+      }
+    },
+    {
+      "contractId": "AX-AST-125",
+      "exportName": "replaceAssetValidationEvidence",
+      "provisional": {
+        "workflow": "asset",
+        "capability": "assets"
+      },
+      "review": {
+        "version": null,
+        "workflow": null,
+        "capability": null,
+        "boundary": null,
+        "signature": null,
+        "ownership": null,
+        "allocations": null,
+        "complexity": null,
+        "determinism": null,
+        "dependencies": null,
+        "compatibility": null,
+        "errors": null,
+        "performance": null,
+        "deprecation": null,
+        "functionSpecificTests": null,
+        "applicableGates": null
+      }
+    },
+    {
+      "contractId": "AX-AST-126",
+      "exportName": "destroyAssetValidationEvidenceAuthority",
+      "provisional": {
+        "workflow": "asset",
+        "capability": "assets"
+      },
+      "review": {
+        "version": null,
+        "workflow": null,
+        "capability": null,
+        "boundary": null,
+        "signature": null,
+        "ownership": null,
+        "allocations": null,
+        "complexity": null,
+        "determinism": null,
+        "dependencies": null,
+        "compatibility": null,
+        "errors": null,
+        "performance": null,
+        "deprecation": null,
+        "functionSpecificTests": null,
+        "applicableGates": null
+      }
+    }
+  ]
+}

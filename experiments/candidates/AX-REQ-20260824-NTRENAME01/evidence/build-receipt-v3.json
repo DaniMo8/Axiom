@@ -1,0 +1,25 @@
+{
+  "format": "AXNTRENAMEBUILD3",
+  "requestId": "AX-REQ-20260824-NTRENAME01",
+  "sdk": "9.0.306",
+  "runtimes": [
+    "Microsoft.AspNetCore.App 6.0.36", "Microsoft.AspNetCore.App 7.0.20", "Microsoft.AspNetCore.App 8.0.21",
+    "Microsoft.AspNetCore.App 9.0.10", "Microsoft.NETCore.App 5.0.2", "Microsoft.NETCore.App 6.0.36",
+    "Microsoft.NETCore.App 7.0.20", "Microsoft.NETCore.App 8.0.21", "Microsoft.NETCore.App 9.0.10",
+    "Microsoft.WindowsDesktop.App 5.0.2", "Microsoft.WindowsDesktop.App 6.0.36",
+    "Microsoft.WindowsDesktop.App 7.0.20", "Microsoft.WindowsDesktop.App 8.0.21",
+    "Microsoft.WindowsDesktop.App 9.0.10"
+  ],
+  "runtimeRoot": "C:\\Program Files\\dotnet\\shared",
+  "os": { "platform": "win32", "release": "10.0.19045", "version": "Windows 10 Pro", "arch": "x64" },
+  "restoreCommand": ["dotnet", "restore", "<project>", "--locked-mode", "-p:BaseIntermediateOutputPath=<temp>/obj/"],
+  "buildCommand": ["dotnet", "build", "<project>", "--no-restore", "-p:BaseIntermediateOutputPath=<temp>/obj/", "-p:PathMap=<temp>=/_axiom_build", "-o", "<temp>/out"],
+  "disposableOutputs": true,
+  "cleanup": "removed-after-each-build",
+  "repetitions": 2,
+  "sourceSha256": "a4649c843f018854c05681228ff3a685288348eb336e798e0decceb6b21966c6",
+  "projectSha256": "fb8458edcf39f9437a2cbc7c344088badba9ca51c0861d2417ee85609efc9a67",
+  "lockSha256": "185d8116358b1a7bd90a8acf0a0238e814390d8f8b9cd18dbf7e38a810a280ae",
+  "outputSha256": ["0de0129a142b502675d96ca3af0d3ff714cde2628b583f9312aa4d324f2e6de6", "0de0129a142b502675d96ca3af0d3ff714cde2628b583f9312aa4d324f2e6de6"],
+  "deterministic": true
+}

@@ -1,0 +1,28 @@
+{
+  "format": "AXIOM_PUBINV_BENCHMARK_V1",
+  "diagnosticOnly": true,
+  "integratedAggEvidGateComplete": false,
+  "samples": 30,
+  "freshProcessPerSample": true,
+  "releases": 256,
+  "outputRows": 4096,
+  "coldCreateP95Ms": 39.4879,
+  "consumeReleaseP95Ms": 0.1559,
+  "fullP95Ms": 39.6628,
+  "budgetMsP95": 25,
+  "decision": "honest-owner-only-fail-before-integrated-gate",
+  "deterministicInventoryId": "4cb02556bf1babf690fc292adeae36017adea322bff1ba1afa379f6144fe96af",
+  "memoryEndpointP95": {
+    "rssDelta": 10416128,
+    "heapDelta": 5710280,
+    "externalDelta": 486958,
+    "arrayBuffersDelta": 486918
+  },
+  "ledgerZero": true,
+  "hashes": {
+    "source": "47eb34a785b55a44f8184f6f4f6c804b6e6e59cf4460c672cf4908895f30c2d3",
+    "fixture": "7af06c90c2f57902581ecf7910373b1354640a5f86d124b3ca6f682ba8160892",
+    "worker": "6ae029ddce4fc23e362de47c2b07c9cbad924a326f39a9e7150f65428ee6ae02",
+    "harness": "fc6f851eecd70a4806d8a2628ff7ba159e9d8b281d91c5e3777da37c24008dc9"
+  }
+}

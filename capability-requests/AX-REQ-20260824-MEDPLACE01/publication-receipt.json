@@ -1,0 +1,46 @@
+{
+  "format": "AXCAPPUBLISH1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "contractId": "AX-WLD-068",
+  "version": "1.0.0",
+  "publicationHash": "314668f67232d107efe6bd3722d2ce155bff91bfba3f8bd03dd84e7e14c5f571",
+  "artifactHash": "a8115ca3e91f2508a354bb9e31d7279e198878cc6697bca58f308ce13e393f76",
+  "files": [
+    {
+      "target": "src/world/world-media-emitter-placement.ts",
+      "sha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e"
+    },
+    {
+      "target": "tests/world-media-emitter-placement.test.mjs",
+      "sha256": "d2e80e32276a2c79f1c09bdb0b347b3db1605734951c4512184f3cc989e2080d"
+    },
+    {
+      "target": "validated/scene/media-emitter-placement/AX-WLD-068/capability.json",
+      "sha256": "0b113f2b9920ce4d7427157af7822fb2c4ad8fc5ea92eba1caa80a2da3b5528d"
+    },
+    {
+      "target": "validated/facades/scene.mjs",
+      "sha256": "1c209126bb31d36a9332945c59ebd381ed5fc33ed377226b6b9b12b6699cca48"
+    },
+    {
+      "target": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "786d578d133756ed1d4a247f6d2094d748ab3ba8ed6c2f914121a83954af48c1"
+    },
+    {
+      "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+      "sha256": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254"
+    },
+    {
+      "target": "validated/import-map.json",
+      "sha256": "78fcdf9a46df34b716fcef2cbc4f56518fb7580be69f662268191474f676f774"
+    },
+    {
+      "target": "production-modules.json",
+      "sha256": "0d7c884257d50fc5e7a2b9d40eb46b011e83e8f015d8a6a0a098785eaa786099"
+    },
+    {
+      "target": "validated/scene/media-emitter-placement/AX-WLD-068/evidence.json",
+      "sha256": "b2a2ec6d50045b14fa1acf914eef536ca9ab7c4cba3de33ebd7447b99ae592dd"
+    }
+  ]
+}

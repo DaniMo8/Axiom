@@ -1,0 +1,13 @@
+{
+  "sequence": 2,
+  "to": "contracted",
+  "actor": "axiom-rewrite-shell-agent",
+  "timestamp": "2026-08-25T00:20:00.000Z",
+  "rationale": "The contract separates scalar observation, non-mutating preview, one-use dispatch receipt and read-only reconciliation. Engine-private wiring pins approved adapter capability/version to owners; no public value accepts callbacks. Dispatch consumes before the sole adapter call, ambiguous outcomes remain unknown, reconciliation never dispatches, and AX-APP-335 is explicitly prohibited until Asset import has a truthful task/phase/receipt authority.",
+  "artifactHash": "c3e2c2fe4e032a04f915811ad71950493d09608cbd629c330fd7216883899748",
+  "evidenceHashes": [
+    "00fd5ac5be0b6f2c140e6cc169108cd48490b9be2e37c97cd070f285e4ddc4b9",
+    "f3323fddf7cb461beb1d6cb91fae305790c6cac72b0b4cc64d52ae65ba689b0d"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

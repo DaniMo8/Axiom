@@ -1,0 +1,46 @@
+{
+  "schema": "axiom.validated-capability-evidence/v1",
+  "contractId": "AX-SEL-001",
+  "exportName": "applyStableSceneSelectionHit",
+  "version": "1.0.0",
+  "capabilityManifest": {
+    "path": "validated/scene/selection/AX-SEL-001/capability.json",
+    "sha256": "30a67a9d3ea96b29c3ff3959e383c9ce7339721e3b442f8def5561472cd7a3f1"
+  },
+  "artifacts": [
+    {
+      "kind": "implementation",
+      "path": "src/interaction/stable-scene-selection.ts",
+      "sha256": "f8ebf460933a23b9cdb6219eaa82262bcdcfd63755717537acc4d3a58e44f3d2"
+    },
+    {
+      "kind": "test",
+      "path": "tests/stable-scene-selection.test.ts",
+      "sha256": "ef9c01b8d0d96fc4eaa3b34320c6abb58d385d2d7d5006271be8b4586d1efe03"
+    }
+  ],
+  "gates": {
+    "governance": "passed",
+    "contract": "passed",
+    "failureRollback": "passed",
+    "determinism": "passed",
+    "playIsolation": "passed",
+    "standalone": "passed",
+    "compatibility": "passed",
+    "accessibility": "not-applicable",
+    "securityLicense": "passed"
+  },
+  "benchmark": {
+    "classification": "not-sensitive",
+    "baselineHash": null,
+    "resultHash": null,
+    "regressionPercent": 0,
+    "tolerancePercent": 0
+  },
+  "provenance": {
+    "kind": "registry-migration",
+    "requestId": null,
+    "policyVersion": "AXCAP-POLICY-1",
+    "approvalReceiptHash": "30a67a9d3ea96b29c3ff3959e383c9ce7339721e3b442f8def5561472cd7a3f1"
+  }
+}

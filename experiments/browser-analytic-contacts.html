@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Axiom analytic contacts</title></head><body>
+<main><h1>Axiom analytic contacts</h1><pre id="result">Running…</pre></main><script type="module">
+import { testCapsuleCapsuleContact, testSphereAabbContact } from "../dist/src/physics/analytic-contacts.js";
+const output=new Float64Array(4),samples=[];let hash=2166136261,contacts=0;
+for(let warm=0;warm<10000;warm+=1)testCapsuleCapsuleContact(0,0,0,0,1,0,.5,1,0,0,1,1,0,.5,output);
+for(let batch=0;batch<120;batch+=1){const start=performance.now();for(let index=0;index<10000;index+=1){
+    contacts+=testCapsuleCapsuleContact(0,0,0,0,1,0,.5,1+(index&7)*.01,0,0,1,1,0,.5,output);
+    testSphereAabbContact((index&15)*.1,0,0,.5,-1,-1,-1,1,1,1,output);hash=Math.imul(hash^(Math.round(output[0]*1e6)>>>0),16777619)>>>0;}
+    samples.push(performance.now()-start);}samples.sort((a,b)=>a-b);const p=value=>samples[Math.ceil(samples.length*value)-1],result=Object.freeze({
+        status:"PASS",callsPerSample:20000,p50Ms:p(.5),p95Ms:p(.95),p99Ms:p(.99),contacts,hash,userAgent:navigator.userAgent});
+document.querySelector("#result").textContent=JSON.stringify(result,null,2);globalThis.__AXIOM_ANALYTIC_RESULT__=result;
+</script></body></html>

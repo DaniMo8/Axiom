@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Axiom M26 navigation runtime gate</title>
+<body><output id="result">running</output><script type="module">
+import { createNavigationMesh, createNavigationQuery, destroyNavigationMesh, destroyNavigationQuery,
+findNavigationPath } from "../dist/src/ai/navigation-mesh.js";
+const id = value => value.toString(16).padStart(32, "0"), width = 128, height = 64, count = width * height, nodes = [], edges = [];
+for (let index = 0; index < count; index += 1) nodes.push(Object.freeze({ id: id(index + 1), x: index % width, y: 0,
+    z: Math.floor(index / width), tile: Math.floor(index / 256), tileGeneration: 1 }));
+for (let index = 0; index < count; index += 1) { const x = index % width, y = Math.floor(index / width), targets = [];
+    if (x > 0) targets.push(index - 1); if (x + 1 < width) targets.push(index + 1); if (y > 0) targets.push(index - width);
+    if (y + 1 < height) targets.push(index + width); for (const target of targets) edges.push(Object.freeze({ source: index, target, cost: 1, offMesh: false })); }
+const compileStart = performance.now(), mesh = createNavigationMesh(Object.freeze(nodes), Object.freeze(edges), count / 256),
+    query = createNavigationQuery(mesh, 8192), compileMs = performance.now() - compileStart, output = new Uint32Array(8192), samples = [];
+let receipt;
+for (let round = 0; round < 35; round += 1) { const start = performance.now(); receipt = findNavigationPath(query, id(1), id(count), 8192, output);
+    samples.push(performance.now() - start); }
+const measured = samples.slice(5).sort((a,b)=>a-b), percentile = fraction => measured[Math.ceil(measured.length * fraction) - 1];
+result.value = JSON.stringify({ compileMs, p50: percentile(.5), p95: percentile(.95), p99: percentile(.99), status: receipt.status,
+    cost: receipt.cost, corridor: receipt.corridorCount, expanded: receipt.expanded, meshBytes: mesh.byteLength, queryBytes: query.byteLength });
+destroyNavigationQuery(query); destroyNavigationMesh(mesh);
+</script></body></html>

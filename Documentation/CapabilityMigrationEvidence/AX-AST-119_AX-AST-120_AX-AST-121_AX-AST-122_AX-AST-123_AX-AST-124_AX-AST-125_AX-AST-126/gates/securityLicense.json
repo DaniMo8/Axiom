@@ -1,0 +1,84 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "securityLicense",
+  "rationale": "Exercise accessors, sparse arrays, malformed UTF-8, lone surrogates, noncanonical bytes, invalid IDs, closed owners, and exact resource ceilings.",
+  "subject": {
+    "kind": "migration-batch",
+    "subjectId": "AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126",
+    "subjectSha256": "d8941bfc3b4ff47d18cc91ac402326e2ee0b77bd2ee1128c09f344d0d7607b12",
+    "contractIds": [
+      "AX-AST-119",
+      "AX-AST-120",
+      "AX-AST-121",
+      "AX-AST-122",
+      "AX-AST-123",
+      "AX-AST-124",
+      "AX-AST-125",
+      "AX-AST-126"
+    ]
+  },
+  "invocation": {
+    "runner": "node-test",
+    "argv": [
+      "tests/asset-validation-evidence.test.ts"
+    ],
+    "cwd": ".",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "implementation",
+      "path": "src/assets/asset-validation-evidence.ts",
+      "sha256": "4541f59df504aea2d042690a27d2c3e0a3d17e23182867f6a0c24cde279d0588"
+    },
+    {
+      "kind": "candidate-test",
+      "path": "tests/asset-validation-evidence.test.ts",
+      "sha256": "19e20823f95eb068dde8b71d328e0dfb7d76684a5565b2b65e35a7eea37ff4ad"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "af3331b9b21aaf04e89e52bb04631453f05c396e6b4d5aefc7e6cd418d2bce0e"
+    },
+    {
+      "kind": "candidate-specification",
+      "path": "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
+      "sha256": "e00aab0b3eea146c822b34f52bb98286b57300556f0ecff1bd0b67ffde6c7fa2"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "ec38d1b2d6b61f42c40d4e254fd012512130a78dec77514a2990ecce8fb80687",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/securityLicense.stdout.txt",
+        "sha256": "ec38d1b2d6b61f42c40d4e254fd012512130a78dec77514a2990ecce8fb80687"
+      },
+      {
+        "kind": "stderr",
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/securityLicense.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "result": {
+    "status": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-08-23T19:48:09.174Z",
+    "finishedAt": "2026-08-23T19:48:11.653Z"
+  },
+  "executionKey": "a8501986e22b4fd9168380ae97e876ac5cdcc649358918095fbb445159265558",
+  "resultHash": "1b65326b97190f436f8d0fb88449a04fa4700e29b1a9e428d833757701ee9511"
+}

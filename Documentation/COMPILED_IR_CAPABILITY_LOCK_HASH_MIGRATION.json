@@ -1,0 +1,14 @@
+{
+  "format": "AXIOM_REVIEWED_COMPILED_IR_HASH_MIGRATION_1",
+  "reason": "AX-PRJ-158 no longer accepts caller-selected capability IDs. Compiled IR now embeds the exact Manifest-v2 contract, semantic version, and evidence hash after AX-TOOL-CAP-020 verifies current explicit approval evidence.",
+  "review": { "kind": "contract-migration", "decision": "accepted", "actor": "axiom-rewrite-implementation", "silentUpdate": false },
+  "changes": [
+    { "name": "fps", "previousSha256": "8f5e956906539be15d40164226e0f207c49e26e9c76ed20e3c159e8019cf64f6", "nextSha256": "346643040b693ecf1d9a3bf3593f80d7aca1176bc3203aa9a04aadbcedd73b63" },
+    { "name": "strategy", "previousSha256": "19625dcb3dc4b0329b51555a6f3c674cbc4f6b86346528d7468427cb106d7e75", "nextSha256": "aefc63999fd9bf93a2b6bf9ef01f717674b4429160d08ac4f2c9bdcc7bd4e4cb" },
+    { "name": "rpg", "previousSha256": "14d3110632f9995f59ab6e9fccd31edafb6634f9a1d3229e4cf6a092c20d3f57", "nextSha256": "b7348043d1897d43991c0a149d450ec3cb386219ba4d00460b1be8f92213a7d6" },
+    { "name": "bowling", "previousSha256": "552b8731ca2bfc5e2c36bd234f889ef03069c298922ff4bd41ffff60a298e41f", "nextSha256": "7707f6c1b3b85d9bf9b2ccc66c5b752d7df25cabc4a57390db91bd5bf2df1e93" },
+    { "name": "terrain", "previousSha256": "e8d07742e4a4556c59d150cd54d6e7a46e4b9af208fe578d2b7c6124bee13d4b", "nextSha256": "99491877a10980a60b23fef081dbed63d328002e2e2bcd1ecca9ed4d7250e6b0" },
+    { "name": "animation", "previousSha256": "c89ef731b9102f6a25aa2046a6b50cd06367164f8c8a526b48fefaa7b526b351", "nextSha256": "ca7945d18d44671b936319dc81eef7e23dd6e52ce465657d710f054fa98bcbbf" },
+    { "name": "blender", "previousSha256": "7ab7995c82d7222c9d3fc84573ed7a8147094b0be3da7c695b7ec3db249d9e98", "nextSha256": "eb031debe2eb41794d2784d83140ee4bddef1726ce52b4829c98b37001c3036d" }
+  ]
+}

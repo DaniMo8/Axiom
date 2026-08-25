@@ -1,0 +1,83 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-GATEATT01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "tooling.candidate-gate-attempt-ledger",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Governed candidate gates write one fixed receipt per gate, so a failed attempt permanently collides with a corrected retry. Axiom needs append-only content-addressed attempt directories, exact input bindings, deterministic attempt selection, and immutable failed-attempt history.",
+  "gameEvidence": [
+    "AX-REQ-20260824-CAPREQ01 produced honest failed governance and standalone receipts, but the corrected candidate cannot rerun without overwriting those fixed paths.",
+    "Approval must select one exact complete verified attempt while retaining all earlier failures for audit and recovery.",
+    "Stale publication, plan, candidate, dependency, policy, or environment bindings must never be mistaken for a current passing attempt."
+  ],
+  "catalogSearches": [
+    "candidate gate attempt retry recovery append-only receipt"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-EVT-027",
+        "AX-APP-326",
+        "AX-APP-339"
+      ],
+      "blockingConstraints": [
+        "ownership",
+        "effects",
+        "compatibility"
+      ],
+      "rationale": "The nearest approved functions own gameplay retry, Play receipts, and editor checkpoint recovery; none owns append-only executable candidate-gate attempts, content-addressed directories, stale-input rejection, or exact reviewed-attempt selection."
+    }
+  ],
+  "contract": {
+    "signature": "beginCapabilityGateAttempt(workspace, requestId, planHash, inputBindings): Attempt; publishCapabilityGateResult(attempt, gate, result): Receipt; selectCapabilityGateAttempt(workspace, requestId, selector): VerifiedAttempt",
+    "failurePolicy": "Reject malformed, escaping, duplicate, stale-input, incomplete, mixed-attempt, overwritten, or noncanonical authority. Never overwrite or delete an earlier attempt. A failed attempt remains immutable and cannot satisfy verification.",
+    "determinism": "Attempt identity is derived from canonical request, plan, publication, candidate, dependency, policy and invocation bindings plus a monotonic append sequence. Selection returns the exact requested/reviewed attempt or the latest complete fresh attempt by canonical sequence, never filesystem timestamp order."
+  },
+  "effects": [
+    "read:capability.candidate",
+    "read:capability.gate-plan",
+    "write:capability.gate-attempt",
+    "read:capability.review"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "At most 256 attempts and 16 gates per request; selection P95 <= 25 ms.",
+    "allocationPolicy": "Own bounded canonical JSON receipts and retained stdout/stderr artifacts only; no production or Project mutation."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "windows-rename-recovery",
+    "legacy-fixed-receipt-read-compatibility"
+  ],
+  "fallback": "Do not rerun a failed fixed-path gate set. Retain the failed receipts and keep the request experimental until this append-only attempt authority is independently approved and adopted.",
+  "dependencies": [
+    "AX-TOOL-CAP-005",
+    "AX-TOOL-CAP-008",
+    "AX-TOOL-CAP-026",
+    "AX-TOOL-CAP-027",
+    "AX-TOOL-CAP-028"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "hostile-input",
+    "failure-rollback",
+    "determinism",
+    "retry-history",
+    "stale-input-bindings",
+    "reviewed-attempt-selection",
+    "interruption-recovery",
+    "legacy-compatibility",
+    "performance",
+    "accessibility-not-applicable"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-agent",
+    "license": "project-owned"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260825-TASKCAN01",
+  "domain": "game",
+  "capability": "project.task-cancellation-coordinator",
+  "status": "experimental",
+  "requestHash": "00fd5ac5be0b6f2c140e6cc169108cd48490b9be2e37c97cd070f285e4ddc4b9",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-WRK-008",
+    "AX-WRK-015",
+    "AX-PRJ-136"
+  ]
+}

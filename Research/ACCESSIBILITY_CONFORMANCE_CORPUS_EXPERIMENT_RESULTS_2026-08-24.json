@@ -1,0 +1,33 @@
+{
+  "schema": "axiom.accessibility-conformance-experiment/1",
+  "status": "experimental-only",
+  "requestPlaceholder": "AX-REQ-20260824-A11YCORP01",
+  "focusedTests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "benchmark": {
+    "workflows": 512,
+    "cases": 5120,
+    "warmupsPerProcess": 5,
+    "measuredRunsPerProcess": 25,
+    "processes": 5,
+    "p95MsByProcess": [7.6653, 7.3743, 9.9918, 7.9301, 13.0095],
+    "worstP95Ms": 13.0095,
+    "budgetMs": 25,
+    "pass": true
+  },
+  "gates": {
+    "experimentClassification": "pass",
+    "governance": "pass",
+    "experimentTypecheck": "pass"
+  },
+  "authority": {
+    "verified": false,
+    "approved": false,
+    "published": false,
+    "adopted": false,
+    "productionImportable": false
+  },
+  "note": "An earlier descriptor-heavy implementation produced one 25.6214 ms P95 failure. The candidate was optimized without weakening descriptor/accessor rejection, then all five retained independent process runs passed. This record grants no lifecycle transition."
+}

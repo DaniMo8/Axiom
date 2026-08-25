@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260825-ASIMPTASK1",
+  "sequence": 3,
+  "from": "contracted",
+  "to": "experimental",
+  "actor": "axiom-rewrite-asset-agent",
+  "timestamp": "2026-08-25T02:10:00.000Z",
+  "rationale": "The isolated candidate implements an engine-private adapter broker and Project-bound scalar task authority with exact phase revisions, Project-before-manager publication truth, single-use stale-fenced cancellation previews, prepared abort, abort-aware Project race handling, immutable receipt chains, read-only reconciliation, privacy rejection and destruction neutrality. Nine focused tests pass, both experiment and test typechecks pass, experiment classification passes, and a 4,096-task single-host benchmark is provisionally below the 5 ms local observe/preview budget. Real Project/manager/TASKCAN/UI integration, restart persistence, exact reconciliation, independent calibration/review and all production gates remain outstanding.",
+  "artifactHash": "5412e0caf0f4872bb6aa681f1d84c489fc4724389d6c9dd7f8e2969d2cdec1ad",
+  "evidenceHashes": [
+    "f77ba9413fe7ff2b2b64241ceeaa733c271aae31a7c50abddcc6eeb1746104ba",
+    "21e712fa3a2dc19bb77f42903746d93c8db7f2a9271a45a07925a16379282210"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

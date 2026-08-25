@@ -1,0 +1,14 @@
+{
+  "schema": "axiom.authoring-surface-catalogue.v1",
+  "version": 1,
+  "operations": [
+    { "id": "world.selection.reveal", "domain": "world", "api": "revealWorldSceneEntity", "receipt": "void", "authority": "WorldSceneAuthorityUi" },
+    { "id": "world.selection.transform", "domain": "world", "api": "requestViewportTransformCommit", "receipt": "ViewportTransformCommitReceipt", "authority": "ViewportTransformGizmo" },
+    { "id": "world.selection.prefab", "domain": "world", "api": "createWorldSelectionPrefabTemplate", "receipt": "PrefabTemplate", "authority": "WorldSceneSession" },
+    { "id": "asset.selection.inspect", "domain": "assets", "api": "copyAssetLibrarySelectionDetails", "receipt": "AssetLibrarySelectionDetails", "authority": "AssetLibraryUi" },
+    { "id": "asset.selection.organize", "domain": "assets", "api": "setAssetLibraryOrganization", "receipt": "AssetLibraryMetadataReceipt", "authority": "AssetLibraryUi" },
+    { "id": "asset.selection.repair", "domain": "assets", "api": "repairAssetLibraryDependency", "receipt": "AssetLibraryRepairReceipt", "authority": "AssetLibraryUi" },
+    { "id": "asset.selection.bulk", "domain": "assets", "api": "applyAssetLibraryBulkOperation", "receipt": "AssetLibraryBulkReceipt", "authority": "AssetLibraryUi" },
+    { "id": "asset.selection.source-status", "domain": "assets", "api": "copyAssetLibrarySourceControl", "receipt": "AssetLibrarySourceControlSnapshot", "authority": "AssetLibraryUi" }
+  ]
+}

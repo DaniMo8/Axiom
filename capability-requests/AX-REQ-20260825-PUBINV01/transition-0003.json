@@ -1,0 +1,18 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260825-PUBINV01",
+  "sequence": 3,
+  "from": "contracted",
+  "to": "experimental",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-25T06:25:00.000Z",
+  "rationale": "The first isolated candidate demonstrates same-factory nominal tokens, generation and membership identities, defensive lease copies, Proxy-safe nominal consume lookup and settled success-path ledgers. Three focused tests and static gates pass, but independent review blocks verification: subordinate stand-ins can be replay-composed into negative ledgers, live/abandoned authorities lack teardown and generation fencing, path/conflict validation is incomplete, the consumed reader lacks complete metadata and Project-lock authority, and the owner-only cold benchmark already fails at 39.6628 ms before integrated AGGEVID work. Experimental status preserves this negative evidence and grants no production eligibility.",
+  "artifactHash": "47eb34a785b55a44f8184f6f4f6c804b6e6e59cf4460c672cf4908895f30c2d3",
+  "evidenceHashes": [
+    "47eb34a785b55a44f8184f6f4f6c804b6e6e59cf4460c672cf4908895f30c2d3",
+    "77211edf7f6c9fe9b7cba347999a1144a05bbdf825be560e86c9da474b61fbc2",
+    "b82749910f76f1fae2a3e0f7dfa35e3e0fe0eb75286bae09ab801b4e7746c9e4",
+    "e905804a35bd82f00f5553359bbffef5b83830ecd44ab528962fb6dc5f80703b"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

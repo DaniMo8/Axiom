@@ -1,0 +1,10 @@
+{
+  "format": "AXCAPCREATE1",
+  "requestId": "AX-REQ-20260824-WINMOVE01",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T07:30:00Z",
+  "requestHash": "83fd53178f9979aa444db6b48448e5d8bfd90298cfaa8dce6473331c514d0f9d",
+  "discoveryHash": "da2fc6a55f1410bbfa2a7e4c75202700d93dcb9aab24718ddc519e3a87023cc7",
+  "compositionEvidenceHash": "bf2ad4c740f5b98c9425621c16463e3fd85d9c9a5016b2e1cafdf42f247bb171",
+  "status": "requested"
+}

@@ -1,0 +1,100 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-CAPREQ01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "project.capability-requirement-ledger",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "When a game-building command cannot be satisfied by approved capabilities, Axiom needs a durable Project-v2 authority that preserves the exact blocked intent, stable authored targets, requested constraints, linked capability request, honest fallback, and reviewed retry policy without importing candidate code or automatically replaying a consequential command.",
+  "gameEvidence": [
+    "TODO requires unresolved capability needs to survive Project-v2 Save and Open and feed deterministic Problems, readiness, Play, and Build decisions.",
+    "The approved catalog provides capability discovery, request publication, exact Project capability-lock adoption, generic domain commands, Problems, readiness, Play, and Build foundations, but no durable requirement ledger binds those authorities together.",
+    "A session-only pending action would be lost on Open, while automatic replay after adoption could apply stale or consequential inputs to changed authored state."
+  ],
+  "catalogSearches": [
+    "project capability requirement ledger unresolved retry policy"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-APP-473",
+        "AX-RDY-002",
+        "AX-EVT-027"
+      ],
+      "blockingConstraints": [
+        "ownership",
+        "effects",
+        "fallback",
+        "dependency"
+      ],
+      "rationale": "The nearest approved functions own the Capability Requests presentation, an in-memory engine capability registry, and Event retry policy. None owns a canonical Project-v2 requirement record, stable authored targets, Save/Open persistence, deterministic Play/Build gates, or reviewed non-executing retry authorization. Composing their transient owners cannot create missing durable Project authority without a new validated contract."
+    }
+  ],
+  "contract": {
+    "signature": "createProjectCapabilityRequirementLedger(initialRevision): ProjectCapabilityRequirementLedger; prepareProjectCapabilityRequirementMutation(ledger, expectedRevision, command): PreparedRequirementMutation; commitPreparedProjectCapabilityRequirementMutation(prepared): ProjectCapabilityRequirementReceipt; encode/decode/query/gate functions operate on exact immutable snapshots",
+    "failurePolicy": "Reject foreign, mutable, accessor-bearing, excessive, duplicate, stale-revision, invalid-transition, unresolved-reference, candidate-path, unapproved-contract, ambiguous-fallback, or automatic-replay inputs before publication. Preserve the prior ledger and Project generation on every failure. Consequential retry may only produce a reviewed retry authorization; it never invokes the originating command.",
+    "determinism": "For the same canonical ledger revision and frozen mutation/query input, emit byte-identical sorted records, snapshots, Problems, readiness/Play/Build gate findings, encoded bytes, and receipts independent of insertion, filesystem, catalog, or UI order."
+  },
+  "effects": [
+    "read:project.capability-lock",
+    "read:project.stable-targets",
+    "write:project.capability-requirements",
+    "write:project.v2-checkpoint",
+    "write:problems.capability-requirements",
+    "write:readiness.capability-requirements",
+    "write:play-build.blockers"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Cold bounded Project authoring work: at most 4096 requirements, 64 stable targets and 64 requested constraints per requirement, 16 MiB encoded ledger. Query and gate projection target P95 <= 25 ms at 4096 records on the governed reference desktop; encode/decode target existing Project cold-processing budgets.",
+    "allocationPolicy": "Own and deeply freeze canonical strings, stable typed IDs, constraints, fallback, retry policy, records, findings, and receipts only. Retain no ProjectWorkspace, DOM, runtime owner, candidate source, experiment module, callback, File, renderer, or mutable input alias."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "project-manifest-v2-extension-required",
+    "project-v2-save-open-round-trip-required",
+    "play-build-gating-required",
+    "standalone-candidate-exclusion-required"
+  ],
+  "fallback": "Until independently approved and adopted, an unavailable command returns capability-unavailable without authored mutation. The creator may continue only through an explicitly approved fallback recorded outside candidate code; required unresolved behavior blocks Play and Build, while optional fallback behavior remains visibly limited. No requirement is reconstructed heuristically from UI prose.",
+  "dependencies": [
+    "AX-PRJ-136",
+    "AX-PRJ-137",
+    "AX-PRJ-145",
+    "AX-PRJ-146",
+    "AX-PRJ-147",
+    "AX-PRJ-163",
+    "AX-PRJ-164",
+    "AX-PRJ-172",
+    "AX-PRJ-175",
+    "AX-PRJ-176",
+    "AX-PRJ-177",
+    "AX-PRJ-190",
+    "AX-APP-276",
+    "AX-APP-284"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "hostile-input",
+    "revision-fence",
+    "transition-matrix",
+    "failure-rollback",
+    "determinism",
+    "project-v2-round-trip",
+    "problems-readiness-play-build-projection",
+    "candidate-import-exclusion",
+    "consequential-retry-non-execution",
+    "standalone-explicit-blocker",
+    "performance",
+    "accessibility-not-applicable"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-agent",
+    "license": "project-owned"
+  }
+}

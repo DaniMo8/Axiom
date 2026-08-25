@@ -1,0 +1,29 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "sequence": 11,
+  "from": "verified",
+  "to": "approved",
+  "actor": "subagent:ui-todo-priority",
+  "timestamp": "2026-08-24T03:30:00.000Z",
+  "rationale": "Independent review approved the exact self-contained runtime, complete fourteen-test suite, staged publication bytes, nine executable gates including the new isolated production-layout relocation gate, accessibility waiver, and review authorization. The command capability is approved for atomic publication; its user interface remains subject to separate adoption tests.",
+  "artifactHash": "512f35c6699b13aeff05e756eeda2cb65872f48e64d93ca67bd0c947c9999107",
+  "evidenceHashes": [
+    "0f146ce733745d25548921cc66647960ec778171a709d881cebfb6eca7de601f",
+    "32dcba1368eafcb01f8637a75019336770e4d3d99300ac7aa181e2e54d9065c4",
+    "4a67c2e888d73a17c51e5b075567ed28d52cd83f851f8547b535902a1c22f398",
+    "70d5253b8d68a2635bf55580185e6d5d3e3454ff1645b11b77e21d3133de5fe5",
+    "71689dc6098762c9022714a1a574df6df641fbadd037413ce643865d2cf3a1ac",
+    "74db72d4844059be7d419cfd1b47095170690fce28731b27818528abe35c720c",
+    "7e4a0797c9f6b42eaa0ce2ef77f9be751d88a623de3f3b30f0adc6d96f1759af",
+    "99de197aeaf2279a24b7522c9f4c0406a35c53b4ab0b934f2dbde21a08d27afb",
+    "9e7d66eb8c5bf3da278ac26d04c3c5962295eff6c866c4cff62856d327bf40b8",
+    "a713fcd06bce95bfa489748cba40b8c4cca634ae9155890e1560ff2125b5362a",
+    "b89ef87921981107a929c7c8901d96f4e9edab8254513e5125eb317b40f5a0c3",
+    "c04631b53c4a6194acd0af29d39d3810ef4efff41ada0e6540a5abb80a51abc4",
+    "d15c4b58ddcb5ba26f0f66ef9718c272ac23a3353487374fa742997a3a507239",
+    "ede37e49140549cf4284f4f8d62d798c6aeefd66e1e54853ce4155a9cf6afa78",
+    "f491ffd3ece7875896cc2f4c5ec5fef566de6148817ca9547f00dfa6ee3670f0"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

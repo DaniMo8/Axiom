@@ -1,0 +1,11 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-DIRBUILD01",
+  "domain": "project",
+  "capability": "standalone.directory-build-plan",
+  "status": "experimental",
+  "requestHash": "7d4f1ed1c62393792e231f0755a759bd59f1df91005eec7b9f61db57fc842620",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": ["AX-PRJ-159", "AX-PRJ-160"]
+}

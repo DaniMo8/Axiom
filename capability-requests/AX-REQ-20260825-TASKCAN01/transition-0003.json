@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260825-TASKCAN01",
+  "sequence": 3,
+  "from": "contracted",
+  "to": "experimental",
+  "actor": "axiom-rewrite-shell-agent",
+  "timestamp": "2026-08-25T00:40:00.000Z",
+  "rationale": "The isolated candidate implements a nominal engine-private adapter broker, scalar preview, consume-before-call single dispatch, normalized immutable receipt, read-only reconciliation and bounded replay/receipt storage. Six focused tests cover stale races, duplicate dispatch, adapter decline/throw, redaction, request-versus-terminal outcomes, reconciliation and destruction neutrality. A 1,000-operation single-host benchmark is provisionally within the 5 ms P95 local budget. Worker-owner integration, full bounds/failpoints, deterministic encoding, independent review and Asset adapter authority remain outstanding.",
+  "artifactHash": "ebf492e9a397fcae7bcc56c811922a7bd9ca703bf62d99c2703527332e89376e",
+  "evidenceHashes": [
+    "7343ff29cf78853a2e1bdbea9d1ea2b9967ea94305e42b0af8151c9e3d9e9d20",
+    "0355c5d94818b8c6525e1b430317a331cfb8b2a0313108a51bcfa0a397a89acc"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

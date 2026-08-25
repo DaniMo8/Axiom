@@ -1,0 +1,17 @@
+{
+  "format": "AXIOM_REVIEWED_STANDALONE_BASELINE_MIGRATION_1",
+  "reason": "Compiled game IR now consumes exact Manifest-v2 contract/version/evidence pins and validates them against AX-TOOL-CAP-020 approved evidence resolution instead of accepting caller-selected IDs.",
+  "review": { "kind": "contract-migration", "decision": "accepted", "actor": "axiom-rewrite-implementation", "silentUpdate": false },
+  "previous": {
+    "artifactBytes": 4429971,
+    "artifactSha256": "24aa8773fec9f7290070b037d406584330f181791cbb1aaa8041a3a16aae0094",
+    "moduleCount": 396,
+    "inputSha256": "5c78564bab70350a4c00b21247efbe6eda745bca2f634f83e3d4f425957962ba"
+  },
+  "next": {
+    "artifactBytes": 4433279,
+    "artifactSha256": "ac91d964f5452d9bb79b8a7cf90312b3d30ffbeaa82301964d25256f41d729f9",
+    "moduleCount": 396,
+    "inputSha256": "eaad97f34c77e399ad0858d9c4aedf4f00c00f7d829759a83728f1f02336020f"
+  }
+}

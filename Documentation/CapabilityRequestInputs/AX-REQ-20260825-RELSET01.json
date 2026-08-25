@@ -1,0 +1,49 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260825-RELSET01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "tool.resolve-complete-publication-release-set-owner",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Approved manifest, evidence and Project-lock functions prove per-capability facts but no approved function issues a nominal current owner for the complete published release set, its publication generation, release IDs and exact ordered target membership. PUBINV01 cannot lawfully derive or invent these authorities from evidence hashes, Project revision or filesystem enumeration.",
+  "gameEvidence": [
+    "PUBINV01 attempts 0001-0008 establish an independently reviewed nominal inventory lifecycle and safe boundary matrix, but authentic adapter design cannot map approved outputs to releaseSetId, releaseId or publication generation.",
+    "AX-TOOL-CAP-003 exposes manifest identity, AX-TOOL-CAP-015 exposes evidence identity and AX-TOOL-CAP-020 resolves portable Project pins; none claims complete final publication membership.",
+    "Existing prepare/recover publication functions are adjacent journal operations but catalog discovery exposes no nominal one-use complete release-set result."
+  ],
+  "catalogSearches": ["publication release set"],
+  "compositionAttempts": [
+    {
+      "capabilityIds": ["AX-TOOL-CAP-013", "AX-TOOL-CAP-018"],
+      "blockingConstraints": ["signature", "ownership", "effects", "compatibility"],
+      "rationale": "Preparation and recovery operate publication journals, but neither catalog contract returns a nominal complete-set owner binding current generation, stable release identities and canonical final target hashes/lengths for once-only downstream consumption."
+    }
+  ],
+  "contract": {
+    "signature": "resolveCompletePublicationReleaseSetOwner(publicationJournalAuthority, expectedGeneration): CompletePublicationReleaseSetOwner; consumeCompletePublicationReleaseSet(owner): { releaseSetId, generation, orderedReleases, orderedTargets }",
+    "failurePolicy": "Reject missing, partial, stale, mixed-generation, duplicate, conflicting, replayed or non-terminal publications. Never infer completeness from directory enumeration or a partial journal. Consumption is nominal, once-only and failure atomic.",
+    "determinism": "The same terminal journal generation yields one canonical ordered contract/version/release membership and target path/hash/length projection. Release IDs and set identity are journal authority, never aliases of evidence hashes."
+  },
+  "effects": [
+    "read:capability-publication-journal",
+    "read:terminal-publication-generation",
+    "write:nominal-complete-release-set-owner"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Cold resolution at 256 releases and 4096 target rows P95 <= 10 ms excluding durable journal I/O; I/O and warm consumption are reported separately.",
+    "allocationPolicy": "Preflight at most 256 releases and 4096 targets before proportional allocation. Retain frozen scalar metadata only; no target bytes."
+  },
+  "compatibility": ["AXIOM_API_1", "ES2022", "AXCAPRELEASESETPUBLICATION1", "standalone-reconstructable"],
+  "fallback": "Keep the release non-importable and report the missing or stale terminal publication. Never synthesize release identities or accept partial membership.",
+  "dependencies": ["AX-TOOL-CAP-013", "AX-TOOL-CAP-018", "AX-REQ-20260825-PUBINV01"],
+  "plannedEvidence": [
+    "contract", "journal-completeness", "generation-and-replay", "membership-conflict-matrix",
+    "nominal-forgery", "failure-atomicity", "standalone-parity", "performance", "security-license"
+  ],
+  "provenance": { "author": "axiom-rewrite-agent", "license": "project-owned" }
+}

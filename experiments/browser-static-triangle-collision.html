@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Axiom static collision benchmark</title>
+<pre id="result">running</pre><script type="module">
+import {createHeightfieldTriangleCollision,queryStaticTriangleSphere,destroyStaticTriangleCollision}
+from "../dist/src/physics/static-triangle-collision.js";
+const owner=createHeightfieldTriangleCollision(256,256,1,1,new Float64Array(256*256),"alternating");
+const output=new Float64Array(8),samples=[];let contacts=0;
+for(let warm=0;warm<5;warm+=1)for(let i=0;i<20000;i+=1)
+  contacts+=queryStaticTriangleSphere(owner,i%255+.25,.25,(i*17)%255+.75,.5,output);
+for(let run=0;run<30;run+=1){const start=performance.now();
+  for(let i=0;i<20000;i+=1)contacts+=queryStaticTriangleSphere(owner,i%255+.25,.25,(i*17)%255+.75,.5,output);
+  samples.push(performance.now()-start);}
+samples.sort((a,b)=>a-b);const pick=p=>samples[Math.ceil(samples.length*p)-1];
+globalThis.axiomStaticCollisionResult=Object.freeze({p50:pick(.5),p95:pick(.95),p99:pick(.99),
+  ownerBytes:owner.byteLength,nodeCount:owner.nodeCount,triangleCount:owner.triangleCount,contacts});
+document.querySelector("#result").textContent=JSON.stringify(globalThis.axiomStaticCollisionResult,null,2);
+destroyStaticTriangleCollision(owner);
+</script>

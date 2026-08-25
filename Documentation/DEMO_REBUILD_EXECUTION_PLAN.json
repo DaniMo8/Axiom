@@ -1,0 +1,29 @@
+{
+  "schema": "axiom.demo-rebuild-plan.v1",
+  "protocol": "Documentation/DEMO_REBUILD_FEEDBACK_PROTOCOL.md",
+  "sessionPolicy": "fresh-session-per-template",
+  "sequence": [
+    "template.acceptance-fps",
+    "template.acceptance-rts",
+    "template.acceptance-rpg",
+    "template.acceptance-bowling",
+    "template.acceptance-fps"
+  ],
+  "steps": [
+    { "id": "discover", "requiresReceipt": true, "publicApi": ["copyProjectTemplateCatalogue", "copyProjectTemplateReadiness"], "humanEvidence": ["preview", "readiness", "navigationActivations"], "agentEvidence": ["catalogueSnapshot", "readinessSnapshot"] },
+    { "id": "create", "requiresReceipt": true, "publicApi": ["requestProjectTemplateCreate", "awaitProjectTemplateOperation"], "humanEvidence": ["busyState", "elapsedMilliseconds"], "agentEvidence": ["operationId", "outcome", "projectRevision"] },
+    { "id": "edit", "requiresReceipt": true, "publicApi": ["requestViewportTransformCommit", "copyAssetLibrarySelectionDetails", "setAssetLibraryOrganization", "applyAssetLibraryBulkOperation", "copyAssetLibrarySourceControl"], "humanEvidence": ["visibleWorldInspector", "visibleAssetLibrary", "validationFeedback"], "agentEvidence": ["worldOperationId", "durableObjectId", "assetSelectionSnapshot", "assetOperationReceipt", "sourceControlSnapshot"] },
+    { "id": "save-open", "requiresReceipt": true, "publicApi": ["requestProjectUiSave", "requestProjectUiOpen", "awaitProjectUiOperation"], "humanEvidence": ["saveDestination", "openSelection"], "agentEvidence": ["saveOperationId", "openOperationId", "ownedByteLength", "restoredAuthorities"] },
+    { "id": "play", "requiresReceipt": true, "publicApi": ["requestProjectTemplatePlay", "copyProjectTemplatePlayReceipt"], "humanEvidence": ["activeScenario"], "agentEvidence": ["projectRevision", "forkGeneration", "servicedEntry", "behavior"] },
+    { "id": "debug-stop", "requiresReceipt": true, "publicApi": ["setEventDebugUiBreakpoint", "seekEventDebugUi", "stepEventDebugUi"], "humanEvidence": ["debuggerAttached", "authoredStateRestored"], "agentEvidence": ["breakpointReceipt", "stepReceipt", "stopReceipt"] },
+    { "id": "diagnose", "requiresReceipt": true, "publicApi": ["invokeWorkbenchProblemAction", "copyProjectTemplateReadiness"], "humanEvidence": ["focusOrFix", "recovery"], "agentEvidence": ["problemId", "sourceDescriptor", "recoveredReadiness"] },
+    { "id": "safe-profile", "requiresReceipt": true, "publicApi": ["copyProjectTemplatePlayReceipt"], "humanEvidence": ["visibleMetrics"], "agentEvidence": ["frameMetrics", "memoryMetrics", "hardwareStatus"] }
+  ],
+  "failurePriorities": {
+    "P0": "data loss or false success",
+    "P1": "blocked workflow or unavailable automation receipt",
+    "P2": "discoverability, navigation or explanation friction"
+  },
+  "prohibitedEvidence": ["DOM scraping", "capability label without behavior", "source edit", "hidden fixture injection", "template-ID branch"],
+  "completeWhen": "Every sequence entry passes every step and final FPS has no stale capability from intervening owners."
+}

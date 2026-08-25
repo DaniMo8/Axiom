@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260825-IMMBYTE1",
+  "domain": "game",
+  "capability": "tool.acquire-immutable-publication-byte-source-owner",
+  "status": "experimental",
+  "requestHash": "eb1f8c1525a13c69e944edfe26b173eed44beca66e9ed733bcebdbafacd503a1",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-TOOL-CAP-013",
+    "AX-TOOL-CAP-018",
+    "AX-REQ-20260825-RELSET01",
+    "AX-REQ-20260825-PUBINV01"
+  ]
+}

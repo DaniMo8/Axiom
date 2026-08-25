@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Axiom M27 browser benchmark</title>
+<body><pre id="result">running</pre><script type="module">
+import {comparePhysicsSolvers} from "/dist/experiments/experiments/physics-solver-comparison-lab.js";
+import {measureRigidPhysicsCorpus} from "/dist/experiments/experiments/physics-rigid-corpus-lab.js";
+import {measurePhysicsQuantization} from "/dist/experiments/experiments/physics-quantization-lab.js";
+import {measureContactColoring} from "/dist/experiments/experiments/contact-coloring-lab.js";
+import {measureHybridBroadphase} from "/dist/experiments/experiments/physics-hybrid-broadphase-lab.js";
+const solvers=Array.from({length:10},()=>comparePhysicsSolvers());
+const sequential=solvers.map(value=>value.sequentialImpulses.milliseconds).sort((a,b)=>a-b);
+const xpbd=solvers.map(value=>value.xpbd.milliseconds).sort((a,b)=>a-b);
+const rigid=Array.from({length:10},()=>measureRigidPhysicsCorpus());
+const explicitRotation=rigid.map(value=>value.explicitRotationMilliseconds).sort((a,b)=>a-b);
+const midpointRotation=rigid.map(value=>value.midpointRotationMilliseconds).sort((a,b)=>a-b);
+const started=performance.now(); const quantization=measurePhysicsQuantization(); const quantizationMilliseconds=performance.now()-started;
+const result={userAgent:navigator.userAgent,
+ sequentialP50:sequential[4],sequentialP95:sequential[9],xpbdP50:xpbd[4],xpbdP95:xpbd[9],
+ solverHashesExact:solvers.every(value=>value.sequentialImpulses.stateHash===solvers[0].sequentialImpulses.stateHash&&value.xpbd.stateHash===solvers[0].xpbd.stateHash),
+ explicitRotationP50:explicitRotation[4],explicitRotationP95:explicitRotation[9],midpointRotationP50:midpointRotation[4],midpointRotationP95:midpointRotation[9],
+ midpointEnergyDrift:rigid[0].midpointEnergyDrift,midpointMomentumDrift:rigid[0].midpointMomentumDrift,
+ quantizationMilliseconds,quantization,coloring:measureContactColoring(),broadphase:measureHybridBroadphase()};
+document.querySelector("#result").textContent=JSON.stringify(result,null,2);
+</script></body></html>

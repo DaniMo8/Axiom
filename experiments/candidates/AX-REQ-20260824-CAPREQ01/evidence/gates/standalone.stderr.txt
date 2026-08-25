@@ -1,0 +1,9 @@
+file:///C:/Users/DaniMo/Desktop/Game%20Engine/tools/build-standalone.mjs:190
+            throw new Error(`standalone release input is stale: ${record.id}`);
+                  ^
+
+Error: standalone release input is stale: dist/src/ai/authored-ai-bindings.js
+    at verifyStandaloneRelease (file:///C:/Users/DaniMo/Desktop/Game%20Engine/tools/build-standalone.mjs:190:19)
+    at async file:///C:/Users/DaniMo/Desktop/Game%20Engine/tools/build-standalone.mjs:205:11
+
+Node.js v22.21.0

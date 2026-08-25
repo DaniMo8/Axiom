@@ -1,0 +1,58 @@
+{
+  "format": "AXCAPPUB1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "contractId": "AX-WLD-068",
+  "exportName": "createWorldMediaEmitterPlacementDefinition",
+  "version": "1.0.0",
+  "domain": "scene",
+  "files": [
+    {
+      "kind": "runtime",
+      "source": "publication/runtime.ts",
+      "target": "src/world/world-media-emitter-placement.ts",
+      "sha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e"
+    },
+    {
+      "kind": "test",
+      "source": "publication/test.mjs",
+      "target": "tests/world-media-emitter-placement.test.mjs",
+      "sha256": "d2e80e32276a2c79f1c09bdb0b347b3db1605734951c4512184f3cc989e2080d"
+    },
+    {
+      "kind": "manifest",
+      "source": "publication/manifest.json",
+      "target": "validated/scene/media-emitter-placement/AX-WLD-068/capability.json",
+      "sha256": "0b113f2b9920ce4d7427157af7822fb2c4ad8fc5ea92eba1caa80a2da3b5528d"
+    },
+    {
+      "kind": "facade",
+      "source": "publication/scene.mjs",
+      "target": "validated/facades/scene.mjs",
+      "sha256": "1c209126bb31d36a9332945c59ebd381ed5fc33ed377226b6b9b12b6699cca48"
+    },
+    {
+      "kind": "registry",
+      "source": "publication/registry.md",
+      "target": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "786d578d133756ed1d4a247f6d2094d748ab3ba8ed6c2f914121a83954af48c1"
+    },
+    {
+      "kind": "catalog",
+      "source": "publication/catalog.json",
+      "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+      "sha256": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254"
+    },
+    {
+      "kind": "import-map",
+      "source": "publication/import-map.json",
+      "target": "validated/import-map.json",
+      "sha256": "78fcdf9a46df34b716fcef2cbc4f56518fb7580be69f662268191474f676f774"
+    },
+    {
+      "kind": "allowlist",
+      "source": "publication/allowlist.json",
+      "target": "production-modules.json",
+      "sha256": "0d7c884257d50fc5e7a2b9d40eb46b011e83e8f015d8a6a0a098785eaa786099"
+    }
+  ]
+}

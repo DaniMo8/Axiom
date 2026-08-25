@@ -1,0 +1,14 @@
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\obj\Release\net9.0\win-x64\WinMoveHost.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\obj\Release\net9.0\win-x64\WinMoveHost.AssemblyInfoInputs.cache
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\obj\Release\net9.0\win-x64\WinMoveHost.AssemblyInfo.cs
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\obj\Release\net9.0\win-x64\WinMoveHost.csproj.CoreCompileInputs.cache
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\bin\Release\net9.0\win-x64\WinMoveHost.exe
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\bin\Release\net9.0\win-x64\WinMoveHost.deps.json
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\bin\Release\net9.0\win-x64\WinMoveHost.runtimeconfig.json
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\bin\Release\net9.0\win-x64\WinMoveHost.dll
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\bin\Release\net9.0\win-x64\WinMoveHost.pdb
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\obj\Release\net9.0\win-x64\WinMoveHost.dll
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\obj\Release\net9.0\win-x64\refint\WinMoveHost.dll
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\obj\Release\net9.0\win-x64\WinMoveHost.pdb
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\obj\Release\net9.0\win-x64\WinMoveHost.genruntimeconfig.cache
+C:\Users\DaniMo\Desktop\Game Engine\experiments\candidates\AX-REQ-20260824-WINMOVE01\candidate\native-host\obj\Release\net9.0\win-x64\ref\WinMoveHost.dll

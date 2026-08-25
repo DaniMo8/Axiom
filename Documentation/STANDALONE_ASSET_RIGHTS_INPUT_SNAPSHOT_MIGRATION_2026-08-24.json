@@ -1,0 +1,22 @@
+{
+  "format": "AXIOM_REVIEWED_STANDALONE_BASELINE_MIGRATION_1",
+  "reason": "Asset package rights creation and verification now snapshot caller bytes once before asynchronous verification, decoding, and hashing, preventing mutation between awaited checks from changing the evaluated authority.",
+  "review": {
+    "kind": "security-contract-migration",
+    "decision": "accepted",
+    "actor": "axiom-rewrite-implementation",
+    "silentUpdate": false
+  },
+  "previous": {
+    "artifactBytes": 4452770,
+    "artifactSha256": "9efb8695efe1f4ef9fdbb514c5d2f08ec68965146508ca83a42c939c56302f1c",
+    "moduleCount": 396,
+    "inputSha256": "70e836073153dae1c7beafc6ab48ab297845abe7c93cb2955125df826bb9b143"
+  },
+  "next": {
+    "artifactBytes": 4453238,
+    "artifactSha256": "a7ae61d758e4bed06f7e2b5d5b461b816c9c2c997f31a00cef2404adca16d031",
+    "moduleCount": 396,
+    "inputSha256": "a524c8a5a1981738d4e6a695e0c5a872f49eae01abbcee448f10a03e2688c1d1"
+  }
+}

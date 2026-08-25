@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPPUBINPUT1",
+  "runtime": {
+    "source": "candidate/typed-asset-placement.ts",
+    "target": "src/assets/typed-asset-placement.ts"
+  },
+  "test": {
+    "source": "candidate/typed-asset-placement.test.mjs",
+    "target": "tests/typed-asset-placement.test.mjs"
+  },
+  "manifest": {
+    "source": "candidate/manifest.json",
+    "target": "validated/asset/typed-scene-placement/AX-AST-143/capability.json"
+  }
+}

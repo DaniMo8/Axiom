@@ -1,0 +1,50 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-AST-123",
+  "exportName": "encodeAssetValidationEvidence",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "asset",
+  "capability": "validation-evidence",
+  "boundary": "compiler",
+  "source": "src/assets/asset-validation-evidence.ts",
+  "facade": "validated/facades/asset.mjs",
+  "signature": "encodeAssetValidationEvidence(snapshot: AssetValidationEvidenceSnapshot): Uint8Array",
+  "ownership": "Validates and deeply owns the input before returning newly owned canonical UTF-8 bytes; retains no input.",
+  "allocations": "Allocates an owned normalized snapshot, bounded per-record size checks, canonical JSON, and output bytes.",
+  "complexity": "O(N log N + E) time and O(N + E) space.",
+  "determinism": "Explicit ASCII sorting and canonical JSON produce byte-identical UTF-8 on every compatible host.",
+  "dependencies": [],
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "standalone"
+  ],
+  "errors": [
+    "invalid-or-hostile-snapshot",
+    "encoded-byte-budget-exceeded"
+  ],
+  "performance": {
+    "class": "cold-worker",
+    "budget": "Maximum canonical output 16 MiB; outside frame/tick paths."
+  },
+  "evidence": [
+    {
+      "path": "src/assets/asset-validation-evidence.ts",
+      "sha256": "4541f59df504aea2d042690a27d2c3e0a3d17e23182867f6a0c24cde279d0588"
+    },
+    {
+      "path": "tests/asset-validation-evidence.test.ts",
+      "sha256": "19e20823f95eb068dde8b71d328e0dfb7d76684a5565b2b65e35a7eea37ff4ad"
+    },
+    {
+      "path": "tests/asset-validation-evidence-isolation.test.mjs",
+      "sha256": "86370455c45721eb19966eb890b1b80edf1c1cf2009de63734990ad5ffb4bc14"
+    },
+    {
+      "path": "Documentation/ASSET_VALIDATION_EVIDENCE_SPECIFICATION.md",
+      "sha256": "5bd581c0b948712ccd70dbf4246b157e274f145fe498b394857f121fe4dbd5c2"
+    }
+  ],
+  "deprecation": null
+}

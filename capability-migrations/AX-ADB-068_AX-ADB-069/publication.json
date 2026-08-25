@@ -1,0 +1,40 @@
+{
+  "format": "AXCAPMIGPUBLISH1",
+  "batchId": "AX-ADB-068_AX-ADB-069",
+  "contractIds": [
+    "AX-ADB-068",
+    "AX-ADB-069"
+  ],
+  "reviewSha256": "58e85677348fd1836b876a0c8021cfbd80febbb11381c9456c8c7f81bd55a1f5",
+  "bundleSha256": "f441141ca89535b91b8c28dc23b59c907a32d72752a45d5d7271f7f34edbc0df",
+  "files": [
+    {
+      "target": "validated/asset/rig-validation/AX-ADB-068/capability.json",
+      "sha256": "7e86588ddf57cafc5c46e184a7dc21a7554b624dbf801fb7575e681843fe4b7c"
+    },
+    {
+      "target": "validated/asset/rig-validation/AX-ADB-069/capability.json",
+      "sha256": "b7e398b24704a8000b94e995494054c740e043e5718402560bdd862d883bf58e"
+    },
+    {
+      "target": "validated/asset/rig-validation/AX-ADB-068/evidence.json",
+      "sha256": "b4251dfefac11e69efdd2b11452a4dbd9e2fff344f07a02331c4c55ce5409dbd"
+    },
+    {
+      "target": "validated/asset/rig-validation/AX-ADB-069/evidence.json",
+      "sha256": "985fb0cf70a2e45f4e1d25952f0cc374f1720a971f6c58f97d3950c5ac4b081a"
+    },
+    {
+      "target": "validated/facades/asset.mjs",
+      "sha256": "3fd61051e59409ffc49fd2b4c055c7bc503c3ab02723c25fc1dd6fe07406e18f"
+    },
+    {
+      "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+      "sha256": "f96c37b24d06173695a43de4c2ca9b85c9994d0cd644b9c0db3f477c5089d36e"
+    },
+    {
+      "target": "validated/import-map.json",
+      "sha256": "abac9735f1a7a1f38d4189bc3746056005ec1929ec8c882ebb6550f4c2952411"
+    }
+  ]
+}

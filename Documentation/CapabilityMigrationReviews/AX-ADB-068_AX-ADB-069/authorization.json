@@ -1,0 +1,69 @@
+{
+  "format": "AXCAPMIGAUTH1",
+  "action": "approve-migration",
+  "batchId": "AX-ADB-068_AX-ADB-069",
+  "contractIds": [
+    "AX-ADB-068",
+    "AX-ADB-069"
+  ],
+  "candidateSha256": "4f8266d74cbb345879096863076a000abffcd66193f8ca6c3ae35a5be3fe6a2c",
+  "gatePlanSha256": "fa9718caef5f5e7558a657d9be1c4d5a8f96fcf163c2a4f8d2a941b719b8d696",
+  "manifests": [
+    {
+      "contractId": "AX-ADB-068",
+      "sha256": "7e86588ddf57cafc5c46e184a7dc21a7554b624dbf801fb7575e681843fe4b7c"
+    },
+    {
+      "contractId": "AX-ADB-069",
+      "sha256": "b7e398b24704a8000b94e995494054c740e043e5718402560bdd862d883bf58e"
+    }
+  ],
+  "gateReceipts": [
+    {
+      "gate": "compatibility",
+      "sha256": "bf10ccb47e6cd868b60d87418d2683d74f7fb9a177ae4b180753f22f0d218c33"
+    },
+    {
+      "gate": "contract",
+      "sha256": "79d69e7b9b4c9fec6eced949f9d08adcf7bdb1da390aa72da8f986ec77e7f787"
+    },
+    {
+      "gate": "determinism",
+      "sha256": "bf50623346eb1f945c168ad69d35adffe9d0e8295a1203747579a7d120155141"
+    },
+    {
+      "gate": "failureRollback",
+      "sha256": "3c0484b88ef5ac9e56bc7d378e3dc03b17dc2ee721316bc610fd0c2bfe228e6b"
+    },
+    {
+      "gate": "governance",
+      "sha256": "7292a21f2e5512709e8664f826b112054ec423bfabd2ce4b587a0651dff63782"
+    },
+    {
+      "gate": "playIsolation",
+      "sha256": "e39556f55f2d80cdb741874bb26f5887571c2dbac49cab8bb1dfb3db25832f5e"
+    },
+    {
+      "gate": "securityLicense",
+      "sha256": "14f29ddb07b9b62f80624231b3008145083982c95e5355f847c81dbc74330b58"
+    },
+    {
+      "gate": "standalone",
+      "sha256": "dc953e6a55a32e2d451b929ca19c7d9ef81002e1e7bc21291c4263fb4aacbcf2"
+    }
+  ],
+  "reviewer": {
+    "actorId": "/root/migration_next_batch",
+    "assurance": "codex-independent-subagent",
+    "roles": [
+      "engine-reviewer",
+      "migration-approver"
+    ]
+  },
+  "producerActorId": "/root",
+  "reviewerIndependence": "passed",
+  "decision": "approved",
+  "rationale": "Independent review rejected three revisions, then verified exact compatibility, hostile-input ownership, linear hierarchy and mesh processing, deterministic Float32 repair, focused and isolation tests, eight fresh executable gates, and the explicit reproducible standalone migration. No publication blocker remains.",
+  "authorizedAt": "2026-08-23T20:26:30.385Z",
+  "policyVersion": "AXCAP-POLICY-2"
+}

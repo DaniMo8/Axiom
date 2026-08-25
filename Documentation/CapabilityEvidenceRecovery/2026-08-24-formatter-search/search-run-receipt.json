@@ -1,0 +1,32 @@
+{
+  "format": "AXCAPEVIDSEARCHRUN1",
+  "incidentId": "AX-RECOVERY-20260824-FORMATTER01",
+  "searchManifestSha256": "5a017bbf3809f238814edcff5c7a129589cc6a622147bdf2cbe6280c96b677b0",
+  "actor": {
+    "actorId": "local-development:recovery-auditor",
+    "role": "recovery-auditor",
+    "assurance": "local-development"
+  },
+  "startedAt": "2026-08-24T16:10:00.000Z",
+  "finishedAt": "2026-08-24T16:20:00.000Z",
+  "tool": {
+    "name": "search-explicit-capability-evidence",
+    "version": "1.0.0",
+    "path": "tools/search-explicit-capability-evidence.mjs",
+    "sha256": "e64195872cc4f1e51a2c92a1d3118488a397cbbff2008bafb5b8031a9b22f482"
+  },
+  "exitCode": 0,
+  "stdout": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search/stdout.json",
+    "sha256": "526c6ec583bb8eec56efcf6267ae700384473bcdf944e75ac257451556639d8c"
+  },
+  "stderr": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search/stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": {
+    "searchedFileCount": 6465,
+    "matchCount": 2,
+    "recoveredCount": 1
+  }
+}

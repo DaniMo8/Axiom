@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Axiom M24 browser benchmark</title>
+<body><pre id="result">running</pre>
+<script type="module">
+import {measureDerivedDirtyDag, measureGameDataLayout} from "/dist/experiments/game-data-layout-lab.js";
+import {measureModifierChurn} from "/dist/experiments/game-data-transaction-lab.js";
+for (let warm = 0; warm < 5; warm += 1) measureDerivedDirtyDag(100000, 1000);
+const derived = Array.from({length: 20}, () => measureDerivedDirtyDag(100000, 1000));
+const sorted = derived.map(value => value.wallTimeSpeedup).sort((a, b) => a - b);
+const result = {
+  userAgent: navigator.userAgent,
+  derivedP50Speedup: sorted[9],
+  derivedP95Speedup: sorted[18],
+  exact: derived.every(value => value.frontierChecksum === value.fullChecksum),
+  fullFallbackExact: (() => { const value = measureDerivedDirtyDag(100000, 100000); return value.frontierChecksum === value.fullChecksum && value.frontierEvaluations === value.fullEvaluations; })(),
+  layouts: measureGameDataLayout(100000, 20),
+  modifierChurn: measureModifierChurn(1000, 8)
+};
+document.querySelector("#result").textContent = JSON.stringify(result, null, 2);
+globalThis.__AXIOM_M24_RESULT__ = result;
+</script>
+</body></html>

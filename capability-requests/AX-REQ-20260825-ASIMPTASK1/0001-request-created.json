@@ -1,0 +1,10 @@
+{
+  "format": "AXCAPCREATE1",
+  "requestId": "AX-REQ-20260825-ASIMPTASK1",
+  "actor": "axiom-rewrite-asset-agent",
+  "timestamp": "2026-08-25T00:50:00.000Z",
+  "requestHash": "1b241c7646c8c693d03cf783a936de9d19db20ed48cff172e1098d18e91c53ce",
+  "discoveryHash": "196afaa8f3910b00e0a3b240d3d4de74398adbc8988a2263f92f21ebf45a5bfc",
+  "compositionEvidenceHash": "002b2619ae6f342f62731da9262ea33c9f9854beb5e5a6583a0de05f82d53e74",
+  "status": "requested"
+}

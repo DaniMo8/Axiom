@@ -1,0 +1,18 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260825-ASIMPTASK1",
+  "domain": "asset",
+  "capability": "asset.import-task-authority",
+  "status": "experimental",
+  "requestHash": "1b241c7646c8c693d03cf783a936de9d19db20ed48cff172e1098d18e91c53ce",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-ADB-047",
+    "AX-ADB-048",
+    "AX-ADB-049",
+    "AX-ADB-050",
+    "AX-APP-335",
+    "AX-PRJ-136"
+  ]
+}

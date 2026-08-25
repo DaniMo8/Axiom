@@ -1,0 +1,287 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260825-ASIMPTASK1",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "cancelAssetLibraryImport",
+      "domain": "asset",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 1,
+      "matches": [
+        {
+          "id": "AX-APP-335",
+          "name": "cancelAssetLibraryImport",
+          "domain": "asset",
+          "capability": "app",
+          "source": "src/app/asset-library-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 840,
+          "reasons": [
+            "exact function name",
+            "name:cancelassetlibraryimport"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "prepare commit abort asset import",
+      "domain": "asset",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 340,
+      "matches": [
+        {
+          "id": "AX-ADB-049",
+          "name": "commitPreparedAssetImport",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-import-manager.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 232,
+          "reasons": [
+            "name:prepare",
+            "name:commit",
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:import",
+            "source:import"
+          ]
+        },
+        {
+          "id": "AX-ADB-050",
+          "name": "abortPreparedAssetImport",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-import-manager.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 232,
+          "reasons": [
+            "name:prepare",
+            "name:abort",
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:import",
+            "source:import"
+          ]
+        },
+        {
+          "id": "AX-ADB-093",
+          "name": "commitPreparedAssetImportBatch",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-import-manager.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 232,
+          "reasons": [
+            "name:prepare",
+            "name:commit",
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:import",
+            "source:import"
+          ]
+        },
+        {
+          "id": "AX-ADB-094",
+          "name": "abortPreparedAssetImportBatch",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-import-manager.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 232,
+          "reasons": [
+            "name:prepare",
+            "name:abort",
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:import",
+            "source:import"
+          ]
+        },
+        {
+          "id": "AX-ADB-047",
+          "name": "prepareAssetImport",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-import-manager.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 192,
+          "reasons": [
+            "name:prepare",
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:import",
+            "source:import"
+          ]
+        },
+        {
+          "id": "AX-ADB-048",
+          "name": "readPreparedAssetImport",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-import-manager.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 192,
+          "reasons": [
+            "name:prepare",
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:import",
+            "source:import"
+          ]
+        },
+        {
+          "id": "AX-ADB-091",
+          "name": "prepareAssetImportBatch",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-import-manager.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 192,
+          "reasons": [
+            "name:prepare",
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:import",
+            "source:import"
+          ]
+        },
+        {
+          "id": "AX-ADB-092",
+          "name": "readPreparedAssetImportBatch",
+          "domain": "asset",
+          "capability": "assets",
+          "source": "src/assets/asset-import-manager.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 192,
+          "reasons": [
+            "name:prepare",
+            "name:asset",
+            "capability:asset",
+            "domain:asset",
+            "source:asset",
+            "name:import",
+            "source:import"
+          ]
+        },
+        {
+          "id": "AX-APP-501",
+          "name": "prepareAssetPackageImport",
+          "domain": "asset",
+          "capability": "app",
+          "source": "src/app/asset-package-import-transaction.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 160,
+          "reasons": [
+            "name:prepare",
+            "name:asset",
+            "domain:asset",
+            "source:asset",
+            "name:import",
+            "source:import"
+          ]
+        },
+        {
+          "id": "AX-APP-502",
+          "name": "commitAssetPackageImport",
+          "domain": "asset",
+          "capability": "app",
+          "source": "src/app/asset-package-import-transaction.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 160,
+          "reasons": [
+            "name:commit",
+            "name:asset",
+            "domain:asset",
+            "source:asset",
+            "name:import",
+            "source:import"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260825-ASIMPTASK1",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "61f4c28473d59ae0748593c7c3d227a08da350b8e3b650eaf0a05df9d530fe51",
+      "7f5bd811dca60960771be307d5e03ac14eb9f41883def4b7ac27c734301f0ad8"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-APP-335",
+          "AX-ADB-049",
+          "AX-ADB-050"
+        ],
+        "blockingConstraints": [
+          "ownership",
+          "effects",
+          "compatibility",
+          "fallback"
+        ],
+        "rationale": "AX-APP-335 owns transient Asset-library UI intent and emits no operation/phase/receipt proof. AX-ADB-049/050 own a prepared import-manager transaction but do not identify or reconcile asynchronous source-read and activation work. Composing them cannot prove whether manager commit occurred before UI cancellation, cannot retain a stable task across routes/restart and cannot normalize unknown outcomes safely.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-APP-335",
+            "name": "cancelAssetLibraryImport",
+            "domain": "asset",
+            "capability": "app",
+            "source": "src/app/asset-library-ui.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-ADB-049",
+            "name": "commitPreparedAssetImport",
+            "domain": "asset",
+            "capability": "assets",
+            "source": "src/assets/asset-import-manager.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-ADB-050",
+            "name": "abortPreparedAssetImport",
+            "domain": "asset",
+            "capability": "assets",
+            "source": "src/assets/asset-import-manager.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "002b2619ae6f342f62731da9262ea33c9f9854beb5e5a6583a0de05f82d53e74"
+  }
+}

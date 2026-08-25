@@ -1,0 +1,27 @@
+{
+  "format": "AXCANCELBENCH1",
+  "requestId": "AX-REQ-20260825-TASKCAN01",
+  "candidateCoordinatorHash": "692983b1cb6c49790d26f8bdab8bada5e97b14a18e2cf9e1e4da9080f38ab247",
+  "benchmarkSourceHash": "df5cdca70bb56e03b1c01989806e7fe1d740b182b3839b744e3508b856133817",
+  "host": {
+    "runtime": "v22.21.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "budgetMsP95": 5,
+  "samples": 1000,
+  "preview": {
+    "p95Ms": 0.0842,
+    "maximumMs": 1.9482
+  },
+  "dispatch": {
+    "p95Ms": 0.0958,
+    "maximumMs": 0.8404
+  },
+  "reconcile": {
+    "p95Ms": 0.0433,
+    "maximumMs": 0.5398
+  },
+  "decision": "within-provisional-single-host-budget",
+  "disposition": "candidate-evidence-not-verification-or-approval"
+}

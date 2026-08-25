@@ -1,0 +1,12 @@
+{
+  "algorithm": "sha256",
+  "assets": {
+    "assets/checker-plane.gltf": "66c00f436e6e9cf86f11befe5797f22cb43f547c12e678d3a29ec78870b3539b",
+    "assets/workbench/axiom_pool_workbench.glb": "205a99a9adc7fe9180af30f69ec0bc01e7358d00a34dbe5545c2cc21a1b90dee",
+    "assets/workbench/pool_preview.png": "35422ce779955a78a9e73e6161a48b6195cc2f887cf79f23baeda690aea67714",
+    "assets/workbench/pool_ambience.wav": "e36e74945d77f4b8262bee729c7fc05b4cb12f8fb0cdcb80d0399d3be08e792c",
+    "assets/workbench/quaternius_pool_character.glb": "9eed59e71f9a76a1386829cd871fac107e971e06003ae814e0133a17777e1174",
+    "assets/workbench/QUATERNIUS-CC0-LICENSE.txt": "1f25a0c664e209b13731f6aaaa33d27f48a548e1d6c25345b3d0cf41626c99ac",
+    "assets/workbench/summit_rush.glb": "0279ff3e6a56dae6e2c6ad9510315143d7dcabaeb2e76e5111901b7b751f4801"
+  }
+}

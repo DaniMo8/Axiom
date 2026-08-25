@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: factory owns exact schemas and rejects mutable adapters
+ok 1 - factory owns exact schemas and rejects mutable adapters
+  ---
+  duration_ms: 3.1924
+  type: 'test'
+  ...
+# Subtest: audio batch is atomic and yields one durable receipt
+ok 2 - audio batch is atomic and yields one durable receipt
+  ---
+  duration_ms: 1.3116
+  type: 'test'
+  ...
+# Subtest: VFX batch is cosmetic, ordered, and one revision
+ok 3 - VFX batch is cosmetic, ordered, and one revision
+  ---
+  duration_ms: 0.4331
+  type: 'test'
+  ...
+# Subtest: invalid and stale input allocates nothing and publishes nothing
+ok 4 - invalid and stale input allocates nothing and publishes nothing
+  ---
+  duration_ms: 0.4613
+  type: 'test'
+  ...
+# Subtest: lookup distinguishes absent, complete, and incomplete durable authority
+ok 5 - lookup distinguishes absent, complete, and incomplete durable authority
+  ---
+  duration_ms: 0.3494
+  type: 'test'
+  ...
+# Subtest: duplicate intent cannot publish twice
+ok 6 - duplicate intent cannot publish twice
+  ---
+  duration_ms: 0.329
+  type: 'test'
+  ...
+# Subtest: fake atomic undo and redo preserve durable intent shape
+ok 7 - fake atomic undo and redo preserve durable intent shape
+  ---
+  duration_ms: 0.3948
+  type: 'test'
+  ...
+# Subtest: JSON round-trip preserves structural Scene boundary
+ok 8 - JSON round-trip preserves structural Scene boundary
+  ---
+  duration_ms: 0.5888
+  type: 'test'
+  ...
+# Subtest: 4096 VFX entities remain one bounded publication
+ok 9 - 4096 VFX entities remain one bounded publication
+  ---
+  duration_ms: 17.988
+  type: 'test'
+  ...
+# Subtest: thrown atomic publication leaves no outcome and permits caller-controlled retry
+ok 10 - thrown atomic publication leaves no outcome and permits caller-controlled retry
+  ---
+  duration_ms: 0.8031
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 172.5453

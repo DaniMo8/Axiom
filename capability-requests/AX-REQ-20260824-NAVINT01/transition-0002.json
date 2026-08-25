@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "sequence": 2,
+  "from": "researched",
+  "to": "contracted",
+  "actor": "axiom-rewrite-scene-agent",
+  "timestamp": "2026-08-24T16:10:00.000Z",
+  "rationale": "The contract makes placed bounds, surfaces, modifiers, obstacles and links durable Scene intent while binding a derived plan to exact Scene, geometry, physics, Game agent-profile and optional Data cost-table fences. It explicitly excludes baking, pathfinding, AI policy, Asset publication and runtime/editor ownership; hostile input rejects before output and stale products have no permissive fallback.",
+  "artifactHash": "42744df1ae6bf899678d69fdffafb684b69e4e8c14a2e964143ba07f09088eed",
+  "evidenceHashes": [
+    "42744df1ae6bf899678d69fdffafb684b69e4e8c14a2e964143ba07f09088eed",
+    "dd0f225d8ac0cb5719fd88ea37be158b1ca3949aa3c5cac577d9a0928be6bde5"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

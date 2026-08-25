@@ -1,0 +1,82 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-WINMOVE01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "platform.windows-durable-atomic-replace",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Axiom's pure-Node durable authorization path can fsync file contents but cannot request Windows write-through rename metadata. EVIDAUTH1's two required barriers therefore measure above its unchanged 10 ms P95 budget. A separately governed Windows platform adapter is needed to evaluate an exact durable atomic publish without weakening intent-before-decision or terminal-receipt recovery.",
+  "gameEvidence": [
+    "EVIDAUTH1's content-hash-bound two-barrier experiment measured 14.3766 ms P95: intent fsync 5.7911 ms, terminal receipt fsync 6.1887 ms, and symlink-safe store validation 3.3048 ms.",
+    "Node exposes file synchronization and rename, but its rename API exposes no MoveFileEx WRITE_THROUGH flag; the pure-Node candidate cannot prove a write-through namespace publication.",
+    "This request owns only a Windows platform primitive. It does not authorize, approve, publish, or replace EVIDAUTH1 and cannot merge its two logically ordered barriers."
+  ],
+  "catalogSearches": [
+    "Windows MoveFileEx WRITE_THROUGH durable atomic replace",
+    "ReplaceFile FlushFileBuffers write-through rename",
+    "platform durable namespace publication adapter"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [],
+      "blockingConstraints": [
+        "no-approved-match",
+        "compatibility",
+        "effects",
+        "performance"
+      ],
+      "rationale": "The formatter performs atomic replacement and the lifecycle journal owns durable intent/results, but none exposes a Windows write-through namespace move or proves MoveFileExW/FlushFileBuffers semantics. Composition through fsync plus Node rename retains the measured metadata-publication gap."
+    }
+  ],
+  "contract": {
+    "signature": "createWindowsDurableAtomicReplaceAdapter(nativeHost): WindowsDurableAtomicReplaceAdapter; adapter.publish(stagedPath, destinationPath, expected): DurableReplaceReceipt",
+    "failurePolicy": "Reject non-Windows hosts, foreign adapters, path escape, symlink/reparse ambiguity, cross-volume moves, aliasing source/destination, stale source or destination hashes, unsupported filesystems, access/ACL failures, sharing violations, native error codes, or unverifiable post-state. Preserve staged and destination authority on every failure; never fall back to ordinary rename while claiming durability.",
+    "determinism": "Exact canonical UTF-16 paths, expected source/destination identities and SHA-256 hashes select one operation. Success requires FlushFileBuffers-equivalent staged-byte durability followed by same-volume MoveFileExW with MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH, exact post-read hashes, and an immutable receipt. ReplaceFileW is research comparison only because Microsoft documents REPLACEFILE_WRITE_THROUGH as unsupported."
+  },
+  "effects": [
+    "read:platform.windows",
+    "read:filesystem.identity",
+    "write:filesystem.staged-publication",
+    "read:filesystem.post-state"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Same-volume 4 KiB durable replacement P95 <= 5 ms over 300 samples after 50 warmups on the governed Windows reference desktop; must also demonstrate EVIDAUTH1 end-to-end P95 <= 10 ms without changing its contract.",
+    "allocationPolicy": "One bounded native call context, canonical paths <=32767 UTF-16 code units, two SHA-256 reads, and one immutable receipt; no resident worker, polling loop, or unbounded native buffer."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "Windows-10-1607-or-later",
+    "same-volume-local-filesystem-only",
+    "Node-native-host-ABI-version-pinned",
+    "pure-node-decline-fallback"
+  ],
+  "fallback": "If the independently reviewed native adapter is absent, unsupported, stale, or fails any check, decline durable publication and retain the fsynced staged bytes for reviewed recovery. Do not install a native dependency automatically, call ordinary Node rename, or claim the EVIDAUTH1 performance gate passed.",
+  "dependencies": [
+    "AX-TOOL-CAP-026",
+    "AX-TOOL-CAP-027",
+    "AX-TOOL-CAP-028"
+  ],
+  "plannedEvidence": [
+    "primary-source-research",
+    "native-boundary-contract",
+    "hostile-path-and-reparse-tests",
+    "same-volume-and-cross-volume-tests",
+    "power-interruption-harness",
+    "failure-preservation",
+    "replay-and-post-state-hashes",
+    "windows-filesystem-matrix",
+    "native-supply-chain-and-license-review",
+    "A-B-performance",
+    "EVIDAUTH1-integration-benchmark",
+    "accessibility-not-applicable"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-agent",
+    "license": "project-owned"
+  }
+}

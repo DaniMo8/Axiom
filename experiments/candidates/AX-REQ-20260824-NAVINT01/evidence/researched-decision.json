@@ -1,0 +1,10 @@
+{
+  "sequence": 1,
+  "to": "researched",
+  "actor": "axiom-rewrite-scene-agent",
+  "timestamp": "2026-08-24T16:05:00.000Z",
+  "rationale": "Approved/open/rejected request search found no duplicate. Axiom already compiles occupancy/cost grids and owns runtime queries, while Unreal and Godot primary documentation confirms that placed bounds, modifiers, links and source geometry are authoring inputs to generated navigation data. The selected gap is therefore a pure canonical Scene bake-plan boundary, not another pathfinder or mesh owner.",
+  "artifactHash": "ceaec5c0ffdd9ee241d563bd9f54dad9eb254fe5e8ea592651f5d676dfb13692",
+  "evidenceHashes": ["dd0f225d8ac0cb5719fd88ea37be158b1ca3949aa3c5cac577d9a0928be6bde5"],
+  "policyVersion": "AXCAP-POLICY-2"
+}

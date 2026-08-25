@@ -1,0 +1,15 @@
+{
+  "sequence": 3,
+  "to": "experimental",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T01:04:00Z",
+  "rationale": "Implemented the contracted authority as an isolated, non-production candidate. Focused fixtures prove append-only deterministic identity, sequence fencing, retained failed attempts, exact reviewed and latest-fresh selection, legacy sequence-zero compatibility, interruption recovery without replay, stale/mixed/duplicate/tampered rejection, and hard attempt/gate bounds. A 256-attempt, 200-sample benchmark measured 0.0675 ms P95 against the 25 ms budget. The candidate remains experimental and has not changed the approved runner, verifier, or CAPREQ evidence.",
+  "artifactHash": "6cda1d8a00e72cb89630299147af4e477dcf5cb97a4dabf0e5203651296b581c",
+  "evidenceHashes": [
+    "e6bb596447f3af5a0e947996ba7059c443698dd3baf8bdb86d1f3176b3b90676",
+    "999d6717fd5bd8e804f3387f532daee54965988dbcc1c23dc72b8120c10ea070",
+    "ecf78e8c891d6f445d5735fa61569ff9b99b0c6b6b262089877e70f913f9675e",
+    "c3bdee930e65072acf018c8a05317ffd537cb7d641ff7f2d3629196ad1c7f036"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

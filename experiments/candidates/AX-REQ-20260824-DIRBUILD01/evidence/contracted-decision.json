@@ -1,0 +1,10 @@
+{
+  "sequence": 2,
+  "to": "contracted",
+  "actor": "axiom-rewrite-standalone-agent",
+  "timestamp": "2026-08-24T22:20:00.000Z",
+  "rationale": "The contract fixes exact frozen authority, hash revalidation, reachability/license/path closure, source-output separation, deterministic metadata, bounds, failure policy, owned output, and a 2,000-resource 50 ms P95 compiler budget. It explicitly excludes filesystem publication and browser-runtime claims.",
+  "artifactHash": "7d4f1ed1c62393792e231f0755a759bd59f1df91005eec7b9f61db57fc842620",
+  "evidenceHashes": ["8cd426de5be6ca223485b9903410523359150771570ab03501cef08bdcab1fc1a"],
+  "policyVersion": "AXCAP-POLICY-2"
+}

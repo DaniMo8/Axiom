@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Axiom OBB SAT benchmark</title><pre id="result">running</pre>
+<script type="module">
+import {testPhysicsObbObb} from "../dist/src/physics/analytic-contacts.js";
+const a=new Float64Array([0,0,0,1.5,1,.75,0,0,.382683432365,.923879532511]);
+const b=new Float64Array([1,.5,.1,1.25,.75,1,0,.258819045103,0,.965925826289]);
+const output=new Float64Array(31),samples=[];let checksum=0;
+for(let warm=0;warm<5;warm+=1)for(let i=0;i<20000;i+=1){b[0]=(i%17)/8;checksum+=testPhysicsObbObb(a,b,output)+output[0];}
+for(let run=0;run<30;run+=1){const start=performance.now();for(let i=0;i<20000;i+=1){b[0]=(i%17)/8;
+ checksum+=testPhysicsObbObb(a,b,output)+output[0];}samples.push(performance.now()-start);}
+samples.sort((x,y)=>x-y);const pick=p=>samples[Math.ceil(samples.length*p)-1];
+document.querySelector("#result").textContent=JSON.stringify({p50:pick(.5),p95:pick(.95),p99:pick(.99),checksum},null,2);
+</script>

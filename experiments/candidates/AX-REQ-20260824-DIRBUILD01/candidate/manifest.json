@@ -1,0 +1,12 @@
+{
+  "format": "AXCAPCANDMAN1",
+  "requestId": "AX-REQ-20260824-DIRBUILD01",
+  "contractId": "AX-PRJ-PENDING",
+  "domain": "project",
+  "capability": "standalone.directory-build-plan",
+  "runtimeClassification": "candidate",
+  "productionImportable": false,
+  "exports": ["compileStandaloneDirectoryBuild"],
+  "approvedDependencies": ["AX-PRJ-159", "AX-PRJ-160"],
+  "license": "project-owned"
+}

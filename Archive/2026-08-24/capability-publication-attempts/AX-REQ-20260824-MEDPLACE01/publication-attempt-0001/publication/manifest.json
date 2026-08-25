@@ -1,0 +1,53 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-WLD-068",
+  "exportName": "createWorldMediaEmitterPlacementDefinition",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "scene",
+  "capability": "media-emitter-placement",
+  "boundary": "authoring-command",
+  "source": "src/world/world-media-emitter-placement.ts",
+  "facade": "validated/facades/scene.mjs",
+  "signature": "createWorldMediaEmitterPlacementDefinition(read: WorldMediaSceneReadAdapter, create: WorldMediaSceneCreateAdapter): WorldMediaEmitterPlacementDefinition",
+  "ownership": "Binds frozen Scene read and atomic-create adapters, retains only opaque sessions and frozen UUIDv7 providers in returned commands, owns every schema/entity/outcome array, and exposes no mutable Scene, Asset, DOM, renderer, audio, or particle authority.",
+  "allocations": "Factory owns three bounded component schemas; each placement owns one draft, at most 4,096 UUIDv7 identities and complete frozen entity/component records; lookup owns at most 4,096 matched records and one canonical receipt.",
+  "complexity": "O(E) composition for E placed entities followed by one revision-fenced Scene publication; O(N + E) durable lookup over N Scene entities and E matching placement records; never called from a frame or tick path.",
+  "determinism": "Equal frozen adapters, Scene snapshot, opaque session, intent, Asset ID, kind, draft, and generated ID sequence produce the same ordered candidate batch and durable lookup classification.",
+  "dependencies": [
+    "AX-AST-143",
+    "AX-WLD-001",
+    "AX-WLD-003",
+    "AX-WLD-009",
+    "AX-WLD-035"
+  ],
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "scene-v2-round-trip-required",
+    "runtime-projection-required-before-playable"
+  ],
+  "errors": [
+    "invalid-or-mutable-adapter",
+    "invalid-or-hostile-draft",
+    "stale-scene-identity-or-revision",
+    "invalid-or-duplicate-entity-identity",
+    "duplicate-placement-intent",
+    "partial-or-contradictory-durable-outcome"
+  ],
+  "performance": {
+    "class": "not-sensitive",
+    "budget": "Editor-only bounded work over at most 4,096 placed entities; one atomic publication; no frame, tick, audio-render, particle-update, or standalone runtime invocation."
+  },
+  "evidence": [
+    {
+      "path": "src/world/world-media-emitter-placement.ts",
+      "sha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e"
+    },
+    {
+      "path": "tests/world-media-emitter-placement.test.mjs",
+      "sha256": "dcb0962eade17dd31dc04a05a097ee88f6c291c5b33d379511e64220c967879a"
+    }
+  ],
+  "deprecation": null
+}

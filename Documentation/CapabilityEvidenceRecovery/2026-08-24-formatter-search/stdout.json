@@ -1,0 +1,88 @@
+{
+  "format": "AXCAPEVIDSEARCHRESULT1",
+  "incidentId": "AX-RECOVERY-20260824-FORMATTER01",
+  "searchedFileCount": 6465,
+  "queryCount": 15,
+  "matchCount": 2,
+  "recoveredCount": 1,
+  "matches": [
+    {
+      "sha256": "19e20823f95eb068dde8b71d328e0dfb7d76684a5565b2b65e35a7eea37ff4ad",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "393c332f27f9f2de096af106764458fb141f8bf69ede820939eef2c7a88f9b9c",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "4541f59df504aea2d042690a27d2c3e0a3d17e23182867f6a0c24cde279d0588",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e",
+      "availability": "known-recovered",
+      "paths": [
+        "Archive/2026-08-24/capability-publication-attempts/AX-REQ-20260824-MEDPLACE01/publication-attempt-0001/publication/runtime.ts",
+        "src/world/world-media-emitter-placement.ts"
+      ]
+    },
+    {
+      "sha256": "672d710fcdc7e74d77685e18d78023b6eb5dfe25ef36df1578c3b564d5dbb068",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "86370455c45721eb19966eb890b1b80edf1c1cf2009de63734990ad5ffb4bc14",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "8a850c75a2e1eaa9f2196f08688d8f73c63fe0bbec0990fa1e93142a77d847ef",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "ce59443ca18e78438591d0fd7c0eb5d75f4910748835ff12eacaf3999e8f2df1",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "d2e80e32276a2c79f1c09bdb0b347b3db1605734951c4512184f3cc989e2080d",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "d40176da414b2105a002f25e426fb299b50643e71fe43c99188c8544bfd42484",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "ef9c01b8d0d96fc4eaa3b34320c6abb58d385d2d7d5006271be8b4586d1efe03",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "f75b9b977cdecc8eed622648caa2257affd1bd64228bb69f45263b67b0584c9b",
+      "availability": "unavailable-prior",
+      "paths": []
+    },
+    {
+      "sha256": "f8ebf460933a23b9cdb6219eaa82262bcdcfd63755717537acc4d3a58e44f3d2",
+      "availability": "unavailable-prior",
+      "paths": []
+    }
+  ]
+}

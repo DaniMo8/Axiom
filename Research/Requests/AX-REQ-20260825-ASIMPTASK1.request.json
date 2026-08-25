@@ -1,0 +1,90 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260825-ASIMPTASK1",
+  "status": "requested",
+  "domain": "asset",
+  "capability": "asset.import-task-authority",
+  "requestedBy": {
+    "agent": "axiom-rewrite-asset-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Asset imports need a stable Project/Asset-bound task authority that exposes exact read, validate, prepared, committing, manager-committed, activating and terminal phases plus truthful cancellation and reconciliation receipts. The current UI token cancellation cannot prove rollback or whether an Asset was already committed.",
+  "gameEvidence": [
+    "The Asset library is the most detailed creator workflow and must show import task IDs, progress, committed Asset IDs and durable receipts in the shared Activity surface.",
+    "AX-APP-335 immediately invalidates a UI operation token but cannot abort File.arrayBuffer and returns no receipt or exact phase.",
+    "Import-manager prepare/commit/abort boundaries prove authored manager transactions but do not cover asynchronous source reading, activation, UI operation incarnation or cross-restart reconciliation."
+  ],
+  "catalogSearches": [
+    "cancelAssetLibraryImport",
+    "prepare commit abort asset import"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-APP-335",
+        "AX-ADB-049",
+        "AX-ADB-050"
+      ],
+      "blockingConstraints": [
+        "ownership",
+        "effects",
+        "compatibility",
+        "fallback"
+      ],
+      "rationale": "AX-APP-335 owns transient Asset-library UI intent and emits no operation/phase/receipt proof. AX-ADB-049/050 own a prepared import-manager transaction but do not identify or reconcile asynchronous source-read and activation work. Composing them cannot prove whether manager commit occurred before UI cancellation, cannot retain a stable task across routes/restart and cannot normalize unknown outcomes safely."
+    }
+  ],
+  "contract": {
+    "signature": "createAssetImportTaskAuthority(projectId, limits): { create(input), observe(taskId), previewCancel(taskId), cancel(preview), reconcile(requestId), readReceipt(id), destroy() }",
+    "failurePolicy": "Bind every operation to Project, Asset/import intent, source generation, operation incarnation and exact phase. Cancel before manager commit may prevent publication only with proof; manager-committed/activating work preserves the committed Asset receipt and never claims rollback. Ambiguous interruption becomes unknown and requires read-only reconciliation. No raw source path, File, bytes, DOM or exception text enters public projections.",
+    "determinism": "Stable task and receipt material binds exact Project/Asset IDs, operation incarnation, prepared/commit receipt, source hash/recipe identity, phase revision, cancellation limitations and terminal outcome. Reconciliation is append-only and never invokes import or cancellation again."
+  },
+  "effects": [
+    "read:asset.import-source-task",
+    "invoke:approved.asset-import-prepare-commit-abort",
+    "write:asset.import-task-ledger",
+    "write:asset.import-cancellation-receipt"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Local observe, preview and receipt normalization complete within 5 ms P95 for 4,096 retained tasks; external file read, decode and import latency is reported separately and excluded.",
+    "allocationPolicy": "Own bounded scalar task/receipt metadata and approved manager transaction references only. Source bytes remain with the import owner and are released on terminal outcome; public projections exclude private paths and raw exceptions."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "project-v2-required",
+    "asset-v2-required",
+    "AX-REQ-20260825-TASKCAN01-adapter-target",
+    "standalone-editor-import-authority-excluded"
+  ],
+  "fallback": "Keep the existing import controls separate from shared cancellable Tasks, show exact Asset-import limitations, and use prepared transaction abort only before commit. If phase or outcome is unknown, preserve any committed Asset receipt and require reconciliation; never report Cancelled or Nothing changed from UI-token invalidation alone.",
+  "dependencies": [
+    "AX-ADB-047",
+    "AX-ADB-048",
+    "AX-ADB-049",
+    "AX-ADB-050",
+    "AX-APP-335",
+    "AX-PRJ-136"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "source-read-cancellation",
+    "before-after-manager-commit-race",
+    "activation-race",
+    "committed-asset-preservation",
+    "unknown-reconciliation",
+    "restart-recovery",
+    "hostile-input",
+    "privacy-redaction",
+    "bounded-ledger",
+    "performance",
+    "activity-adapter",
+    "standalone-exclusion"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-asset-agent",
+    "license": "project-owned"
+  }
+}

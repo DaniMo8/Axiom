@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Axiom game flow inbox benchmark</title></head>
+<body><pre id="result">running</pre><script type="module">
+import {activateNextGameFlowIntent,createGameFlowInbox,destroyGameFlowInbox,stageGameFlowIntents}
+from "../dist/src/scene-flow/game-flow-inbox.js";
+const id=value=>value.toString(16).padStart(32,"0"),runs=[];let checksum=0,bytes=0;
+for(let run=0;run<30;run+=1){const owner=createGameFlowInbox(4096),values=Object.freeze(Array.from({length:4096},(_,index)=>
+ Object.freeze({kind:"event",id:id(index+1),value:index}))),start=performance.now();stageGameFlowIntents(owner,values);
+ bytes=owner.byteLength;for(let index=0;index<4096;index+=1)checksum+=activateNextGameFlowIntent(owner).value;const end=performance.now();runs.push(end-start);
+ destroyGameFlowInbox(owner);}
+runs.sort((left,right)=>left-right);document.querySelector("#result").textContent=JSON.stringify({p50:runs[14],p95:runs[28],p99:runs[29],bytes,checksum},null,2);
+</script></body></html>

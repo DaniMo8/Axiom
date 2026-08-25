@@ -1,0 +1,230 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260825-TASKCAN01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "cancel worker job",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 23,
+      "matches": [
+        {
+          "id": "AX-WRK-008",
+          "name": "cancelWorkerJob",
+          "domain": "game",
+          "capability": "workers",
+          "source": "src/workers/worker-job-queue.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 168,
+          "reasons": [
+            "name:cancel",
+            "name:worker",
+            "capability:worker",
+            "source:worker",
+            "name:job",
+            "source:job"
+          ]
+        },
+        {
+          "id": "AX-WRK-015",
+          "name": "cancelBrowserWorkerJob",
+          "domain": "game",
+          "capability": "workers",
+          "source": "src/workers/browser-worker-pool.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 160,
+          "reasons": [
+            "name:cancel",
+            "name:worker",
+            "capability:worker",
+            "source:worker",
+            "name:job"
+          ]
+        },
+        {
+          "id": "AX-WRK-006",
+          "name": "createWorkerJobQueue",
+          "domain": "game",
+          "capability": "workers",
+          "source": "src/workers/worker-job-queue.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 128,
+          "reasons": [
+            "name:worker",
+            "capability:worker",
+            "source:worker",
+            "name:job",
+            "source:job"
+          ]
+        },
+        {
+          "id": "AX-WRK-007",
+          "name": "enqueueWorkerJob",
+          "domain": "game",
+          "capability": "workers",
+          "source": "src/workers/worker-job-queue.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 128,
+          "reasons": [
+            "name:worker",
+            "capability:worker",
+            "source:worker",
+            "name:job",
+            "source:job"
+          ]
+        },
+        {
+          "id": "AX-WRK-009",
+          "name": "serviceWorkerJobQueue",
+          "domain": "game",
+          "capability": "workers",
+          "source": "src/workers/worker-job-queue.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 128,
+          "reasons": [
+            "name:worker",
+            "capability:worker",
+            "source:worker",
+            "name:job",
+            "source:job"
+          ]
+        },
+        {
+          "id": "AX-WRK-010",
+          "name": "takeWorkerJobResult",
+          "domain": "game",
+          "capability": "workers",
+          "source": "src/workers/worker-job-queue.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 128,
+          "reasons": [
+            "name:worker",
+            "capability:worker",
+            "source:worker",
+            "name:job",
+            "source:job"
+          ]
+        },
+        {
+          "id": "AX-WRK-011",
+          "name": "readWorkerJobQueueSnapshot",
+          "domain": "game",
+          "capability": "workers",
+          "source": "src/workers/worker-job-queue.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 128,
+          "reasons": [
+            "name:worker",
+            "capability:worker",
+            "source:worker",
+            "name:job",
+            "source:job"
+          ]
+        },
+        {
+          "id": "AX-WRK-012",
+          "name": "destroyWorkerJobQueue",
+          "domain": "game",
+          "capability": "workers",
+          "source": "src/workers/worker-job-queue.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 128,
+          "reasons": [
+            "name:worker",
+            "capability:worker",
+            "source:worker",
+            "name:job",
+            "source:job"
+          ]
+        },
+        {
+          "id": "AX-WRK-005",
+          "name": "cancelWorkerContinuation",
+          "domain": "game",
+          "capability": "workers",
+          "source": "src/workers/worker-byte-kernel.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 120,
+          "reasons": [
+            "name:cancel",
+            "name:worker",
+            "capability:worker",
+            "source:worker"
+          ]
+        },
+        {
+          "id": "AX-WRK-014",
+          "name": "submitBrowserWorkerJob",
+          "domain": "game",
+          "capability": "workers",
+          "source": "src/workers/browser-worker-pool.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 120,
+          "reasons": [
+            "name:worker",
+            "capability:worker",
+            "source:worker",
+            "name:job"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260825-TASKCAN01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "cee72322f281cc563b96d2c6a2058ced08652b4e60fd64ba098b194f0fa08ac3"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-WRK-008",
+          "AX-WRK-015"
+        ],
+        "blockingConstraints": [
+          "ownership",
+          "effects",
+          "compatibility",
+          "fallback"
+        ],
+        "rationale": "The approved queue and browser-worker cancellation functions own their schedulers and can be adapters, but neither provides Project/task stable identity, a reviewed preview, one-use dispatch fencing, durable normalized receipts, unknown-outcome reconciliation, cross-domain limitations or UI/agent parity. Their false results remain ambiguous and cannot be composed into a truthful terminal outcome.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-WRK-008",
+            "name": "cancelWorkerJob",
+            "domain": "game",
+            "capability": "workers",
+            "source": "src/workers/worker-job-queue.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-WRK-015",
+            "name": "cancelBrowserWorkerJob",
+            "domain": "game",
+            "capability": "workers",
+            "source": "src/workers/browser-worker-pool.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "6d2977f50ba61ecff60e50c22958f257d93fe9673e9218cd108e2a6761183b4d"
+  }
+}

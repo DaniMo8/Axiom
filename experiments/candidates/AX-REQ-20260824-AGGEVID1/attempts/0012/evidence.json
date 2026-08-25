@@ -1,0 +1,31 @@
+{
+  "format": "AXIOM_ISOLATED_EXPERIMENT_ATTEMPT_V1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "attempt": "0012",
+  "status": "research-only",
+  "architecture": "fused-single-host-metadata-then-copy",
+  "semanticOracle": "attempt-0007-v7",
+  "directedScenarioCount": 79,
+  "metadataPasses": 1,
+  "copyHashCanonicalPasses": 1,
+  "globalConflictsBeforeCopy": true,
+  "expectedCanonicalEvidenceBeforeCopy": true,
+  "retainedSourceBytes": 0,
+  "rawFixtureOracleLimitation": true,
+  "authenticToolCap015Authority": false,
+  "proxySafetyClaim": false,
+  "benchmark": {
+    "run": "benchmark-run-2026-08-25T0534Z.json",
+    "freshProcesses": 30,
+    "releases": 256,
+    "outputRows": 4096,
+    "budgetMsP95": 25,
+    "fullP95Ms": 49.4031,
+    "activationP95Ms": 0.0962,
+    "decision": "honest-full-load-fail",
+    "peakMemoryMeasured": false
+  },
+  "approval": false,
+  "publication": false,
+  "lifecycleTransition": false
+}

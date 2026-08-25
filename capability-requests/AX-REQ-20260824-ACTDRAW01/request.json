@@ -1,0 +1,78 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-ACTDRAW01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "editor.activity-projection",
+  "requestedBy": {
+    "agent": "axiom-rewrite-shell-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Creators and game-building agents need one bounded Project-wide projection for Problems, Console, Runtime Watch, Imports, Tasks, Performance and History while every producer retains its own authority and every action crosses a validated command-and-receipt boundary.",
+  "gameEvidence": [
+    "R3 requires seven stable Activity tabs shared by all four authoring workspaces.",
+    "Producer updates must not steal focus, silently reorder an active interaction, fabricate performance approval, mutate Play state or erase another producer.",
+    "UI and agents require the same stable row identity, redacted content and generation-fenced command reference."
+  ],
+  "catalogSearches": [
+    "background task cancellation receipt"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-APP-326"
+      ],
+      "blockingConstraints": [
+        "ownership",
+        "effects",
+        "compatibility"
+      ],
+      "rationale": "The sole Game-domain near match composes a runtime-document Play receipt. It does not aggregate independently owned diagnostics, logs, imports, tasks, performance evidence or history; it provides no bounded producer snapshots, redaction provenance, stable row identity, cursor fencing, cancellation visibility or focus-neutral editor projection."
+    }
+  ],
+  "contract": {
+    "signature": "createProjectActivityProjection(config): { replaceProducer(snapshot), removeProducer(id), query(filter), transitionPlay(receipt), destroy() }",
+    "failurePolicy": "Reject foreign, stale, replayed, untrusted, accessor-bearing, unsafe, oversized or authority-invalid input before replacing any producer segment. One producer cannot erase another. Unknown and cancel-requested outcomes remain explicit and never imply cancellation or retry.",
+    "determinism": "Stable identity is Project, tab, producer, epoch and record ID. Bounded queries sort by documented tab policy and stable code-unit keys; generation-bound cursors never mix snapshots."
+  },
+  "effects": [
+    "read:project.activity-producers",
+    "read:play.session-receipt",
+    "read:diagnostic.redaction-policy",
+    "write:derived.activity-projection"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Atomically own and replace 4,096 records within 100 ms and return a sorted 200-row window from the maximum retained tab within 50 ms P95 on the governed reference desktop, subject to independent calibration.",
+    "allocationPolicy": "Own only bounded immutable scalar projections, typed stable IDs and command references. Retain no producer callback, authored document, runtime owner, DOM node, source bytes, secret, absolute path or performance-baseline mutation authority."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "project-v2-required",
+    "play-receipt-v1",
+    "standalone-editor-projection-excluded"
+  ],
+  "fallback": "Keep each existing producer surface available separately, preserve stable producer records and show the shared drawer as unavailable. Never merge mutable state, drop authoritative receipts or execute an action through display text.",
+  "dependencies": [
+    "AX-PRJ-136"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "failure-rollback",
+    "determinism",
+    "hostile-input",
+    "redaction",
+    "producer-replay",
+    "cancellation-race",
+    "play-isolation",
+    "performance",
+    "accessibility",
+    "standalone-exclusion"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-shell-agent",
+    "license": "project-owned"
+  }
+}

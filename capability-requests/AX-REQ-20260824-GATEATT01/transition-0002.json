@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-GATEATT01",
+  "sequence": 2,
+  "from": "researched",
+  "to": "contracted",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T01:02:00Z",
+  "rationale": "Defined an append-only, sequence-fenced attempt ledger whose identities bind all candidate inputs, whose receipts are immutable and attempt-local, and whose selection is either exact reviewed identity or greatest complete passing fresh sequence. Failed, stale, interrupted, legacy, and tampered evidence have explicit non-authoritative outcomes.",
+  "artifactHash": "4986ed631ee91edb0ec076acfa6ce524c3a99d63786708957018b843b4774d84",
+  "evidenceHashes": [
+    "4986ed631ee91edb0ec076acfa6ce524c3a99d63786708957018b843b4774d84"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

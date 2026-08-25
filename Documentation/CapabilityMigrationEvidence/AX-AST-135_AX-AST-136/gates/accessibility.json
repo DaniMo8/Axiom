@@ -1,0 +1,20 @@
+{
+  "format": "AXCAPGATEWAIVER1",
+  "gate": "accessibility",
+  "subject": {
+    "kind": "migration-batch",
+    "subjectId": "AX-AST-135_AX-AST-136",
+    "subjectSha256": "6fca5ab7ed406c44fd791e9423df6d5000ba1f9f79c14595d2c2ea0ec3901a7d",
+    "contractIds": [
+      "AX-AST-135",
+      "AX-AST-136"
+    ]
+  },
+  "status": "not-applicable",
+  "rationale": "AX-AST-135 and AX-AST-136 are non-presentational Asset compiler/query boundaries. They create canonical bytes or return an immutable receipt and do not create or modify UI, DOM, focus, input, animation, audio, layout, or user-visible text.",
+  "policyVersion": "AXCAP-POLICY-2",
+  "reviewAuthorization": {
+    "path": "Documentation/CapabilityMigrationReviews/AX-AST-135_AX-AST-136/authorization.json",
+    "sha256": "f006be7a87bd5a09c0206d9d7425028838968838b5fc945e71fd926792908d38"
+  }
+}

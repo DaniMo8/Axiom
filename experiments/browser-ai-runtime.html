@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Axiom M26 AI runtime gate</title>
+<body><output id="result">running</output><script type="module">
+import { allocateAiAgent, createAiScheduler, createAiStateProgram, destroyAiScheduler, destroyAiStateProgram,
+publishAiEvent, serviceAiScheduler } from "../dist/src/ai/ai-state-scheduler.js";
+const id = value => value.toString(16).padStart(32, "0"), state = (value, parent, initialChild = -1) =>
+    Object.freeze({ id: id(value), parent, initialChild }), transition = (value, source, target, eventKind) =>
+    Object.freeze({ id: id(value), source, target, eventKind, priority: 0 });
+const program = createAiStateProgram(Object.freeze([state(1, -1, 1), state(2, 0), state(3, 0)]),
+    Object.freeze([transition(4, 1, 2, 0), transition(5, 2, 1, 1)]), 2), scheduler = createAiScheduler(program, 10000, 10000, 4), handles = [];
+for (let index = 0; index < 10000; index += 1) handles.push(allocateAiAgent(scheduler, id(100000 + index)));
+const sparse = [], sparsePublish = [], full = [], fullPublish = [];
+for (let round = 0; round < 35; round += 1) {
+    let publishStart = performance.now();
+    for (let index = 0; index < 100; index += 1) publishAiEvent(scheduler, handles[index], round & 1, round);
+    sparsePublish.push(performance.now() - publishStart);
+    let start = performance.now(); serviceAiScheduler(scheduler, round, 100); sparse.push(performance.now() - start);
+}
+for (let round = 35; round < 40; round += 1) {
+    let publishStart = performance.now();
+    for (let index = 0; index < 10000; index += 1) publishAiEvent(scheduler, handles[index], round & 1, round);
+    fullPublish.push(performance.now() - publishStart);
+    let start = performance.now(); serviceAiScheduler(scheduler, round, 10000); full.push(performance.now() - start);
+}
+const percentile = (values, fraction) => [...values].sort((a,b)=>a-b)[Math.ceil(values.length * fraction) - 1];
+result.value = JSON.stringify({ sparsePublishP95: percentile(sparsePublish.slice(5), .95), sparseP50: percentile(sparse.slice(5), .5),
+    sparseP95: percentile(sparse.slice(5), .95), fullPublishP95: percentile(fullPublish, .95), fullP50: percentile(full, .5),
+    fullP95: percentile(full, .95), bytes: scheduler.byteLength, agents: scheduler.agentCount });
+destroyAiScheduler(scheduler); destroyAiStateProgram(program);
+</script></body></html>

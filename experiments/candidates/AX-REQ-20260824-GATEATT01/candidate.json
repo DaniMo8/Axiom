@@ -1,0 +1,28 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-GATEATT01",
+  "domain": "game",
+  "capability": "tooling.candidate-gate-attempt-ledger",
+  "status": "experimental",
+  "requestHash": "c046f6fa88afd4cb866c63b9d09d5e1bd1c3ba83737bcb93a7fb4eadd19c5457",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "entrypoints": [
+    "candidate/src/tooling/capability-gate-attempt-ledger.ts"
+  ],
+  "tests": [
+    "candidate/capability-gate-attempt-ledger.test.mjs",
+    "candidate/tests/capability-gate-attempt-store.test.mjs",
+    "candidate/tests/capability-gate-attempt-ledger-publication.test.mjs"
+  ],
+  "benchmarks": [
+    "candidate/capability-gate-attempt-ledger.benchmark.mjs"
+  ],
+  "approvedDependencies": [
+    "AX-TOOL-CAP-005",
+    "AX-TOOL-CAP-008",
+    "AX-TOOL-CAP-026",
+    "AX-TOOL-CAP-027",
+    "AX-TOOL-CAP-028"
+  ]
+}

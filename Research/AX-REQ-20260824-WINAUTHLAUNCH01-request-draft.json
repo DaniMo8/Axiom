@@ -1,0 +1,71 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-WINAUTHLAUNCH01",
+  "status": "requested",
+  "domain": "game",
+  "capability": "platform.windows-authenticated-native-worker-session",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "NTRENAME01 can exercise a handle-relative native mutation but has no authenticated launcher or root-capability channel. Client-provided hashes and paths cannot authorize EVIDAUTH/release publication. A bounded Windows launcher must bind an exact worker image and retained root kernel object to an already-authenticated publication envelope without trusting child or client assertions.",
+  "gameEvidence": [
+    "NTRENAME01 V3 explicitly returns mutationAuthority none and productionEligible false because its artifact hashes and root preflight are unauthenticated observations.",
+    "AX-TOOL-CAP-031 authenticates evidence-review actors but owns no Windows process, executable image, IPC, or filesystem handle authority.",
+    "Microsoft documents explicit PROC_THREAD_ATTRIBUTE_HANDLE_LIST inheritance as preserving the exact kernel object and rights in the child.",
+    "The validated catalog rebuild was attempted and refused on unrelated stale AX-AST-135 evidence; canonical discovery and request publication remain blocked."
+  ],
+  "catalogSearches": [
+    "authenticated Windows native worker launcher inherited root handle",
+    "CreateProcess explicit handle list publication authority",
+    "EVIDAUTH native worker root capability launch envelope"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": ["AX-TOOL-CAP-031"],
+      "blockingConstraints": ["ownership", "signature", "effects", "compatibility", "fallback"],
+      "rationale": "EVIDAUTH1 authenticates review ceremonies but cannot create or authenticate a process, verify a loaded executable object, open a retained root handle, or transfer explicit kernel-object authority. NTRENAME01 is merge-linked experimental mutation evidence and is not an approved dependency."
+    }
+  ],
+  "contract": {
+    "signature": "createWindowsAuthenticatedNativeWorkerLauncher(platform): WindowsAuthenticatedNativeWorkerLauncher; launcher.launch(authenticatedEnvelope, workerArtifact, containedRootTarget): OneUseWorkerSession",
+    "failurePolicy": "Reject unauthenticated, stale, expired, or replayed envelope; image hash/file-ID/version/path drift; executable or root reparse/substitution; remote/non-NTFS root; unintended inherited handles; process/job/pipe/nonce/PID/protocol mismatch; oversize frames; child or parent interruption; and missing terminal reconciliation. Close the kill-on-close job and grant no mutation authority.",
+    "determinism": "The trusted publication host single-reads and hashes a write/delete-share-denied worker image handle, opens and identifies the root itself, creates private anonymous pipes, launches the explicit application suspended with exactly root/input/output in PROC_THREAD_ATTRIBUTE_HANDLE_LIST, assigns a one-process kill-on-close job, resumes, and accepts one nonce-bound terminal receipt before consuming the session."
+  },
+  "effects": [
+    "read:authenticated-publication-envelope",
+    "read:worker-image-and-root-handle-identity",
+    "create:bounded-windows-worker-process-job-and-private-pipes",
+    "grant:one-use-inherited-root-capability",
+    "terminate:bounded-worker-session"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Warm executeOne launcher overhead P95 <= 1 ms over 300 samples after 50 warmups; cold launch reports P50/P95/P99/max separately; combined EVIDAUTH plus launcher plus mutation must meet the unchanged end-to-end publication budget.",
+    "allocationPolicy": "One worker, one job, exactly three inherited handles, two parent pipe endpoints, one 16 KiB request and receipt, one operation, no queue, reconnect, retry, named-pipe namespace, or persistent unauthenticated broker."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "Windows-10-1709-x64-or-later",
+    "desktop-same-session-non-PPL",
+    "local-fixed-NTFS-root",
+    "STARTUPINFOEX-PROC_THREAD_ATTRIBUTE_HANDLE_LIST",
+    "CREATE_SUSPENDED-job-before-resume"
+  ],
+  "fallback": "Decline publication and preserve staged bytes and journal evidence. Never call NTRENAME01 using client hashes, command-line secrets, unrestricted inheritance, a path-reopened root, shell execution, or an unauthenticated named-pipe broker.",
+  "dependencies": ["AX-TOOL-CAP-031", "AX-TOOL-CAP-026", "AX-TOOL-CAP-027", "AX-TOOL-CAP-028"],
+  "plannedEvidence": [
+    "canonical-catalog-discovery-and-composition-receipts-after-AX-AST-135-repair",
+    "primary-Microsoft-process-handle-pipe-job-and-file-identity-research",
+    "NTRENAME01-merge-and-EVIDAUTH1-distinguish-links",
+    "exact-worker-image-single-read-hash-and-file-ID-race-harness",
+    "explicit-handle-list-and-unintended-inheritance-hostile-tests",
+    "root-reparse-volume-filesystem-and-identity-race-tests",
+    "suspended-job-before-resume-and-parent-death-cleanup",
+    "pipe-spoof-replay-expiry-oversize-and-protocol-tests",
+    "cold-launch-and-warm-one-use-performance-profile",
+    "security-supply-chain-license-and-accessibility-not-applicable-review"
+  ],
+  "provenance": { "author": "axiom-rewrite-agent", "license": "project-owned" }
+}

@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Axiom project UI change experiment</title>
+<label for="project-name">Project name</label><input id="project-name" value="Chromium Project">
+<button id="new-project">New</button><button id="open-project">Open</button><button id="save-project">Save</button>
+<button id="simulate-open">Simulate validated Open</button>
+<input id="project-open-input" type="file"><output id="project-status" role="status"></output><pre id="result">running</pre>
+<script type="module">
+import { initializeProjectUi, setProjectUiChangePublisher } from "/dist/src/app/project-ui.js";
+import { exportWorkspaceProject } from "/dist/src/project/project-workspace.js";
+const ui = await initializeProjectUi(document), changes = [];
+const original = exportWorkspaceProject(ui.workspace).bytes;
+setProjectUiChangePublisher(ui, async change => { changes.push(change); });
+globalThis.ui = ui; globalThis.changes = changes;
+globalThis.simulateOpen = () => { const transfer = new DataTransfer(); transfer.items.add(new File([original], "open.axiom"));
+    const input = document.querySelector("#project-open-input"); input.files = transfer.files; input.dispatchEvent(new Event("change")); };
+document.querySelector("#simulate-open").addEventListener("click", globalThis.simulateOpen);
+setInterval(() => { document.querySelector("#result").textContent = JSON.stringify({ changes, projectId: ui.workspace.projectId,
+    revision: ui.workspace.project.revision, status: document.querySelector("#project-status").textContent }); }, 10);
+</script>

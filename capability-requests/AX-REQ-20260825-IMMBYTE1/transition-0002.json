@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260825-IMMBYTE1",
+  "sequence": 2,
+  "from": "researched",
+  "to": "contracted",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T21:58:33.000Z",
+  "rationale": "The contract defines nominal editor-root and standalone-package owners, opened-object or package-generation/span fencing, once-only nominal leases and settlement, exact byte limits, explicit defensive-copy fallback, editor/standalone parity and both integrated representative and resource-qualified full-payload gates.",
+  "artifactHash": "7551a7762e811f6162ab9d83ccae3da8f170a5a560f2b7c961d7bd5bf813c7b9",
+  "evidenceHashes": [
+    "7551a7762e811f6162ab9d83ccae3da8f170a5a560f2b7c961d7bd5bf813c7b9",
+    "f7a077479158e2a2537822031e175ca983b123ff8232564bd5e02c13391fb9e7"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

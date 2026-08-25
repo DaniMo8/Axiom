@@ -1,0 +1,12 @@
+{
+  "sequence": 1,
+  "to": "researched",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T01:01:00Z",
+  "rationale": "Reviewed the approved gate runner, verifier, publication input, and immutable receipt behavior. Fixed receipt paths conflate a logical gate with an execution attempt, while no approved authority owns append-only attempt identity, exact freshness bindings, deterministic selection, or interrupted-attempt recovery.",
+  "artifactHash": "91678588d7680a13bf6a9d249969c96b000015789e8973e63b7595cd2f9c70b8",
+  "evidenceHashes": [
+    "91678588d7680a13bf6a9d249969c96b000015789e8973e63b7595cd2f9c70b8"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

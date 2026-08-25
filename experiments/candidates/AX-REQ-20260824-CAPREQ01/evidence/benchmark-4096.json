@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPREQBENCH1",
+  "measuredAt": "2026-08-24",
+  "runtime": "Node.js 22.21.0",
+  "records": 4096,
+  "warmup": 20,
+  "samples": 100,
+  "medianMs": 0.6359000000000208,
+  "p95Ms": 0.7817000000000007,
+  "p99Ms": 0.9655999999999949,
+  "maximumMs": 0.9927999999999884,
+  "budgetP95Ms": 25,
+  "passed": true,
+  "command": "node --experimental-strip-types experiments/candidates/AX-REQ-20260824-CAPREQ01/tests/project-capability-requirement-ledger-benchmark.mts"
+}

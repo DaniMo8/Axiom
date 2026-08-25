@@ -1,0 +1,39 @@
+{
+  "status": "diagnostic-failed-budget",
+  "approvalEffect": "none",
+  "sampleCount": 30,
+  "fixture": {
+    "releaseCount": 256,
+    "targetCount": 4096
+  },
+  "resolverMs": {
+    "median": 47.8149,
+    "p95": 50.6737,
+    "max": 51.9397,
+    "budgetP95": 10,
+    "decision": "fail",
+    "rawSorted": [47.0944, 47.3483, 47.3592, 47.3697, 47.4601, 47.4801, 47.5062, 47.5311, 47.5358, 47.5514, 47.578, 47.6413, 47.6792, 47.7102, 47.8149, 47.8414, 47.8526, 47.9058, 47.9928, 48.0181, 48.1802, 48.1906, 48.2465, 48.4417, 48.5167, 48.9117, 49.1639, 49.8949, 50.6737, 51.9397]
+  },
+  "warmIndexedReadMedianMs": 0.1513,
+  "journalIo": "excluded; raw experimental authority was issued before timing",
+  "finalLedger": {
+    "acquisitions": 0,
+    "owners": 0,
+    "readers": 0,
+    "reconciliations": 0
+  },
+  "environment": {
+    "runtime": "Node.js v22.21.0",
+    "os": "Microsoft Windows NT 10.0.19045.0",
+    "cpu": "Intel64 Family 6 Model 158 Stepping 10, GenuineIntel"
+  },
+  "sha256": {
+    "source": "1efd7d93c79ce922c4f5400d3b5e4a8a3d517dfeb166c957e26b08430662f6fb",
+    "test": "1444da2e7e3ce73e9b578f2aecf66965abe3539822f29ced97b1ea1250427bd1"
+  },
+  "limitations": [
+    "The raw terminal adapter is experimental and not approved.",
+    "Peak or retained memory was not measured by this safe diagnostic.",
+    "The failed immutable performance budget prevents verification or approval."
+  ]
+}

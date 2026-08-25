@@ -1,0 +1,17 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-MEDPROJ01",
+  "domain": "scene",
+  "capability": "runtime.scene-media-emitter-projection",
+  "status": "experimental",
+  "requestHash": "2d6da5e7d36d2aa327621772c9f730ec49929fb777b47dedaef35e5e7406f7c7",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-WLD-025",
+    "AX-WLD-068",
+    "AX-AST-105",
+    "AX-AUD-004",
+    "AX-AUD-006"
+  ]
+}

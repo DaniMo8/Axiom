@@ -1,0 +1,23 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-TOOL-CAP-030",
+  "exportName": "createCapabilityGateAttemptLedger",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "game",
+  "capability": "candidate-gate-attempt-ledger",
+  "boundary": "authoring-command",
+  "source": "src/tooling/capability-gate-attempt-ledger.ts",
+  "facade": "validated/facades/game.mjs",
+  "signature": "createCapabilityGateAttemptLedger(requestId, limits): CapabilityGateAttemptLedger",
+  "ownership": "Owns bounded immutable candidate-gate attempt metadata and append-only file publication; retains no Project, production runtime, approval, publication, review, or automatic command replay authority.",
+  "allocations": "At most 256 attempts and 16 gate receipts per attempt; file publication stages one canonical attempt snapshot before atomic directory rename.",
+  "complexity": "O(A * G) bounded cold selection and verification; no frame, render, physics, audio, editor-interaction, or standalone hot-path use.",
+  "determinism": "Canonical bindings plus monotonic sequence derive attempt identity; selection uses exact reviewed identity or greatest complete passing fresh sequence, never timestamps.",
+  "dependencies": ["AX-TOOL-CAP-005", "AX-TOOL-CAP-008", "AX-TOOL-CAP-026", "AX-TOOL-CAP-027", "AX-TOOL-CAP-028"],
+  "compatibility": ["AXIOM_API_1", "ES2022", "windows-rename-recovery", "legacy-fixed-receipt-read-compatibility"],
+  "errors": ["hostile-input", "stale-sequence", "stale-bindings", "mixed-attempt", "duplicate-result", "incomplete-attempt", "tampered-evidence", "interrupted-publication"],
+  "performance": { "class": "not-sensitive", "budget": "Selection over 256 attempts P95 <= 25 ms; at most 16 gates per attempt." },
+  "evidence": [],
+  "deprecation": null
+}

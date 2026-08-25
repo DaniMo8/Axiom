@@ -1,0 +1,64 @@
+{
+  "format": "AXCAPEVIDSEARCHRUN2",
+  "operationId": "AX-EVIDSEARCH-20260824-FORMATTER02",
+  "incidentId": "AX-RECOVERY-20260824-FORMATTER01",
+  "input": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-input.json",
+    "bytes": 7911,
+    "sha256": "5e1a4ce7bbcaeee951a6f65ce0e6f8057f2ebadf00cfef2e6c8547b5c888b8e5"
+  },
+  "searchManifestSha256": "53b9f2b14886ee733670930b398cbf1f0e022f99061467313a777ed5da82ffc4",
+  "execution": {
+    "operationId": "AX-EVIDSEARCH-20260824-FORMATTER02",
+    "argv": [
+      "--workspace",
+      ".",
+      "--input",
+      "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-input.json"
+    ],
+    "cwd": "C:\\Users\\DaniMo\\Desktop\\Game Engine",
+    "environment": {
+      "nodeVersion": "v22.21.0",
+      "platform": "win32",
+      "arch": "x64"
+    },
+    "actor": {
+      "actorId": "local-development:recovery-auditor",
+      "role": "recovery-auditor",
+      "assurance": "unauthenticated",
+      "session": "local-development",
+      "authentication": "none"
+    }
+  },
+  "startedAt": "2026-08-24T06:20:41.992Z",
+  "finishedAt": "2026-08-24T06:20:45.650Z",
+  "tool": {
+    "name": "search-explicit-capability-evidence",
+    "version": "2.0.0",
+    "path": "tools/search-explicit-capability-evidence.mjs",
+    "bytes": 10196,
+    "sha256": "d267482fb90dd615b92cfaf1d6f6a8317325fe583e6e18bdb444296a22b22529"
+  },
+  "mutationDetection": {
+    "method": "single-open-handle-read-v1",
+    "checkedSearchFileCount": 6559,
+    "inReadMutationCount": 0
+  },
+  "exitCode": 0,
+  "stdout": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-current/stdout.json",
+    "sha256": "760f413ba3da000ac2519268234f2b25d4c013673b5c8105c4dab028821b1ddf"
+  },
+  "stderr": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-current/stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": {
+    "searchedFileCount": 6559,
+    "matchCount": 2,
+    "recoveredCount": 1,
+    "inventorySha256": "079b696f4860f01f352669b2a49dd92fdaa260c74264ea104a3f1a4f5349e79a",
+    "queriesSha256": "45fa9bfa937dc661a791bb21116c0327284b4d0c418240a3aedfb157177d171c",
+    "rootsSha256": "e6ca3de310b5920374f32fc508478f74f09ecee82f2a69fddb0108fa1fdd151b"
+  }
+}

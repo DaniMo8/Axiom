@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPPUBINPUT1",
+  "runtime": {
+    "source": "candidate/src/tooling/explicit-evidence-local-authorization.ts",
+    "target": "src/tooling/explicit-evidence-local-authorization.ts"
+  },
+  "test": {
+    "source": "candidate/tests/explicit-evidence-local-authorization.test.mjs",
+    "target": "tests/explicit-evidence-local-authorization.test.mjs"
+  },
+  "manifest": {
+    "source": "candidate/manifest.json",
+    "target": "validated/game/explicit-evidence-local-authorization-ceremony/AX-TOOL-CAP-031/capability.json"
+  }
+}

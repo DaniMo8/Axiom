@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Axiom M36 benchmark</title></head>
+<body><output id="status">running</output><script type="module">
+import { beginTelemetryFrame, createTelemetryStore, destroyTelemetryStore, recordTelemetryValue }
+  from "../../dist/src/diagnostics/telemetry-store.js";
+import { createStateHashTree, destroyStateHashTree, replaceStateHashPage }
+  from "../../dist/src/diagnostics/state-hash-tree.js";
+const percentile95 = values => values.sort((left, right) => left - right)[Math.ceil(values.length * .95) - 1];
+const definitions = Object.freeze(Array.from({ length: 10000 }, (_, index) => Object.freeze({
+  id: `metric.${String(index).padStart(5, "0")}`, kind: "gauge", privacy: "public"
+})));
+const telemetry = createTelemetryStore(definitions, 0), telemetryDurations = [];
+for (let frame = 0; frame < 160; frame += 1) {
+  const start = performance.now();
+  beginTelemetryFrame(telemetry);
+  for (let index = 0; index < 100; index += 1)
+    recordTelemetryValue(telemetry, (index * 97 + frame) % 10000, index);
+  telemetryDurations.push(performance.now() - start);
+}
+destroyTelemetryStore(telemetry);
+const pages = Object.freeze(Array.from({ length: 1024 }, () => new Uint8Array(4096)));
+const tree = createStateHashTree(pages), replacement = new Uint8Array(4096), stateDurations = [];
+for (let frame = 0; frame < 160; frame += 1) {
+  replacement[0] = frame & 255;
+  const start = performance.now();
+  replaceStateHashPage(tree, frame % 1024, replacement);
+  stateDurations.push(performance.now() - start);
+}
+destroyStateHashTree(tree);
+const evidence = Object.freeze({
+  telemetryP95: percentile95(telemetryDurations), stateUpdateP95: percentile95(stateDurations),
+  telemetryMax: Math.max(...telemetryDurations), stateUpdateMax: Math.max(...stateDurations)
+});
+const status = document.querySelector("#status");
+status.dataset.evidence = JSON.stringify(evidence);
+status.textContent = "complete";
+</script></body></html>

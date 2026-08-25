@@ -1,0 +1,13 @@
+{
+  "sequence": 15,
+  "to": "experimental",
+  "actor": "publication-integrity-verifier",
+  "timestamp": "2026-08-24T04:45:00.000Z",
+  "rationale": "Canonical catalog regeneration added the required evidenceSchema v2 field that candidate publication preparation had omitted, making the immutable publication receipt disagree with the governed catalog. Runtime, tests, manifest, facade, registry, evidence, and UI integration remain valid and production-green. Approval is revoked append-only while the publisher regenerates an idempotent same-request publication plan whose catalog bytes exactly match the canonical generator.",
+  "artifactHash": "5c1f92d6a0132d0b8aa8985419e0fda00faa8ad7d405b56d5b97fc2a88432722",
+  "evidenceHashes": [
+    "d4b8da77323968c7b7f0d9e0240689e456dddc72ade56bc08ec29a343c1536ea",
+    "f5383b02192be30ab66f1bc05a2f101ca217516e49971017f772a0c8ab63c2fb"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

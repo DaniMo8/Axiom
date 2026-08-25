@@ -1,0 +1,11 @@
+Universal Base Characters Kit — Standard FREE version
+Models by Quaternius
+Source: https://quaternius.com/packs/universalbasecharacters.html
+
+License: CC0 1.0 Universal — Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The original Standard package contains a portion of the Universal Base Characters
+models. The paid Source package contains additional models, rigged Blender sources,
+and engine projects. This Axiom workbench uses the freely distributed Standard glTF
+character and retains this provenance alongside the derived Blender and GLB files.

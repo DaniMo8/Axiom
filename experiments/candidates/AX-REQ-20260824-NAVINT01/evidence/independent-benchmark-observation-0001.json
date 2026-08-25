@@ -1,0 +1,34 @@
+{
+  "format": "AXNAVINDEPENDENTOBS1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "capturedAt": "2026-08-25T03:10:00.000Z",
+  "reviewer": "axiom-rewrite-primary-agent",
+  "environment": "win32-x64-node-22.21.0",
+  "operation": "recompute-and-assess-product-freshness",
+  "corpus": {
+    "intentCount": 10000,
+    "bounds": 2000,
+    "surface": 2000,
+    "modifier": 2000,
+    "obstacle": 2000,
+    "link": 2000
+  },
+  "warmups": 5,
+  "samples": 30,
+  "unit": "milliseconds",
+  "p50": 134.7945,
+  "p95": 215.0306,
+  "p99": 292.937,
+  "maximum": 292.937,
+  "provisionalBudgetP95": 250,
+  "passedThisObservation": true,
+  "authoredAttemptP95": 106.2352,
+  "decision": "retain-experimental-requires-calibration",
+  "rationale": "The independent run passes the provisional ceiling but is approximately twice the authored attempt P95 and has a maximum above the P95 budget. One local pass is insufficient to claim stable calibrated performance or lifecycle verification.",
+  "gates": {
+    "focusedTests": "7-of-7-passed",
+    "typecheckExperiments": "passed",
+    "experimentsVerify": "passed",
+    "governance": "passed-1902-production-exports"
+  }
+}

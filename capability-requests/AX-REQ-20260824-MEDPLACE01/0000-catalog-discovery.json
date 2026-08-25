@@ -1,0 +1,579 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "catalogHash": "d4b8da77323968c7b7f0d9e0240689e456dddc72ade56bc08ec29a343c1536ea",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "atomic scene audio emitter asset placement",
+      "domain": "scene",
+      "catalogHash": "d4b8da77323968c7b7f0d9e0240689e456dddc72ade56bc08ec29a343c1536ea",
+      "totalMatches": 447,
+      "matches": [
+        {
+          "id": "AX-APP-063",
+          "name": "commitSceneFlowEngineReplacement",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-flow-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene",
+            "name:placement"
+          ]
+        },
+        {
+          "id": "AX-APP-062",
+          "name": "commitSceneEngineReplacement",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/scene-handoff.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 112,
+          "reasons": [
+            "name:scene",
+            "domain:scene",
+            "source:scene",
+            "name:placement"
+          ]
+        },
+        {
+          "id": "AX-FLW-001",
+          "name": "createSceneRollbackToken",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-rollback-token.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-002",
+          "name": "encodeSceneRollbackToken",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-rollback-token.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-003",
+          "name": "decodeSceneRollbackToken",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-rollback-token.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-004",
+          "name": "createSceneFlowState",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-flow-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-005",
+          "name": "readSceneFlowState",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-flow-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-006",
+          "name": "destroySceneFlowState",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-flow-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-018",
+          "name": "commitSceneFlowFlags",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-flow-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-SCN-001",
+          "name": "createSceneGraph",
+          "domain": "scene",
+          "capability": "scene",
+          "source": "src/scene/scene-graph.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "cosmetic vfx asset scene component placement",
+      "domain": "scene",
+      "catalogHash": "d4b8da77323968c7b7f0d9e0240689e456dddc72ade56bc08ec29a343c1536ea",
+      "totalMatches": 447,
+      "matches": [
+        {
+          "id": "AX-APP-063",
+          "name": "commitSceneFlowEngineReplacement",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-flow-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 144,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene",
+            "name:placement"
+          ]
+        },
+        {
+          "id": "AX-APP-062",
+          "name": "commitSceneEngineReplacement",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/scene-handoff.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 112,
+          "reasons": [
+            "name:scene",
+            "domain:scene",
+            "source:scene",
+            "name:placement"
+          ]
+        },
+        {
+          "id": "AX-APP-123",
+          "name": "setSceneCosmeticParticleField",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/scene-runtime.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 112,
+          "reasons": [
+            "name:cosmetic",
+            "name:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-APP-124",
+          "name": "readSceneCosmeticParticleSnapshot",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/scene-runtime.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 112,
+          "reasons": [
+            "name:cosmetic",
+            "name:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-APP-149",
+          "name": "setSceneCosmeticParticleTranslation",
+          "domain": "scene",
+          "capability": "app",
+          "source": "src/app/scene-runtime.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 112,
+          "reasons": [
+            "name:cosmetic",
+            "name:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-001",
+          "name": "createSceneRollbackToken",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-rollback-token.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-002",
+          "name": "encodeSceneRollbackToken",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-rollback-token.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-003",
+          "name": "decodeSceneRollbackToken",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-rollback-token.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-004",
+          "name": "createSceneFlowState",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-flow-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        },
+        {
+          "id": "AX-FLW-005",
+          "name": "readSceneFlowState",
+          "domain": "scene",
+          "capability": "scene-flow",
+          "source": "src/scene-flow/scene-flow-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 104,
+          "reasons": [
+            "name:scene",
+            "capability:scene",
+            "domain:scene",
+            "source:scene"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "create world entity add component",
+      "domain": "scene",
+      "catalogHash": "d4b8da77323968c7b7f0d9e0240689e456dddc72ade56bc08ec29a343c1536ea",
+      "totalMatches": 184,
+      "matches": [
+        {
+          "id": "AX-WLD-021",
+          "name": "addWorldEntityComponent",
+          "domain": "scene",
+          "capability": "world",
+          "source": "src/world/world-scene-session.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 200,
+          "reasons": [
+            "name:world",
+            "capability:world",
+            "source:world",
+            "name:entity",
+            "name:add",
+            "name:component"
+          ]
+        },
+        {
+          "id": "AX-WLD-014",
+          "name": "createWorldEntity",
+          "domain": "scene",
+          "capability": "world",
+          "source": "src/world/world-scene-session.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 160,
+          "reasons": [
+            "name:create",
+            "name:world",
+            "capability:world",
+            "source:world",
+            "name:entity"
+          ]
+        },
+        {
+          "id": "AX-WLD-022",
+          "name": "removeWorldEntityComponent",
+          "domain": "scene",
+          "capability": "world",
+          "source": "src/world/world-scene-session.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 160,
+          "reasons": [
+            "name:world",
+            "capability:world",
+            "source:world",
+            "name:entity",
+            "name:component"
+          ]
+        },
+        {
+          "id": "AX-WLD-023",
+          "name": "resetWorldEntityComponent",
+          "domain": "scene",
+          "capability": "world",
+          "source": "src/world/world-scene-session.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 160,
+          "reasons": [
+            "name:world",
+            "capability:world",
+            "source:world",
+            "name:entity",
+            "name:component"
+          ]
+        },
+        {
+          "id": "AX-WLD-066",
+          "name": "queryWorldComponentIdentity",
+          "domain": "scene",
+          "capability": "world",
+          "source": "src/world/world-scene-authority-v2.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 160,
+          "reasons": [
+            "name:world",
+            "capability:world",
+            "source:world",
+            "name:entity",
+            "name:component"
+          ]
+        },
+        {
+          "id": "AX-ENT-001",
+          "name": "compileEntityWorld",
+          "domain": "scene",
+          "capability": "entity",
+          "source": "src/entity/entity-world.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 128,
+          "reasons": [
+            "name:world",
+            "source:world",
+            "name:entity",
+            "capability:entity",
+            "source:entity"
+          ]
+        },
+        {
+          "id": "AX-ENT-003",
+          "name": "readEntityWorldSnapshot",
+          "domain": "scene",
+          "capability": "entity",
+          "source": "src/entity/entity-world.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 128,
+          "reasons": [
+            "name:world",
+            "source:world",
+            "name:entity",
+            "capability:entity",
+            "source:entity"
+          ]
+        },
+        {
+          "id": "AX-ENT-004",
+          "name": "destroyEntityWorld",
+          "domain": "scene",
+          "capability": "entity",
+          "source": "src/entity/entity-world.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 128,
+          "reasons": [
+            "name:world",
+            "source:world",
+            "name:entity",
+            "capability:entity",
+            "source:entity"
+          ]
+        },
+        {
+          "id": "AX-ENT-013",
+          "name": "createSceneEntityBinding",
+          "domain": "scene",
+          "capability": "entity",
+          "source": "src/entity/scene-entity-binding.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 120,
+          "reasons": [
+            "name:create",
+            "name:entity",
+            "capability:entity",
+            "source:entity"
+          ]
+        },
+        {
+          "id": "AX-WLD-008",
+          "name": "createWorldSceneSession",
+          "domain": "scene",
+          "capability": "world",
+          "source": "src/world/world-scene-session.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 120,
+          "reasons": [
+            "name:create",
+            "name:world",
+            "capability:world",
+            "source:world"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "requestPrefabPlacement",
+      "domain": "scene",
+      "catalogHash": "d4b8da77323968c7b7f0d9e0240689e456dddc72ade56bc08ec29a343c1536ea",
+      "totalMatches": 0,
+      "matches": []
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-MEDPLACE01",
+    "catalogHash": "d4b8da77323968c7b7f0d9e0240689e456dddc72ade56bc08ec29a343c1536ea",
+    "searchHashes": [
+      "782dbe21987bea4c120c56e510def33b49ab35105af281f620756563f733ba51",
+      "dda61ca40804593685a50ae5405e3c2760c20038daa4a2bb95efbfd01a7648be",
+      "76eca51900293ef2c3fac0ce896c24668286f48f86c8ba9fbf00ffb697ed6f39",
+      "f4afba1c2c316f60165a76225fd400807a43e54c74eb5942b2cec3c64e419f3e"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-WLD-014",
+          "AX-WLD-021"
+        ],
+        "blockingConstraints": [
+          "ownership",
+          "effects"
+        ],
+        "rationale": "Creating an entity and adding a media component separately would consume multiple revisions, permit partial authoring state, and still lacks governed Audio Source and VFX Emitter schemas.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-WLD-014",
+            "name": "createWorldEntity",
+            "domain": "scene",
+            "capability": "world",
+            "source": "src/world/world-scene-session.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-WLD-021",
+            "name": "addWorldEntityComponent",
+            "domain": "scene",
+            "capability": "world",
+            "source": "src/world/world-scene-session.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "472633eb6a4baaa46ead783c8d3e4375f760398c73d9e1c6aa30fff3a776b6b5"
+  }
+}

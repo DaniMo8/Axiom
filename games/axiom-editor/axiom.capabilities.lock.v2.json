@@ -1,0 +1,98 @@
+{
+  "format": "AXCAPLOCK2",
+  "projectId": "0198e999-5c00-7000-8000-000000000002",
+  "revision": 2,
+  "axiomApiVersion": "AXIOM_API_1",
+  "capabilities": [
+    {
+      "contractId": "AX-AST-143",
+      "version": "1.0.0",
+      "publicationHash": "cf56e05b18a76b4c9dbcdf912ef4980848d83fa2884659634d305e8268e4e36a",
+      "artifactHash": "0f837f13858431051b536f8283e1a933f53f2a2770e0864812f5d5e6aff900ae",
+      "evidenceHash": "fd279fce747b4549ed06fdf2ec87e2e56eb208780512f9b5a1a0e58d0cd12292",
+      "files": [
+        {
+          "target": "Documentation/APPROVED_FUNCTIONS.md",
+          "sha256": "2da0754496d2d8902f96d76e8aff070c6f344bf32ce4d2ecf8f1bc3e2181cf2f"
+        },
+        {
+          "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+          "sha256": "d4b8da77323968c7b7f0d9e0240689e456dddc72ade56bc08ec29a343c1536ea"
+        },
+        {
+          "target": "production-modules.json",
+          "sha256": "8f9969404c37188e905ccfde4278bf88d5c82a96c2594b022773e2825db85cbd"
+        },
+        {
+          "target": "src/assets/typed-asset-placement.ts",
+          "sha256": "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3"
+        },
+        {
+          "target": "tests/typed-asset-placement.test.mjs",
+          "sha256": "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d"
+        },
+        {
+          "target": "validated/asset/typed-scene-placement/AX-AST-143/capability.json",
+          "sha256": "5a44996ce8653675ee4cc16ba9180bb08379cbc1db9946d181544b427569dfae"
+        },
+        {
+          "target": "validated/asset/typed-scene-placement/AX-AST-143/evidence.json",
+          "sha256": "fd279fce747b4549ed06fdf2ec87e2e56eb208780512f9b5a1a0e58d0cd12292"
+        },
+        {
+          "target": "validated/facades/asset.mjs",
+          "sha256": "f9bea3dbcfa0fe77621014a8553b80826a7f9f30188928cbcb47acc29fc438e4"
+        },
+        {
+          "target": "validated/import-map.json",
+          "sha256": "29a5c45581261707e0046338af5244b004df1416b7b376c9610460125761b450"
+        }
+      ]
+    },
+    {
+      "contractId": "AX-WLD-068",
+      "version": "1.0.0",
+      "publicationHash": "314668f67232d107efe6bd3722d2ce155bff91bfba3f8bd03dd84e7e14c5f571",
+      "artifactHash": "a8115ca3e91f2508a354bb9e31d7279e198878cc6697bca58f308ce13e393f76",
+      "evidenceHash": "b2a2ec6d50045b14fa1acf914eef536ca9ab7c4cba3de33ebd7447b99ae592dd",
+      "files": [
+        {
+          "target": "Documentation/APPROVED_FUNCTIONS.md",
+          "sha256": "786d578d133756ed1d4a247f6d2094d748ab3ba8ed6c2f914121a83954af48c1"
+        },
+        {
+          "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+          "sha256": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254"
+        },
+        {
+          "target": "production-modules.json",
+          "sha256": "0d7c884257d50fc5e7a2b9d40eb46b011e83e8f015d8a6a0a098785eaa786099"
+        },
+        {
+          "target": "src/world/world-media-emitter-placement.ts",
+          "sha256": "5288cb6fc8698b304886959b3214fcfdc86a7c48b10bbbf5c1f6963972a1182e"
+        },
+        {
+          "target": "tests/world-media-emitter-placement.test.mjs",
+          "sha256": "d2e80e32276a2c79f1c09bdb0b347b3db1605734951c4512184f3cc989e2080d"
+        },
+        {
+          "target": "validated/facades/scene.mjs",
+          "sha256": "1c209126bb31d36a9332945c59ebd381ed5fc33ed377226b6b9b12b6699cca48"
+        },
+        {
+          "target": "validated/import-map.json",
+          "sha256": "78fcdf9a46df34b716fcef2cbc4f56518fb7580be69f662268191474f676f774"
+        },
+        {
+          "target": "validated/scene/media-emitter-placement/AX-WLD-068/capability.json",
+          "sha256": "0b113f2b9920ce4d7427157af7822fb2c4ad8fc5ea92eba1caa80a2da3b5528d"
+        },
+        {
+          "target": "validated/scene/media-emitter-placement/AX-WLD-068/evidence.json",
+          "sha256": "b2a2ec6d50045b14fa1acf914eef536ca9ab7c4cba3de33ebd7447b99ae592dd"
+        }
+      ]
+    }
+  ]
+}

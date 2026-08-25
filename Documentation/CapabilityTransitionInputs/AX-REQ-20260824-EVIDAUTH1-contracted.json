@@ -1,0 +1,13 @@
+{
+  "sequence": 2,
+  "to": "contracted",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T06:50:00.000Z",
+  "rationale": "The candidate contract requires exact frozen sessions, contexts and attempts; distinct dedicated roles, actors and sessions; recent reauthentication and CSRF; exact template, generator, map, recommendation, audit and search bindings; sorted affected IDs; session and subject consumption; separate assertion-review and headless accessibility N/A receipts; honest local-development non-portability; and explicit denial of audit, capability and publication authority.",
+  "artifactHash": "4380f0533ddaf38dad3e6e7d92dbe456e93622713a524549e3dc721883e942ad",
+  "evidenceHashes": [
+    "4380f0533ddaf38dad3e6e7d92dbe456e93622713a524549e3dc721883e942ad",
+    "596928f79fc7b54bb823d10ba6766a1e7053a13cca89bbd9e6214efa34a09072"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

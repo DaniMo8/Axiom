@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Axiom convex distance benchmark</title><pre id="result">running</pre>
+<script type="module">
+import {createPhysicsConvexWorkspace,testPhysicsConvexDistance,destroyPhysicsConvexWorkspace}
+from "../dist/src/physics/convex-distance.js";
+const box=x=>new Float64Array([x-1,-1,-1,x+1,-1,-1,x-1,1,-1,x+1,1,-1,x-1,-1,1,x+1,-1,1,x-1,1,1,x+1,1,1]);
+const owner=createPhysicsConvexWorkspace(32,32),a=box(0),boxes=Array.from({length:17},(_,i)=>box(2+i/8));
+const output=new Float64Array(10),samples=[];let checksum=0;
+for(let warm=0;warm<5;warm+=1)for(let i=0;i<20000;i+=1)
+ checksum+=testPhysicsConvexDistance(owner,a,8,boxes[i%17],8,output)+output[0];
+for(let run=0;run<30;run+=1){const start=performance.now();for(let i=0;i<20000;i+=1)
+ checksum+=testPhysicsConvexDistance(owner,a,8,boxes[i%17],8,output)+output[0];samples.push(performance.now()-start);}
+samples.sort((x,y)=>x-y);const pick=p=>samples[Math.ceil(samples.length*p)-1];
+document.querySelector("#result").textContent=JSON.stringify({p50:pick(.5),p95:pick(.95),p99:pick(.99),bytes:owner.byteLength,checksum},null,2);
+destroyPhysicsConvexWorkspace(owner);
+</script>

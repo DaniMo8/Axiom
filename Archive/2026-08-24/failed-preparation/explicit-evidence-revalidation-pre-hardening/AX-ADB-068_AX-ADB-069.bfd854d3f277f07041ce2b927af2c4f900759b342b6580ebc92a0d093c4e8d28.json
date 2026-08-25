@@ -1,0 +1,146 @@
+{
+  "format": "AXCAPREVALIDATECAND1",
+  "reason": "unrecoverable-before",
+  "risk": "unrecoverable-before",
+  "batch": {
+    "contractIds": [
+      "AX-ADB-068",
+      "AX-ADB-069"
+    ],
+    "source": "src/assets/rig-validation.ts"
+  },
+  "recoveryAudit": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter.json",
+    "sha256": "86affd0c7273cd066b20bfcb5b487ff1dc610d0bc8f8e29536f7d8ff7271008b"
+  },
+  "catalog": {
+    "path": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+    "sha256": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254"
+  },
+  "facade": [
+    {
+      "path": "validated/facades/asset.mjs",
+      "sha256": "f9bea3dbcfa0fe77621014a8553b80826a7f9f30188928cbcb47acc29fc438e4"
+    }
+  ],
+  "importMap": {
+    "path": "validated/import-map.json",
+    "sha256": "78fcdf9a46df34b716fcef2cbc4f56518fb7580be69f662268191474f676f774"
+  },
+  "capabilities": [
+    {
+      "contractId": "AX-ADB-068",
+      "identitySha256": "8d5fc0b5bb258dd624de566a2937f64e79bef88155b38e91528d49fb96dbf1d7",
+      "publicIdentitySha256": "63efb86df1e63928740eeb2d7667b5501e0010da85916ac85d766d6fe91dfa74",
+      "manifest": {
+        "path": "validated/asset/rig-validation/AX-ADB-068/capability.json",
+        "sha256": "7e86588ddf57cafc5c46e184a7dc21a7554b624dbf801fb7575e681843fe4b7c"
+      },
+      "evidence": {
+        "path": "validated/asset/rig-validation/AX-ADB-068/evidence.json",
+        "sha256": "b4251dfefac11e69efdd2b11452a4dbd9e2fff344f07a02331c4c55ce5409dbd"
+      },
+      "focusedTests": [
+        "tests/rig-validation-isolation.test.mjs",
+        "tests/rig-validation.test.ts"
+      ],
+      "artifacts": [
+        {
+          "path": "src/assets/rig-validation.ts",
+          "priorEvidenceSha256": "f75b9b977cdecc8eed622648caa2257affd1bd64228bb69f45263b67b0584c9b",
+          "afterSha256": "199c7c587920531bc540783e599ec6cbcf89f93c06649b0c7eeba9fc1ec3c67e",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "tests/rig-validation.test.ts",
+          "priorEvidenceSha256": "393c332f27f9f2de096af106764458fb141f8bf69ede820939eef2c7a88f9b9c",
+          "afterSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "tests/rig-validation-isolation.test.mjs",
+          "priorEvidenceSha256": "d40176da414b2105a002f25e426fb299b50643e71fe43c99188c8544bfd42484",
+          "afterSha256": "2829117b593d5cfc9da2a8383154a658d3892e106192a6fed5bcb236eef267d3",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "Documentation/RIG_VALIDATION_SPECIFICATIONS.md",
+          "priorEvidenceSha256": "e7ac3b5f21f3ab13f8b251f5d554fd388d54ab90240d5bfaf1b90d9d3dda999c",
+          "afterSha256": "e7ac3b5f21f3ab13f8b251f5d554fd388d54ab90240d5bfaf1b90d9d3dda999c",
+          "recovery": "unchanged"
+        }
+      ]
+    },
+    {
+      "contractId": "AX-ADB-069",
+      "identitySha256": "6f78c4c0a6beeef2c0c46b76972365ba2973b1c9eade042349ac049d683fc101",
+      "publicIdentitySha256": "63efb86df1e63928740eeb2d7667b5501e0010da85916ac85d766d6fe91dfa74",
+      "manifest": {
+        "path": "validated/asset/rig-validation/AX-ADB-069/capability.json",
+        "sha256": "b7e398b24704a8000b94e995494054c740e043e5718402560bdd862d883bf58e"
+      },
+      "evidence": {
+        "path": "validated/asset/rig-validation/AX-ADB-069/evidence.json",
+        "sha256": "985fb0cf70a2e45f4e1d25952f0cc374f1720a971f6c58f97d3950c5ac4b081a"
+      },
+      "focusedTests": [
+        "tests/rig-validation-isolation.test.mjs",
+        "tests/rig-validation.test.ts"
+      ],
+      "artifacts": [
+        {
+          "path": "src/assets/rig-validation.ts",
+          "priorEvidenceSha256": "f75b9b977cdecc8eed622648caa2257affd1bd64228bb69f45263b67b0584c9b",
+          "afterSha256": "199c7c587920531bc540783e599ec6cbcf89f93c06649b0c7eeba9fc1ec3c67e",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "tests/rig-validation.test.ts",
+          "priorEvidenceSha256": "393c332f27f9f2de096af106764458fb141f8bf69ede820939eef2c7a88f9b9c",
+          "afterSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "tests/rig-validation-isolation.test.mjs",
+          "priorEvidenceSha256": "d40176da414b2105a002f25e426fb299b50643e71fe43c99188c8544bfd42484",
+          "afterSha256": "2829117b593d5cfc9da2a8383154a658d3892e106192a6fed5bcb236eef267d3",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "Documentation/RIG_VALIDATION_SPECIFICATIONS.md",
+          "priorEvidenceSha256": "e7ac3b5f21f3ab13f8b251f5d554fd388d54ab90240d5bfaf1b90d9d3dda999c",
+          "afterSha256": "e7ac3b5f21f3ab13f8b251f5d554fd388d54ab90240d5bfaf1b90d9d3dda999c",
+          "recovery": "unchanged"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "Documentation/RIG_VALIDATION_SPECIFICATIONS.md",
+      "priorEvidenceSha256": "e7ac3b5f21f3ab13f8b251f5d554fd388d54ab90240d5bfaf1b90d9d3dda999c",
+      "afterSha256": "e7ac3b5f21f3ab13f8b251f5d554fd388d54ab90240d5bfaf1b90d9d3dda999c",
+      "recovery": "unchanged"
+    },
+    {
+      "path": "src/assets/rig-validation.ts",
+      "priorEvidenceSha256": "f75b9b977cdecc8eed622648caa2257affd1bd64228bb69f45263b67b0584c9b",
+      "afterSha256": "199c7c587920531bc540783e599ec6cbcf89f93c06649b0c7eeba9fc1ec3c67e",
+      "recovery": "unrecoverable"
+    },
+    {
+      "path": "tests/rig-validation-isolation.test.mjs",
+      "priorEvidenceSha256": "d40176da414b2105a002f25e426fb299b50643e71fe43c99188c8544bfd42484",
+      "afterSha256": "2829117b593d5cfc9da2a8383154a658d3892e106192a6fed5bcb236eef267d3",
+      "recovery": "unrecoverable"
+    },
+    {
+      "path": "tests/rig-validation.test.ts",
+      "priorEvidenceSha256": "393c332f27f9f2de096af106764458fb141f8bf69ede820939eef2c7a88f9b9c",
+      "afterSha256": "662653417562f555aca1727cd1a53e2ffc490a35a174b30e0b679df97b9b93ab",
+      "recovery": "unrecoverable"
+    }
+  ],
+  "semanticEquality": "not-established",
+  "requiredDecision": "full-fresh-independent-reapproval"
+}

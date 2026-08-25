@@ -1,0 +1,61 @@
+{
+  "format": "AXCAPCANDGATEPLAN1",
+  "requestId": "AX-REQ-20260824-ASPLACE01",
+  "contractId": "AX-AST-143",
+  "gates": [
+    {
+      "gate": "governance",
+      "runner": "npm-script",
+      "args": ["governance"],
+      "rationale": "Production import approval, contract identity, source style, and repository governance are checked before candidate approval."
+    },
+    {
+      "gate": "contract",
+      "runner": "candidate-test",
+      "args": ["candidate/typed-asset-placement.test.mjs"],
+      "rationale": "The isolated suite exercises the typed preview, frozen factory, exact placement policy, Scene fence, and canonical receipt contract."
+    },
+    {
+      "gate": "failureRollback",
+      "runner": "candidate-test",
+      "args": ["candidate/typed-asset-placement.test.mjs"],
+      "rationale": "The isolated suite proves stale rejection before delegation, actual-session drift without mutation, tri-state uncertainty, same-adapter retry, and delayed outcome reconciliation."
+    },
+    {
+      "gate": "determinism",
+      "runner": "candidate-test",
+      "args": ["candidate/typed-asset-placement.test.mjs"],
+      "rationale": "The isolated suite proves record-order stability and digest sensitivity for every bound Asset, Scene, validation, and placement field."
+    },
+    {
+      "gate": "playIsolation",
+      "runner": "candidate-test",
+      "args": ["candidate/typed-asset-placement.test.mjs"],
+      "rationale": "The candidate suite executes without Play or runtime owners and permits Scene mutation only through the supplied authoring command adapter."
+    },
+    {
+      "gate": "standalone",
+      "runner": "npm-script",
+      "args": ["standalone:verify"],
+      "rationale": "The standalone verifier proves current exported games remain reproducible while this editor-only capability stays excluded from runtime output."
+    },
+    {
+      "gate": "compatibility",
+      "runner": "npm-script",
+      "args": ["typecheck:all"],
+      "rationale": "All production, tests, tools, and experiment TypeScript contracts compile, including the exact five-argument bound prepare fixture."
+    },
+    {
+      "gate": "securityLicense",
+      "runner": "candidate-test",
+      "args": ["candidate/typed-asset-placement.test.mjs"],
+      "rationale": "The project-owned isolated source rejects hostile accessors, sparse and foreign containers, forged previews, malformed outcomes, and identity collisions."
+    },
+    {
+      "gate": "productionLayout",
+      "runner": "production-layout",
+      "args": [],
+      "rationale": "The candidate runtime and complete test suite execute from their declared production targets in a clean isolated layout, proving there are no experiment-relative dependencies or fallback-only imports."
+    }
+  ]
+}

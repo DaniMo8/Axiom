@@ -1,0 +1,120 @@
+{
+  "schema": "axiom.validated-capability-evidence/v2",
+  "contractId": "AX-AST-125",
+  "exportName": "replaceAssetValidationEvidence",
+  "version": "1.0.0",
+  "capabilityManifest": {
+    "path": "validated/asset/validation-evidence/AX-AST-125/capability.json",
+    "sha256": "05fbbe0509b34dde110f2bc95110d1eebd1d65a29e383af8069d8699816e09e0"
+  },
+  "artifacts": [
+    {
+      "kind": "implementation",
+      "path": "src/assets/asset-validation-evidence.ts",
+      "sha256": "4541f59df504aea2d042690a27d2c3e0a3d17e23182867f6a0c24cde279d0588"
+    },
+    {
+      "kind": "test",
+      "path": "tests/asset-validation-evidence.test.ts",
+      "sha256": "19e20823f95eb068dde8b71d328e0dfb7d76684a5565b2b65e35a7eea37ff4ad"
+    },
+    {
+      "kind": "test",
+      "path": "tests/asset-validation-evidence-isolation.test.mjs",
+      "sha256": "86370455c45721eb19966eb890b1b80edf1c1cf2009de63734990ad5ffb4bc14"
+    },
+    {
+      "kind": "specification",
+      "path": "Documentation/ASSET_VALIDATION_EVIDENCE_SPECIFICATION.md",
+      "sha256": "5bd581c0b948712ccd70dbf4246b157e274f145fe498b394857f121fe4dbd5c2"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "accessibility",
+      "status": "not-applicable",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/accessibility.json",
+        "sha256": "dd943cbf824aac30fda7ab4e45956328c207c9de7a3059d907a451d3db81b8e4"
+      }
+    },
+    {
+      "gate": "compatibility",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/compatibility.json",
+        "sha256": "ecc4af7de6f989190613dc46f1eb8ffe29fc37c726a7c2a9119cf8d2bf311b17"
+      }
+    },
+    {
+      "gate": "contract",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/contract.json",
+        "sha256": "6fe1bcda3a7896bb7f24f6f4ed98f6ba137ee5d561f97995d2173d56fd947177"
+      }
+    },
+    {
+      "gate": "determinism",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/determinism.json",
+        "sha256": "180aa7294160fcf6125e974db411b5be3f2871184545276256e503a7fffdc270"
+      }
+    },
+    {
+      "gate": "failureRollback",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/failureRollback.json",
+        "sha256": "51e80610b38aeff97bfadc87c7668911f19e581251126eed9adc299e00b835a6"
+      }
+    },
+    {
+      "gate": "governance",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/governance.json",
+        "sha256": "d32fd07f3bdaf9334dc6e0bd977fee735a98a28d26f50b7be8461661ae8dac69"
+      }
+    },
+    {
+      "gate": "playIsolation",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/playIsolation.json",
+        "sha256": "b4fc87593762e5abd3b59b760005bcf7ff04c9308e7f1d5716736954927ea60b"
+      }
+    },
+    {
+      "gate": "securityLicense",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/securityLicense.json",
+        "sha256": "0e9c3e49921f5913ab99544b55bc16847644da27ab3ce4027617f6a926dc8039"
+      }
+    },
+    {
+      "gate": "standalone",
+      "status": "passed",
+      "receipt": {
+        "path": "Documentation/CapabilityMigrationEvidence/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/gates/standalone.json",
+        "sha256": "e9eabeee92eddc95716f4acfa7a73272ca48ed67241d93a8c0cd142820e9af95"
+      }
+    }
+  ],
+  "benchmark": {
+    "classification": "not-sensitive",
+    "receipt": null
+  },
+  "review": {
+    "kind": "registry-migration",
+    "requestId": null,
+    "policyVersion": "AXCAP-POLICY-2",
+    "bundleHash": "dbe48da3beb802a12513e13ec3eaaafe1f4dec52fbe9f52efa149df841ebf3d7",
+    "receipt": {
+      "path": "Documentation/CapabilityMigrationReviews/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/review.json",
+      "sha256": "25d66791eacb68e8ad737a277e33999cf8c2e7ef7f5c711a135f0e83657f4ccf"
+    }
+  }
+}

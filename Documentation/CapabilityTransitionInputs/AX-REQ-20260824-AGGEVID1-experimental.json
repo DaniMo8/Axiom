@@ -1,0 +1,6 @@
+{
+  "sequence": 3, "to": "experimental", "actor": "axiom-rewrite-agent", "timestamp": "2026-08-24T07:35:00.000Z",
+  "rationale": "Implemented the aggregate loader and Project-lock binding only beneath the isolated candidate. Focused tests cover complete loading, aggregate identity, direct-E rejection, mixed release IDs and substituted E. Candidate remains non-production-importable pending expanded hostile tests, benchmark, fixed gates and independent review.",
+  "artifactHash": "ae55e3444801f57d0b52a49153ce90a2bdcd1c97166d8a20c4cae145d5892535",
+  "evidenceHashes": ["ae55e3444801f57d0b52a49153ce90a2bdcd1c97166d8a20c4cae145d5892535", "b5f627a29967480d2517d3059511ab2b703220a476a10c85893c94a065142417", "cd34fd6f720b8ec6c3adeacbaa89c5b539138c10357c669030aeca1bc3a17014"], "policyVersion": "AXCAP-POLICY-2"
+}

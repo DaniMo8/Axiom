@@ -1,0 +1,13 @@
+{
+  "sequence": 6,
+  "to": "experimental",
+  "actor": "publication-preflight",
+  "timestamp": "2026-08-24T01:30:00.000Z",
+  "rationale": "Atomic publication preflight rejected the reviewed manifest because its boundary used the noncanonical value command instead of authoring-command. No production target was mutated. The prior approval remains historical evidence but is revoked for publication; the corrected manifest and regenerated exact staging bundle require fresh gates and independent review.",
+  "artifactHash": "759a8ee320c93a17b75e843c7fc64cb49dd0628fbd2d282f56c3c3dd171acc26",
+  "evidenceHashes": [
+    "3abdcf5b530842eb740cd31d29fa7a5a2786458cf6fcbb5459e8989c163febc9",
+    "cc466836e58f03e55ee9f1e209af287c280bbe9e22cebfdf5732c06645c9b72c"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

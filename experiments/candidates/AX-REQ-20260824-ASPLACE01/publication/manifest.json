@@ -1,0 +1,53 @@
+{
+  "schema": "axiom.validated-capability/v1",
+  "contractId": "AX-AST-143",
+  "exportName": "createTypedAssetPlacementCapability",
+  "version": "1.0.0",
+  "status": "approved",
+  "workflow": "asset",
+  "capability": "typed-scene-placement",
+  "boundary": "authoring-command",
+  "source": "src/assets/typed-asset-placement.ts",
+  "facade": "validated/facades/asset.mjs",
+  "signature": "createTypedAssetPlacementCapability(digest: TypedPlacementDigestAdapter, commit: TypedPlacementSceneCommand, lookup: TypedPlacementOutcomeLookup): TypedAssetPlacementCapability",
+  "ownership": "Binds frozen adapter functions, copies exact frozen Asset snapshots and drafts, retains only opaque authentic preview and attempt state, and returns frozen previews and receipts without mutable catalog, DOM, or Scene aliases.",
+  "allocations": "Preparation copies at most 100,000 bounded Asset projection records and digest bytes; commit copies one current projection and at most 4,096 receipt Entity IDs; reconciliation owns one canonical receipt.",
+  "complexity": "O(N) preparation and pre-commit validation for N Asset records, followed by one revision-fenced Scene command; O(E) outcome validation for E requested entities; O(1) reconciliation state lookup.",
+  "determinism": "Equal canonical Asset authority, selected identity, Scene identity/revision, placement draft, and SHA-256 adapter produce the same intent; durable adapter outcomes produce one cached canonical receipt.",
+  "dependencies": [
+    "AX-APP-412",
+    "AX-APP-481"
+  ],
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "standalone-authoring-excluded"
+  ],
+  "errors": [
+    "invalid-or-hostile-asset-authority",
+    "incompatible-or-unvalidated-asset",
+    "stale-asset-or-scene-authority",
+    "foreign-preview-or-adapter",
+    "unknown-or-malformed-durable-outcome",
+    "duplicate-attempt-authority"
+  ],
+  "performance": {
+    "class": "not-sensitive",
+    "budget": "Editor-only bounded linear work over at most 100,000 Asset records and 4,096 placed Entity IDs; never called from frame or tick paths."
+  },
+  "evidence": [
+    {
+      "path": "src/assets/typed-asset-placement.ts",
+      "sha256": "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3"
+    },
+    {
+      "path": "tests/typed-asset-placement.test.mjs",
+      "sha256": "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d"
+    },
+    {
+      "path": "Documentation/TYPED_ASSET_PLACEMENT_SPECIFICATION.md",
+      "sha256": "5b9d7a03f5de003d070b18758eeb56845230d74d5251bd3a8bd1293e2f1503d3"
+    }
+  ],
+  "deprecation": null
+}

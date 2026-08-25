@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>M28 3D portal-frustum browser evidence</title>
+<pre id="result">running</pre>
+<script type="module">
+  import {
+    measurePortalFrustum3dCorpus,
+    measureRandomPortalFrustum3d,
+    measureRotatedPortalFrustum3d,
+  } from "/dist/experiments/portal-frustum-3d-lab.js?v=2";
+  const started = performance.now();
+  const randomized = measureRandomPortalFrustum3d(5_000);
+  const elapsedMilliseconds = performance.now() - started;
+  const rotatedStarted = performance.now();
+  const rotated = measureRotatedPortalFrustum3d(3_000);
+  const rotatedElapsedMilliseconds = performance.now() - rotatedStarted;
+  document.querySelector("#result").textContent = JSON.stringify({
+    reference: measurePortalFrustum3dCorpus(),
+    randomized,
+    rotated,
+    elapsedMilliseconds,
+    microsecondsPerCase: elapsedMilliseconds * 1_000 / randomized.cases,
+    rotatedElapsedMilliseconds,
+    rotatedMicrosecondsPerCase: rotatedElapsedMilliseconds * 1_000 / rotated.cases,
+  }, null, 2);
+</script>

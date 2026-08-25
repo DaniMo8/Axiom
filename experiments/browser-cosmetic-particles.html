@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Axiom cosmetic particle benchmark</title></head><body>
+<output id="result">pending</output><script type="module">
+import {createCosmeticParticleField,destroyCosmeticParticleField,writeCosmeticParticleInstances}
+from "../dist/src/particles/cosmetic-particle-field.js";
+const field=createCosmeticParticleField(Object.freeze({kind:"rain",seed:0xa71030,columns:4,rows:4,slotsPerCell:256,cellSize:4,
+verticalSpan:20,lifetimeTicks:240,speed:8,windX:1,windZ:.2})),output=new Float32Array(field.capacity*4),samples=[];
+for(let run=0;run<30;run+=1){const start=performance.now();writeCosmeticParticleInstances(field,run,output);samples.push(performance.now()-start);}
+samples.sort((a,b)=>a-b);const at=value=>samples[Math.ceil(samples.length*value)-1];document.querySelector("#result").textContent=JSON.stringify({
+capacity:field.capacity,bytes:field.byteLength+output.byteLength,p50:at(.5),p95:at(.95),p99:at(.99)});destroyCosmeticParticleField(field);
+</script></body></html>

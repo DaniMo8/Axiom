@@ -1,0 +1,76 @@
+{
+  "format": "AXCAPCANDBUNDLE1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "request": {
+    "path": "capability-requests/AX-REQ-20260824-MEDPLACE01/0001-request-created.json",
+    "sha256": "fdf88fecaf1c0d1339ef42bcd688e2b434864fe734606aae0e598a90ae14a3d7"
+  },
+  "candidate": {
+    "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/candidate.json",
+    "sha256": "f0c67be9b88fc0765f003abaf63cfb61e54212e52bc67bc0e70b955a21146d4c"
+  },
+  "publication": {
+    "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/publication.json",
+    "sha256": "314668f67232d107efe6bd3722d2ce155bff91bfba3f8bd03dd84e7e14c5f571"
+  },
+  "manifests": [
+    {
+      "contractId": "AX-WLD-068",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/publication/manifest.json",
+      "sha256": "0b113f2b9920ce4d7427157af7822fb2c4ad8fc5ea92eba1caa80a2da3b5528d"
+    }
+  ],
+  "gateReceipts": [
+    {
+      "gate": "accessibility",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/gates/accessibility.json",
+      "sha256": "20d920a2fa3cc6de167d2b419dca51d9bfcd354a519fbf51872764482f5035d9"
+    },
+    {
+      "gate": "compatibility",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/gates/compatibility.json",
+      "sha256": "878faa8b4e6d34d66f616cc5dac084b2f12dbabd3f1fb500f5786df9bad1cb60"
+    },
+    {
+      "gate": "contract",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/gates/contract.json",
+      "sha256": "5caee2d577609ba742d61450cd949232a6a3863fb3034b8c69cdeb6f0a50a2e1"
+    },
+    {
+      "gate": "determinism",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/gates/determinism.json",
+      "sha256": "d83acfb81385948866d2f9b1cd5fc823a0873a349971e2ac96fade1ef1303271"
+    },
+    {
+      "gate": "failureRollback",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/gates/failureRollback.json",
+      "sha256": "79df071791424f73820173aac95ca09f125cd6428bbd8bf9548d7209739c758b"
+    },
+    {
+      "gate": "governance",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/gates/governance.json",
+      "sha256": "014971c2ae70a780aadd7f98aa4df0c30ab0864373197d0b9366d3b80a564fe6"
+    },
+    {
+      "gate": "playIsolation",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/gates/playIsolation.json",
+      "sha256": "4fd9d3ee695081bc195a571a9a24675b1e172d77873715a8ddd9ccfcb8378758"
+    },
+    {
+      "gate": "productionLayout",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/gates/productionLayout.json",
+      "sha256": "381ed4090769e91a0dfb767bcba22f67c9046bf65b84de4fdb4f7e8a663d1c5c"
+    },
+    {
+      "gate": "securityLicense",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/gates/securityLicense.json",
+      "sha256": "cd752523206bd58f9a18f4fb1fa8912bb337002becd9fa36c9fb9939d044e7ef"
+    },
+    {
+      "gate": "standalone",
+      "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/gates/standalone.json",
+      "sha256": "07e3f8e52a4420b01c08035e37893b64cc29d8599fbee7072f30c9b6d20037c1"
+    }
+  ],
+  "benchmark": null
+}

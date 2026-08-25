@@ -1,0 +1,35 @@
+{
+  "format": "AXCAPASSERTREVIEW1",
+  "decision": "recommended",
+  "scope": "supporting-assertion-attribution-only",
+  "assertionMap": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-assertions.json",
+    "sha256": "8f22f7864094e0f6a009a91a7f9e81d82b8a2cfbb21df2b7c316f83cc8f6d1a5"
+  },
+  "assertionMapTemplateSha256": "3f9a34922406a6bf9cb9225142c629e6f8ff235c135d4cf966f13c5a38ccabbd",
+  "descriptorTemplate": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-assertion-template.json",
+    "sha256": "30cd48b2419d9fcd63055c5c89bbd028994b03628c94ff730bdff07c42a544cf"
+  },
+  "generator": {
+    "path": "tools/build-formatter-assertion-map.mjs",
+    "sha256": "e1d5956da57a1c47894fb896ef75552b292a39c7833534b2f9493d05a3509491"
+  },
+  "reviewer": {
+    "actorId": "subagent:evidence-v2-review",
+    "role": "independent-assertion-map-reviewer",
+    "sessionId": "019c5d94-8661-7c34-8b45-5508b52c67ec",
+    "environment": "local-development",
+    "assurance": "unauthenticated",
+    "portable": false
+  },
+  "reviewedAt": "2026-08-24T06:27:36.097Z",
+  "rationale": "Exact test names, locators, source and test hashes, declaration bindings, module consumers, curated gate attribution, gate dimensions, canonical descriptor authority, and generator structural validation were independently inspected. The prior AX-WLD-068 undo and redo securityLicense overclaim is removed. This recommendation is limited to the truthfulness of supporting assertion attribution.",
+  "limitations": {
+    "accessibilityWaiverGranted": false,
+    "auditEligibilityGranted": false,
+    "capabilityApprovalGranted": false,
+    "publicationAuthorized": false,
+    "portableAuthorization": false
+  }
+}

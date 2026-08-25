@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>M24 modifier expiry benchmark</title><pre id="result">running</pre>
+<script type="module">
+import {createGameDataSchema,destroyGameDataSchema} from "../dist-experiments/src/game-data/game-data-schema.js";
+import {candidateAllocateTypedGameDataOwner,candidateBeginTypedGameDataTransaction,candidateCommitTypedGameDataTransaction,
+candidateCreateTypedGameDataStore,candidateDestroyTypedGameDataStore,candidateUpsertTypedGameDataModifier}
+from "../dist-experiments/experiments/game-data-typed-store-candidate.js";
+const id=value=>value.toString(16).padStart(32,"0"), definition=createGameDataSchema(Object.freeze([Object.freeze({id:id(1),kind:"f64",
+scope:"entity",minimum:-1000,maximum:1000,defaultValue:1,rounding:"truncate"})]),Object.freeze([]),Object.freeze([])),
+store=candidateCreateTypedGameDataStore(definition,1000,8000,0,8000,0), owners=[];
+for(let index=0;index<1000;index++) owners.push(candidateAllocateTypedGameDataOwner(store,id(10000+index)));
+let transaction=candidateBeginTypedGameDataTransaction(store,0), started=performance.now();
+for(let index=0;index<8000;index++) candidateUpsertTypedGameDataModifier(transaction,owners[index%1000],Object.freeze({id:id(20000+index),
+targetId:id(1),sourceId:id(40000+index),operation:"add",value:0.01,priority:index%7,expiryTick:index<80?100:null}));
+candidateCommitTypedGameDataTransaction(transaction); const buildMs=performance.now()-started, samples=[];
+for(let run=0;run<30;run++){transaction=candidateBeginTypedGameDataTransaction(store,5);started=performance.now();
+candidateCommitTypedGameDataTransaction(transaction);samples.push(performance.now()-started);}
+started=performance.now();transaction=candidateBeginTypedGameDataTransaction(store,100);candidateCommitTypedGameDataTransaction(transaction);
+const expiryMs=performance.now()-started, sorted=[...samples].sort((a,b)=>a-b), percentile=p=>sorted[Math.ceil(sorted.length*p)-1];
+document.querySelector("#result").textContent=JSON.stringify({buildMs,expiryMs,p50:percentile(.5),p95:percentile(.95),p99:percentile(.99),
+byteLength:store.byteLength,modifierRows:8000,expiringRows:80,examinedRatio:.01});
+candidateDestroyTypedGameDataStore(store);destroyGameDataSchema(definition);
+</script>

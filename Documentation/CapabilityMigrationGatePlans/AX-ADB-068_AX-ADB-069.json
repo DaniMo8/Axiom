@@ -1,0 +1,55 @@
+{
+  "format": "AXCAPGATEPLAN1",
+  "batchId": "AX-ADB-068_AX-ADB-069",
+  "candidate": "Documentation/CapabilityMigrationCandidates/AX-ADB-068_AX-ADB-069.json",
+  "gates": [
+    {
+      "gate": "governance",
+      "runner": "npm-script",
+      "args": ["governance"],
+      "rationale": "Verify production imports remain approved and the hardened Rig Validation exports and private helpers retain governed contracts."
+    },
+    {
+      "gate": "contract",
+      "runner": "node-test",
+      "args": ["tests/rig-validation.test.ts"],
+      "rationale": "Exercise selected-skin analysis, hierarchy semantics, deterministic repair, ownership, compatibility ceilings, and report contracts."
+    },
+    {
+      "gate": "failureRollback",
+      "runner": "node-test",
+      "args": ["tests/rig-validation.test.ts"],
+      "rationale": "Prove invalid hierarchy, matrices, influences, capacities, accessors, proxies, brands, shared buffers, and detached buffers publish no result or mutation."
+    },
+    {
+      "gate": "determinism",
+      "runner": "node-test",
+      "args": ["tests/rig-validation.test.ts"],
+      "rationale": "Prove fixed-order analysis, stable mesh deduplication, Float32 normalization, greatest-lane residual assignment, and lowest-lane tie behavior."
+    },
+    {
+      "gate": "playIsolation",
+      "runner": "node-test",
+      "args": ["tests/rig-validation-isolation.test.mjs", "tests/rig-validation.test.ts"],
+      "rationale": "Verify Asset-only ownership with no editor, Project, Play, renderer, DOM, platform, storage, or render-loop coupling."
+    },
+    {
+      "gate": "standalone",
+      "runner": "npm-script",
+      "args": ["standalone:verify"],
+      "rationale": "Verify Rig Validation remains included in the reproducible standalone graph without editor-only state or network dependence."
+    },
+    {
+      "gate": "compatibility",
+      "runner": "npm-script",
+      "args": ["typecheck:all"],
+      "rationale": "Compile production, tests, tools, and experiments while retaining the approved 65,535-joint public compatibility ceiling."
+    },
+    {
+      "gate": "securityLicense",
+      "runner": "node-test",
+      "args": ["tests/rig-validation.test.ts", "tests/rig-validation-isolation.test.mjs"],
+      "rationale": "Exercise hostile structural input and exact ownership boundaries; the pure numeric capability introduces no third-party asset or license content."
+    }
+  ]
+}

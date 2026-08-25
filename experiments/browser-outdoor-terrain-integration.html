@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Axiom outdoor terrain integration test</title></head><body>
+<button id="outdoor-terrain-preview">Preview</button><button id="outdoor-terrain-raise">Raise</button>
+<button id="outdoor-terrain-lower">Lower</button><button id="outdoor-terrain-reset">Reset</button>
+<output id="outdoor-terrain-status" role="status" aria-live="polite" aria-atomic="true"></output><pre id="result"></pre>
+<script type="module">import {editOutdoorTerrain,initializeOutdoorTerrainIntegration,previewOutdoorTerrain,resetOutdoorTerrain}
+from "../dist/src/app/outdoor-terrain-integration.js";let publications=0,triangles=0;const owner=initializeOutdoorTerrainIntegration(document,product=>{
+ publications+=1;triangles=product.triangleCount;if(product.scene.meshes.length!==1)throw new Error("scene missing");});await previewOutdoorTerrain(owner);
+await editOutdoorTerrain(owner,1000);resetOutdoorTerrain(owner);document.querySelector("#result").textContent=JSON.stringify({publications,triangles,
+generation:owner.generation,status:document.querySelector("#outdoor-terrain-status").textContent},null,2);</script></body></html>

@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { bulletPlaneTimeOfImpact, measureRigidPhysicsCorpus, solveCollision1D } from "../experiments/physics-rigid-corpus-lab.ts";
+test("M27 rigid corpus covers material, mixed mass, CCD, rotation, sleep, and ownership", () => {
+    const result = measureRigidPhysicsCorpus();
+    assert.ok(result.restitutionMomentumError < 1e-12);
+    assert.ok(result.restitutionEnergyGain <= 1e-12);
+    assert.equal(result.mixedMassFinite, true);
+    assert.equal(result.staticFrictionHolds, true);
+    assert.equal(result.dynamicFrictionSlides, true);
+    assert.equal(result.discreteBulletTunnels, true);
+    assert.ok(result.ccdFraction > 0 && result.ccdFraction < 1);
+    assert.equal(result.rotationFinite, true);
+    assert.ok(Number.isFinite(result.rotationEnergyDrift));
+    assert.ok(Number.isFinite(result.rotationMomentumDrift));
+    assert.ok(result.rotationEnergyDrift < 0.05);
+    assert.ok(result.rotationMomentumDrift < 0.05);
+    assert.ok(result.midpointEnergyDrift < result.rotationEnergyDrift);
+    assert.ok(result.midpointMomentumDrift < result.rotationMomentumDrift);
+    assert.ok(result.midpointImprovement > 10);
+    assert.ok(result.sleptAtTick >= 60);
+    assert.equal(result.impulseWoke, true);
+    assert.equal(result.sensorAppliedImpulse, false);
+    assert.equal(result.kinematicMovedDynamic, true);
+    assert.equal(result.teleportInvalidatedContacts, true);
+    assert.equal(result.originShiftExact, true);
+});
+test("M27 analytic collision and CCD reject hostile values and separating motion", () => {
+    assert.equal(bulletPlaneTimeOfImpact(1, 1, 0.1), null);
+    assert.equal(bulletPlaneTimeOfImpact(0.05, -1, 0.1), 0);
+    assert.throws(() => bulletPlaneTimeOfImpact(1, -1, 0), RangeError);
+    assert.throws(() => solveCollision1D(0, 1, 0, 0, 0), RangeError);
+    assert.throws(() => solveCollision1D(1, 1, 0, 0, 2), RangeError);
+});

@@ -1,0 +1,80 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "status": "requested",
+  "domain": "scene",
+  "capability": "navigation.scene-bake-plan",
+  "requestedBy": {
+    "agent": "axiom-rewrite-scene-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Creators need durable Scene-owned walkable bounds, modifiers, obstacles and links while keeping the generated navigation mesh derived and reproducibly keyed to the exact Scene, geometry, physics and Game-owned agent profile.",
+  "gameEvidence": [
+    "R5 requires authored walkable intent to remain separate from derived navigation.",
+    "R8 requires nav products to be keyed by Scene revision, geometry/physics hashes and agent profile.",
+    "Approved grid compilers accept an already-materialized grid but provide no durable Scene intent or reproducible cross-owner bake plan."
+  ],
+  "catalogSearches": [
+    "authored navigation grid"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-SCN-003"
+      ],
+      "blockingConstraints": [
+        "ownership",
+        "effects",
+        "compatibility",
+        "determinism"
+      ],
+      "rationale": "The only Scene-domain near match creates a reference display grid; it owns no walkable intent, modifiers, links, bake inputs, product identity, or navigation semantics. AX-NAV-014/015 were also inspected directly but the legacy catalog classifies them outside the Scene search, and they produce runtime mesh authority from a caller-created grid rather than preserving Scene authoring intent."
+    }
+  ],
+  "contract": {
+    "signature": "createSceneNavigationBakePlanner(digest): { plan(input): Promise<SceneNavigationBakePlan> }",
+    "failurePolicy": "Reject hostile, duplicate, noncanonical, stale, excessive or cross-owner input before returning a plan. Return no partial product and perform no authoring, Asset, runtime mesh, pathfinding or publication mutation.",
+    "determinism": "Canonicalize placed Scene intent by stable intent ID; the same authoritative values yield byte-equivalent frozen plans and the same digest independent of input order. Every authoritative input changes canonical digest material."
+  },
+  "effects": [
+    "read:scene.navigation-intent",
+    "read:scene.geometry-hash",
+    "read:scene.physics-hash",
+    "read:game.navigation-agent-profile",
+    "read:data.navigation-area-costs",
+    "write:derived.navigation-bake-plan"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Cold planning is O(N log N) for at most 100,000 placed intents and must complete within 250 ms for 10,000 intents on the governed reference desktop.",
+    "allocationPolicy": "Own and freeze only canonical scalar descriptors and digest material; retain no Scene, Game, Data, Asset, DOM, renderer, physics-world or navigation-mesh authority."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "scene-v2-round-trip-required",
+    "derived-product-publication-separately-governed"
+  ],
+  "fallback": "Preserve Scene intent and stable IDs, show navigation as unbaked/stale in Problems, and disable automated pathing for the affected profile. Never reuse a product whose complete key differs.",
+  "dependencies": [
+    "AX-NAV-014",
+    "AX-NAV-015"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "failure-rollback",
+    "determinism",
+    "hostile-input",
+    "ownership-separation",
+    "product-key-completeness",
+    "performance",
+    "play-isolation",
+    "standalone-explicit-blocker",
+    "accessibility-not-applicable"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-scene-agent",
+    "license": "project-owned"
+  }
+}

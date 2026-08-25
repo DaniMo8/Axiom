@@ -1,0 +1,64 @@
+{
+  "format": "AXBLOBSETEXPERIMENT1",
+  "attempt": 2,
+  "status": "isolated-experimental",
+  "productionImportable": false,
+  "lifecycleAuthority": false,
+  "supersedes": {
+    "path": "experiments/native-project-snapshot-v2/blob-set-owner-evidence-attempt-0001.json",
+    "reason": "Governance required a style-only line wrap after attempt 0001. Runtime semantics, tests, benchmark script, scope, and measured benchmark observation are unchanged; attempt 0001 remains retained."
+  },
+  "researchContract": "Research/NATIVE_PROJECT_V2_COMPOSITION_ROOT_CONTRACT_2026-08-25.md",
+  "artifacts": [
+    {
+      "path": "experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.ts",
+      "sha256": "4dba67e46ad1486cdc43a66341fcd05162b91788b9716f435b22f237ea0c86a6"
+    },
+    {
+      "path": "experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.test.ts",
+      "sha256": "5856ddd27976475ac860849aa7f89b6a52ef90dbb4bb9701bb18ce1e39cf1314"
+    },
+    {
+      "path": "experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.benchmark.ts",
+      "sha256": "22416aa033097b0aa6d5b977693eaf6369fbafd3f982b95624efa0b24cdc91c3"
+    },
+    {
+      "path": "experiments/native-project-snapshot-v2/BLOB_SET_OWNER_EXPERIMENT.md",
+      "sha256": "2e2019ee782cb4119dc6cc4bd76fe4ea2453ba30985af9e5a93b33ab9f2f0d89"
+    }
+  ],
+  "focusedTests": {
+    "command": "node --test experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.test.ts",
+    "passed": 7,
+    "failed": 0,
+    "authorityCorrections": [
+      "Consumption transfers the sole records Map, empties and invalidates the source, and source destruction cannot affect the consumed owner.",
+      "Every asynchronous hasher update receives a fresh copied chunk rather than a mutable view into retained private bytes.",
+      "A destructive and retaining hasher regression test proves private bytes remain exact."
+    ]
+  },
+  "benchmark": {
+    "command": "node experiments/native-project-snapshot-v2/native-project-v2-blob-set-owner.benchmark.ts",
+    "environment": "local-current-node-runtime",
+    "corpus": {
+      "blobs": 1,
+      "bytes": 67108864,
+      "chunkBytes": 65536,
+      "payloadChunks": 1024,
+      "digestOperations": { "payload": 1, "descriptorSet": 1 }
+    },
+    "warmups": 2,
+    "samples": 10,
+    "unit": "milliseconds",
+    "p50": 181.54809999999998,
+    "p95": 189.74440000000004,
+    "maximum": 189.74440000000004,
+    "throughputMiBPerSecondP95": 337.295856952827
+  },
+  "limitations": [
+    "The injected hasher is neither authenticated nor approved.",
+    "Input and private copies coexist; this is chunked hashing, not streaming storage or a near-1-GiB memory proof.",
+    "Reachability is caller-fenced rather than derived from authentic DomainSnapshotOwners.",
+    "No worker cancellation, package inventory, persistence, composition root, recovery, Play, Build, standalone, cross-platform, approval, publication, or adoption evidence is claimed."
+  ]
+}

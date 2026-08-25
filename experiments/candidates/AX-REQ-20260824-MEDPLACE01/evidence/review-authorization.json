@@ -1,0 +1,22 @@
+{
+  "format": "AXCAPCANDAUTH1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "bundle": {
+    "path": "experiments/candidates/AX-REQ-20260824-MEDPLACE01/evidence/review-bundle.json",
+    "sha256": "a11d917e6e99f43a978e272ddf42863d9ff4a696f62cf293a0d5158918ad0e39"
+  },
+  "reviewer": {
+    "actorId": "subagent:evidence-v2-review",
+    "sessionId": "0198e9aa-0000-7000-8000-000000000068",
+    "roles": [
+      "engine-reviewer"
+    ],
+    "assurance": "local-development"
+  },
+  "producerActorId": "axiom-rewrite-agent",
+  "decision": "approved",
+  "reviewerIndependence": "passed",
+  "rationale": "I independently inspected the immutable request chain, isolated descriptor, AX-WLD-068 contract and implementation, function-specific tests, staged publication graph, all nine canonical execution receipts and retained output hashes, the narrow accessibility waiver, every private helper contract, and the exact review-bundle hash. The governed verifier and a fresh focused 10-test execution both pass; the staged runtime, test, and manifest bytes agree with their publication hashes; standalone output is reproducible; no production publication or Project adoption is authorized by this receipt. The reviewer identity differs from producer axiom-rewrite-agent.",
+  "authorizedAt": "2026-08-24T13:20:00.000Z",
+  "policyVersion": "AXCAP-POLICY-2"
+}

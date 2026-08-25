@@ -1,0 +1,36 @@
+{
+  "format": "AXASIMPTASKEVIDENCE1",
+  "requestId": "AX-REQ-20260825-ASIMPTASK1",
+  "capturedAt": "2026-08-25T02:05:00.000Z",
+  "environment": "single-host development evidence; not independent calibration",
+  "focusedTests": {
+    "command": "node --experimental-strip-types --test tests/asset-import-task-authority-candidate.test.ts",
+    "passed": 9,
+    "failed": 0
+  },
+  "gates": {
+    "typecheckExperiments": "passed",
+    "typecheckTests": "passed",
+    "experimentsVerify": "passed"
+  },
+  "inventory": {
+    "activeBenchmark": 81,
+    "testOracle": 37,
+    "browserFixture": 69,
+    "rejectedCandidate": 0,
+    "retiredEvidence": 2
+  },
+  "benchmark": {
+    "retainedTasks": 4096,
+    "observeP95Milliseconds": 0.0011,
+    "acceptedCancellationPreviews": 1024,
+    "acceptedPreviewP95Milliseconds": 0.0015,
+    "provisionalLocalBudgetMilliseconds": 5
+  },
+  "limitations": [
+    "private broker is an isolated harness and is not wired to Project, Asset manager, TASKCAN01, Activity or Asset Library",
+    "benchmark excludes external asynchronous work and does not calibrate receipt or reconciliation latency",
+    "restart ledger, canonical encoding, exact command/blob/manager reconciliation and browser or assistive-technology evidence remain",
+    "this evidence is experimental and provides no verification, approval, publication or adoption"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "format": "AXCAPPUBINPUT1",
+  "runtime": { "source": "candidate/src/tooling/aggregate-evidence-release-authority.ts", "target": "src/tooling/aggregate-evidence-release-authority.ts" },
+  "test": { "source": "candidate/tests/aggregate-evidence-release-authority.test.mjs", "target": "tests/aggregate-evidence-release-authority.test.mjs" },
+  "manifest": { "source": "candidate/manifest.json", "target": "validated/game/aggregate-evidence-release-authority/AX-TOOL-CAP-032/capability.json" }
+}

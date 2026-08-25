@@ -1,0 +1,15 @@
+{
+  "sequence": 13,
+  "to": "verified",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T04:10:00.000Z",
+  "rationale": "AX-AST-143 now exposes only its approved factory function. All fourteen behavioral scenarios execute through that frozen public boundary, all sixteen private helpers have explicit AX-INT-AST-094 through AX-INT-AST-109 contracts, and the production-layout gate uses the TypeScript AST plus the internal registry to reject deep exports and undocumented helpers. Focused tests, full typechecking, and governance pass; all earlier evidence was discarded before this verification.",
+  "artifactHash": "5a44996ce8653675ee4cc16ba9180bb08379cbc1db9946d181544b427569dfae",
+  "evidenceHashes": [
+    "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3",
+    "1bfbe39464f1a124e414c217038b55423cd6826fb5abe3f0ac4cb5c2e3d80389",
+    "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d",
+    "32dcba1368eafcb01f8637a75019336770e4d3d99300ac7aa181e2e54d9065c4"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

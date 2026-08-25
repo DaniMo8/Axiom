@@ -1,0 +1,92 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "determinism",
+  "rationale": "Canonical ordering, resource deduplication and binding of every authoritative field into the digest are verified.",
+  "subject": {
+    "kind": "capability-request",
+    "subjectId": "AX-REQ-20260824-MEDPROJ01",
+    "subjectSha256": "964a159683ebf5643e1770e0ffed7fab0e3ad7a7fbb5731b451fb167f697b962",
+    "contractIds": [
+      "AX-WLD-069"
+    ]
+  },
+  "invocation": {
+    "runner": "candidate-test",
+    "argv": [
+      "candidate/tests/scene-media-emitter-projection.test.mjs"
+    ],
+    "cwd": "experiments/candidates/AX-REQ-20260824-MEDPROJ01",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "candidate",
+      "path": "candidate.json",
+      "sha256": "964a159683ebf5643e1770e0ffed7fab0e3ad7a7fbb5731b451fb167f697b962"
+    },
+    {
+      "kind": "publication",
+      "path": "publication.json",
+      "sha256": "346ef5a15109c49be74a830b41b023013bd5b04369ea7919c3613ff17c87d95c"
+    },
+    {
+      "kind": "internalContracts",
+      "path": "Documentation/INTERNAL_FUNCTION_CONTRACTS.md",
+      "sha256": "4db354dc0f9ddd309ad30253691a9eefe9644bac106731e8c606732e33889261"
+    },
+    {
+      "kind": "publicationInput",
+      "path": "publication-input.json",
+      "sha256": "8dd5b1b6626b53cc9b01c12b60ba0d0a1c7069bb87e32ee991d525acdb92ee5b"
+    },
+    {
+      "kind": "runtime",
+      "path": "candidate/src/world/scene-media-emitter-projection.ts",
+      "sha256": "1f4ffd37fa648675f1f04be57dff3e8d8d6555f59ecbdfc285f48ef3f0c2c66c"
+    },
+    {
+      "kind": "test",
+      "path": "candidate/tests/scene-media-emitter-projection.test.mjs",
+      "sha256": "3bc98abd38e034efa6a860351b5c11531c2f23693a5c99806add887dbaefdd20"
+    },
+    {
+      "kind": "manifest",
+      "path": "candidate/manifest.json",
+      "sha256": "32dc1967f5503cf0f05502a2c16c2968bcadf59e7c5a29c3bc82d252b1a7f3b2"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "d8f5341380ad7b16f10bd61470303dfbebba585ce260a971f0c978817a730fef",
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "evidence/gates/determinism.stdout.txt",
+        "sha256": "d8f5341380ad7b16f10bd61470303dfbebba585ce260a971f0c978817a730fef"
+      },
+      {
+        "kind": "stderr",
+        "path": "evidence/gates/determinism.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "result": {
+    "status": "passed",
+    "exitCode": 0,
+    "startedAt": "2026-08-24T04:58:39.181Z",
+    "finishedAt": "2026-08-24T04:58:39.394Z"
+  },
+  "executionKey": "0bb2c2ffcdca8949a658cc4edf71cd3d214a2286880a1c34eca9bf24604f7b13",
+  "resultHash": "689cc98ad048f28c454ffb8ef0ec00844321bfa220676fffbe847c63f7cc3d9d"
+}

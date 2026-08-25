@@ -1,0 +1,98 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Axiom indoor-generation experiment</title>
+<pre id="result">running</pre>
+<script type="module">
+import { applyIndoorSceneProjectEdit, assignIndoorSceneEntityIds, createIndoorGenerationRecipe,
+    createIndoorPrefabSceneInstantiation, createIndoorScenePlan, createIndoorSceneProjectEdit,
+    destroyIndoorPrefabSceneInstantiation, destroyIndoorScenePlan, destroyIndoorSceneProjectEdit,
+    generateIndoorLayout, readIndoorScenePlanSnapshot,
+    readIndoorSceneProjectCommand, verifyIndoorLayout } from "/dist/src/generation/indoor-generation.js";
+import { createPrefabTemplate, destroyPrefabTemplate } from "/dist/src/entity/prefab-template.js";
+import { createNestedPrefabPlan, destroyNestedPrefabPlan, readNestedPrefabPlanSnapshot }
+    from "/dist/src/entity/nested-prefab-plan.js";
+import { encodeProjectFile } from "/dist/src/project/project-document.js";
+import { validateProjectEnvelope } from "/dist/src/project/project-envelope.js";
+const freeze = values => Object.freeze(values.map(value => Object.freeze(value)));
+const nodes = freeze(Array.from({ length: 128 }, (_, index) => ({
+    id: `maximum.${index.toString().padStart(3, "0")}`, requiredCapabilities: 0,
+    acquiredKey: -1, requiredKey: -1,
+})));
+const edges = freeze(Array.from({ length: 127 }, (_, index) => ({ from: index, to: index + 1 })));
+const archetypes = freeze([{ id: "room.all", capabilities: 0xffffffff, socketMask: 63 }]);
+const recipe = createIndoorGenerationRecipe(nodes, edges, archetypes, Object.freeze([]), 0, 127);
+const samples = [], productSamples = [], editSamples = [], hashes = [];
+const mappings = freeze([{ archetypeId: "room.all", prefabId: "0123456789abcdef0123456789abcdef" }]);
+let verified = 0;
+for (let seed = 0; seed < 200; seed += 1) {
+    const start = performance.now(), layout = generateIndoorLayout(recipe, seed);
+    samples.push(performance.now() - start);
+    if (verifyIndoorLayout(recipe, layout)) verified += 1;
+    const productStart = performance.now(), plan = createIndoorScenePlan(recipe, layout, mappings);
+    productSamples.push(performance.now() - productStart); destroyIndoorScenePlan(plan);
+    let hash = 2166136261;
+    for (const column of [layout.x, layout.y, layout.z, layout.archetypes, layout.orientations])
+        for (const value of column) hash = Math.imul(hash ^ value, 16777619) >>> 0;
+    hashes.push(hash);
+}
+const project = validateProjectEnvelope({ magic: "AXIOM_PROJECT", schemaVersion: 1,
+    projectId: "01890f3e-7b2c-7cc8-98c4-dc0c0c07398f", revision: 0, worlds: [],
+    assets: [{ id: "01890f40-7b2c-7cc8-98c4-dc0c0c07398f", name: "Room", kind: "prefab",
+        payload: { sourceKey: "0123456789abcdef0123456789abcdef" } }], scenes: [], gameplay: [], data: [],
+    extensions: {}, blobs: [] });
+let editVerified = 0;
+for (let seed = 0; seed < 30; seed += 1) {
+    const layout = generateIndoorLayout(recipe, seed), plan = createIndoorScenePlan(recipe, layout, mappings);
+    const snapshot = readIndoorScenePlanSnapshot(plan), assignments = freeze(snapshot.rooms.map((room, index) => ({
+        provenance: room.provenance,
+        entityId: `${(0x01892000 + index).toString(16).padStart(8, "0")}-7b2c-7cc8-98c4-dc0c0c07398f`,
+    })));
+    const assigned = assignIndoorSceneEntityIds(plan, assignments), start = performance.now();
+    const edit = await createIndoorSceneProjectEdit(project, assigned,
+        "01890f41-7b2c-7cc8-98c4-dc0c0c07398f", "Generated",
+        "01890f42-7b2c-7cc8-98c4-dc0c0c07398f",
+        bytes => crypto.subtle.digest("SHA-256", bytes.slice().buffer));
+    editSamples.push(performance.now() - start);
+    const forward = applyIndoorSceneProjectEdit(edit, "forward"), inverse = applyIndoorSceneProjectEdit(edit, "inverse");
+    const command = readIndoorSceneProjectCommand(edit);
+    if (forward.scenes.length === 1 && forward.revision === 1 && command.writeIds.length === 129
+        && encodeProjectFile(inverse).every((value, index) => value === encodeProjectFile(project)[index])) editVerified += 1;
+    destroyIndoorSceneProjectEdit(edit); destroyIndoorScenePlan(plan);
+}
+const prefabNodes = freeze(Array.from({ length: 10 }, (_, index) => ({ id: `prefab.${index}`,
+    requiredCapabilities: 0, acquiredKey: -1, requiredKey: -1 })));
+const prefabEdges = freeze(Array.from({ length: 9 }, (_, index) => ({ from: index, to: index + 1 })));
+const prefabRecipe = createIndoorGenerationRecipe(prefabNodes, prefabEdges, archetypes, Object.freeze([]), 0, 9);
+const prefabLayout = generateIndoorLayout(prefabRecipe, 7), prefabPlan = createIndoorScenePlan(prefabRecipe, prefabLayout, mappings);
+const prefabSnapshot = readIndoorScenePlanSnapshot(prefabPlan);
+const prefabAssigned = assignIndoorSceneEntityIds(prefabPlan, freeze(prefabSnapshot.rooms.map((room, index) => ({
+    provenance: room.provenance,
+    entityId: `${(0x01900000 + index).toString(16).padStart(8, "0")}-7b2c-7cc8-98c4-dc0c0c07398f`,
+}))));
+const prefabTemplate = createPrefabTemplate("0123456789abcdef0123456789abcdef", freeze(Array.from({ length: 9999 }, (_, index) => ({
+    localId: index.toString(16).padStart(32, "0"), parentLocalId: null, componentMask: index & 255,
+    translation: Object.freeze([index % 10, 0, 0]),
+}))));
+const nestedPlan = createNestedPrefabPlan("0123456789abcdef0123456789abcdef", Object.freeze([prefabTemplate]), Object.freeze([]));
+const prefabOccurrences = readNestedPrefabPlanSnapshot(nestedPlan); let prefabIdentity = 0x02000000;
+const prefabMappings = freeze(prefabAssigned.rooms.flatMap(room => prefabOccurrences.map(occurrence => ({
+    provenance: room.provenance, key: occurrence.key,
+    entityId: `${(prefabIdentity++).toString(16).padStart(8, "0")}-7b2c-8cc8-98c4-dc0c0c07398f`,
+}))));
+const prefabStart = performance.now();
+const prefabOwner = createIndoorPrefabSceneInstantiation(prefabAssigned,
+    freeze([{ prefabId: "0123456789abcdef0123456789abcdef", plan: nestedPlan }]), prefabMappings);
+const prefabMilliseconds = performance.now() - prefabStart, prefabEntityCount = prefabOwner.entityCount,
+    prefabByteLength = prefabOwner.byteLength;
+destroyIndoorPrefabSceneInstantiation(prefabOwner); destroyNestedPrefabPlan(nestedPlan);
+destroyPrefabTemplate(prefabTemplate); destroyIndoorScenePlan(prefabPlan);
+samples.sort((left, right) => left - right);
+productSamples.sort((left, right) => left - right);
+editSamples.sort((left, right) => left - right);
+document.querySelector("#result").textContent = JSON.stringify({ verified, editVerified,
+    p50: samples[99], p95: samples[189], maximum: samples[199], productP50: productSamples[99],
+    productP95: productSamples[189], productMaximum: productSamples[199],
+    editP50: editSamples[14], editP95: editSamples[28], editMaximum: editSamples[29],
+    prefabEntityCount, prefabByteLength, prefabMilliseconds,
+    checksum: hashes.reduce((sum, value) => (sum + value) >>> 0, 0) });
+</script>

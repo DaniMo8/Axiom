@@ -1,0 +1,10 @@
+{
+  "format": "AXCAPCREATE1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "actor": "axiom-rewrite-scene-agent",
+  "timestamp": "2026-08-24T16:00:00.000Z",
+  "requestHash": "ceaec5c0ffdd9ee241d563bd9f54dad9eb254fe5e8ea592651f5d676dfb13692",
+  "discoveryHash": "0b0d52ccde3a1e322016461b30656a579d1ae808ffe459505b5f599e881cca5f",
+  "compositionEvidenceHash": "4d161ab2c3959ae28a7a1c2387a96af3371503ded6070b32efe7a7ee442c2c55",
+  "status": "requested"
+}

@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPPUBINPUT1",
+  "runtime": {
+    "source": "candidate/src/tooling/capability-gate-attempt-ledger.ts",
+    "target": "src/tooling/capability-gate-attempt-ledger.ts"
+  },
+  "test": {
+    "source": "candidate/tests/capability-gate-attempt-ledger-publication.test.mjs",
+    "target": "tests/capability-gate-attempt-ledger.test.mjs"
+  },
+  "manifest": {
+    "source": "candidate/manifest.json",
+    "target": "validated/game/candidate-gate-attempt-ledger/AX-TOOL-CAP-030/capability.json"
+  }
+}

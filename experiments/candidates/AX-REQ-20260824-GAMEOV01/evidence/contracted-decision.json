@@ -1,0 +1,13 @@
+{
+  "sequence": 2,
+  "to": "contracted",
+  "actor": "axiom-rewrite-game-agent",
+  "timestamp": "2026-08-24T18:40:00.000Z",
+  "rationale": "The contract accepts only an exact, deeply frozen authority snapshot and returns a bounded, deeply owned presentation projection. It keeps readiness, Project manifest, Play lifecycle, build history, and start-Scene authority external; it provides stable action IDs and disabled reasons but no callbacks, mutation, build, retry, approval, Play, or standalone authority. Hostile and incoherent evidence fails atomically.",
+  "artifactHash": "5a0d008021a296b4a52c7e4b6a198a180eb73d27654e763badb97b966031b561",
+  "evidenceHashes": [
+    "5a0d008021a296b4a52c7e4b6a198a180eb73d27654e763badb97b966031b561",
+    "fe09e6c61e0aebe7fd2cc5e57a1b3186ec259f4e4e2520980069f6190f7a7e30"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

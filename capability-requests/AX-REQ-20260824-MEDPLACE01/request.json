@@ -1,0 +1,82 @@
+{
+  "format": "AXCAPREQ1",
+  "requestId": "AX-REQ-20260824-MEDPLACE01",
+  "status": "requested",
+  "domain": "scene",
+  "capability": "scene.media-emitter-placement",
+  "requestedBy": {
+    "agent": "axiom-rewrite-agent",
+    "projectId": "0198e999-5c00-7000-8000-000000000002",
+    "gameId": "game:creator-workflow"
+  },
+  "problem": "Game-building agents need validated Audio and cosmetic VFX Assets to become correctly typed Scene entities through one revision-fenced transaction instead of being coerced into prefab instances or assembled across partial revisions.",
+  "gameEvidence": [
+    "AX-AST-143 recognizes audio and VFX as placeable Asset kinds, but the production editor correctly blocks them because no Scene component adapter exists.",
+    "The approved prefab command always authors world.prefab-instance and therefore cannot represent an Audio Source or cosmetic VFX Emitter without corrupting durable Scene truth.",
+    "Generic create-entity and add-component functions would require multiple publications and could expose a partially assembled media entity."
+  ],
+  "catalogSearches": [
+    "atomic scene audio emitter asset placement",
+    "cosmetic vfx asset scene component placement",
+    "create world entity add component",
+    "requestPrefabPlacement"
+  ],
+  "compositionAttempts": [
+    {
+      "capabilityIds": [
+        "AX-WLD-014",
+        "AX-WLD-021"
+      ],
+      "blockingConstraints": [
+        "ownership",
+        "effects"
+      ],
+      "rationale": "Creating an entity and adding a media component separately would consume multiple revisions, permit partial authoring state, and still lacks governed Audio Source and VFX Emitter schemas."
+    }
+  ],
+  "contract": {
+    "signature": "createWorldMediaEmitterPlacementDefinition(): { schemas, bind(sceneSession, entityIdProvider): { place(intentDigest, assetId, kind, draft, sceneId, expectedRevision), lookup(intentDigest) } }",
+    "failurePolicy": "Validate the complete batch and current Scene identity/revision before publication; reject without allocating entity IDs when authority is stale; publish every entity in one Scene revision or none; durable lookup reports exact outcome, authoritative no-outcome, or unknown without mutation or automatic retry.",
+    "determinism": "For a fixed Scene snapshot, intent digest, Asset ID, media kind, draft, and provided entity-ID sequence, the same ordered entity records and lookup classification are produced."
+  },
+  "effects": [
+    "read:scene.authority",
+    "read:asset.identity",
+    "write:scene.entities",
+    "write:scene.components"
+  ],
+  "performance": {
+    "hotPath": false,
+    "budget": "Preparation and lookup are bounded editor operations over at most 4,096 placed entities; commit performs one existing revision-fenced Scene batch publication.",
+    "allocationPolicy": "Own and freeze schemas, candidates, outcomes, and receipts; retain no Asset catalog, DOM, or caller-owned Scene aliases; allocate no entity IDs for stale or structurally invalid commands."
+  },
+  "compatibility": [
+    "AXIOM_API_1",
+    "ES2022",
+    "scene-v2-round-trip-required",
+    "runtime-projection-required-before-playable"
+  ],
+  "fallback": "Keep Audio and VFX Place actions focusable but unavailable with a plain-language component-adapter reason; creators may continue authoring media Assets without claiming Scene playback.",
+  "dependencies": [
+    "AX-AST-143",
+    "AX-WLD-001",
+    "AX-WLD-003",
+    "AX-WLD-009",
+    "AX-WLD-035"
+  ],
+  "plannedEvidence": [
+    "contract",
+    "failure-rollback",
+    "determinism",
+    "batch-atomicity",
+    "durable-reconciliation",
+    "scene-round-trip",
+    "play-isolation",
+    "standalone-explicit-blocker",
+    "accessibility"
+  ],
+  "provenance": {
+    "author": "axiom-rewrite-agent",
+    "license": "project-owned"
+  }
+}

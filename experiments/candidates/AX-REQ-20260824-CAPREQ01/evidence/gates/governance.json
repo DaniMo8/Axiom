@@ -1,0 +1,87 @@
+{
+  "format": "AXCAPGATEEXEC1",
+  "gate": "governance",
+  "rationale": "Repository governance proves production exclusion and current approved dependency integrity.",
+  "subject": {
+    "kind": "capability-request",
+    "subjectId": "AX-REQ-20260824-CAPREQ01",
+    "subjectSha256": "4d873edde6a020c929cff6b2509cf4d48e142f4ffa5cbadafb08bf4a691f2a8a",
+    "contractIds": [
+      "AX-PRJ-191"
+    ]
+  },
+  "invocation": {
+    "runner": "npm-script",
+    "argv": [
+      "governance"
+    ],
+    "cwd": ".",
+    "timeoutMs": 120000
+  },
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "runtime": "node",
+    "runtimeVersion": "v22.21.0",
+    "dependencyLock": {
+      "path": "package-lock.json",
+      "sha256": "21e28c66448c3cccfbbcf3cee3bcf2e5ceda3ee49ea7e0eedd395214a9f04739"
+    }
+  },
+  "inputs": [
+    {
+      "kind": "candidate",
+      "path": "candidate.json",
+      "sha256": "4d873edde6a020c929cff6b2509cf4d48e142f4ffa5cbadafb08bf4a691f2a8a"
+    },
+    {
+      "kind": "publication",
+      "path": "publication.json",
+      "sha256": "2d93a2c06a467bc25ae0caab29566754ed4dc472d062e9402dcc6d36d7549c59"
+    },
+    {
+      "kind": "publicationInput",
+      "path": "publication-input.json",
+      "sha256": "76a40eb6534850352478163a1a817d4000efbe2cd5481c5bcd7cd77dfffff9bc"
+    },
+    {
+      "kind": "runtime",
+      "path": "candidate/src/project/project-capability-requirement-ledger.ts",
+      "sha256": "bc16e6e1ab8713c4d452cb9e6349c851aef5f4e1cd9c30f65bf1faf0d8d97f15"
+    },
+    {
+      "kind": "test",
+      "path": "candidate/tests/project-capability-requirement-ledger.test.ts",
+      "sha256": "b3fbb1a5b7ae71459b8c38c5e750a15eb0be574db8a0585f148974877a502944"
+    },
+    {
+      "kind": "manifest",
+      "path": "candidate/manifest.json",
+      "sha256": "c62fd27d601feb921be0f08dc97c0cda991aae2eb95f79a0e031184b9c1a48f7"
+    }
+  ],
+  "outputs": {
+    "stdoutSha256": "6b528a403ccfa2148269e04fe1d9f2e56575ccd4e85676efc767dbcc716c941f",
+    "stderrSha256": "93cb5b15e0d3136f5ec02df2b9ee588680f9f60396f1c6ed5d30c303152bc523",
+    "artifacts": [
+      {
+        "kind": "stdout",
+        "path": "evidence/gates/governance.stdout.txt",
+        "sha256": "6b528a403ccfa2148269e04fe1d9f2e56575ccd4e85676efc767dbcc716c941f"
+      },
+      {
+        "kind": "stderr",
+        "path": "evidence/gates/governance.stderr.txt",
+        "sha256": "93cb5b15e0d3136f5ec02df2b9ee588680f9f60396f1c6ed5d30c303152bc523"
+      }
+    ]
+  },
+  "result": {
+    "status": "failed",
+    "exitCode": 1,
+    "startedAt": "2026-08-24T06:08:34.896Z",
+    "finishedAt": "2026-08-24T06:08:37.899Z"
+  },
+  "executionKey": "77af274a533b3731bfda8f1ce30bbc959e66704be3e13f61ea4a3e2f9d53e982",
+  "resultHash": "98f3ff55be80eacc1c6f98b3c092a7c0e909825f776957de4b324a822c8cdd90"
+}

@@ -1,0 +1,63 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-ACTDRAW01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "background task cancellation receipt",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 1,
+      "matches": [
+        {
+          "id": "AX-APP-326",
+          "name": "composeRuntimeDocumentPlayReceipt",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/runtime-document-launch.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:receipt"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-ACTDRAW01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "1b68a36f55d14c0a7ecbaa776ea6dc1e69ccc35c5fd08be98b910c26cfcae0c1"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-APP-326"
+        ],
+        "blockingConstraints": [
+          "ownership",
+          "effects",
+          "compatibility"
+        ],
+        "rationale": "The sole Game-domain near match composes a runtime-document Play receipt. It does not aggregate independently owned diagnostics, logs, imports, tasks, performance evidence or history; it provides no bounded producer snapshots, redaction provenance, stable row identity, cursor fencing, cancellation visibility or focus-neutral editor projection.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-APP-326",
+            "name": "composeRuntimeDocumentPlayReceipt",
+            "domain": "game",
+            "capability": "app",
+            "source": "src/app/runtime-document-launch.ts",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "391f3931048a82537f46b6a7f67096bc2ccd696fab319125b50d298779badce6"
+  }
+}

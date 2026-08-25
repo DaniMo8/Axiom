@@ -1,0 +1,284 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260824-WINHANDLE01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "SetFileInformationByHandle FileRenameInfo RootDirectory durable rename",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 0,
+      "matches": []
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "handle relative atomic replace Windows volume identity",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 22,
+      "matches": [
+        {
+          "id": "AX-HND-001",
+          "name": "createHandlePool",
+          "domain": "game",
+          "capability": "core",
+          "source": "src/core/handle-pool.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:handle",
+            "source:handle"
+          ]
+        },
+        {
+          "id": "AX-HND-002",
+          "name": "acquireHandle",
+          "domain": "game",
+          "capability": "core",
+          "source": "src/core/handle-pool.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:handle",
+            "source:handle"
+          ]
+        },
+        {
+          "id": "AX-HND-003",
+          "name": "releaseHandle",
+          "domain": "game",
+          "capability": "core",
+          "source": "src/core/handle-pool.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:handle",
+            "source:handle"
+          ]
+        },
+        {
+          "id": "AX-HND-004",
+          "name": "isHandleAlive",
+          "domain": "game",
+          "capability": "core",
+          "source": "src/core/handle-pool.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:handle",
+            "source:handle"
+          ]
+        },
+        {
+          "id": "AX-AGU-002",
+          "name": "replaceAnimationStateGraphUiDraft",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/animation-state-graph-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-165",
+          "name": "replaceEventAuthoringNodes",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/event-authoring-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-166",
+          "name": "replaceDataAuthoringSnapshot",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/data-authoring-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-169",
+          "name": "replaceNarrativeAuthoringNodes",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/narrative-authoring-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-278",
+          "name": "replaceWorkbenchProblems",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/workbench-problems.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        },
+        {
+          "id": "AX-APP-327",
+          "name": "replaceWorkbenchAuthorityStatuses",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/workbench-qol-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:replace"
+          ]
+        }
+      ]
+    },
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "FILE_RENAME_INFO ReplaceIfExists write through",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 7,
+      "matches": [
+        {
+          "id": "AX-EDT-008",
+          "name": "writePlayComponentValue",
+          "domain": "game",
+          "capability": "editor",
+          "source": "src/editor/play-component-fork.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-EDT-015",
+          "name": "writeEditorPlayValue",
+          "domain": "game",
+          "capability": "editor",
+          "source": "src/editor/editor-document-session.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-GIZ-001",
+          "name": "writeRayAxisClosestParameters",
+          "domain": "game",
+          "capability": "interaction",
+          "source": "src/interaction/transform-gizmo.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-INP-004",
+          "name": "writeInputSnapshot",
+          "domain": "game",
+          "capability": "input",
+          "source": "src/input/input-state.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-INP-010",
+          "name": "writeSemanticInputSnapshot",
+          "domain": "game",
+          "capability": "input",
+          "source": "src/input/semantic-input-resolver.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-INP-015",
+          "name": "writeSemanticInputTraceRecord",
+          "domain": "game",
+          "capability": "input",
+          "source": "src/input/semantic-input-trace.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        },
+        {
+          "id": "AX-NET-002",
+          "name": "writeCommandFrame",
+          "domain": "game",
+          "capability": "network",
+          "source": "src/network/command-frame.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:write"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260824-WINHANDLE01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "8abc66a53a79db792e5e63254cdb075b5cc24ffca60c728acc569fccea71b947",
+      "ed6b77ba275952b047b872c69d3257f52852735b3e51c36f45a7394af20b4751",
+      "5cbb2a68c091ef42d089b806500bece94515486a241b8dbac683d701e9e3b261"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [],
+        "blockingConstraints": [
+          "no-approved-match",
+          "ownership",
+          "effects",
+          "compatibility",
+          "fallback"
+        ],
+        "rationale": "No approved capability accepts both an open staged-file handle and verified destination-directory handle for handle-relative replacement, final identity reconciliation, and explicit strict-durability classification. WINMOVE01 is not composable because its path-based mutation is the race being replaced.",
+        "result": "cannot-compose",
+        "components": []
+      }
+    ],
+    "evidenceHash": "8f7b6968e378ec982114ba55b8189135fa8304a26f7b259f8ea7882664e5a860"
+  }
+}

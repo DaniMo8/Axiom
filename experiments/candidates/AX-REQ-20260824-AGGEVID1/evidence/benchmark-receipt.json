@@ -1,0 +1,48 @@
+{
+  "format": "AXCAPBENCH1",
+  "subject": {
+    "kind": "capability-request",
+    "requestId": "AX-REQ-20260824-AGGEVID1",
+    "contractId": "AX-TOOL-CAP-032",
+    "publicationSha256": "e6e1f04d3caf5f81759805ab66622752d584e0e75d8e774edcdd9c0ebb1172d8"
+  },
+  "metric": {
+    "name": "aggregate-load-256-releases-4096-outputs-p95",
+    "unit": "ms",
+    "warmupCount": 10,
+    "sampleCount": 50
+  },
+  "execution": {
+    "runner": "candidate-benchmark",
+    "argv": [
+      "candidate/aggregate-evidence-release-authority.benchmark.mjs",
+      "10",
+      "50"
+    ],
+    "environment": {
+      "platform": "win32",
+      "arch": "x64",
+      "runtime": "node",
+      "runtimeVersion": "v22.21.0",
+      "direction": "lower-is-better"
+    },
+    "stdout": {
+      "path": "experiments/candidates/AX-REQ-20260824-AGGEVID1/evidence/benchmark.stdout.txt",
+      "sha256": "58b1525cb2f291fcecaded935f0ecde4506a789a735b543b3e197c0a85ea7304"
+    }
+  },
+  "baseline": {
+    "path": "experiments/candidates/AX-REQ-20260824-AGGEVID1/evidence/benchmark-baseline.json",
+    "sha256": "591efe05f2f9442070baab65b33584c81c2cb026502fb59b4b43801b46092534"
+  },
+  "result": {
+    "path": "experiments/candidates/AX-REQ-20260824-AGGEVID1/evidence/benchmark-result.json",
+    "sha256": "ffba6be9b584f9fa2e4822cbb567c9a908c44fae6105051fbb1a7c5ba0831598"
+  },
+  "decision": {
+    "regressionPercent": -33.4972,
+    "tolerancePercent": 0,
+    "status": "passed"
+  },
+  "authorization": null
+}

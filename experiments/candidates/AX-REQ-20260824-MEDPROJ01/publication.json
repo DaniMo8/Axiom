@@ -1,0 +1,58 @@
+{
+  "format": "AXCAPPUB1",
+  "requestId": "AX-REQ-20260824-MEDPROJ01",
+  "contractId": "AX-WLD-069",
+  "exportName": "createSceneMediaEmitterProjectionCompiler",
+  "version": "1.0.0",
+  "domain": "scene",
+  "files": [
+    {
+      "kind": "runtime",
+      "source": "publication/runtime.ts",
+      "target": "src/world/scene-media-emitter-projection.ts",
+      "sha256": "1f4ffd37fa648675f1f04be57dff3e8d8d6555f59ecbdfc285f48ef3f0c2c66c"
+    },
+    {
+      "kind": "test",
+      "source": "publication/test.mjs",
+      "target": "tests/scene-media-emitter-projection.test.mjs",
+      "sha256": "3bc98abd38e034efa6a860351b5c11531c2f23693a5c99806add887dbaefdd20"
+    },
+    {
+      "kind": "manifest",
+      "source": "publication/manifest.json",
+      "target": "validated/scene/scene-media-emitter-projection/AX-WLD-069/capability.json",
+      "sha256": "32dc1967f5503cf0f05502a2c16c2968bcadf59e7c5a29c3bc82d252b1a7f3b2"
+    },
+    {
+      "kind": "facade",
+      "source": "publication/scene.mjs",
+      "target": "validated/facades/scene.mjs",
+      "sha256": "06a767b6a310915aa084c113f25fc6f691ba0ee977b4a307ece17ed30eff0be4"
+    },
+    {
+      "kind": "registry",
+      "source": "publication/registry.md",
+      "target": "Documentation/APPROVED_FUNCTIONS.md",
+      "sha256": "14ce238fb1e0a39a0e367c30460192ec58963fc73e182486ebd63799e7292798"
+    },
+    {
+      "kind": "catalog",
+      "source": "publication/catalog.json",
+      "target": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+      "sha256": "b564c619af197159a18049778deeb9338d02ae16c66d26ac27cf3a9b65381f27"
+    },
+    {
+      "kind": "import-map",
+      "source": "publication/import-map.json",
+      "target": "validated/import-map.json",
+      "sha256": "da08a3112f28299ab7cb61fb1ce04f8aa964b8a868afb87e6a6a929e8504730a"
+    },
+    {
+      "kind": "allowlist",
+      "source": "publication/allowlist.json",
+      "target": "production-modules.json",
+      "sha256": "fbcb58a5869ca9f345fee183bf7df11d6e59a1e5c773b4f11779ba23b03c58f6"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Axiom M26 browser benchmark</title>
+<body><pre id="result">running</pre><script type="module">
+import {measureAiSchedulers} from "/dist/experiments/ai-hsm-lab.js";
+import {measureTypedPerception} from "/dist/experiments/perception-geometry-lab.js";
+import {measureNavigationTiles} from "/dist/experiments/navigation-tile-lab.js";
+import {measureSpatialAvoidance} from "/dist/experiments/avoidance-spatial-corpus-lab.js";
+const hsm = Array.from({length: 10}, () => measureAiSchedulers());
+const hsmSpeedups = hsm.map(value => value.behaviorTreeMilliseconds / value.hsmMilliseconds).sort((a,b)=>a-b);
+let started = performance.now(); const perception = measureTypedPerception(); const perceptionMilliseconds = performance.now()-started;
+started = performance.now(); const navigation = measureNavigationTiles(); const navigationMilliseconds = performance.now()-started;
+started = performance.now(); const avoidance = measureSpatialAvoidance(); const avoidanceMilliseconds = performance.now()-started;
+const result = {
+ userAgent:navigator.userAgent,
+ hsmP50Speedup:hsmSpeedups[4],hsmP95Speedup:hsmSpeedups[9],
+ hsmExact:hsm.every(value=>value.behaviorTreeChecksum===value.hsmChecksum),
+ perceptionMilliseconds,perception,navigationMilliseconds,navigation,
+ avoidanceMilliseconds,avoidance
+};
+document.querySelector("#result").textContent=JSON.stringify(result,null,2);
+</script></body></html>

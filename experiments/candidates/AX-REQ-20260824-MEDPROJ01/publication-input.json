@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPPUBINPUT1",
+  "runtime": {
+    "source": "candidate/src/world/scene-media-emitter-projection.ts",
+    "target": "src/world/scene-media-emitter-projection.ts"
+  },
+  "test": {
+    "source": "candidate/tests/scene-media-emitter-projection.test.mjs",
+    "target": "tests/scene-media-emitter-projection.test.mjs"
+  },
+  "manifest": {
+    "source": "candidate/manifest.json",
+    "target": "validated/scene/scene-media-emitter-projection/AX-WLD-069/capability.json"
+  }
+}

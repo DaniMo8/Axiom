@@ -1,0 +1,14 @@
+{
+  "format": "AXWINMOVEBENCH1",
+  "platform": "win32-x64",
+  "osVersion": "10.0.19045",
+  "dotnetSdk": "9.0.306",
+  "dotnetRuntime": "9.0.10",
+  "warmups": 50,
+  "samples": 300,
+  "bytes": 4096,
+  "p95Ms": 3.4126,
+  "budgetMs": 5,
+  "passed": true,
+  "scope": "Persistent native-host process; elapsed time begins inside the host before validation and ends after post-state reconciliation. Process startup and staged-file creation are excluded."
+}

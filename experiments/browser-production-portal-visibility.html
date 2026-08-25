@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>AX-CUL-006–008 Chromium evidence</title>
+<pre id="result">running</pre>
+<script type="module">
+  import {
+    buildPortalRoomVisibility,
+    createPortalVisibilityGraph,
+    createPortalVisibilityWorkspace,
+    filterPortalVisibilityCandidates,
+  } from "/dist/src/render/portal-visibility.js?v=2";
+  const rectangle = (x, low, high) => [
+    [x, low, -1], [x, high, -1], [x, high, 1], [x, low, 1],
+  ];
+  const graph = createPortalVisibilityGraph(5, [
+    {from: 0, to: 1, open: true, vertices: rectangle(1, -1, 1)},
+    {from: 1, to: 2, open: true, vertices: rectangle(2, -0.8, 0.8)},
+    {from: 1, to: 3, open: true, vertices: rectangle(2, 3, 5)},
+    {from: 2, to: 4, open: true, vertices: rectangle(3, -0.5, 0.5)},
+  ]);
+  const workspace = createPortalVisibilityWorkspace(5, 16, 32, 16);
+  const output = new Uint16Array(5);
+  const camera = new Float64Array(3);
+  const samples = new Float64Array(10_000);
+  let checksum = 0;
+  for (let iteration = 0; iteration < samples.length; iteration += 1) {
+    camera[1] = (iteration % 41 - 20) * 0.01;
+    const started = performance.now();
+    const count = buildPortalRoomVisibility(graph, 0, camera, workspace, output);
+    samples[iteration] = performance.now() - started;
+    checksum = Math.imul(checksum ^ (count * 131 + workspace.counters[0]), 0x01000193) >>> 0;
+  }
+  samples.sort();
+  const candidateSamples = new Float64Array(10_000);
+  const candidates = new Float64Array(256);
+  const instanceRooms = new Uint16Array(256);
+  const roomVisibility = new Uint8Array(16);
+  for (let index = 0; index < 256; index += 1) instanceRooms[index] = index % 16;
+  for (let room = 0; room < 16; room += 1) roomVisibility[room] = room % 3 === 0 ? 1 : 0;
+  let candidateChecksum = 0;
+  for (let iteration = 0; iteration < 10_000; iteration += 1) {
+    for (let index = 0; index < 256; index += 1) candidates[index] = 256 - index;
+    const started = performance.now();
+    const count = filterPortalVisibilityCandidates(candidates, 256, instanceRooms, roomVisibility);
+    candidateSamples[iteration] = performance.now() - started;
+    candidateChecksum = Math.imul(candidateChecksum ^ count, 0x01000193) >>> 0;
+  }
+  candidateSamples.sort();
+  document.querySelector("#result").textContent = JSON.stringify({
+    count: workspace.counters[1],
+    stateCount: workspace.counters[0],
+    checksum,
+    p50Milliseconds: samples[5_000],
+    p95Milliseconds: samples[9_500],
+    maximumMilliseconds: samples[9_999],
+    candidateFilter: {
+      checksum: candidateChecksum,
+      p50Milliseconds: candidateSamples[5_000],
+      p95Milliseconds: candidateSamples[9_500],
+      maximumMilliseconds: candidateSamples[9_999],
+    },
+  }, null, 2);
+</script>

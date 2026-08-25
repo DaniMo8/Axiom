@@ -1,0 +1,62 @@
+{
+  "format": "AXNAVEXPERIMENTATTEMPT1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "attempt": 4,
+  "status": "experimental",
+  "productionImportable": false,
+  "lifecycleAuthority": false,
+  "priorAttempt": {
+    "path": "evidence/experimental-evidence-attempt-0003.json",
+    "disposition": "rejected-authority-and-hostile-input-design",
+    "findings": [
+      "Attempt 0003 accepted an unauthenticated caller-provided active product key and could label a merely planned, unpublished key current.",
+      "Attempt 0003 array validation could invoke frozen index getters and accepted extra array keys or symbols.",
+      "Attempt 0003 used locale-sensitive key ordering instead of explicit code-unit ordering."
+    ]
+  },
+  "candidateManifest": {
+    "path": "candidate/manifest.v4.json",
+    "sha256": "638419756a6f8091dcccba9d2a6cfb8528a23856dbc0d9700f9b44a9a4199884"
+  },
+  "artifacts": [
+    { "path": "candidate/src/scene/scene-navigation-bake-plan.v2.ts", "sha256": "c3db09c34f71bef5d3e30490c3f167dda4244a841dbc022bfae0030d248a0073" },
+    { "path": "candidate/src/scene/scene-navigation-bake-projection.v3.ts", "sha256": "40877a9fe43b860b6345252ffaefb100d98d70e005f895b7ff47b0c183e50f9e" },
+    { "path": "candidate/tests/scene-navigation-bake-plan.v2.test.mjs", "sha256": "3951dd564d3725579fa29349cfca73ed71c879a23f397d2c4dab6f7def406533" },
+    { "path": "candidate/tests/scene-navigation-bake-projection.v3.test.mjs", "sha256": "6ebdda20baa58e6753d7c2913a912375bb46cefefe26c9c41254d5f4139eebb1" },
+    { "path": "candidate/tests/scene-navigation-bake-projection.v3.benchmark.mjs", "sha256": "6ab9f141fa1b3fbe9df00a5febbbf8dd5f8aab9d45d35db3408a166885867b25" }
+  ],
+  "corrections": {
+    "arrayValidation": "descriptor-copy exact dense canonical indices and length; reject symbols, extras and accessors without reading index values",
+    "determinism": "final abilities, costs and intent ordering uses explicit UTF-16 code-unit comparison",
+    "freshnessAuthority": "projection accepts no active product key, exposes only planned/unbaked and states derived-product authority is unavailable"
+  },
+  "focusedTests": {
+    "command": "node --test experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-plan.test.mjs experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-plan.v2.test.mjs experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-projection.v3.test.mjs",
+    "passed": 8,
+    "failed": 0
+  },
+  "benchmark": {
+    "format": "AXNAVBENCHATTEMPT1",
+    "attempt": 4,
+    "command": "node experiments/candidates/AX-REQ-20260824-NAVINT01/candidate/tests/scene-navigation-bake-projection.v3.benchmark.mjs",
+    "operation": "descriptor-safe-plan-and-unbaked-projection",
+    "environment": "win32-x64-node-22.21.0",
+    "corpus": { "intentCount": 10000, "bounds": 2000, "surface": 2000, "modifier": 2000, "obstacle": 2000, "link": 2000 },
+    "warmups": 5,
+    "samples": 30,
+    "unit": "milliseconds",
+    "p50": 117.64240000000018,
+    "p95": 194.79309999999987,
+    "p99": 207.02300000000014,
+    "maximum": 207.02300000000014,
+    "budgetP95": 250,
+    "passed": true
+  },
+  "limitations": [
+    "No governed baker or Asset-derived-product observation exists, so current/stale freshness is intentionally unavailable.",
+    "The digest remains injected candidate infrastructure and is not yet pinned to an approved cryptographic adapter.",
+    "The v2 planner reuses the attempt-0001 scalar validator behind descriptor-safe copied inputs; the older files remain retained evidence and are not attempt-0004 exports.",
+    "This is single-host experimental timing, not independently calibrated benchmark approval.",
+    "No derived bytes, Project-v2 round trip, Play isolation, standalone parity, independent verification, approval, publication or adoption is claimed."
+  ]
+}

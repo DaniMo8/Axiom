@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Axiom layout candidate fixture</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.45 system-ui, sans-serif; color: #eef3ff; background: #111827; }
+    button { min-height: 44px; padding: .55rem .8rem; color: inherit; background: #273552; border: 1px solid #8aa4d4; border-radius: .4rem; }
+    #fixture-controls { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem; }
+    #layout-root { min-width: 0; display: grid; grid-template-columns: 11rem var(--axiom-browser-basis) minmax(0,1fr)
+      var(--axiom-inspector-basis); grid-template-rows: minmax(16rem,1fr) var(--axiom-drawer-basis); min-height: 45rem; }
+    #layout-root > * { min-width: 0; padding: .75rem; border: 1px solid #44516c; overflow-wrap: anywhere; }
+    #rail { grid-column: 1; grid-row: 1 / 3; }
+    #browser { grid-column: 2; grid-row: 1; }
+    #workspace { grid-column: 3; grid-row: 1; }
+    #inspector { grid-column: 4; grid-row: 1; }
+    #drawer { grid-column: 2 / 5; grid-row: 2; }
+    #migration, #review { margin: .75rem; padding: .75rem; border: 1px solid #8aa4d4; }
+    #layout-root[data-layout-mode="compact"] { grid-template-columns: 8rem minmax(0,1fr); }
+    #layout-root[data-layout-mode="compact"] #browser,
+    #layout-root[data-layout-mode="compact"] #inspector { grid-column: 2; }
+    #layout-root[data-layout-mode="compact"] #workspace { grid-column: 2; }
+    #layout-root[data-layout-mode="single-column"] { display: block; min-height: 0; }
+    #layout-root[data-layout-mode="single-column"] > * { width: 100%; }
+    output { display: block; min-height: 2rem; padding: .75rem; }
+    :focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Axiom layout candidate</h1>
+  <div id="fixture-controls" aria-label="Fixture controls">
+    <button id="wide" type="button">Wide</button>
+    <button id="narrow" type="button">320 px</button>
+    <button id="zoom" type="button">400% zoom projection</button>
+    <button id="rtl" type="button">RTL</button>
+    <button id="review-layout" type="button">Review preset</button>
+  </div>
+  <div id="migration"></div>
+  <div id="review"></div>
+  <main id="layout-root">
+    <nav id="rail">Game<br>Scene<br>Asset<br>Data</nav>
+    <aside id="browser">Project resources</aside>
+    <section id="workspace"><h2 tabindex="-1">Scene workspace</h2><button id="focus-probe" type="button">Focus probe</button></section>
+    <aside id="inspector">Inspector</aside>
+    <section id="drawer">Problems and activity</section>
+  </main>
+  <output id="status"></output>
+  <script type="module">
+    import { candidateCreateDefaultEditorLayout, candidatePreviewEditorLayoutChange, candidateProjectEditorLayout }
+      from "../dist-experiments/experiments/editor-layout-migration-candidate.js";
+    import { candidateMountEditorLayoutUi, candidateShowEditorLayoutReview, candidateUpdateEditorLayoutUi }
+      from "../dist-experiments/experiments/editor-layout-ui-candidate.js";
+    const frozen = value => Object.freeze(value);
+    const projectId = frozen({ kind: "project", value: "01890f72-7b2c-7cc8-98c4-dc0c0c07398f" });
+    const layout = candidateCreateDefaultEditorLayout(projectId);
+    const env = (viewportCssWidth, zoomPercent, direction) => frozen({
+      viewportCssWidth, zoomPercent, textScalePercent: 100, direction
+    });
+    const hosts = frozen({ root: document.querySelector("#layout-root"), rail: document.querySelector("#rail"),
+      browser: document.querySelector("#browser"), workspace: document.querySelector("#workspace"),
+      inspector: document.querySelector("#inspector"), drawer: document.querySelector("#drawer"),
+      migration: document.querySelector("#migration"), review: document.querySelector("#review"),
+      status: document.querySelector("#status") });
+    let currentWidth = 1440, currentZoom = 100, currentDirection = "ltr";
+    const ui = candidateMountEditorLayoutUi(hosts, candidateProjectEditorLayout(layout, env(currentWidth, currentZoom, currentDirection)),
+      null, action => { hosts.status.textContent = action; });
+    const apply = () => candidateUpdateEditorLayoutUi(ui,
+      candidateProjectEditorLayout(layout, env(currentWidth, currentZoom, currentDirection)));
+    document.querySelector("#wide").addEventListener("click", () => {
+      currentWidth = 1440; currentZoom = 100; currentDirection = "ltr"; apply();
+    });
+    document.querySelector("#narrow").addEventListener("click", () => {
+      currentWidth = 320; currentZoom = 100; apply();
+    });
+    document.querySelector("#zoom").addEventListener("click", () => {
+      currentWidth = 1280; currentZoom = 400; apply();
+    });
+    document.querySelector("#rtl").addEventListener("click", () => {
+      currentDirection = currentDirection === "rtl" ? "ltr" : "rtl"; apply();
+    });
+    document.querySelector("#review-layout").addEventListener("click", () => candidateShowEditorLayoutReview(ui,
+      candidatePreviewEditorLayoutChange(layout, frozen({ action: "apply-preset", preset: "review",
+        expectedGeneration: 0 }))));
+  </script>
+</body>
+</html>

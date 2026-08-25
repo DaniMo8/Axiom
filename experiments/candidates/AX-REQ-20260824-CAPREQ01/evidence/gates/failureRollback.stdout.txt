@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: candidate revision-fences prepare/commit and preserves prior authority
+ok 1 - candidate revision-fences prepare/commit and preserves prior authority
+  ---
+  duration_ms: 2.9774
+  type: 'test'
+  ...
+# Subtest: candidate round-trips canonical unresolved requirements and deterministic blockers
+ok 2 - candidate round-trips canonical unresolved requirements and deterministic blockers
+  ---
+  duration_ms: 0.7311
+  type: 'test'
+  ...
+# Subtest: candidate supports honest fallback without hiding its warning
+ok 3 - candidate supports honest fallback without hiding its warning
+  ---
+  duration_ms: 0.2485
+  type: 'test'
+  ...
+# Subtest: candidate rejects candidate paths and cannot execute consequential retry
+ok 4 - candidate rejects candidate paths and cannot execute consequential retry
+  ---
+  duration_ms: 0.2491
+  type: 'test'
+  ...
+# Subtest: candidate abort is idempotent and leaves ledger unchanged
+ok 5 - candidate abort is idempotent and leaves ledger unchanged
+  ---
+  duration_ms: 0.3894
+  type: 'test'
+  ...
+# Subtest: candidate Project-v2 extension owns bytes and round-trips unresolved records
+ok 6 - candidate Project-v2 extension owns bytes and round-trips unresolved records
+  ---
+  duration_ms: 0.3346
+  type: 'test'
+  ...
+# Subtest: candidate transition matrix requires review and never auto-replays
+ok 7 - candidate transition matrix requires review and never auto-replays
+  ---
+  duration_ms: 1.1548
+  type: 'test'
+  ...
+# Subtest: candidate reports stale stable targets and missing exact capability locks
+ok 8 - candidate reports stale stable targets and missing exact capability locks
+  ---
+  duration_ms: 10.7132
+  type: 'test'
+  ...
+# Subtest: candidate projects exact Problems/readiness/Play/Build and standalone closure excludes candidate state
+ok 9 - candidate projects exact Problems/readiness/Play/Build and standalone closure excludes candidate state
+  ---
+  duration_ms: 0.5924
+  type: 'test'
+  ...
+# Subtest: candidate enforces hostile collection limits
+ok 10 - candidate enforces hostile collection limits
+  ---
+  duration_ms: 0.6189
+  type: 'test'
+  ...
+# Subtest: candidate runtime has no production, editor, candidate, dynamic import, eval, or replay closure
+ok 11 - candidate runtime has no production, editor, candidate, dynamic import, eval, or replay closure
+  ---
+  duration_ms: 8.2628
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 148.6114

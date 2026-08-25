@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>M28 closeable scene-owner handoff browser evidence</title>
+<pre id="result">running</pre>
+<script type="module">
+  import {measureOwnerHandoffMatrix} from "/dist/experiments/scene-owner-handoff-lab.js?v=1";
+  const samples = [];
+  let matrix;
+  for (let iteration = 0; iteration < 250; iteration += 1) {
+    const started = performance.now();
+    matrix = await measureOwnerHandoffMatrix();
+    samples.push(performance.now() - started);
+  }
+  samples.sort((left, right) => left - right);
+  document.querySelector("#result").textContent = JSON.stringify({
+    matrix,
+    runs: samples.length,
+    p50Milliseconds: samples[125],
+    p95Milliseconds: samples[237],
+    maximumMilliseconds: samples[249],
+  }, null, 2);
+</script>

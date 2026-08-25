@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPTRANS1",
+  "requestId": "AX-REQ-20260824-GAMEOV01",
+  "sequence": 1,
+  "from": "requested",
+  "to": "researched",
+  "actor": "axiom-rewrite-game-agent",
+  "timestamp": "2026-08-24T18:35:00.000Z",
+  "rationale": "Catalog discovery and the open-request audit found no shared Game Overview projection. Axiom already owns separate readiness, Problems, checklist, Play, manifest, and build boundaries; Unity and Unreal primary documentation support an explicit entry Scene/map, quality target, and retained build profile/output state. The selected gap is therefore one pure UI/agent projection, not a second authority or command executor.",
+  "artifactHash": "fe09e6c61e0aebe7fd2cc5e57a1b3186ec259f4e4e2520980069f6190f7a7e30",
+  "evidenceHashes": [
+    "fe09e6c61e0aebe7fd2cc5e57a1b3186ec259f4e4e2520980069f6190f7a7e30"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

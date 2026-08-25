@@ -1,0 +1,16 @@
+{
+  "format": "AXNTRENAMEBUILD1",
+  "requestId": "AX-REQ-20260824-NTRENAME01",
+  "restore": "locked-mode",
+  "build": "--no-restore",
+  "disposableOutputs": true,
+  "repetitions": 2,
+  "sourceSha256": "4bb55a1b7b53c7d3d40aaebfbff30b2452271837ec9ee8864c39790bd8881739",
+  "projectSha256": "fb8458edcf39f9437a2cbc7c344088badba9ca51c0861d2417ee85609efc9a67",
+  "lockSha256": "185d8116358b1a7bd90a8acf0a0238e814390d8f8b9cd18dbf7e38a810a280ae",
+  "outputSha256": [
+    "355546d09d9cc2ded8f66a3ebcc8631f6ef9ed5790f0538021ef4187bf5cbffa",
+    "355546d09d9cc2ded8f66a3ebcc8631f6ef9ed5790f0538021ef4187bf5cbffa"
+  ],
+  "deterministic": true
+}

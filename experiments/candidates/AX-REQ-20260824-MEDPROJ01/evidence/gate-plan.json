@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPCANDGATEPLAN1",
+  "requestId": "AX-REQ-20260824-MEDPROJ01",
+  "contractId": "AX-WLD-069",
+  "gates": [
+    { "gate": "governance", "runner": "npm-script", "args": ["governance"], "rationale": "Repository governance checks staged identity, approved dependencies, style, public surface, and production exclusion." },
+    { "gate": "contract", "runner": "candidate-test", "args": ["candidate/tests/scene-media-emitter-projection.test.mjs"], "rationale": "The isolated suite exercises exact factory ownership, separate Audio/VFX lanes, resource requirements, readiness and digest." },
+    { "gate": "failureRollback", "runner": "candidate-test", "args": ["candidate/tests/scene-media-emitter-projection.test.mjs"], "rationale": "The pure compiler rejects hostile authority before output and returns explicit complete-projection blockers rather than partial runtime mutation." },
+    { "gate": "determinism", "runner": "candidate-test", "args": ["candidate/tests/scene-media-emitter-projection.test.mjs"], "rationale": "Canonical ordering, resource deduplication and binding of every authoritative field into the digest are verified." },
+    { "gate": "playIsolation", "runner": "candidate-test", "args": ["candidate/tests/scene-media-emitter-projection.test.mjs"], "rationale": "The compiler has no DOM, AudioContext, GPU, renderer, editor, source-byte or mutable runtime owner and blockers forbid partial launch." },
+    { "gate": "standalone", "runner": "npm-script", "args": ["standalone:verify"], "rationale": "The current standalone remains reproducible while the candidate stays excluded; separate packaging is an explicit blocker before media output." },
+    { "gate": "compatibility", "runner": "npm-script", "args": ["typecheck:all"], "rationale": "Production, tests, tools and experiments compile under AXIOM_API_1 and the exact approved dependency set." },
+    { "gate": "securityLicense", "runner": "candidate-test", "args": ["candidate/tests/scene-media-emitter-projection.test.mjs"], "rationale": "Project-owned bytes reject hostile containers, accessors, sparse arrays, duplicate IDs, excessive authority and unsafe budgets." },
+    { "gate": "productionLayout", "runner": "production-layout", "args": [], "rationale": "Exact runtime and tests execute after relocation with one AX-WLD-069 factory export and documented private helpers." }
+  ]
+}

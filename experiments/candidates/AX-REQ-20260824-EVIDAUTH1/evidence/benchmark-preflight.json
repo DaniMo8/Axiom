@@ -1,0 +1,29 @@
+{
+  "format": "AXCAPBENCHPREFLIGHT1",
+  "requestId": "AX-REQ-20260824-EVIDAUTH1",
+  "contractId": "AX-TOOL-CAP-031",
+  "publicationSha256": "0ec3a0601f29bda13921c5dddb0ae24df2db1180d3d86e23fc978291f2f65ca1",
+  "planSha256": "a244e99b96784adc86a6ba5c52eec9deaef1a47a22860bf8252e5c8035c118dd",
+  "scriptSha256": "34defce3ce007840a64cd06e9f846f4b77a5a18d647136c024b9652a52faa74c",
+  "runtimeSha256": "41311d2561c840b79f39f3d75b57bb41a173d57fe98ba82c54a21e16cda59534",
+  "execution": {
+    "argv": [
+      "candidate/explicit-evidence-local-authorization.benchmark.mjs",
+      "20",
+      "100"
+    ],
+    "platform": "win32",
+    "arch": "x64",
+    "runtimeVersion": "v22.21.0"
+  },
+  "metric": {
+    "name": "maximum-bound-cold-authorization-p95",
+    "unit": "ms",
+    "warmupCount": 20,
+    "sampleCount": 100,
+    "budget": 10,
+    "measured": 56.60219999999981
+  },
+  "status": "failed",
+  "finding": "Durable create-new synchronized nonce journaling exceeds the original cold authorization budget. No baseline-change authorization exists and no passing benchmark receipt was issued."
+}

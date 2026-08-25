@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: AX-AST-119–126 commit, resolve, canonicalize, replace, and destroy exact evidence
+ok 1 - AX-AST-119–126 commit, resolve, canonicalize, replace, and destroy exact evidence
+  ---
+  duration_ms: 4.9072
+  type: 'test'
+  ...
+# Subtest: AX-AST-120/124 reject stale, duplicate, accessor, and noncanonical evidence without publication
+ok 2 - AX-AST-120/124 reject stale, duplicate, accessor, and noncanonical evidence without publication
+  ---
+  duration_ms: 0.7378
+  type: 'test'
+  ...
+# Subtest: AX-AST-120/121 own maximum batches, sort snapshots, and reject duplicates atomically
+ok 3 - AX-AST-120/121 own maximum batches, sort snapshots, and reject duplicates atomically
+  ---
+  duration_ms: 77.3184
+  type: 'test'
+  ...
+# Subtest: AX-AST-123–125 preserve canonical bytes and replacement failure atomicity
+ok 4 - AX-AST-123–125 preserve canonical bytes and replacement failure atomicity
+  ---
+  duration_ms: 0.9834
+  type: 'test'
+  ...
+# Subtest: AX-AST-120/125 reject revision exhaustion without changing authority
+ok 5 - AX-AST-120/125 reject revision exhaustion without changing authority
+  ---
+  duration_ms: 0.3931
+  type: 'test'
+  ...
+# Subtest: AX-AST-120 enforces aggregate authority capacity and permits overwrite at the ceiling
+ok 6 - AX-AST-120 enforces aggregate authority capacity and permits overwrite at the ceiling
+  ---
+  duration_ms: 420.1304
+  type: 'test'
+  ...
+# Subtest: AX-AST-121/123 reject accessors, sparse arrays, lone surrogates, and oversized canonical output
+ok 7 - AX-AST-121/123 reject accessors, sparse arrays, lone surrogates, and oversized canonical output
+  ---
+  duration_ms: 318.2988
+  type: 'test'
+  ...
+# Subtest: AX-AST-122 resolves the greatest semantic validator version through the indexed current view
+ok 8 - AX-AST-122 resolves the greatest semantic validator version through the indexed current view
+  ---
+  duration_ms: 0.4271
+  type: 'test'
+  ...
+# Subtest: AX-AST-122 services 10000 current-evidence reads at maximum authority cardinality
+ok 9 - AX-AST-122 services 10000 current-evidence reads at maximum authority cardinality
+  ---
+  duration_ms: 344.8858
+  type: 'test'
+  ...
+# Subtest: AX-AST-120 rejects hostile commit arrays and retains distinct artifact history
+ok 10 - AX-AST-120 rejects hostile commit arrays and retains distinct artifact history
+  ---
+  duration_ms: 1.0039
+  type: 'test'
+  ...
+# Subtest: AX-AST-122 rejects hostile query coercion before user code executes
+ok 11 - AX-AST-122 rejects hostile query coercion before user code executes
+  ---
+  duration_ms: 0.3113
+  type: 'test'
+  ...
+# Subtest: AX-AST-120 rejects noncanonical or unsafe validator versions without publication
+ok 12 - AX-AST-120 rejects noncanonical or unsafe validator versions without publication
+  ---
+  duration_ms: 0.3662
+  type: 'test'
+  ...
+# Subtest: AX-AST-123/124 accept the exact 16 MiB ceiling, reject one byte above, and retain no byte alias
+ok 13 - AX-AST-123/124 accept the exact 16 MiB ceiling, reject one byte above, and retain no byte alias
+  ---
+  duration_ms: 943.9881
+  type: 'test'
+  ...
+# Subtest: AX-PRJ-117/118 journal and restore canonical editor validation evidence
+ok 14 - AX-PRJ-117/118 journal and restore canonical editor validation evidence
+  ---
+  duration_ms: 26.4528
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2424.7214

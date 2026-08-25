@@ -1,0 +1,5 @@
+
+> axiom-3d-engine@0.1.0 governance
+> node tools/verify-governance.mjs
+
+Governance verified: 1901 contracted exports; production imports approved.

@@ -1,0 +1,5 @@
+
+> axiom-3d-engine@0.1.0 standalone:verify
+> node tools/build-standalone.mjs --verify
+
+{"bytes":4458374,"sha256":"21cfa1d313a8495f4bd915345c19602662c0794aa35cd19cb79e05f3dc6f6e43","moduleCount":396,"inputSha256":"bff07304a2dd1657c0d917e25da21dc271db0bdf318a5a535f4a30e7cf6de3e3","inputCount":399,"reproducible":true}

@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 35,
+  "auditDate": "2026-08-14",
+  "scope": "latest production UI and authority static conformance",
+  "entryPoint": "editor-visible with New from template expanded",
+  "navigationMetric": "minimum pointer activations from a selected template to success or first hard blocker; typing and native file-picker actions are separate",
+  "statusValues": ["pass", "partial", "blocked"],
+  "sharedBlockers": [
+    {
+      "id": "TPL-NO-ROUNDTRIP-GATE",
+      "priority": "P1",
+      "evidence": "tests/project-template-composer.test.ts:22",
+      "description": "There is no one-test-per-catalogue-entry create/edit/save/reopen/play/debug conformance gate. Existing tests prove the pieces separately."
+    },
+    {
+      "id": "TPL-NO-UNIFIED-ROUNDTRIP-RECEIPT",
+      "priority": "P1",
+      "evidence": "tests/acceptance-template-usability-conformance.test.ts:1",
+      "description": "Every workflow operation is independently callable, including generic Event edit, but no single orchestrated receipt spans create/edit/save/reopen/play/debug for one template."
+    }
+  ],
+  "resolvedPriorBlockers": [
+    {
+      "id": "TPL-DISCOVERY-SPLIT",
+      "evidence": "src/project/acceptance-project-templates.ts:33",
+      "resolution": "One frozen acceptanceProjectTemplates catalogue now contains FPS, RTS, RPG and bowling and is consumed by the UI."
+    },
+    {
+      "id": "TPL-PREVIEW-ABSENT",
+      "evidence": "src/app/project-template-ui.ts",
+      "resolution": "The visible panel and frozen catalogue snapshot expose summary plus exact entity, component-type, input-action, provider and flow-node counts as ordinary editable content."
+    },
+    {
+      "id": "TPL-CREATE-COUPLED-TO-PLAY",
+      "evidence": "src/app/project-template-ui.ts:37",
+      "resolution": "Create is enabled from structural readiness while Start Play remains gated by live capability resolution."
+    },
+    {
+      "id": "TPL-PLAY-NOT-LAUNCH",
+      "evidence": "src/app/main.ts:1074",
+      "resolution": "Play now compiles Event, Narrative and Data documents, creates an isolated fork, services startFlowNodeId exactly once, selects it and enters editor Play mode."
+    },
+    {
+      "id": "TPL-REGISTRY-STALE-AFTER-SWITCH",
+      "evidence": "src/app/main.ts:1087",
+      "resolution": "The non-owner branch now atomically restores baseCapabilityDescriptors before refreshing readiness; FPS→RTS/RPG/bowling cannot retain FPS owner claims."
+    },
+    {
+      "id": "TPL-ASYNC-CREATE-RACE",
+      "evidence": "src/app/project-template-ui.ts:47",
+      "resolution": "Create now sets a public busy fence, disables selection/Create/Play, owns a numbered pending Promise and returns a frozen created/failed receipt through awaitProjectTemplateOperation."
+    },
+    {
+      "id": "TPL-CROSS-SURFACE-RACE",
+      "evidence": "src/app/main.ts:1126",
+      "resolution": "Template busy publication now drives ProjectUi externalBusy, disabling New/Open/Save/file input for the full template materialization transaction."
+    },
+    {
+      "id": "TPL-DEBUG-DETACHED",
+      "evidence": "src/app/main.ts:1143",
+      "resolution": "AX-APP-315/316 copies owned authored nodes from the compiled active launch and binds EventDebugUi at the exact serviced entry before entering Play."
+    },
+    {
+      "id": "TPL-DEBUG-AUTOMATION-RECEIPT",
+      "evidence": "src/app/event-debug-ui.ts:75",
+      "resolution": "AX-APP-323/324/325 expose callable breakpoint, seek and step operations returning frozen control/runtime receipts without DOM scraping."
+    },
+    {
+      "id": "TPL-FALSE-FLOW-CAPABILITIES",
+      "evidence": "src/gameplay/flow-presentation-play-owner.ts:22",
+      "resolution": "Door and scene-transition owners are invoked by production and their exact results are correlated into the copied public Play behavior receipt."
+    },
+    {
+      "id": "TPL-OPEN-PUBLICATION-REGRESSION",
+      "evidence": "tests/project-ui-change.test.ts:46",
+      "resolution": "Current AX-APP-069 and AX-APP-319..322 suites pass exact successful New/Open publication, rollback fencing, callable owned-byte Open and awaited receipts."
+    },
+    {
+      "id": "TPL-PLAY-PUBLIC-RECEIPT",
+      "evidence": "src/app/project-template-ui.ts:102",
+      "resolution": "AX-APP-329/330 expose a callable readiness-fenced Play launch and a frozen copied RuntimeDocumentPlayReceipt without DOM scraping."
+    }
+  ],
+  "templates": [
+    { "id": "template.acceptance-fps", "name": "First-Person Action", "catalogued": true, "structurallyCreatable": true, "preCreateResolvedProviders": 0, "preCreateUnresolvedProviders": 11, "postCreateReportedResolvedProviders": 11, "postCreateReportedUnresolvedProviders": 0, "postCreateBehaviorVerifiedProviders": 11, "postCreateBehaviorMissingProviders": 0, "verifiedFalseCapabilityClaims": [], "selectionActivations": 0 },
+    { "id": "template.acceptance-rts", "name": "Real-Time Strategy", "catalogued": true, "structurallyCreatable": true, "preCreateResolvedProviders": 0, "preCreateUnresolvedProviders": 14, "postCreateReportedResolvedProviders": 14, "postCreateReportedUnresolvedProviders": 0, "postCreateBehaviorVerifiedProviders": 14, "postCreateBehaviorMissingProviders": 0, "verifiedFalseCapabilityClaims": [], "selectionActivations": 1 },
+    { "id": "template.acceptance-rpg", "name": "Role-Playing Adventure", "catalogued": true, "structurallyCreatable": true, "preCreateResolvedProviders": 1, "preCreateUnresolvedProviders": 13, "postCreateReportedResolvedProviders": 14, "postCreateReportedUnresolvedProviders": 0, "postCreateBehaviorVerifiedProviders": 14, "postCreateBehaviorMissingProviders": 0, "verifiedFalseCapabilityClaims": [], "selectionActivations": 1 },
+    { "id": "template.acceptance-bowling", "name": "Ten-Pin Bowling", "catalogued": true, "structurallyCreatable": true, "preCreateResolvedProviders": 0, "preCreateUnresolvedProviders": 10, "postCreateReportedResolvedProviders": 10, "postCreateReportedUnresolvedProviders": 0, "postCreateBehaviorVerifiedProviders": 10, "postCreateBehaviorMissingProviders": 0, "verifiedFalseCapabilityClaims": [], "selectionActivations": 1 }
+  ],
+  "taskMatrix": [
+    {
+      "task": "create",
+      "humanStatus": "pass",
+      "agentStatus": "pass",
+      "activationsAfterSelection": 1,
+      "nativePickerActions": 0,
+      "blockers": [],
+      "implementedBoundary": "Create materializes World, Data, Event and Narrative ordinary content and persists the candidate atomically."
+    },
+    {
+      "task": "edit",
+      "humanStatus": "pass",
+      "agentStatus": "pass",
+      "activationsAfterSelection": 3,
+      "nativePickerActions": 0,
+      "blockers": [],
+      "implementedBoundary": "After Create, a minimum Event edit is select node then Apply; AX-APP-351 exposes the same validated edit as a callable frozen receipt."
+    },
+    {
+      "task": "save",
+      "humanStatus": "pass",
+      "agentStatus": "pass",
+      "activationsAfterSelection": 2,
+      "nativePickerActions": 1,
+      "blockers": [],
+      "implementedBoundary": "AX-APP-319 starts Save without a synthetic click and returns an awaitable frozen numbered receipt after registered authorities commit and portable export completes."
+    },
+    {
+      "task": "reopen",
+      "humanStatus": "pass",
+      "agentStatus": "pass",
+      "activationsAfterSelection": 3,
+      "nativePickerActions": 2,
+      "blockers": [],
+      "implementedBoundary": "AX-APP-319/321/322 provide callable Save, owned-byte Open, exact runtime publication and awaitable frozen receipts without DOM interaction."
+    },
+    {
+      "task": "play",
+      "humanStatus": "pass",
+      "agentStatus": "pass",
+      "activationsAfterSelection": 2,
+      "nativePickerActions": 0,
+      "blockers": [],
+      "implementedBoundary": "All four templates Create then Play successfully return correlated document and exact behavior receipts."
+    },
+    {
+      "task": "debug",
+      "humanStatus": "pass",
+      "agentStatus": "pass",
+      "activationsAfterSelection": 3,
+      "nativePickerActions": 0,
+      "blockers": [],
+      "implementedBoundary": "All four templates can Create, Play and issue debugger operations through callable frozen receipts."
+    }
+  ],
+  "nextGenericCapabilityGroups": [],
+  "prioritizedGenericFixes": [
+    { "priority": "P0", "id": "QOL-1", "description": "Derive and atomically replace the complete capability registry on every runtime-owner transition, including transitions to the baseline registry; never retain claims from a destroyed owner." },
+    { "priority": "P1", "id": "QOL-3", "description": "Compose callable create/edit/save/open/play/debug operations into one bounded round-trip runner and frozen correlated receipt." },
+    { "priority": "P1", "id": "QOL-4", "description": "Expose catalogue candidates, preview, blockers, Focus/Fix targets and create/save/open/play/debug receipts through both semantic DOM and a frozen automation API." },
+    { "priority": "P1", "id": "QOL-5", "description": "Add a parameterized four-template harness performing create, one generic edit, save bytes, reopen, launch, debug attach and stable receipt comparison." },
+    { "priority": "P1", "id": "QOL-6", "description": "Offer Create and Create and Play; if Play requires creation or fresh saved state, explain and perform that prerequisite transactionally." },
+    { "priority": "P2", "id": "QOL-8", "description": "Add keyboard listbox behavior and command-catalog actions for selecting, creating, creating-and-playing and debugging the active template." }
+  ]
+}

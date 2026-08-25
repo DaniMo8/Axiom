@@ -1,0 +1,48 @@
+{
+  "format": "AXCAPBENCH1",
+  "subject": {
+    "kind": "capability-request",
+    "requestId": "AX-REQ-20260824-EVIDAUTH1",
+    "contractId": "AX-TOOL-CAP-031",
+    "publicationSha256": "b76c30eda9dc9f5fb209561c8d44a792ba2d58bcfe4247e29b43f364ffb61147"
+  },
+  "metric": {
+    "name": "maximum-bound-cold-authorization-p95",
+    "unit": "ms",
+    "warmupCount": 20,
+    "sampleCount": 100
+  },
+  "execution": {
+    "runner": "candidate-benchmark",
+    "argv": [
+      "candidate/explicit-evidence-local-authorization.benchmark.mjs",
+      "20",
+      "100"
+    ],
+    "environment": {
+      "platform": "win32",
+      "arch": "x64",
+      "runtime": "node",
+      "runtimeVersion": "v22.21.0",
+      "direction": "lower-is-better"
+    },
+    "stdout": {
+      "path": "experiments/candidates/AX-REQ-20260824-EVIDAUTH1/evidence/benchmark.stdout.txt",
+      "sha256": "548e3df2446c45ed3c9a89e5abfd0d98a1d03de3d152819d13c714dd8e99331f"
+    }
+  },
+  "baseline": {
+    "path": "experiments/candidates/AX-REQ-20260824-EVIDAUTH1/evidence/benchmark-baseline.json",
+    "sha256": "9a1c8d6a6c3db512bb676b24441828ad4d410f6a4068f5750ddc661c6b200bb0"
+  },
+  "result": {
+    "path": "experiments/candidates/AX-REQ-20260824-EVIDAUTH1/evidence/benchmark-result.json",
+    "sha256": "1693c4f14f921db230707c88f5cfc19a816c390f8e1e6546fde1e86e3a8042d2"
+  },
+  "decision": {
+    "regressionPercent": -97.756,
+    "tolerancePercent": 0,
+    "status": "passed"
+  },
+  "authorization": null
+}

@@ -1,0 +1,26 @@
+{
+  "format": "AXCAPGATEWAIVER1",
+  "gate": "accessibility",
+  "subject": {
+    "kind": "migration-batch",
+    "subjectId": "AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126",
+    "subjectSha256": "d8941bfc3b4ff47d18cc91ac402326e2ee0b77bd2ee1128c09f344d0d7607b12",
+    "contractIds": [
+      "AX-AST-119",
+      "AX-AST-120",
+      "AX-AST-121",
+      "AX-AST-122",
+      "AX-AST-123",
+      "AX-AST-124",
+      "AX-AST-125",
+      "AX-AST-126"
+    ]
+  },
+  "status": "not-applicable",
+  "rationale": "AX-AST-119 through AX-AST-126 are non-presentational Asset evidence authority, query, codec, and lifecycle boundaries. They create no UI, DOM, focus, input, animation, audio, layout, or user-visible text; the separate Asset UI remains responsible for accessible presentation.",
+  "policyVersion": "AXCAP-POLICY-2",
+  "reviewAuthorization": {
+    "path": "Documentation/CapabilityMigrationReviews/AX-AST-119_AX-AST-120_AX-AST-121_AX-AST-122_AX-AST-123_AX-AST-124_AX-AST-125_AX-AST-126/authorization.json",
+    "sha256": "d0050f7a72f881f95b8b6afc444e9716846b5dbbb43ed7672d80bc8918ffbdb0"
+  }
+}

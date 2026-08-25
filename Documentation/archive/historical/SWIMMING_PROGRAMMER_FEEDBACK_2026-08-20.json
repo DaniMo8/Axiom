@@ -1,0 +1,40 @@
+{
+  "schema": "axiom.programmer-demo-feedback.v1",
+  "demoId": "swimming",
+  "result": "pass-public-runtime-and-authored-content",
+  "ordinaryAuthoring": true,
+  "assets": ["assets/Human1.glb", "assets/Human2.glb", "assets/Human3.glb"],
+  "receipts": ["selection", "countdown", "prompt", "wpm", "progress", "motionRoles", "splashIntensity", "winner", "restart"],
+  "suggestions": [
+    {
+      "priority": "P0",
+      "area": "rig-authoring",
+      "observed": "The three supplied human GLBs contain zero skins and zero animation clips, so actual skeletal swim and podium playback cannot be authored from them without derived rig artifacts.",
+      "proposedGenericImprovement": "Add an atomic Derive Humanoid Rig action that retargets selected semantic motion clips, saves owned derived GLBs and returns compatibility receipts for every selected model."
+    },
+    {
+      "priority": "P1",
+      "area": "character-animation",
+      "observed": "Assigning the same semantic motion roles across several character assets remains repetitive.",
+      "proposedGenericImprovement": "Add a multi-selection animation-role mapper with rig compatibility checks and one atomic receipt."
+    },
+    {
+      "priority": "P1",
+      "area": "gameplay-authoring",
+      "observed": "Prompt vocabulary, normalization, WPM tuning and accessible alternatives are spread across generic input and data surfaces.",
+      "proposedGenericImprovement": "Add a Text Cadence authoring card with vocabulary import, simulation and accessibility bindings."
+    },
+    {
+      "priority": "P2",
+      "area": "environment-authoring",
+      "observed": "A convincing pool requires coordinated water, refraction, caustics, splash and tile material assets.",
+      "proposedGenericImprovement": "Add composable Water Surface presets with a viewport quality and cost preview; presets must remain opt-in scene assets."
+    },
+    {
+      "priority": "P2",
+      "area": "race-authoring",
+      "observed": "Lane transforms, triggers, podium targets, flow outcomes and HUD bindings require several separate authoring passes.",
+      "proposedGenericImprovement": "Generate editable lane, start, finish, podium and HUD bindings from one inspected generic race asset."
+    }
+  ]
+}

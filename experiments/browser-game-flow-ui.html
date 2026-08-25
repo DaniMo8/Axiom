@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Axiom game flow UI test</title></head><body>
+<button id="outside">Outside</button><output id="game-flow-status" role="status" aria-live="polite" aria-atomic="true">Ready</output>
+<dialog id="game-flow-dialog" aria-labelledby="game-flow-title"><h1 id="game-flow-title">Ending</h1><p id="game-flow-message"></p>
+<button id="game-flow-continue" type="button" autofocus>Continue</button><button id="game-flow-dismiss" type="button">Dismiss</button></dialog>
+<pre id="result"></pre><script type="module">
+import {createGameFlowInbox,stageGameFlowIntents} from "../dist/src/scene-flow/game-flow-inbox.js";
+import {destroyGameFlowUi,initializeGameFlowUi} from "../dist/src/app/game-flow-ui.js";
+import {createGameFlowRouteCatalog} from "../dist/src/scene-flow/game-flow-routes.js";
+const inbox=createGameFlowInbox(4),intentId="0".repeat(31)+"1",routes=createGameFlowRouteCatalog(Object.freeze([Object.freeze({intentId,
+ kind:"ending",title:"Game ended",message:"Ending 0001 is active.",targetSceneId:null,flags:Object.freeze([]),allowDismiss:true})]));
+stageGameFlowIntents(inbox,Object.freeze([Object.freeze({kind:"ending",id:intentId,value:0})]));
+const ui=initializeGameFlowUi(document,inbox,routes,()=>{});globalThis.flowTest={ui,destroy:()=>destroyGameFlowUi(ui)};
+await new Promise(resolve=>setTimeout(resolve,0));const dialog=document.querySelector("dialog");
+document.querySelector("#result").textContent=JSON.stringify({open:dialog.open,activeId:document.activeElement.id,outsideInert:
+ !document.querySelector("#outside").matches(":focus"),modal:dialog.matches(":modal"),width:innerWidth},null,2);
+</script></body></html>

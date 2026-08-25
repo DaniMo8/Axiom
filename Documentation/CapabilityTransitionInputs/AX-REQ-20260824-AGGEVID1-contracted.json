@@ -1,0 +1,6 @@
+{
+  "sequence": 2, "to": "contracted", "actor": "axiom-rewrite-agent", "timestamp": "2026-08-24T07:30:00.000Z",
+  "rationale": "The contract accepts only complete sorted release rows, recomputes each E from exact P-final, P-template and canonical output inventory, rejects direct E and every missing, mixed or substituted chain, derives one aggregate publication hash and returns a revision-fenced Project-lock handoff without mutating Project state.",
+  "artifactHash": "b5f627a29967480d2517d3059511ab2b703220a476a10c85893c94a065142417",
+  "evidenceHashes": ["20faff9ff127df7f951b4b34bc3a6b8f3434c61b8bd77a01d967ab02bbb777a0", "b5f627a29967480d2517d3059511ab2b703220a476a10c85893c94a065142417"], "policyVersion": "AXCAP-POLICY-2"
+}

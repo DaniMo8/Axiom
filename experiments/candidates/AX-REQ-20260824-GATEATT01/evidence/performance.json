@@ -1,0 +1,19 @@
+{
+  "format": "AXGATEATTPERF1",
+  "runtime": "node",
+  "attempts": 256,
+  "gatesPerAttempt": 1,
+  "samples": 200,
+  "p95Ms": 0.1577,
+  "budgetMs": 25,
+  "passed": true,
+  "command": "node experiments/candidates/AX-REQ-20260824-GATEATT01/candidate/capability-gate-attempt-ledger.benchmark.mjs",
+  "measuredAt": "2026-08-24T01:05:00Z",
+  "bindingHashes": {
+    "candidateHash": "60ea7e555258db6f0cbedf20a66c4b38c3bc3ea26529e1d53ace55d0fae42f55",
+    "benchmarkHash": "b85ce7cfd1442bde2d8db0238778fb94835bcbb0165edc57965298863b772421",
+    "requestHash": "c046f6fa88afd4cb866c63b9d09d5e1bd1c3ba83737bcb93a7fb4eadd19c5457",
+    "contractHash": "4986ed631ee91edb0ec076acfa6ce524c3a99d63786708957018b843b4774d84",
+    "invocationHash": "0f2dfa69c60358d29ee99bbb909bd5261cd077f1cececc97c546f1bc3d2f2e77"
+  }
+}

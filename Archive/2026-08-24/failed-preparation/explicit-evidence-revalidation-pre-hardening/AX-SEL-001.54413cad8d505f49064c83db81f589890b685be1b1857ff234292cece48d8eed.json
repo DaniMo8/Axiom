@@ -1,0 +1,77 @@
+{
+  "format": "AXCAPREVALIDATECAND1",
+  "reason": "unrecoverable-before",
+  "risk": "unrecoverable-before",
+  "batch": {
+    "contractIds": [
+      "AX-SEL-001"
+    ],
+    "source": "src/interaction/stable-scene-selection.ts"
+  },
+  "recoveryAudit": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter.json",
+    "sha256": "86affd0c7273cd066b20bfcb5b487ff1dc610d0bc8f8e29536f7d8ff7271008b"
+  },
+  "catalog": {
+    "path": "Documentation/VALIDATED_FUNCTION_CATALOG.json",
+    "sha256": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254"
+  },
+  "facade": [
+    {
+      "path": "validated/facades/scene.mjs",
+      "sha256": "1c209126bb31d36a9332945c59ebd381ed5fc33ed377226b6b9b12b6699cca48"
+    }
+  ],
+  "importMap": {
+    "path": "validated/import-map.json",
+    "sha256": "78fcdf9a46df34b716fcef2cbc4f56518fb7580be69f662268191474f676f774"
+  },
+  "capabilities": [
+    {
+      "contractId": "AX-SEL-001",
+      "identitySha256": "c3a1704a1674f709a8c6398afd5d218ecb94cc566a7687711240fb4ae277aac1",
+      "publicIdentitySha256": "c1353ee2d6cbe88dbb7f39ba96e790a1f3c6d4d772191a0402ca8c7ff9c63575",
+      "manifest": {
+        "path": "validated/scene/selection/AX-SEL-001/capability.json",
+        "sha256": "30a67a9d3ea96b29c3ff3959e383c9ce7339721e3b442f8def5561472cd7a3f1"
+      },
+      "evidence": {
+        "path": "validated/scene/selection/AX-SEL-001/evidence.json",
+        "sha256": "06c90a132c286239e192b6f51f2ccf479660c836e88356825806c6286ff6154d"
+      },
+      "focusedTests": [
+        "tests/stable-scene-selection.test.ts"
+      ],
+      "artifacts": [
+        {
+          "path": "src/interaction/stable-scene-selection.ts",
+          "priorEvidenceSha256": "f8ebf460933a23b9cdb6219eaa82262bcdcfd63755717537acc4d3a58e44f3d2",
+          "afterSha256": "ebd49496132f56990846e46080bb7e145ad589616b5c90f4e87a3981dacb4682",
+          "recovery": "unrecoverable"
+        },
+        {
+          "path": "tests/stable-scene-selection.test.ts",
+          "priorEvidenceSha256": "ef9c01b8d0d96fc4eaa3b34320c6abb58d385d2d7d5006271be8b4586d1efe03",
+          "afterSha256": "652abfb7cf20750be054cc6879ebf4cdd867f1bb8aca3df88b4debddb52888dc",
+          "recovery": "unrecoverable"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "src/interaction/stable-scene-selection.ts",
+      "priorEvidenceSha256": "f8ebf460933a23b9cdb6219eaa82262bcdcfd63755717537acc4d3a58e44f3d2",
+      "afterSha256": "ebd49496132f56990846e46080bb7e145ad589616b5c90f4e87a3981dacb4682",
+      "recovery": "unrecoverable"
+    },
+    {
+      "path": "tests/stable-scene-selection.test.ts",
+      "priorEvidenceSha256": "ef9c01b8d0d96fc4eaa3b34320c6abb58d385d2d7d5006271be8b4586d1efe03",
+      "afterSha256": "652abfb7cf20750be054cc6879ebf4cdd867f1bb8aca3df88b4debddb52888dc",
+      "recovery": "unrecoverable"
+    }
+  ],
+  "semanticEquality": "not-established",
+  "requiredDecision": "full-fresh-independent-reapproval"
+}

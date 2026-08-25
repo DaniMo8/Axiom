@@ -1,0 +1,102 @@
+{
+  "candidate": "AX-REQ-20260824-AGGEVID1",
+  "attempt": "0010",
+  "measuredAt": "2026-08-24T19:13:37.650Z",
+  "fixture": {
+    "releases": 64,
+    "outputsPerRelease": 4,
+    "approximatePayloadBytesPerFile": 8192
+  },
+  "cancellation": "unsupported",
+  "memoryClaim": "endpoint deltas only; no peak-memory claim",
+  "results": [
+    {
+      "mode": 0,
+      "sampleCount": 30,
+      "startupMs": 0.001300000000000523,
+      "fullMs": {
+        "median": 17.08330000000001,
+        "p95": 20.62620000000001
+      },
+      "preflightP95Ms": 5.1267,
+      "dispatchSettleP95Ms": 0,
+      "hostValidationP95Ms": 0,
+      "mergeP95Ms": 1.5165000000000077,
+      "longestMainThreadSpanP95Ms": 20.62620000000001,
+      "copiedInputBytes": 3205184,
+      "digestCount": 1,
+      "digest": "da5226769fc20b62ce49c3df744fba4af2a8295464dea13f5b0d155b9576172b",
+      "memoryEndpointDelta": {
+        "startupRss": -2658304,
+        "verifyRss": 46817280,
+        "startupHeapUsed": 9352,
+        "verifyHeapUsed": 393272,
+        "startupExternal": 40,
+        "verifyExternal": 8156723,
+        "startupArrayBuffers": -14086,
+        "verifyArrayBuffers": 10798693
+      },
+      "targetFullP95Ms": 25,
+      "targetPass": true
+    },
+    {
+      "mode": 1,
+      "sampleCount": 30,
+      "startupMs": 64.12270000000001,
+      "fullMs": {
+        "median": 20.99050000000011,
+        "p95": 25.05670000000009
+      },
+      "preflightP95Ms": 3.755300000000034,
+      "dispatchSettleP95Ms": 21.455399999999827,
+      "hostValidationP95Ms": 1.222099999999955,
+      "mergeP95Ms": 0.8442000000000007,
+      "longestMainThreadSpanP95Ms": 3.755300000000034,
+      "copiedInputBytes": 3205184,
+      "digestCount": 1,
+      "digest": "da5226769fc20b62ce49c3df744fba4af2a8295464dea13f5b0d155b9576172b",
+      "memoryEndpointDelta": {
+        "startupRss": 22519808,
+        "verifyRss": 33079296,
+        "startupHeapUsed": 360000,
+        "verifyHeapUsed": 8939552,
+        "startupExternal": 83156,
+        "verifyExternal": 8428772,
+        "startupArrayBuffers": 0,
+        "verifyArrayBuffers": 8432371
+      },
+      "targetFullP95Ms": 25,
+      "targetPass": false
+    },
+    {
+      "mode": 2,
+      "sampleCount": 30,
+      "startupMs": 115.37869999999998,
+      "fullMs": {
+        "median": 22.50130000000013,
+        "p95": 34.91930000000002
+      },
+      "preflightP95Ms": 4.867900000000191,
+      "dispatchSettleP95Ms": 30.848299999999654,
+      "hostValidationP95Ms": 1.4404999999997017,
+      "mergeP95Ms": 1.789299999999912,
+      "longestMainThreadSpanP95Ms": 4.867900000000191,
+      "copiedInputBytes": 3205184,
+      "digestCount": 1,
+      "digest": "da5226769fc20b62ce49c3df744fba4af2a8295464dea13f5b0d155b9576172b",
+      "memoryEndpointDelta": {
+        "startupRss": 37359616,
+        "verifyRss": 10108928,
+        "startupHeapUsed": 147176,
+        "verifyHeapUsed": -3853448,
+        "startupExternal": 0,
+        "verifyExternal": 0,
+        "startupArrayBuffers": 0,
+        "verifyArrayBuffers": 0
+      },
+      "targetFullP95Ms": 25,
+      "targetPass": false
+    }
+  ],
+  "crossModeDigestParity": true
+}

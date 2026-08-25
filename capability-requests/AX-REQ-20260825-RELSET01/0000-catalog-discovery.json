@@ -1,0 +1,193 @@
+{
+  "format": "AXCAPDISC1",
+  "requestId": "AX-REQ-20260825-RELSET01",
+  "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+  "searches": [
+    {
+      "format": "AXCAPSEARCH1",
+      "query": "publication release set",
+      "domain": "game",
+      "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+      "totalMatches": 43,
+      "matches": [
+        {
+          "id": "AX-TOOL-CAP-013",
+          "name": "prepareCapabilityPublication",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:publication",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-TOOL-CAP-018",
+          "name": "recoverCapabilityPublication",
+          "domain": "game",
+          "capability": "tooling",
+          "source": "tools/capability-publication.mjs",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 48,
+          "reasons": [
+            "name:publication",
+            "source:publication"
+          ]
+        },
+        {
+          "id": "AX-AGR-003",
+          "name": "setAnimationStateParameter",
+          "domain": "game",
+          "capability": "animation",
+          "source": "src/animation/state-graph.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:set"
+          ]
+        },
+        {
+          "id": "AX-AI-004",
+          "name": "releaseAiAgent",
+          "domain": "game",
+          "capability": "ai",
+          "source": "src/ai/ai-state-scheduler.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:release"
+          ]
+        },
+        {
+          "id": "AX-APP-028",
+          "name": "setEditorShellTranslation",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/editor-shell.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:set"
+          ]
+        },
+        {
+          "id": "AX-APP-163",
+          "name": "setDataAuthoringEffectPublisher",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/data-authoring-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:set"
+          ]
+        },
+        {
+          "id": "AX-APP-184",
+          "name": "setEventAuthoringNavigator",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/event-authoring-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:set"
+          ]
+        },
+        {
+          "id": "AX-APP-193",
+          "name": "setControllerPlayLifecycleMode",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/controller-play-lifecycle.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:set"
+          ]
+        },
+        {
+          "id": "AX-APP-239",
+          "name": "setPrefabPlacementSelection",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/prefab-placement-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:set"
+          ]
+        },
+        {
+          "id": "AX-APP-240",
+          "name": "setSemanticInputBinding",
+          "domain": "game",
+          "capability": "app",
+          "source": "src/app/semantic-input-ui.ts",
+          "boundary": null,
+          "classification": "legacy-inferred",
+          "score": 40,
+          "reasons": [
+            "name:set"
+          ]
+        }
+      ]
+    }
+  ],
+  "composition": {
+    "format": "AXCAPCOMP1",
+    "requestId": "AX-REQ-20260825-RELSET01",
+    "catalogHash": "554ea2d167affb561bbd460af0661cdbc62000e0e83f43415a4369cf9cf2a254",
+    "searchHashes": [
+      "b02d09cfa2681de57f15b8af9d84ded06df4c06e057e8ea0eb032fa988a2e90b"
+    ],
+    "attempts": [
+      {
+        "capabilityIds": [
+          "AX-TOOL-CAP-013",
+          "AX-TOOL-CAP-018"
+        ],
+        "blockingConstraints": [
+          "signature",
+          "ownership",
+          "effects",
+          "compatibility"
+        ],
+        "rationale": "Preparation and recovery operate publication journals, but neither catalog contract returns a nominal complete-set owner binding current generation, stable release identities and canonical final target hashes/lengths for once-only downstream consumption.",
+        "result": "cannot-compose",
+        "components": [
+          {
+            "id": "AX-TOOL-CAP-013",
+            "name": "prepareCapabilityPublication",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-publication.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          },
+          {
+            "id": "AX-TOOL-CAP-018",
+            "name": "recoverCapabilityPublication",
+            "domain": "game",
+            "capability": "tooling",
+            "source": "tools/capability-publication.mjs",
+            "boundary": null,
+            "classification": "legacy-inferred"
+          }
+        ]
+      }
+    ],
+    "evidenceHash": "33123860809bb78f7ecf78d9210bda6985268546d3a6fa439a20e43152cb7c7f"
+  }
+}

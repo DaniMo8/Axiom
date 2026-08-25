@@ -1,0 +1,57 @@
+{
+  "schema": "axiom.pool-acceptance/1",
+  "generated": "2026-08-21",
+  "source": "assets/workbench/axiom_pool_workbench.glb",
+  "sourceBytes": 9753228,
+  "nodes": 459,
+  "meshes": 252,
+  "skins": 3,
+  "animations": 15,
+  "images": 6,
+  "measured": {
+    "decodedCpuBytes": 9753228,
+    "estimatedGpuBytes": 27719328,
+    "drawCalls": 252,
+    "vertexCount": 48816,
+    "triangleCount": 59056,
+    "texturePixels": 6291456,
+    "animationKeyframes": 7386,
+    "skinJointCount": 195
+  },
+  "profiles": [
+    {
+      "tier": "safe",
+      "triangles": 59056,
+      "textureBytes": 27719328,
+      "drawCalls": 252,
+      "skinJoints": 195,
+      "animationKeys": 7386,
+      "waterPasses": 2,
+      "passed": true,
+      "violations": []
+    },
+    {
+      "tier": "balanced",
+      "triangles": 59056,
+      "textureBytes": 27719328,
+      "drawCalls": 252,
+      "skinJoints": 195,
+      "animationKeys": 7386,
+      "waterPasses": 2,
+      "passed": true,
+      "violations": []
+    },
+    {
+      "tier": "showcase",
+      "triangles": 59056,
+      "textureBytes": 27719328,
+      "drawCalls": 252,
+      "skinJoints": 195,
+      "animationKeys": 7386,
+      "waterPasses": 2,
+      "passed": true,
+      "violations": []
+    }
+  ],
+  "caveat": "Asset memory and submission counts are measured from decoded Axiom owners; interactive frame timing remains target-machine acceptance evidence."
+}

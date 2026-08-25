@@ -1,0 +1,26 @@
+{
+  "sequence": 17,
+  "to": "approved",
+  "actor": "subagent:placement-programmer",
+  "timestamp": "2026-08-24T05:20:00.000Z",
+  "rationale": "Independent integrity review approved the exact factory runtime, canonical evidence-v2 catalog, idempotent same-request publication plan, UI adoption, reproducible standalone, and fresh gate receipts. The staged catalog hash equals the current canonical catalog hash and foreign or ambiguous production identities remain non-replaceable.",
+  "artifactHash": "0f837f13858431051b536f8283e1a933f53f2a2770e0864812f5d5e6aff900ae",
+  "evidenceHashes": [
+    "1b515d7467cd7710de197ea3ba243b12337d54e3162f55166b40b40ea092fdc3",
+    "2595f5c4f3d853b095235e9a3d03cc0e29c69c8e5eee0496ef90c41abf8b108d",
+    "288cbac60f76c6744f7244bdcf29b9c6e632f1b1b0c7f14c1350e49b0bd0eee5",
+    "2f62ab38f95e38043f1e401e902f7ec1a1844a9ebd526060f9a2c49eced90a06",
+    "32dcba1368eafcb01f8637a75019336770e4d3d99300ac7aa181e2e54d9065c4",
+    "38c54a112f0c926f44b4dd13a87b785dcc5f37563942bd0c583ca6ffbce89c8b",
+    "5a44996ce8653675ee4cc16ba9180bb08379cbc1db9946d181544b427569dfae",
+    "5c04fdb9725c72ed32a82760e92d96444da3debc85f1181d62709cc77e3d85d3",
+    "852e2904f7b011b821ac20531e238e134ee0762d4bf08f8e5d69046d119be2be",
+    "bdaba51f99cd5f6557c117b6a213c9fa2acd6b5deb14ec1fccfa036f31cbb2db",
+    "c3c07c045bb9eb1c5e217ead9452d7516737d85442f7b82cd574c1be66507e24",
+    "cb1387049dc2f17d048bec026e77bd664fcf3cc92f1f86a22f56c69842759a49",
+    "cf56e05b18a76b4c9dbcdf912ef4980848d83fa2884659634d305e8268e4e36a",
+    "d63412db3a65139343a05770c91f81d5e0d392f28eb2bb79f805b1ff9181d3c6",
+    "f10715be8262fd75857aced2f29c80502f40fc366b1a7b2cf6e1778ae199c47b"
+  ],
+  "policyVersion": "AXCAP-POLICY-2"
+}

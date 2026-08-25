@@ -1,0 +1,9 @@
+{
+  "format": "AXCAPSCAFFOLD1",
+  "requestId": "AX-REQ-20260824-MEDPROJ01",
+  "actor": "axiom-rewrite-agent",
+  "timestamp": "2026-08-24T14:55:00.000Z",
+  "requestHash": "2d6da5e7d36d2aa327621772c9f730ec49929fb777b47dedaef35e5e7406f7c7",
+  "candidatePath": "experiments/candidates/AX-REQ-20260824-MEDPROJ01",
+  "status": "experimental"
+}

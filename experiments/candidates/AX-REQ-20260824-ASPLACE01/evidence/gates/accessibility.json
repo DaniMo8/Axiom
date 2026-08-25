@@ -1,0 +1,15 @@
+{
+  "format": "AXCAPGATEWAIVER1",
+  "gate": "accessibility",
+  "subject": {
+    "kind": "capability-request",
+    "subjectId": "AX-REQ-20260824-ASPLACE01",
+    "subjectSha256": "1383eaeb71add3992d0884947703e12e21a97a756956051023d616e635228279",
+    "contractIds": [
+      "AX-AST-143"
+    ]
+  },
+  "status": "not-applicable",
+  "rationale": "AX-AST-143 is a non-presentational authoring-command boundary with no DOM, focus, layout, animation, audio, or rendered text. The Asset workspace integration separately passes keyboard, status, stale-fence, receipt, and responsive-layout UI conformance tests.",
+  "policyVersion": "AXCAP-POLICY-2"
+}

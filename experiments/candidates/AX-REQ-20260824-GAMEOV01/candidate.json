@@ -1,0 +1,16 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-GAMEOV01",
+  "domain": "game",
+  "capability": "game.overview-projection",
+  "status": "experimental",
+  "requestHash": "e17d78eaa8f0510c207cd4aa27011427032c016b2ee20df5bd6cca42162c6640",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-APP-276",
+    "AX-APP-286",
+    "AX-APP-326",
+    "AX-PRJ-145"
+  ]
+}

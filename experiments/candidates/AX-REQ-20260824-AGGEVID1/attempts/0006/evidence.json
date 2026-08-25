@@ -1,0 +1,26 @@
+{
+  "format": "AXIOM_ISOLATED_EXPERIMENT_ATTEMPT_V1",
+  "requestId": "AX-REQ-20260824-AGGEVID1",
+  "attempt": "0006",
+  "status": "research-only",
+  "completeBatchOwner": true,
+  "subsetCompositionRepresentable": false,
+  "retainedSourceBytes": 0,
+  "benchmark": {
+    "freshProcesses": 30,
+    "releases": 256,
+    "outputRows": 4096,
+    "budgetMsP95": 25,
+    "verifyP95Ms": 64.451,
+    "composeP95Ms": 4.7593,
+    "fullP95Ms": 68.9211,
+    "p95RssDeltaBytes": 8302592,
+    "p95HeapDeltaBytes": 3237960,
+    "decision": "honest-full-load-fail",
+    "knownDuplicateV3Work": true,
+    "calibrated": false,
+    "deterministicDigest": "d37159e40540906357ab099196fe132985fec2f1dc0d3f5998a45073939e3b41"
+  },
+  "approval": false,
+  "lifecycleTransition": false
+}

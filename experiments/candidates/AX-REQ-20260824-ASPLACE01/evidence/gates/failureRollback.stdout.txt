@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: prepares digest-bound stable identity and commits one canonical receipt
+ok 1 - prepares digest-bound stable identity and commits one canonical receipt
+  ---
+  duration_ms: 6.3214
+  type: 'test'
+  ...
+# Subtest: returns actionable blockers for destination, validation, source, and no active Scene
+ok 2 - returns actionable blockers for destination, validation, source, and no active Scene
+  ---
+  duration_ms: 1.9386
+  type: 'test'
+  ...
+# Subtest: rejects stale Asset and Scene authority before delegation
+ok 3 - rejects stale Asset and Scene authority before delegation
+  ---
+  duration_ms: 0.964
+  type: 'test'
+  ...
+# Subtest: is deterministic across record and field order while rejecting hostile containers
+ok 4 - is deterministic across record and field order while rejecting hostile containers
+  ---
+  duration_ms: 0.8025
+  type: 'test'
+  ...
+# Subtest: rejects forged previews and malformed delegate receipts
+ok 5 - rejects forged previews and malformed delegate receipts
+  ---
+  duration_ms: 0.4317
+  type: 'test'
+  ...
+# Subtest: retries a proven no-outcome failure and reconciles a thrown post-mutation outcome
+ok 6 - retries a proven no-outcome failure and reconciles a thrown post-mutation outcome
+  ---
+  duration_ms: 0.6475
+  type: 'test'
+  ...
+# Subtest: recovers delayed and failed lookups without reinvoking the command
+ok 7 - recovers delayed and failed lookups without reinvoking the command
+  ---
+  duration_ms: 0.7878
+  type: 'test'
+  ...
+# Subtest: rejects reconciliation before attempt, different authority, and malformed tri-state outcomes
+ok 8 - rejects reconciliation before attempt, different authority, and malformed tri-state outcomes
+  ---
+  duration_ms: 0.9587
+  type: 'test'
+  ...
+# Subtest: rejects lone surrogate names before digesting
+ok 9 - rejects lone surrogate names before digesting
+  ---
+  duration_ms: 1.2124
+  type: 'test'
+  ...
+# Subtest: supports every governed Scene-entity kind and separately guides image assignment
+ok 10 - supports every governed Scene-entity kind and separately guides image assignment
+  ---
+  duration_ms: 1.8617
+  type: 'test'
+  ...
+# Subtest: binds every authority and draft field into the intent digest
+ok 11 - binds every authority and draft field into the intent digest
+  ---
+  duration_ms: 1.3092
+  type: 'test'
+  ...
+# Subtest: validates ordered multi-entity outcomes and rejects malformed identity sets
+ok 12 - validates ordered multi-entity outcomes and rejects malformed identity sets
+  ---
+  duration_ms: 1.6998
+  type: 'test'
+  ...
+# Subtest: passes the bound Scene fence to the command port and actual-session drift creates nothing
+ok 13 - passes the bound Scene fence to the command port and actual-session drift creates nothing
+  ---
+  duration_ms: 0.3345
+  type: 'test'
+  ...
+# Subtest: approved factory exposes the same frozen human and agent boundary
+ok 14 - approved factory exposes the same frozen human and agent boundary
+  ---
+  duration_ms: 0.3409
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.1736

@@ -1,0 +1,14 @@
+{
+  "format": "AXCAPCAND1",
+  "requestId": "AX-REQ-20260824-NAVINT01",
+  "domain": "scene",
+  "capability": "navigation.scene-bake-plan",
+  "status": "experimental",
+  "requestHash": "ceaec5c0ffdd9ee241d563bd9f54dad9eb254fe5e8ea592651f5d676dfb13692",
+  "productionImportable": false,
+  "runtimeClassification": "candidate",
+  "approvedDependencies": [
+    "AX-NAV-014",
+    "AX-NAV-015"
+  ]
+}

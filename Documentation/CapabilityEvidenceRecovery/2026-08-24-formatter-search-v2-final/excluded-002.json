@@ -1,0 +1,9 @@
+{
+  "format": "AXCAPEVIDSEARCHEXCLUDED1",
+  "operationId": "AX-EVIDSEARCH-20260824-FORMATTER02",
+  "exclusion": {
+    "path": "Documentation/CapabilityEvidenceRecovery/2026-08-24-formatter-search-v2-final",
+    "reason": "Self-generated evidence is excluded from its own candidate search."
+  },
+  "files": []
+}

@@ -1,0 +1,19 @@
+{
+  "asset": "human-rigged.glb",
+  "vertices": 177143,
+  "joints": 19,
+  "samples": 481,
+  "containmentFailures": 0,
+  "falsePlaneRejections": 0,
+  "maximumOverflow": 0,
+  "preprocessMilliseconds": 102.39420000000001,
+  "storageBytes": 323,
+  "boundMillisecondsPerPose": 0.030191891891876,
+  "bruteMillisecondsPerPose": 29.1865343035343,
+  "speedup": 966.7010735219208,
+  "volumeRatio": {
+    "median": 1.635220542130774,
+    "p95": 1.6369070404466193,
+    "maximum": 1.6370429617724778
+  }
+}

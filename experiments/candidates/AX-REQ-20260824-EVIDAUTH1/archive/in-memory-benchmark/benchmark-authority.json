@@ -1,0 +1,33 @@
+{
+  "format": "AXCAPCOLDBENCHAUTH1",
+  "requestId": "AX-REQ-20260824-EVIDAUTH1",
+  "contractId": "AX-TOOL-CAP-031",
+  "publication": {
+    "path": "experiments/candidates/AX-REQ-20260824-EVIDAUTH1/publication.json",
+    "sha256": "b76c30eda9dc9f5fb209561c8d44a792ba2d58bcfe4247e29b43f364ffb61147"
+  },
+  "plan": {
+    "path": "experiments/candidates/AX-REQ-20260824-EVIDAUTH1/evidence/benchmark-plan.json",
+    "sha256": "a244e99b96784adc86a6ba5c52eec9deaef1a47a22860bf8252e5c8035c118dd"
+  },
+  "script": {
+    "path": "experiments/candidates/AX-REQ-20260824-EVIDAUTH1/candidate/explicit-evidence-local-authorization.benchmark.mjs",
+    "sha256": "c144fb438602ef9f4040c3afd043160595c9d94d10b3d4759d14d1322b5f396f"
+  },
+  "runtime": {
+    "path": "experiments/candidates/AX-REQ-20260824-EVIDAUTH1/candidate/src/tooling/explicit-evidence-local-authorization.ts",
+    "sha256": "8bd83bd125b7b7513992e7723a2ef8ce00df3ea0c177c8b631306f237faed747"
+  },
+  "receipt": {
+    "path": "experiments/candidates/AX-REQ-20260824-EVIDAUTH1/evidence/benchmark-receipt.json",
+    "sha256": "41a8ccbe9021a7565fb160288b7c06549f0cf89c14f3f70058acc8eeae16a514"
+  },
+  "policy": {
+    "classification": "not-sensitive",
+    "hotPath": false,
+    "budgetP95Ms": 10,
+    "measuredP95Ms": 0.22440000000000282,
+    "passed": true
+  },
+  "authority": "candidate-evidence-only-no-approval"
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Axiom indoor blockout experiment</title>
+<canvas id="canvas" width="640" height="480" style="width:640px;height:480px"></canvas>
+<input id="timeline" type="range"><output id="time"></output><pre id="diagnostics">starting</pre><pre id="result">running</pre>
+<script type="module">
+import { applyIndoorSceneProjectEdit, assignIndoorSceneEntityIds, createIndoorBlockoutProjectEdit,
+    createIndoorBlockoutScene, createIndoorGenerationRecipe,
+    createIndoorScenePlan, destroyIndoorBlockoutScene, destroyIndoorScenePlan, destroyIndoorSceneProjectEdit, generateIndoorLayout,
+    readIndoorScenePlanSnapshot, readIndoorSceneProjectCommand } from "/dist/src/generation/indoor-generation.js";
+import { createSceneEngine, destroySceneEngine, startSceneEngine, testSceneContextRecovery }
+    from "/dist/src/app/scene-engine.js";
+import { createProjectIdGenerator } from "/dist/src/project/project-identity.js";
+import { closeProjectWorkspace, commitWorkspaceProjectCommand, createProjectWorkspace }
+    from "/dist/src/project/project-workspace.js";
+const freeze = values => Object.freeze(values.map(value => Object.freeze(value)));
+const nodes = freeze(Array.from({ length: 128 }, (_, index) => ({ id: `browser.${index.toString().padStart(3, "0")}`,
+    requiredCapabilities: 0, acquiredKey: -1, requiredKey: -1 })));
+const edges = freeze(Array.from({ length: 127 }, (_, index) => ({ from: index, to: index + 1 })));
+const archetypes = freeze([{ id: "room.all", capabilities: 0xffffffff, socketMask: 63 }]);
+const recipe = createIndoorGenerationRecipe(nodes, edges, archetypes, Object.freeze([]), 0, 127);
+const layout = generateIndoorLayout(recipe, 29), plan = createIndoorScenePlan(recipe, layout,
+    freeze([{ archetypeId: "room.all", prefabId: "0123456789abcdef0123456789abcdef" }]));
+const snapshot = readIndoorScenePlanSnapshot(plan), assigned = assignIndoorSceneEntityIds(plan,
+    freeze(snapshot.rooms.map((room, index) => ({ provenance: room.provenance,
+        entityId: `${(0x01920000 + index).toString(16).padStart(8, "0")}-7b2c-7cc8-98c4-dc0c0c07398f` }))));
+const samples = [];
+for (let index = 0; index < 200; index += 1) {
+    const start = performance.now(), sample = createIndoorBlockoutScene(assigned);
+    samples.push(performance.now() - start); destroyIndoorBlockoutScene(sample);
+}
+const owner = createIndoorBlockoutScene(assigned), canvas = document.querySelector("#canvas"), diagnostics = document.querySelector("#diagnostics");
+const engine = createSceneEngine(canvas, diagnostics, owner.scene, document.querySelector("#timeline"), document.querySelector("#time"),
+    "0123456789abcdef0123456789abcdef");
+startSceneEngine(engine);
+await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+const gl = engine.gl, pixels = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
+gl.readPixels(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+let changedPixels = 0;
+for (let offset = 0; offset < pixels.length; offset += 4)
+    if (pixels[offset] !== 5 || pixels[offset + 1] !== 7 || pixels[offset + 2] !== 13) changedPixels += 1;
+const recoveryRequested = testSceneContextRecovery(engine, 20);
+await new Promise(resolve => setTimeout(resolve, 200));
+await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+const recovered = !engine.contextLost && !engine.destroyed, glError = engine.gl.getError();
+const sha = async bytes => new Uint8Array(await crypto.subtle.digest("SHA-256", bytes.slice().buffer));
+const workspace = await createProjectWorkspace(null, null, "aa".repeat(16), 1000, 5000, sha,
+    createProjectIdGenerator(), bytes => crypto.getRandomValues(bytes), "Blockout Browser");
+const editStart = performance.now(), edit = await createIndoorBlockoutProjectEdit(workspace.project, assigned,
+    "01890f71-7b2c-7cc8-98c4-dc0c0c07398f", "Generated Blockout",
+    "01890f72-7b2c-7cc8-98c4-dc0c0c07398f", sha);
+const command = readIndoorSceneProjectCommand(edit), forward = applyIndoorSceneProjectEdit(edit, "forward");
+const receipt = await commitWorkspaceProjectCommand(workspace, forward, command), editMilliseconds = performance.now() - editStart;
+const saved = receipt === null && workspace.project.revision === 1 && workspace.project.scenes.some(scene => scene.kind === "generated-indoor-blockout");
+samples.sort((left, right) => left - right);
+const result = { rooms: owner.roomCount, bytes: owner.byteLength, changedPixels, recoveryRequested, recovered, glError,
+    p50: samples[99], p95: samples[189], maximum: samples[199], saved, editMilliseconds, diagnostics: diagnostics.textContent };
+destroySceneEngine(engine); destroyIndoorBlockoutScene(owner); destroyIndoorScenePlan(plan);
+destroyIndoorSceneProjectEdit(edit); closeProjectWorkspace(workspace);
+document.querySelector("#result").textContent = JSON.stringify(result);
+</script>

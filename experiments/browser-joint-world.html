@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Axiom XPBD joint benchmark</title><pre id="result">running</pre>
+<script type="module">
+import {allocatePhysicsDistanceJoint,clearPhysicsJointLambdas,createPhysicsJointWorld,destroyPhysicsJointWorld,
+solvePhysicsDistanceJoints} from "../dist/src/physics/joint-world.js";
+const id=value=>value.toString(16).padStart(32,"0"),owner=createPhysicsJointWorld(2048,2049,.05);
+const positions=new Float64Array(2049*3),initial=new Float64Array(2049*3),inverse=new Float64Array(2049).fill(1),output=new Float64Array(4);
+inverse[0]=0;for(let body=0;body<2049;body+=1)initial[body*3]=body*1.01;
+for(let joint=0;joint<2048;joint+=1)allocatePhysicsDistanceJoint(owner,id(joint+1),joint,joint+1,1,0,0);
+const samples=[];let checksum=0;for(let warm=0;warm<5;warm+=1){positions.set(initial);clearPhysicsJointLambdas(owner);
+ solvePhysicsDistanceJoints(owner,positions,inverse,2049,1/60,8,output);checksum+=positions[positions.length-3];}
+for(let run=0;run<30;run+=1){positions.set(initial);clearPhysicsJointLambdas(owner);const start=performance.now();
+ solvePhysicsDistanceJoints(owner,positions,inverse,2049,1/60,8,output);samples.push(performance.now()-start);checksum+=positions[positions.length-3];}
+samples.sort((a,b)=>a-b);const pick=p=>samples[Math.ceil(samples.length*p)-1];
+document.querySelector("#result").textContent=JSON.stringify({p50:pick(.5),p95:pick(.95),p99:pick(.99),bytes:owner.byteLength,checksum},null,2);
+destroyPhysicsJointWorld(owner);
+</script>
