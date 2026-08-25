@@ -491,3 +491,64 @@ catalog.
 - [x] Creator and agent operations share validated commands and equivalent receipts.
 - [x] All Phase 4 browser journeys, accessibility checks, project round trips and
   standalone builds pass on the exact release commit.
+
+# Phase 5 — Blender integration and agent skills
+
+Phase 5 turns the prototype Blender workbench into a general Asset-domain DCC gateway. Blender is optional and untrusted; Axiom owns identity, review, publication and recovery.
+
+## 1. Agent skills and workflow
+
+- [x] Add a Blender content-authoring skill covering model, material, rig, animation, scene assembly, collision, LOD and bake modes.
+- [x] Add a separate bridge-development skill for validated engine capability work.
+- [x] Document connected, offline handoff and honest no-Blender workflows.
+- [ ] Expose Blender preflight, send, inspect, review, publish, reject and fallback tasks through the compact agent facade.
+- [ ] Forward-test both skills on representative model, character and scene requests and record forced low-level escapes.
+
+## 2. Discovery and compatibility
+
+- [ ] Replace open-ended `Blender >= 4.3` acceptance with tested exact major/minor lanes.
+- [ ] Add read-only configured/standard-install discovery without recursive executable search.
+- [ ] Probe full Blender version, build hash, platform and Python version.
+- [ ] Negotiate protocol, extension digest/version, supported operations and byte ceilings before task issue.
+- [ ] Show Available, Degraded, Untested and Blocked states with useful fallbacks.
+
+## 3. Blender Extension
+
+- [ ] Replace the legacy single-file add-on boundary with one self-contained Blender Extension package.
+- [ ] Match code, manifest and packaged versions; declare explicit file permission and no unnecessary network permission.
+- [ ] Preserve Asset, node, mesh, material-slot, rig, bone, clip, morph, socket, collision, LOD and derived-product IDs.
+- [ ] Validate identity, units, axes, transforms, bounds, dependencies, rigs, animation, textures and budgets inside Blender.
+- [ ] Build and install-test the extension reproducibly on every supported lane.
+
+## 4. Task, worker and result boundary
+
+- [ ] Define versioned authenticated task/result packages with one-use nonce, expiry, Asset generation/digest and exact recipe.
+- [ ] Use private per-job directories, bounded child processes and output containment; keep secrets out of Projects, logs and command lines.
+- [ ] Add a durable queue with leases, cancellation, timeouts, restart recovery and reviewed retry.
+- [ ] Verify every returned digest and parse the actual GLB before exposing a candidate.
+- [ ] Quarantine invalid, partial, stale, replayed or ambiguous results without changing the published Asset.
+
+## 5. Review and publication
+
+- [ ] Produce stable-ID semantic diffs for model, material, rig, animation, collision, LOD and bake products.
+- [ ] Report affected Assets, Prefabs, Scenes, Game/Data links, Play/Build readiness and standalone reachability.
+- [ ] Add side-by-side preview, Problems, performance deltas and explicit Publish/Reject.
+- [ ] Publish only through the ordinary Asset/Project transaction; keep Place in Scene separate.
+- [ ] Preserve exact prior state through cancellation, rejection, publication failure and recovery.
+
+## 6. Creator UI and accessibility
+
+- [ ] Replace pool-specific Blender UI with an Asset-focused status, task history and staged-review surface.
+- [ ] Provide Edit in Blender → Review Result → Publish as the primary creator journey.
+- [ ] Keep stable Asset/subresource IDs visible and copyable while hiding protocol and digest detail by default.
+- [ ] Provide keyboard, screen-reader, high-contrast, reduced-motion, RTL, narrow-layout and 200%-zoom equivalents for visual tools.
+- [ ] Keep unrelated Asset editing usable during long Blender jobs.
+
+## 7. Acceptance
+
+- [ ] Test real background and interactive runs on every supported Blender lane.
+- [ ] Cover rename/reorder identity and model, material, rig/skin/animation, prefab, collision, LOD and bake corpora.
+- [ ] Inject disconnect, crash, timeout, partial output, stale generation, replay, restart and publication failures.
+- [ ] Prove creator and agent paths produce equivalent commands, candidates, diffs and receipts.
+- [ ] Verify Project Save/Open, Play isolation and reproducible standalone output contain only reviewed published Assets.
+- [ ] Run catalog, governance, core, Blender matrix, browser and standalone gates on the Phase 5 release commit.

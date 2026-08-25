@@ -1,0 +1,4 @@
+interface:
+  display_name: "Axiom Blender Bridge Development"
+  short_description: "Extend and validate the Axiom Blender bridge"
+  default_prompt: "Use $axiom-blender-bridge-development to add this Blender integration capability through Axiom validation."

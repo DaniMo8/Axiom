@@ -1,0 +1,4 @@
+interface:
+  display_name: "Axiom Blender Authoring"
+  short_description: "Author Blender assets through Axiom safely"
+  default_prompt: "Use $axiom-blender-authoring to create or revise this game asset in Blender and return it through Axiom review."

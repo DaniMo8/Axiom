@@ -55,6 +55,8 @@ After publication, preview exact adoption into each Project independently. Adopt
 
 Prefer the governed Blender bridge for mesh creation, scene assembly, rigging, skinning, and authored animation. Preserve stable Axiom IDs and import recipes during round trips. If Blender is unavailable, use direct GLB/glTF import, primitives/blockout tools, material overrides, collider generation, rig mapping, and clip metadata editors. Do not claim that fallback tools provide sculpting, weight painting, or full keyframe authoring.
 
+For game-content work, use `Skills/axiom-blender-authoring/SKILL.md`. For engine work on discovery, transport, task/result schemas, the extension, recovery, or publication adapters, use `Skills/axiom-blender-bridge-development/SKILL.md`. Do not use the bridge-development skill for ordinary asset authoring.
+
 ## Definition of done
 
 A change is complete only when its authored document round-trips, Play isolation remains intact, validation explains failures in plain language, relevant performance budgets pass, and standalone output still builds reproducibly. UI changes must remain keyboard operable and expose errors through the Problems surface.
