@@ -19,19 +19,30 @@
         <p class="hub-intro">Build worlds. Define systems. Ship experiences.</p>
         <div class="hub-actions" aria-label="Start">
           <button id="hub-summit-rush" class="hub-game" type="button"><b>Play Summit Rush</b><span>Powder Circuit · Complete Game</span></button>
-          <button id="hub-new-project" class="hub-primary" type="button">New Project</button>
-          <button id="hub-open-project" type="button">Open Project</button>
-          <button id="hub-asset-viewer" type="button">Asset Viewer</button>
+          <button id="hub-new-project" class="hub-primary" type="button" disabled>New Project</button>
+          <button id="hub-open-project" type="button" disabled>Open Project</button>
+          <button id="hub-asset-viewer" type="button" disabled>Asset Viewer</button>
         </div>
         <output id="axiom-hub-status" class="hub-status" role="status" aria-live="polite">Preparing 3D showcase…</output>
         <p class="hub-mode">LOCAL-FIRST · WEBGL 2 · TYPESCRIPT</p>
       </div>
     </section>
+    <dialog id="project-create-dialog" class="project-create-dialog" aria-labelledby="project-create-title">
+      <form method="dialog"><header><span class="eyebrow">NEW PROJECT</span><h2 id="project-create-title">Start a game</h2><p>Choose a starting point. Everything can be changed later.</p></header>
+        <label for="project-create-template">Template</label><select id="project-create-template"><option value="blank">Blank game · complete creative control</option><option value="template.acceptance-fps">First-person action · character, combat and goals</option><option value="template.acceptance-rpg">Role-playing adventure · dialogue, equipment and quests</option><option value="template.acceptance-rts">Real-time strategy · units, production and victory</option><option value="template.acceptance-bowling">Ten-pin bowling · physics, rounds and scoring</option></select>
+        <label for="project-create-name">Project name</label><input id="project-create-name" type="text" maxlength="128" value="My Game" required>
+        <label for="project-create-target">Target</label><select id="project-create-target"><option value="web">Web browser · recommended</option><option value="desktop">Desktop package</option></select>
+        <label for="project-create-quality">Visual quality</label><select id="project-create-quality"><option value="balanced">Balanced · recommended</option><option value="safe">Safe · widest compatibility</option><option value="showcase">Showcase · high-end devices</option></select>
+        <output id="project-create-status" role="status" aria-live="polite">Ready to create.</output>
+        <footer><button id="project-create-cancel" value="cancel" type="submit">Cancel</button><button id="project-create-confirm" class="primary" value="default" type="button">Create Project</button></footer>
+      </form>
+    </dialog>
     <section id="asset-viewer" class="asset-viewer" aria-labelledby="asset-viewer-title" hidden>
       <header><div><small>PROJECTLESS TOOL</small><h1 id="asset-viewer-title">Asset Viewer</h1></div><button id="asset-viewer-close" type="button">Close</button></header>
       <canvas id="asset-viewer-canvas" aria-label="Asset Viewer 3D preview"></canvas>
       <aside><input id="asset-viewer-file" type="file" accept=".glb,model/gltf-binary"><label for="asset-viewer-animation">Animation</label><select id="asset-viewer-animation" disabled></select><label for="asset-viewer-timeline">Timeline</label><input id="asset-viewer-timeline" type="range" min="0" max="1" step="0.001" value="0" disabled><button id="asset-viewer-play" type="button" disabled>Play / Pause</button><label for="asset-viewer-material">Material slot</label><select id="asset-viewer-material" disabled></select><label for="asset-viewer-base-color">Base RGBA</label><input id="asset-viewer-base-color" value="1 1 1 1"><label for="asset-viewer-metallic">Metallic</label><input id="asset-viewer-metallic" type="number" min="0" max="1" step="0.01" value="1"><label for="asset-viewer-roughness">Roughness</label><input id="asset-viewer-roughness" type="number" min="0" max="1" step="0.01" value="1"><label for="asset-viewer-emissive">Emissive RGB</label><input id="asset-viewer-emissive" value="0 0 0"><button id="asset-viewer-apply-material" type="button" disabled>Apply material override</button><input id="asset-viewer-import-material" type="file" accept=".json,application/json" hidden><div class="project-actions"><button id="asset-viewer-import-material-action" type="button" disabled>Import overrides</button><button id="asset-viewer-export-material" type="button" disabled>Export overrides</button><button id="asset-viewer-bake-orm" type="button" disabled>Bake ORM channels</button></div><canvas id="asset-viewer-texture-preview" width="128" height="128" aria-label="Packed texture preview"></canvas><output id="asset-viewer-material-status">No material selected.</output><details open><summary>Model diagnostics</summary><pre id="asset-viewer-diagnostics">No model loaded.</pre></details><output id="asset-viewer-status" role="status" aria-live="polite">Choose a GLB model</output></aside>
     </section>
+    <div id="creator-workbench" class="creator-workbench" inert aria-hidden="true">
     <nav class="domain-rail" aria-label="Creation workspaces" role="tablist" aria-orientation="vertical">
       <button type="button" role="tab" data-workbench-domain="game" aria-selected="false" tabindex="-1" title="Rules, player experience, input and play testing"><b>G</b><span>Game</span></button>
       <button type="button" role="tab" data-workbench-domain="scene" aria-selected="true" title="Scenes, entities, lighting and environment"><b>S</b><span>Scene</span></button>
@@ -64,6 +75,7 @@
       <output id="workbench-route-status" role="status" aria-live="polite">Scene workspace</output>
       <output id="workbench-authority-status" role="status" aria-live="polite">Project status loading…</output>
       <nav class="workbench-status-links" aria-label="Project status panels"><a href="#workbench-problems">Problems</a><a href="#workbench-tasks">Tasks</a><a href="#workbench-authority-history">History</a></nav>
+      <button id="workbench-developer-toggle" class="developer-toggle" type="button" aria-pressed="false">Developer Tools</button>
       <div class="authority-actions"><button id="workbench-history-undo" type="button">Undo</button><button id="workbench-history-redo" type="button">Redo</button><button id="workbench-recovery-checkpoint" type="button">Checkpoint</button></div>
       <ol id="workbench-authority-history" aria-label="Authority history"></ol>
     </header>
@@ -349,8 +361,8 @@
       <output id="editor-status" role="status" aria-live="polite" aria-atomic="true">Editor loading…</output>
     </aside>
     <section class="control-panel" aria-label="Axiom controls">
-      <div class="panel-heading"><div><span class="eyebrow">NOW PLAYING</span><strong id="active-animation">Loading…</strong></div><span class="live-dot">LIVE</span></div>
-      <section class="project-tools" aria-label="Project files">
+      <div class="panel-heading developer-only"><div><span class="eyebrow">PREVIEW</span><strong id="active-animation">Loading…</strong></div><span class="live-dot">LIVE</span></div>
+      <section class="project-tools developer-only" aria-label="Project files">
         <label for="project-name">Project name</label>
         <input id="project-name" type="text" value="Untitled Project" maxlength="256" autocomplete="off" aria-label="Project name">
         <div class="project-actions">
@@ -363,7 +375,17 @@
         <input id="project-open-input" class="visually-hidden" type="file" accept=".axiom,application/json,application/vnd.axiom.project+json" tabindex="-1" aria-label="Open project file">
         <output id="project-status" role="status" aria-live="polite" aria-atomic="true">Starting project workspace…</output>
       </section>
-      <details class="project-template-panel" open><summary>New from template</summary>
+      <section id="project-overview" class="project-overview" data-domain-tool="game" aria-labelledby="project-overview-title">
+        <header><div><span class="eyebrow">PROJECT OVERVIEW</span><h2 id="project-overview-title">Untitled Project</h2><p>Continue where you left off or choose the next part of the game to shape.</p></div><button id="project-overview-play" class="primary" type="button">Play Game</button></header>
+        <div class="project-overview-grid">
+          <button id="project-overview-game" type="button"><b>Game</b><span>Rules, input, objectives and player experience</span></button>
+          <button id="project-overview-scene" type="button"><b>Scene</b><span id="project-overview-scenes">1 Scene</span></button>
+          <button id="project-overview-assets" type="button"><b>Assets</b><span id="project-overview-asset-count">No Assets yet</span></button>
+          <button id="project-overview-data" type="button"><b>Data</b><span>Schemas, tables and localization</span></button>
+        </div>
+        <output id="project-overview-status" role="status" aria-live="polite">Project ready to edit.</output>
+      </section>
+      <details class="project-template-panel developer-only"><summary>New from template</summary>
         <div id="project-template-list" role="listbox" aria-label="Project templates"></div>
         <div class="control-row"><label for="project-template-title">Project title</label><input id="project-template-title" type="text" maxlength="96"></div>
         <div class="control-row"><label for="project-template-summary">Project summary</label><textarea id="project-template-summary" maxlength="512"></textarea></div>
@@ -372,7 +394,7 @@
         <ul id="project-template-findings" aria-label="Missing template dependencies"></ul>
         <output id="project-template-status" role="status" aria-live="polite">Choose a project template</output>
       </details>
-      <details class="game-document-panel" data-domain-tool="game" open>
+      <details class="game-document-panel" data-domain-tool="game">
         <summary>Game setup</summary>
         <div class="control-row"><label for="game-document-select">Game</label><select id="game-document-select"></select><button id="game-document-add" type="button">New Game</button></div>
         <label for="game-document-id">Game ID</label><input id="game-document-id" type="text" readonly aria-describedby="game-id-help"><small id="game-id-help" class="field-note">Stable ID for creator and agent communication.</small>
@@ -383,7 +405,7 @@
         <label for="game-lose-conditions">Lose conditions</label><textarea id="game-lose-conditions" rows="2" aria-describedby="game-lose-help"></textarea><small id="game-lose-help" class="field-note">One per line: ID | label. Failing the condition loses.</small>
         <label for="game-scene-transitions">Scene transitions</label><textarea id="game-scene-transitions" rows="2" aria-describedby="game-transition-help"></textarea><small id="game-transition-help" class="field-note">One per line: ID | from Scene ID | typed event ID | to Scene ID</small>
         <label for="game-input-contexts">Input contexts and accessibility</label><textarea id="game-input-contexts" rows="3" aria-describedby="game-context-help"></textarea><small id="game-context-help" class="field-note">One per line: ID | priority | keyboard, gamepad, touch | default, high-contrast, one-handed, or reduced-motion. Rebindings use Input actions above.</small>
-        <fieldset id="game-advanced-sections"><legend>Advanced Game systems</legend>
+        <details id="game-advanced-sections"><summary>Advanced Game systems</summary>
           <p class="field-note">Review each system in plain language. Empty sections are safe and can be added later.</p>
           <details><summary>Visual functions</summary><output id="game-advanced-visual-summary" role="status"></output></details>
           <details><summary>AI behavior trees</summary><output id="game-advanced-behavior-summary" role="status"></output></details>
@@ -394,8 +416,8 @@
           <details><summary>Audio mix, ducking and voices</summary><output id="game-advanced-audio-summary" role="status"></output></details>
           <button id="game-advanced-validate" type="button">Check advanced systems</button>
           <output id="game-advanced-validation-status" role="status" aria-live="polite"></output>
-          <details><summary>Advanced JSON fallback</summary><label for="game-advanced-systems">Portable advanced data</label><textarea id="game-advanced-systems" rows="14" spellcheck="false" aria-describedby="game-advanced-help"></textarea><small id="game-advanced-help" class="field-note">Expert fallback for reusable visual functions, behavior trees, abilities, multiplayer/replay, cinematics, responsive HUD focus profiles, and audio mixes.</small></details>
-        </fieldset>
+          <details class="developer-only"><summary>Advanced JSON fallback</summary><label for="game-advanced-systems">Portable advanced data</label><textarea id="game-advanced-systems" rows="14" spellcheck="false" aria-describedby="game-advanced-help"></textarea><small id="game-advanced-help" class="field-note">Expert fallback for reusable visual functions, behavior trees, abilities, multiplayer/replay, cinematics, responsive HUD focus profiles, and audio mixes.</small></details>
+        </details>
         <div class="control-row"><label for="game-hud-text">HUD text</label><input id="game-hud-text" type="text" maxlength="1024"></div>
         <div class="control-row"><label for="game-hud-binding">HUD Data ID</label><input id="game-hud-binding" type="text" placeholder="Optional typed Data ID"></div>
         <div class="control-row"><label for="game-music-asset">Music Asset ID</label><input id="game-music-asset" type="text" placeholder="Optional Asset ID"></div>
@@ -404,7 +426,7 @@
         <button id="game-document-save" class="primary" type="button">Save Game</button>
         <output id="game-document-status" role="status" aria-live="polite" aria-atomic="true">Game editor ready.</output>
       </details>
-      <details class="event-authoring-panel" data-domain-tool="game" open>
+      <details class="event-authoring-panel developer-only">
         <summary>Events</summary>
         <div id="event-node-list" class="event-node-list" role="listbox" aria-label="Event nodes"></div>
         <div class="project-actions"><button id="event-node-add" type="button">Add node</button><button id="event-node-delete" type="button">Delete terminal</button></div>
@@ -437,7 +459,7 @@
         <div class="project-actions"><button id="data-stat-apply" type="button">Apply value</button><button id="data-stat-to-event" type="button">Expose to Event</button></div>
         <output id="data-authoring-status" role="status" aria-live="polite">Data authority loading…</output>
       </details>
-      <details class="data-authoring-panel" data-domain-tool="data" open>
+      <details class="data-authoring-panel" data-domain-tool="data">
         <summary>Derived values</summary>
         <p class="field-note">Deterministic formulas for HUD, scoring, AI, and gameplay data.</p>
         <div id="derived-value-editor-root"></div>
@@ -511,7 +533,7 @@
         <button id="narrative-node-apply" type="button">Apply node</button>
         <output id="narrative-authoring-status" role="status" aria-live="polite">Narrative authority loading…</output>
       </details>
-      <details class="game-data-panel" open>
+      <details class="game-data-panel" data-domain-tool="game">
         <summary>Player stats</summary>
         <fieldset><legend>Active player data</legend>
           <label for="stat-health">Health</label><input id="stat-health" type="number" min="0" max="100" step="1">
@@ -521,7 +543,7 @@
         </fieldset>
         <output id="game-data-status" role="status" aria-live="polite" aria-atomic="true">Player data loading…</output>
       </details>
-      <details class="trigger-objectives" open>
+      <details class="trigger-objectives" data-domain-tool="game">
         <summary>AI state graph</summary>
         <div class="control-row"><label for="ai-state-root">Root state ID</label><input id="ai-state-root" type="text" maxlength="32" value="10000000000000000000000000000000"></div>
         <div class="control-row"><label for="ai-state-action">Action state ID</label><input id="ai-state-action" type="text" maxlength="32" value="20000000000000000000000000000000"></div>
@@ -534,7 +556,7 @@
         <label for="ai-task-kind">Task</label><select id="ai-task-kind"><option value="patrol">Patrol</option><option value="navigate">Navigate</option><option value="perceive">Perceive</option><option value="interact">Interact</option><option value="combat">Combat</option></select>
         <div id="ai-transition-ports" aria-label="AI transition ports"></div>
       </details>
-      <details class="trigger-objectives" open>
+      <details class="trigger-objectives developer-only">
         <summary>Objectives &amp; triggers</summary>
         <fieldset><legend>Structured runtime rows</legend>
           <div class="project-actions"><button id="viewport-capture-volume" type="button">Draw area</button><button id="viewport-capture-path" type="button">Draw path</button><button id="viewport-capture-finish" type="button">Finish capture</button><button id="viewport-capture-cancel" type="button">Cancel capture</button></div>
@@ -568,7 +590,7 @@
         <div class="project-actions"><button id="trigger-drain" type="button">Acknowledge intents</button><button id="trigger-reset" type="button">Reset triggers</button></div>
         <output id="trigger-status" role="status" aria-live="polite" aria-atomic="true">Trigger runtime loading…</output>
       </details>
-      <details class="game-ai-panel" open>
+      <details class="game-ai-panel" data-domain-tool="game">
         <summary>Game AI &amp; navigation</summary>
         <p>Guard state: <output id="game-ai-state" aria-live="polite">Loading…</output></p>
         <div class="project-actions">
@@ -581,7 +603,7 @@
         </div>
         <output id="game-ai-status" role="status" aria-live="polite" aria-atomic="true">AI runtime loading…</output>
       </details>
-      <details class="game-physics-panel" open>
+      <details class="game-physics-panel developer-only">
         <summary>Physics sandbox</summary>
         <p>Sphere height: <output id="game-physics-position" aria-live="polite">Loading…</output></p>
         <div class="project-actions">
@@ -591,7 +613,7 @@
         </div>
         <output id="game-physics-status" role="status" aria-live="polite" aria-atomic="true">Physics runtime loading…</output>
       </details>
-      <details class="audio-panel" open>
+      <details class="audio-panel" data-domain-tool="game">
         <summary>Audio &amp; captions</summary>
         <div class="project-actions"><button id="audio-enable" type="button">Enable audio</button><button id="audio-play" type="button">Play test sound</button></div>
         <div class="control-row"><label for="audio-import">Import audio</label><input id="audio-import" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.aac,.flac"></div>
@@ -601,7 +623,7 @@
         <div id="localized-caption-editor-root"></div>
         <output id="audio-status" role="status" aria-live="polite" aria-atomic="true">Audio controls loading…</output>
       </details>
-      <details class="accessibility-panel" open>
+      <details class="accessibility-panel" data-domain-tool="game">
         <summary>Input &amp; accessibility</summary>
         <div class="control-row"><label for="accessibility-scale">UI scale</label><input id="accessibility-scale" type="range" min="1" max="1.5" step="0.05" value="1"></div>
         <div class="control-row"><label for="accessibility-contrast">High contrast</label><input id="accessibility-contrast" type="checkbox"></div>
@@ -627,13 +649,13 @@
         <output id="input-binding-status" role="status" aria-live="polite">Binding editor ready.</output>
         <output id="semantic-input-status" role="status" aria-live="polite" aria-atomic="true">Semantic input loading…</output>
       </details>
-      <details class="worker-extension-panel">
+      <details class="worker-extension-panel developer-only">
         <summary>Workers &amp; extensions</summary>
         <div class="project-actions"><button id="worker-self-test" type="button">Test worker path</button>
           <button id="extension-self-test" type="button">Test extension VM</button></div>
         <output id="worker-extension-status" role="status" aria-live="polite" aria-atomic="true">Worker diagnostics loading…</output>
       </details>
-      <details class="diagnostics-network-panel">
+      <details class="diagnostics-network-panel developer-only">
         <summary>Diagnostics &amp; network readiness</summary>
         <div class="control-row"><label for="diagnostics-privacy">Snapshot privacy</label><select id="diagnostics-privacy">
           <option value="public">Public</option><option value="local" selected>Local</option><option value="project">Project</option>
@@ -642,15 +664,15 @@
           <button id="diagnostics-snapshot" type="button">Create safe snapshot</button></div>
         <output id="diagnostics-network-status" role="status" aria-live="polite" aria-atomic="true">Diagnostics loading…</output>
       </details>
-      <div class="transport">
+      <div class="transport developer-only">
         <button id="play-animation" class="primary" type="button" aria-label="Play animation">▶</button>
         <button id="pause-animation" type="button" aria-label="Pause animation">Ⅱ</button>
         <label class="timeline-label" for="animation-timeline">Timeline<output id="animation-time">0.00 / 4.00 s</output></label>
         <input id="animation-timeline" type="range" min="0" max="1" step="0.001" value="0" aria-label="Animation timeline">
       </div>
-      <div class="control-row"><label for="animation-clip">Animation clip</label><select id="animation-clip"></select></div>
-      <div class="control-row"><label for="animation-speed">Playback speed</label><select id="animation-speed"><option value="0.5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></div>
-      <section class="asset-library" aria-label="Asset library">
+      <div class="control-row developer-only"><label for="animation-clip">Animation clip</label><select id="animation-clip"></select></div>
+      <div class="control-row developer-only"><label for="animation-speed">Playback speed</label><select id="animation-speed"><option value="0.5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select></div>
+      <section class="asset-library" data-domain-tool="assets" aria-label="Asset library">
         <header class="asset-identity" aria-label="Selected asset identity">
           <div><small id="asset-library-type">No asset selected</small><strong id="asset-library-name">Asset library</strong></div>
           <span id="asset-library-validation" data-state="empty">Not selected</span>
@@ -660,7 +682,7 @@
         </header>
         <div class="control-row import-row"><label for="asset-import">Import Asset</label><input id="asset-import" type="file" accept=".glb,.gltf,.png,.jpg,.jpeg,.webp,.wav,.mp3,.ogg,model/gltf-binary,model/gltf+json,image/png,image/jpeg,image/webp,audio/wav,audio/mpeg,audio/ogg"></div>
         <div class="control-row"><label for="asset-library-search">Search</label><input id="asset-library-search" type="search" maxlength="128" placeholder="Name, ID, tag"></div>
-        <div class="asset-smart-collections" aria-label="Saved asset searches">
+        <details class="asset-smart-collections" aria-label="Saved asset searches"><summary>Saved collections</summary>
           <label for="asset-smart-collection">My Collections</label><select id="asset-smart-collection"><option value="">Choose saved search</option></select>
           <label for="asset-smart-collection-name">Name</label><input id="asset-smart-collection-name" type="text" maxlength="80" placeholder="Rigged heroes">
           <button id="asset-smart-collection-save" type="button">Save Search</button>
@@ -670,7 +692,7 @@
           <button id="asset-smart-collection-delete" type="button" disabled>Delete</button>
           <button id="asset-smart-collection-reset" type="button" disabled>Reset to Saved</button>
           <output id="asset-smart-collection-status" role="status" aria-live="polite">No saved searches.</output>
-        </div>
+        </details>
         <div class="asset-browser-toolbar" role="toolbar" aria-label="Asset browser view and filters">
           <label for="asset-library-collection">Collection</label><select id="asset-library-collection"><option value="all">All Assets</option><option value="favorites">Favorites</option><option value="recent">Recent</option><option value="imported">Imported</option><option value="modified">Modified</option><option value="attention">Needs Attention</option><option value="unused">Unused</option><option value="trash">Trash</option></select>
           <label for="asset-library-folder-scope">Folder</label><select id="asset-library-folder-scope"><option value="all">All folders</option></select>
@@ -844,10 +866,10 @@
           </fieldset>
         </details>
       </section>
-      <div class="divider"></div>
-      <div class="input-guide" aria-label="Viewport controls"><span><b>LEFT DRAG</b> Orbit</span><span><b>MIDDLE DRAG</b> Pan</span><span><b>WHEEL</b> Zoom</span></div>
-      <output id="diagnostics" class="diagnostics" role="status" aria-atomic="true">Initializing WebGL 2…</output>
-      <details id="capability-requests" class="capability-requests"><summary id="capability-requests-summary">Requests 0</summary>
+      <div class="divider developer-only"></div>
+      <div class="input-guide developer-only" aria-label="Viewport controls"><span><b>LEFT DRAG</b> Orbit</span><span><b>MIDDLE DRAG</b> Pan</span><span><b>WHEEL</b> Zoom</span></div>
+      <output id="diagnostics" class="diagnostics developer-only" role="status" aria-atomic="true">Initializing WebGL 2…</output>
+      <details id="capability-requests" class="capability-requests developer-only"><summary id="capability-requests-summary">Requests 0</summary>
         <p id="capability-requests-session" role="status">Capability changes are read-only until an authorized session is active.</p>
         <div id="capability-requests-list" role="list" aria-live="polite"></div>
       </details>
@@ -860,11 +882,12 @@
         <button id="scene-background-compile" type="button">Compile active Scene</button>
         <output id="scene-background-compile-status" role="status" aria-live="polite">No active Scene compile.</output>
       </details>
-      <details id="first-use-checklist" class="first-use-checklist" open><summary>Getting started</summary>
+      <details id="first-use-checklist" class="first-use-checklist"><summary>Getting started</summary>
         <ol id="first-use-checklist-list"></ol><button id="first-use-checklist-dismiss" type="button">Dismiss guide</button>
       </details>
-      <details class="developer-tools"><summary>Advanced diagnostics</summary><p class="field-note">Renderer recovery controls for engine development and troubleshooting.</p><nav aria-label="Engine diagnostics"><button id="start-engine" type="button">Start renderer</button><button id="stop-engine" type="button">Stop renderer</button><button id="test-context" type="button">Recover graphics context</button><button id="destroy-engine" class="danger" type="button">Destroy renderer</button></nav></details>
+      <details class="developer-tools developer-only"><summary>Advanced diagnostics</summary><p class="field-note">Renderer recovery controls for engine development and troubleshooting.</p><nav aria-label="Engine diagnostics"><button id="start-engine" type="button">Start renderer</button><button id="stop-engine" type="button">Stop renderer</button><button id="test-context" type="button">Recover graphics context</button><button id="destroy-engine" class="danger" type="button">Destroy renderer</button></nav></details>
     </section>
+    </div>
     <div class="viewport-badge">WEBGL 2 <span>·</span> PBR TIER 2</div>
   </main>
   <dialog id="game-flow-dialog" class="game-flow-dialog" aria-labelledby="game-flow-title">

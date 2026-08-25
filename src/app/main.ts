@@ -40,6 +40,7 @@ import { destroyProjectUi, materializeProjectUiProject, persistProjectUiMaterial
 requestProjectUiNew, requestProjectUiSave, setProjectUiChangePublisher, setProjectUiSavePublisher, setProjectUiExternalBusy } from "./project-ui.ts";
 import { destroyAnimationStateGraphUi, initializeAnimationStateGraphUi, replaceAnimationStateGraphUiDraft } from "./animation-state-graph-ui.ts";
 import { initializeGameDocumentAuthoringUi } from "./game-document-authoring-ui.ts";
+import { destroyCreatorStructuredGameUi, initializeCreatorStructuredGameUi } from "./creator-structured-game-ui.ts";
 import { executeAdvancedJointStep } from "../physics/advanced-joint-runtime.ts";
 import { createBackgroundSceneCompileQueue, destroyBackgroundSceneCompileQueue,
 enqueueBackgroundSceneCompile } from "./background-scene-compile.ts";
@@ -139,7 +140,7 @@ import { copySceneSkeletonNodeIndices, createSceneSkeletonBinding, destroySceneS
 import type { RigAnimationOverrideSnapshot } from "../assets/rig-animation-override.ts";
 import { configureSceneAnimationOverride } from "./scene-animation-override.ts";
 import { createViewportThumbnailReadPlan, installRuntimePageLifecycle } from "./runtime-safety.ts";
-import { commitFrontendHubProjectRoute, destroyFrontendHub, setFrontendHubAssetViewerPublisher } from "./frontend-hub.ts";
+import { commitFrontendHubProjectRoute, destroyFrontendHub, setFrontendHubAssetViewerPublisher, setFrontendHubReady } from "./frontend-hub.ts";
 import { destroyAssetViewerUi, openAssetViewerUi, setAssetViewerTexturePublisher } from "./asset-viewer-ui.ts";
 import { decodeBakedTextureArtifact, destroyBakedTexture } from "../assets/texture-baker.ts";
 import { createApplicationSessionGroup, destroyApplicationSessionGroup } from "./application-session-group.ts";
@@ -147,7 +148,9 @@ import { createAssetViewerApplicationSession, createHubApplicationSession, creat
 import { destroyWorkbenchRouter, initializeWorkbenchRouter, restoreWorkbenchLayout, saveWorkbenchLayout, selectWorkbenchDomain } from "./workbench-router.ts";
 import { destroyWorkbenchQolUi, initializeWorkbenchQolUi,
 replaceWorkbenchAuthorityStatuses, setWorkbenchCapabilitySearch, setWorkbenchCheckpointPublisher } from "./workbench-qol-ui.ts";
-import { compileWorkbenchProblems, destroyWorkbenchProblems, replaceWorkbenchProblems } from "./workbench-problems.ts";
+import { destroyAgentAuthoringFacade, findAgentResources, initializeAgentAuthoringFacade, inspectAgentProject,
+invokeAgentAuthoringCommand, queryAgentAuthoringCommands } from "./agent-authoring-facade.ts";
+import { compileWorkbenchProblems, destroyWorkbenchProblems, readWorkbenchProblems, replaceWorkbenchProblems } from "./workbench-problems.ts";
 import { destroyWorkbenchProblemsUi, initializeWorkbenchProblemsUi, refreshWorkbenchProblemsUi } from "./workbench-problems-ui.ts";
 import { destroyCapabilityRequestsUi,
 initializeCapabilityRequestsUi, confirmCapabilityLifecycleAction, renderCapabilityEvidenceComparison, renderCapabilityLifecycleStatus,
@@ -209,7 +212,8 @@ import { CORE_SCENE_COMPONENT_SCHEMAS } from "../world/core-scene-components.ts"
 import { materializeInteractiveOpenStates, setInteractiveOpenState } from "../world/interactive-open-state.ts";
 import { createEngineCapabilityRegistry, destroyEngineCapabilityRegistry, replaceEngineCapabilityRegistry } from "../gameplay/engine-capability-registry.ts";
 import { destroyProjectTemplateUi, initializeProjectTemplateUi,
-refreshProjectTemplateUi, setProjectTemplateBusyPublisher, setProjectTemplateReadinessPublisher } from "./project-template-ui.ts";
+refreshProjectTemplateUi, requestProjectTemplateCreate, setProjectTemplateBusyPublisher,
+setProjectTemplateReadinessPublisher } from "./project-template-ui.ts";
 import { materializeProjectTemplateWorld } from "../project/project-template-composer.ts";
 import { materializeTemplateComponents } from "../project/template-component-materializer.ts";
 import { createCoreRuntimeComponentFactories } from "../gameplay/core-runtime-component-factories.ts";
@@ -771,6 +775,7 @@ const animationGraphUi = initializeAnimationStateGraphUi(document.body, defaultA
     await commitWorkspaceAnimationStateGraph(projectUi.workspace,
     definition, existing?.entryId ?? generateWorkspaceProjectId(projectUi.workspace, now), generateWorkspaceProjectId(projectUi.workspace, now + 1));
 });
+const creatorStructuredGameUi = initializeCreatorStructuredGameUi(document);
 gameDataCoordinator = await createGameDataCoordinator(projectUi.workspace);
 const dataEffectAuthority = createGameDataEffectAuthority(gameDataCoordinator);
 const dataEffectPreparer = Object.freeze((commands: Parameters<typeof prepareDataEffectLane>[1]) => prepareDataEffectLane(dataEffectAuthority, commands));
@@ -1555,14 +1560,43 @@ const launchSummitRush = async (): Promise<void> => {
 hubSummitRushButton.addEventListener("click", () => void launchSummitRush());
 const completeFrontendHubNewRoute = (event: Event): void => {
     event.stopImmediatePropagation();
-    const requested = document.querySelector<HTMLInputElement>("#project-name")!.value.trim() || "Untitled Project";
+    document.querySelector<HTMLDialogElement>("#project-create-dialog")!.showModal();
+    document.querySelector<HTMLInputElement>("#project-create-name")!.focus();
+};
+const createFrontendHubProject = (): void => {
+    const dialog = document.querySelector<HTMLDialogElement>("#project-create-dialog")!, requested
+        = document.querySelector<HTMLInputElement>("#project-create-name")!.value.trim(), status
+        = document.querySelector<HTMLOutputElement>("#project-create-status")!, confirm
+        = document.querySelector<HTMLButtonElement>("#project-create-confirm")!;
+    if (requested.length < 1) { status.value = "Enter a project name."; return; }
+    confirm.disabled = true; status.value = "Creating your project…";
+    document.querySelector<HTMLInputElement>("#project-name")!.value = requested;
+    const templateId = document.querySelector<HTMLSelectElement>("#project-create-template")!.value;
+    if (templateId !== "blank") {
+        document.querySelector<HTMLButtonElement>(`[data-template-id="${templateId}"]`)!.click();
+        document.querySelector<HTMLInputElement>("#project-template-title")!.value = requested;
+        void requestProjectTemplateCreate(projectTemplateUi).then(receipt => {
+            if (receipt.status === "created") {
+                dialog.close(); selectWorkbenchDomain(workbenchRouter, "game"); commitFrontendHubProjectRoute(frontendHub);
+            }
+            else status.value = receipt.message;
+        }).finally(() => { confirm.disabled = false; });
+        return;
+    }
     void requestProjectUiNew(projectUi, requested).then(receipt => {
-        if (receipt?.kind === "new" && receipt.outcome === "complete")
+        if (receipt?.kind === "new" && receipt.outcome === "complete") {
+            document.querySelector<HTMLInputElement>("#game-document-name")!.value = requested;
+            document.querySelector<HTMLButtonElement>("#game-document-save")!.click();
+            dialog.close(); selectWorkbenchDomain(workbenchRouter, "game");
             commitFrontendHubProjectRoute(frontendHub);
-    });
+        }
+        else status.value = receipt?.message ?? "Project creation failed. Your previous project is unchanged.";
+    }).finally(() => { confirm.disabled = false; });
 };
 hubNewProjectButton.addEventListener("click", completeFrontendHubNewRoute, { capture: true });
+document.querySelector<HTMLButtonElement>("#project-create-confirm")!.addEventListener("click", createFrontendHubProject);
 const workbenchRouter = initializeWorkbenchRouter(document);
+const creatorWorkbench = document.querySelector<HTMLElement>("#creator-workbench")!;
 const workbenchProjectName = document.querySelector<HTMLElement>("#workbench-project-name")!,
 workbenchProjectSaveState = document.querySelector<HTMLOutputElement>("#workbench-project-save-state")!,
 workbenchHeaderSave = document.querySelector<HTMLButtonElement>("#workbench-project-save")!,
@@ -1576,6 +1610,34 @@ workbenchResourceName = document.querySelector<HTMLElement>("#workbench-resource
 workbenchResourceId = document.querySelector<HTMLElement>("#workbench-resource-id")!,
 workbenchResourceCopyId = document.querySelector<HTMLButtonElement>("#workbench-resource-copy-id")!,
 workbenchResourceCopyStatus = document.querySelector<HTMLOutputElement>("#workbench-resource-copy-status")!;
+const projectOverviewTitle = document.querySelector<HTMLElement>("#project-overview-title")!, projectOverviewScenes
+    = document.querySelector<HTMLElement>("#project-overview-scenes")!, projectOverviewAssets
+    = document.querySelector<HTMLElement>("#project-overview-asset-count")!, gameDocumentPanel
+    = document.querySelector<HTMLDetailsElement>(".game-document-panel")!;
+const projectOverviewBindings: readonly (readonly [HTMLButtonElement, EventListener])[] = Object.freeze([
+    Object.freeze([document.querySelector<HTMLButtonElement>("#project-overview-play")!, (() => document
+        .querySelector<HTMLButtonElement>("#editor-play")!.click()) as EventListener] as const),
+    Object.freeze([document.querySelector<HTMLButtonElement>("#project-overview-game")!, (() => { gameDocumentPanel.open = true;
+        gameDocumentPanel.scrollIntoView({ block: "start" }); }) as EventListener] as const),
+    Object.freeze([document.querySelector<HTMLButtonElement>("#project-overview-scene")!, (() => selectWorkbenchDomain(workbenchRouter,
+        "world")) as EventListener] as const),
+    Object.freeze([document.querySelector<HTMLButtonElement>("#project-overview-assets")!, (() => selectWorkbenchDomain(workbenchRouter,
+        "assets")) as EventListener] as const),
+    Object.freeze([document.querySelector<HTMLButtonElement>("#project-overview-data")!, (() => selectWorkbenchDomain(workbenchRouter,
+        "data")) as EventListener] as const)
+]);
+for (const [button, listener] of projectOverviewBindings) button.addEventListener("click", listener);
+const developerToolsToggle = document.querySelector<HTMLButtonElement>("#workbench-developer-toggle")!, developerToolsStorageKey
+    = "axiom.creator.developer-tools.v1";
+const publishDeveloperToolsVisibility = (visible: boolean): void => {
+    document.documentElement.dataset["developerTools"] = String(visible);
+    developerToolsToggle.setAttribute("aria-pressed", String(visible));
+    developerToolsToggle.textContent = visible ? "Hide Developer Tools" : "Developer Tools";
+    localStorage.setItem(developerToolsStorageKey, visible ? "true" : "false");
+};
+publishDeveloperToolsVisibility(localStorage.getItem(developerToolsStorageKey) === "true");
+const toggleDeveloperTools = () => publishDeveloperToolsVisibility(developerToolsToggle.getAttribute("aria-pressed") !== "true");
+developerToolsToggle.addEventListener("click", toggleDeveloperTools);
 const forwardWorkbenchProjectAction = (targetId: string) => (() => document
     .querySelector<HTMLButtonElement>(`#${targetId}`)!.click()) as EventListener;
 const workbenchHeaderActions: readonly (readonly [HTMLButtonElement, EventListener])[] = Object.freeze([
@@ -1621,7 +1683,7 @@ const refreshWorkbenchResourceHeader = () => {
     else if (domain === "assets") {
         type = "Asset";
         id = assetLibraryUi.selectedAssetId;
-        name = document.querySelector<HTMLSelectElement>("#asset-library-select")!.selectedOptions[0]?.textContent ?? "Asset";
+        name = document.querySelector<HTMLElement>("#asset-library-name")?.textContent?.trim() || "Asset library";
     }
     else if (domain === "data") {
         const entry = projectUi.workspace.project.data[0];
@@ -1664,6 +1726,30 @@ const workbenchActions = Object.freeze([
     Object.freeze({ id: "project.save", label: "Save Project", category: "Project",
         keywords: Object.freeze(["write", "export"]), help: "Validate and save all authored project sections.", shortcut: "Ctrl+S",
         run: () => document.querySelector<HTMLButtonElement>("#save-project")!.click() }),
+    Object.freeze({ id: "project.play", label: "Play Project", category: "Project",
+        keywords: Object.freeze(["run", "test"]), help: "Start an isolated Play session through the creator command.",
+        run: () => document.querySelector<HTMLButtonElement>("#editor-play")!.click() }),
+    Object.freeze({ id: "project.stop", label: "Stop Play", category: "Project",
+        keywords: Object.freeze(["end", "discard runtime"]), help: "Stop Play and discard unreviewed runtime changes.",
+        run: () => document.querySelector<HTMLButtonElement>("#editor-stop")!.click() }),
+    Object.freeze({ id: "project.build", label: "Build Standalone", category: "Project",
+        keywords: Object.freeze(["export", "ship", "html"]), help: "Run readiness and build the current approved standalone target.",
+        run: () => workbenchHeaderBuild.click() }),
+    Object.freeze({ id: "game.configure", label: "Configure Game", category: "Game",
+        keywords: Object.freeze(["rules", "input", "objective", "hud", "audio"]), help: "Open the focused Game authoring workspace.",
+        run: () => selectWorkbenchDomain(workbenchRouter, "game") }),
+    Object.freeze({ id: "scene.edit", label: "Edit Scene", category: "Scene",
+        keywords: Object.freeze(["entity", "camera", "light", "navigation", "physics"]), help: "Open the Scene viewport and contextual inspector.",
+        run: () => selectWorkbenchDomain(workbenchRouter, "world") }),
+    Object.freeze({ id: "asset.import", label: "Import Asset", category: "Asset",
+        keywords: Object.freeze(["model", "texture", "audio", "glb"]), help: "Open Assets and invoke the governed import picker.",
+        run: () => { selectWorkbenchDomain(workbenchRouter, "assets"); document.querySelector<HTMLButtonElement>("#asset-import")!.click(); } }),
+    Object.freeze({ id: "asset.place", label: "Place Asset in Scene", category: "Asset",
+        keywords: Object.freeze(["scene", "instantiate", "prefab"]), help: "Place the selected placeable Asset into the active Scene.",
+        run: () => document.querySelector<HTMLButtonElement>("#asset-place-active-scene")!.click() }),
+    Object.freeze({ id: "data.edit", label: "Edit Game Data", category: "Data",
+        keywords: Object.freeze(["schema", "table", "record", "localization"]), help: "Open the focused Data authoring workspace.",
+        run: () => selectWorkbenchDomain(workbenchRouter, "data") }),
     ...(["world", "assets", "game", "data"] as const).map(domain => Object.freeze({ id: `workspace.${domain}`,
         label: `Open ${domain[0]!.toUpperCase()}${domain.slice(1)} workspace`, category: "Workspace",
         keywords: Object.freeze(["domain", "editor"]), help: `Switch to the ${domain} authoring workspace.`,
@@ -1686,12 +1772,17 @@ const publishWorkbenchAuthorityStatuses = () => {
     const checkpoint = projectUi.workspace.lastCheckpoint, projectDirty = checkpoint === null
         || checkpoint.revision !== projectUi.workspace.project.revision, recovery = checkpoint === null ? null : `checkpoint.${checkpoint.generation}`;
     workbenchProjectName.textContent = projectUi.workspace.projectName;
+    projectOverviewTitle.textContent = projectUi.workspace.projectName;
+    projectOverviewScenes.textContent = `${projectUi.workspace.project.scenes.length} ${projectUi.workspace.project.scenes.length === 1 ? "Scene" : "Scenes"}`;
+    const assetCount = readAssetImportSnapshot(assetImportManager).records.length;
+    projectOverviewAssets.textContent = assetCount === 0 ? "No Assets yet" : `${assetCount} ${assetCount === 1 ? "Asset" : "Assets"}`;
     workbenchProjectSaveState.textContent = projectDirty ? "Unsaved changes" : "Saved";
     workbenchProjectSaveState.dataset["state"] = projectDirty ? "dirty" : "saved";
     const saveUnavailable = document.querySelector<HTMLButtonElement>("#save-project")!.disabled;
     workbenchHeaderSave.disabled = saveUnavailable;
     workbenchHeaderSaveAs.disabled = saveUnavailable;
     const playActive = !document.querySelector<HTMLButtonElement>("#editor-stop")!.disabled;
+    creatorWorkbench.dataset["playing"] = String(playActive);
     workbenchHeaderPlay.disabled = playActive;
     workbenchHeaderStop.disabled = !playActive;
     workbenchHeaderBuild.disabled = projectUi.workspace.projectId !== SUMMIT_RUSH_PROJECT_ID;
@@ -1712,6 +1803,21 @@ setWorkbenchCheckpointPublisher(workbenchQolUi, async () => {
         throw new Error(receipt.message ?? "project Save failed");
 });
 const workbenchProblems = compileWorkbenchProblems(Object.freeze([]));
+const agentAuthoringFacade = initializeAgentAuthoringFacade(workbenchActions, () => {
+    const domain = workbenchRouter.domain === "world" ? "scene" : workbenchRouter.domain, problemCount = readWorkbenchProblems(workbenchProblems).total;
+    return Object.freeze({ projectId: projectUi.workspace.projectId, projectName: projectUi.workspace.projectName, workspace: domain,
+        resourceType: workbenchResourceType.textContent ?? "Resource", resourceName: workbenchResourceName.textContent ?? "Resource",
+        resourceId: workbenchResourceId.textContent === "No resource selected" ? null : workbenchResourceId.textContent,
+        problemCount, nextActions: Object.freeze(problemCount > 0 ? ["problems.review", "project.play"] : ["project.play", "project.save"]) });
+}, () => {
+    const assets = readAssetImportSnapshot(assetImportManager).records;
+    return Object.freeze([
+        ...projectUi.workspace.project.gameplay.map(value => Object.freeze({ type: "game" as const, id: value.id, name: value.name })),
+        ...projectUi.workspace.project.scenes.map(value => Object.freeze({ type: "scene" as const, id: value.id, name: value.name })),
+        ...assets.map(value => Object.freeze({ type: "asset" as const, id: value.assetId, name: value.displayName })),
+        ...projectUi.workspace.project.data.map(value => Object.freeze({ type: "data" as const, id: value.id, name: value.name }))
+    ]);
+});
 const capabilityRequestsUi = initializeCapabilityRequestsUi(document);
 renderCapabilityLifecycleSession(capabilityRequestsUi, null);
 let capabilityCsrfToken: string | null = null, capabilityRequestRecords: readonly CapabilityRequestUiRecord[] = Object.freeze([]);
@@ -2929,6 +3035,7 @@ const destroyRuntime = () => {
     setPhysicsAssetPublisher(physicsAssetUi, null);
     destroyPhysicsAssetUi(physicsAssetUi);
     hubNewProjectButton.removeEventListener("click", completeFrontendHubNewRoute, { capture: true });
+    document.querySelector<HTMLButtonElement>("#project-create-confirm")!.removeEventListener("click", createFrontendHubProject);
     try {
         saveWorldSceneAuthoritySelection(worldSceneAuthorityUi, globalThis.localStorage);
     }
@@ -3066,6 +3173,7 @@ const destroyRuntime = () => {
     workbenchHeaderBuild.removeEventListener("click", buildNativeProject);
     editorPlayButton.removeEventListener("click", nativePlayPreflight, { capture: true });
     destroyWorkbenchProblems(workbenchProblems);
+    destroyAgentAuthoringFacade(agentAuthoringFacade);
     destroyCapabilityRequestsUi(capabilityRequestsUi);
     destroyWorkbenchQolUi(workbenchQolUi);
     globalThis.clearInterval(workbenchAuthorityStatusTimer);
@@ -3119,6 +3227,7 @@ const destroyRuntime = () => {
     destroyEditorShell(editorShell);
     setGameDataUiChangePublisher(gameDataUi!, null);
     destroyTriggerObjectiveUi(triggerObjectiveUi!);
+    destroyCreatorStructuredGameUi(creatorStructuredGameUi);
     gameDocumentAuthoringUi.destroy();
     backgroundSceneCompileButton.removeEventListener("click", compileActiveScene);
     if (backgroundSceneCompileQueue.pending === 0) destroyBackgroundSceneCompileQueue(backgroundSceneCompileQueue);
@@ -3176,7 +3285,10 @@ startButton?.addEventListener("click", startEngine);
 stopButton?.addEventListener("click", stopEngine);
 destroyButton?.addEventListener("click", destroyEngine);
 contextButton?.addEventListener("click", testContext);
+setFrontendHubReady(frontendHub);
 installRuntimePageLifecycle(globalThis, () => {
+    for (const [button, listener] of projectOverviewBindings) button.removeEventListener("click", listener);
+    developerToolsToggle.removeEventListener("click", toggleDeveloperTools);
     workbenchResourceCopyId.removeEventListener("click", copyWorkbenchResourceId);
     for (const [button, listener] of workbenchHeaderActions)
         button.removeEventListener("click", listener);
@@ -3206,3 +3318,10 @@ installRuntimePageLifecycle(globalThis, () => {
     axiomAccessibilityAudit: () => ReturnType<typeof auditAccessibilitySurface>;
 })
     .axiomAccessibilityAudit = () => auditAccessibilitySurface(document, navigator, matchMedia("(prefers-reduced-motion: reduce)").matches);
+(globalThis as typeof globalThis & { axiomAgent: Readonly<Record<string, unknown>> }).axiomAgent = Object.freeze({
+    summary: () => inspectAgentProject(agentAuthoringFacade),
+    nextActions: () => inspectAgentProject(agentAuthoringFacade).nextActions,
+    find: (query: string, limit = 16) => findAgentResources(agentAuthoringFacade, query, limit),
+    search: (query: string, limit = 8) => queryAgentAuthoringCommands(agentAuthoringFacade, query, limit),
+    invoke: (id: string) => invokeAgentAuthoringCommand(agentAuthoringFacade, id)
+});

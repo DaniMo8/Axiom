@@ -2464,3 +2464,12 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-APP-602 | `createBackgroundSceneCompileQueue` | APPROVED | Bounded asynchronous derived Scene compile queue with explicit pending ownership. |
 | AX-APP-603 | `enqueueBackgroundSceneCompile` | APPROVED | Revision-keyed asynchronous Scene source compilation with duplicate/capacity fences and deterministic receipt. |
 | AX-APP-604 | `destroyBackgroundSceneCompileQueue` | APPROVED | Exact idle-only background Scene compile queue teardown. |
+| AX-APP-605 | `setFrontendHubReady` | APPROVED | One-way creator Hub readiness publication that prevents project actions before the application composition is complete. |
+| AX-APP-606 | `initializeAgentAuthoringFacade` | APPROVED | Compact task-oriented agent facade over the same governed workbench commands used by creators. |
+| AX-APP-607 | `inspectAgentProject` | APPROVED | Owned high-level Project, workspace, resource, Problem and next-action summary for agent orientation. |
+| AX-APP-608 | `queryAgentAuthoringCommands` | APPROVED | Bounded intent search returning high-level authoring commands without exposing executable callbacks. |
+| AX-APP-609 | `invokeAgentAuthoringCommand` | APPROVED | Awaited high-level invocation through the shared validated workbench command and receipt boundary. |
+| AX-APP-610 | `destroyAgentAuthoringFacade` | APPROVED | Idempotent release of agent command and summary-provider ownership. |
+| AX-APP-611 | `initializeCreatorStructuredGameUi` | APPROVED | Structured creator list editors that project Game rows into friendly fields while preserving the canonical validated Game command input. |
+| AX-APP-612 | `destroyCreatorStructuredGameUi` | APPROVED | Exact structured Game editor listener and projection teardown. |
+| AX-APP-613 | `findAgentResources` | APPROVED | Bounded Game, Scene, Asset and Data resource search returning stable typed IDs and creator names. |

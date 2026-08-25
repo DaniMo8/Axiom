@@ -1,11 +1,28 @@
 # Creating a game with Axiom
 
+Creator-facing wording follows [CREATOR_LANGUAGE_GLOSSARY.md](CREATOR_LANGUAGE_GLOSSARY.md). Phase 4 acceptance evidence is recorded in [PHASE4_CREATOR_EXPERIENCE_ACCEPTANCE.md](PHASE4_CREATOR_EXPERIENCE_ACCEPTANCE.md).
+
 Status: Rewrite workflow contract  
 Version: 1.0.0
 
 This guide is the agent runbook for creating a game that is editable in Axiom and exportable as a standalone project. The editor and agents operate on the same four authored domains and the same validated commands.
 
 ## 1. Prepare the engine
+
+### Use the compact authoring facade first
+
+When Axiom is running, agents begin with `axiomAgent.summary()` and
+`axiomAgent.nextActions()`. Search the task layer with
+`axiomAgent.search("place asset")`, find stable resources with
+`axiomAgent.find("start scene")`, then invoke the chosen command with
+`axiomAgent.invoke("asset.place")`. The facade returns high-level command
+receipts from the same boundary used by Creator Mode.
+
+Ordinary game work should use Project, Game, Scene, Asset and Data task commands.
+Do not search thousands of low-level engine functions merely to create, inspect,
+edit, Play or Build a game. Descend into the validated catalog only when the
+high-level search cannot express the required outcome and capability development
+is genuinely needed.
 
 From the Axiom workspace:
 

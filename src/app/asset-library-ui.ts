@@ -567,6 +567,9 @@ function refreshAssetLibraryUi(state: AssetLibraryState): void {
     state.cancelButton.disabled = !state.busy;
     drawAssetLibraryThumbnail(state);
     const selected = snapshot.records.find(record => record.assetId === state.selectedAssetId);
+    const library = typeof state.identityName.closest === "function"
+        ? state.identityName.closest<HTMLElement>(".asset-library") : null;
+    if (library !== null) library.dataset["assetKind"] = selected?.kind ?? "none";
     updateNativeMediaPreview(state, selected);
     state.identityName.textContent = selected === undefined ? "Asset library"
         : state.aliases.get(selected.assetId) ?? selected.displayName;

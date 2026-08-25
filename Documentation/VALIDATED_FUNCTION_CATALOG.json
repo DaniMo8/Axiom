@@ -12,10 +12,10 @@
     "data"
   ],
   "counts": {
-    "game": 691,
+    "game": 699,
     "scene": 453,
     "asset": 372,
-    "data": 465
+    "data": 466
   },
   "workflows": {
     "game": [
@@ -741,6 +741,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-610",
+        "name": "destroyAgentAuthoringFacade",
+        "capability": "app",
+        "source": "src/app/agent-authoring-facade.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-246",
         "name": "destroyAiGraphUi",
         "capability": "app",
@@ -808,6 +815,13 @@
         "name": "destroyControllerPlayLifecycle",
         "capability": "app",
         "source": "src/app/controller-play-lifecycle.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-612",
+        "name": "destroyCreatorStructuredGameUi",
+        "capability": "app",
+        "source": "src/app/creator-structured-game-ui.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -1098,6 +1112,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-613",
+        "name": "findAgentResources",
+        "capability": "app",
+        "source": "src/app/agent-authoring-facade.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-CPE-005",
         "name": "focusLocalizedCaptionCue",
         "capability": "app",
@@ -1109,6 +1130,13 @@
         "name": "initializeAccessibilityUi",
         "capability": "app",
         "source": "src/app/accessibility-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-606",
+        "name": "initializeAgentAuthoringFacade",
+        "capability": "app",
+        "source": "src/app/agent-authoring-facade.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -1172,6 +1200,13 @@
         "name": "initializeComponentAssemblyUi",
         "capability": "app",
         "source": "src/app/component-assembly-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-611",
+        "name": "initializeCreatorStructuredGameUi",
+        "capability": "app",
+        "source": "src/app/creator-structured-game-ui.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -1441,6 +1476,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-APP-609",
+        "name": "invokeAgentAuthoringCommand",
+        "capability": "app",
+        "source": "src/app/agent-authoring-facade.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-APP-390",
         "name": "invokeWorkbenchProblemAction",
         "capability": "app",
@@ -1494,6 +1536,13 @@
         "name": "publishEventRuntimeTrace",
         "capability": "app",
         "source": "src/app/event-authoring-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-608",
+        "name": "queryAgentAuthoringCommands",
+        "capability": "app",
+        "source": "src/app/agent-authoring-facade.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -2005,6 +2054,13 @@
         "name": "setEventDebugUiBreakpoint",
         "capability": "app",
         "source": "src/app/event-debug-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-605",
+        "name": "setFrontendHubReady",
+        "capability": "app",
+        "source": "src/app/frontend-hub.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -10979,6 +11035,13 @@
         "name": "initializeSaveProfileUi",
         "capability": "app",
         "source": "src/app/save-profile-ui.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-APP-607",
+        "name": "inspectAgentProject",
+        "capability": "app",
+        "source": "src/app/agent-authoring-facade.ts",
         "classification": "legacy-inferred"
       },
       {

@@ -4,11 +4,14 @@ Read this file before changing an Axiom game or engine code. Axiom has two faces
 
 ## Start here
 
-1. Run `npm run catalog:validated:verify` to verify the checked-in searchable function catalog without changing approval-bound files. If verification fails, stop and follow the governed recovery or publication workflow; do not regenerate the catalog as a setup step.
-2. Read `Documentation/CREATING_A_GAME_WITH_AXIOM.md` for the end-to-end game workflow.
-3. Read `Documentation/VALIDATED_FUNCTION_WORKFLOW.md` before adding engine behavior.
-4. Read `Documentation/DOMAIN_OWNERSHIP_MATRIX.md` before deciding where behavior belongs. Asset work also requires `Documentation/ASSET_WORKSPACE_SPECIFICATION.md`.
-5. Read the relevant specification linked by the chosen catalog entry.
+1. For ordinary game authoring, begin with the high-level `axiomAgent` facade: call `summary()`, search task commands, then invoke the selected command. Use stable typed IDs returned by the summary and resource inspectors.
+2. Run `npm run catalog:validated:verify` only when the high-level facade cannot provide the required behavior or you are changing engine capability. If verification fails, stop and follow the governed recovery or publication workflow; do not regenerate the catalog as a setup step.
+3. Read `Documentation/CREATING_A_GAME_WITH_AXIOM.md` for the end-to-end game workflow.
+4. Read `Documentation/VALIDATED_FUNCTION_WORKFLOW.md` before adding engine behavior.
+5. Read `Documentation/DOMAIN_OWNERSHIP_MATRIX.md` before deciding where behavior belongs. Asset work also requires `Documentation/ASSET_WORKSPACE_SPECIFICATION.md`.
+6. Read the relevant specification linked by the chosen catalog entry.
+
+The browser workbench exposes `axiomAgent.summary()`, `axiomAgent.nextActions()`, `axiomAgent.find(query, limit)`, `axiomAgent.search(query, limit)` and `axiomAgent.invoke(commandId)`. These are the ordinary authoring entry points. The full validated-function catalog is the engine-contributor backend, not the first interface for creating a game.
 6. Run the smallest focused tests while working, then `npm run check:core` before declaring engine work complete.
 
 If discovery and approved composition cannot satisfy the requested game outcome, follow `Documentation/CAPABILITY_REQUEST_SPECIFICATION.md`. Create a durable request, keep candidate code isolated, and use an honest fallback until independent approval and adoption. Never copy the candidate into the game to bypass review.

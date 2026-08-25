@@ -10,7 +10,8 @@ test("production header exposes live project identity and essential actions with
     assert.match(html, /aria-label="Current resource"[\s\S]*?id="workbench-resource-id"[\s\S]*?id="workbench-resource-copy-id"/u);
     assert.match(html, new RegExp("aria-label=\"Project status panels\"[\\s\\S]*?href=\"#workbench-problems\""
         + "[\\s\\S]*?href=\"#workbench-tasks\"[\\s\\S]*?href=\"#workbench-authority-history\"", "u"));
-    assert.match(html, /<details class="developer-tools"><summary>Advanced diagnostics<\/summary>/u);
+    assert.match(html, /<details class="developer-tools developer-only"><summary>Advanced diagnostics<\/summary>/u);
+    assert.match(html, /id="workbench-developer-toggle"[^>]*aria-pressed="false"/u);
     for (const action of ["save", "save-as", "play", "stop", "build"])
         assert.match(html, new RegExp(`id="workbench-project-${action}"`, "u"));
     assert.match(html, /id="workbench-project-build"[^>]*disabled[^>]*aria-describedby=/u);

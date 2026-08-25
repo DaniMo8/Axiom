@@ -2,6 +2,12 @@
 
 This is the active delivery plan. Work in phase order.
 
+Phases 1–3 record the implemented engine capability baseline. Phase 4 is the
+current product-readiness phase: turn that capability into a focused creator
+experience and a compact agent authoring interface. A completed capability is
+not considered creator-ready merely because its controls exist somewhere in the
+page.
+
 The engine must become usable before advanced systems or exhaustive governance are
 allowed to block progress. A validated function remains the preferred production
 boundary, but missing hardening evidence is recorded as technical debt unless it
@@ -272,3 +278,216 @@ redesigning creator workflows.
   acceptance report.
 - [x] Run full catalog, governance, core, browser, standalone and golden-game gates.
 - [x] Check the completion rules only after all three phases pass.
+
+# Phase 4 — creator experience and agent authoring simplification
+
+Goal: a first-time creator can understand, create, edit, test and build an Axiom
+game without seeing engine internals, while agents can perform the same work
+through a small task-oriented command layer backed by the detailed validated
+catalog.
+
+## 1. Repair the critical creator journey
+
+- [x] Fix **New Project** failing with `Cannot access 'dataAuthoringUi' before
+  initialization`, including the rollback failure.
+- [x] Add a browser regression test that starts at Home and completes New Project.
+- [x] Verify Open Project reaches an editable project and preserves all four domain
+  documents and stable IDs.
+- [x] Verify Save, close, reopen, Play, Stop and Build from the visible creator UI.
+- [x] Make every lifecycle failure recoverable and explain it without implementation
+  names or stack details.
+- [x] Keep the last valid project active if creation, opening or synchronization
+  fails.
+
+## 2. Establish a real two-surface product boundary
+
+- [x] Define **Creator Mode** as the default and **Agent/Developer Tools** as an
+  explicit separate surface.
+- [x] Inventory every current control and assign it to Creator, contextual Advanced,
+  Agent/Developer Tools, or archive/removal.
+- [x] Remove hashes, generations, ownership details, runtime record formats,
+  performance counters and governance terminology from Creator Mode.
+- [x] Move raw JSON, graph-source text, diagnostics, workers, network inspection and
+  validation evidence into Agent/Developer Tools.
+- [x] Ensure moving a control does not create a second command path; creator and
+  agent actions must still share the validated command and receipt.
+- [x] Persist the chosen developer visibility per user, never as authored game data.
+
+## 3. Rebuild the application shell
+
+- [x] Make Home, Project Editor and Play three genuinely isolated screens.
+- [x] Apply `hidden`/`inert` or equivalent lifecycle ownership so inactive screens
+  are absent from keyboard navigation and the accessibility tree.
+- [x] Add one consistent project toolbar: project name, save state, Undo, Redo,
+  Save, Play/Stop and Build.
+- [x] Remove duplicate New/Open/Save/Play controls from subordinate panels.
+- [x] Keep exactly four primary workspaces: Game, Scene, Assets and Data.
+- [x] Make workspace navigation visibly and semantically switch the active editor;
+  only the active workspace may expose interactive controls.
+- [x] Use a consistent three-region editor shell: resource browser, main editor or
+  viewport, contextual inspector.
+- [x] Make Problems appear prominently only when action is required; keep Tasks and
+  History available without occupying the default workspace.
+- [x] Preserve useful focus across workspace changes and support complete keyboard
+  operation.
+- [x] Provide responsive desktop, tablet and 320-pixel layouts without stacking the
+  entire application into one continuous page.
+
+## 4. Create a guided project experience
+
+- [x] Replace the landing-page technology claims with clear actions: New Project,
+  Open Project and Play a Sample.
+- [x] Build a short New Project flow: template, project name, location/target and
+  Create.
+- [x] Give every template a plain-language purpose, preview, included features and
+  estimated complexity.
+- [x] After creation, open a project Overview rather than a raw settings form.
+- [x] Show Continue Editing, Play, recent Scenes, Assets needing attention, open
+  Problems and last successful Build.
+- [x] Add a dismissible first-game checklist driven by actual project state.
+- [x] Use helpful empty states with one primary next action instead of displaying
+  every possible editor.
+- [x] Confirm destructive actions with affected resources and plain-language undo or
+  recovery behavior.
+
+## 5. Simplify the Game workspace
+
+- [x] Default to an Overview containing game name, start Scene, players, objectives,
+  input summary, HUD/audio summary and readiness.
+- [x] Replace pipe-delimited multiline fields with structured list editors and
+  Add/Edit/Remove actions.
+- [x] Provide focused pages for Rules, Input, Objectives, UI, Audio and Flow.
+- [x] Show AI, multiplayer, replay and cinematics only when the creator enables or
+  adds those systems.
+- [x] Replace raw event/runtime rows with sentence-like trigger editing and typed
+  pickers.
+- [x] Keep raw graph, runtime and JSON debugging exclusively in Developer Tools.
+- [x] Validate locally as fields change and summarize readiness without requiring a
+  separate validation vocabulary.
+
+## 6. Simplify the Scene workspace
+
+- [x] Make the viewport the dominant Scene surface.
+- [x] Keep Scene/entity hierarchy on the left and selection-specific properties on
+  the right.
+- [x] Show only components attached to the current selection, with **Add Component**
+  for additional behavior.
+- [x] Provide creator-friendly inspectors for Transform, Model, Camera, Light,
+  Collider, Audio, Navigation and VFX.
+- [x] Support drag/drop or explicit Place in Scene from the Asset Library.
+- [x] Provide clear Edit/Play state, with Play changes reviewed only when changes
+  actually exist.
+- [x] Keep renderer, physics and navigation diagnostics behind per-tool Advanced or
+  Developer views.
+
+## 7. Simplify the Asset workspace
+
+- [x] Default to a visual Asset Library with Import, search, type filter, collection
+  and sort.
+- [x] Keep Asset ID visible and copyable on cards/details without making it the
+  primary title.
+- [x] Show only useful Asset detail tabs for the selected Asset type; do not display
+  empty Rig, Audio, VFX or Physics editors for unrelated Assets.
+- [x] Make Overview answer: what it is, preview, source, validation state, usages and
+  primary actions.
+- [x] Make Import a guided review flow with progress, problems and an explicit final
+  result.
+- [x] Make Reimport preserve Asset ID and preview affected Scenes/Prefabs.
+- [x] Make Place in Scene a primary action for placeable Assets.
+- [x] Group source rights, recipes, platform variants and dependency repair under
+  contextual Advanced sections.
+- [x] Keep Blender round-trip understandable as Edit in Blender → Review Result →
+  Apply, with honest fallback actions when unavailable.
+
+## 8. Simplify the Data workspace
+
+- [x] Default to schema/table selection and a familiar table or record editor.
+- [x] Use friendly field editors and typed resource pickers instead of raw IDs when
+  choosing references.
+- [x] Keep Data ID visible and copyable in the resource header and record details.
+- [x] Separate schema design, records, localization and save profiles into focused
+  views.
+- [x] Keep migrations, large-table diagnostics, runtime telemetry and raw import
+  reports in contextual Advanced or Developer Tools.
+- [x] Make Runtime Watch visibly read-only and available only while Play is active.
+
+## 9. Build the compact agent authoring layer
+
+- [x] Define a versioned high-level command facade organized by Project, Game,
+  Scene, Asset and Data.
+- [x] Provide task commands for project inspect/create/open/save/play/build; game
+  configure; Scene create/edit/place; Asset import/inspect/reimport; and Data
+  schema/table/record operations.
+- [x] Make each command expose availability, required stable IDs, preview when
+  meaningful, validation, undo policy and a stable receipt.
+- [x] Make high-level commands compose approved functions internally and prevent
+  agents from needing to browse 1,981 low-level entries for ordinary authoring.
+- [x] Add intent and synonym search that returns a small ranked set of high-level
+  commands before low-level functions.
+- [x] Add `project.summary` and `project.nextActions` so agents can orient without
+  scraping the creator UI.
+- [x] Add `resource.find`, `resource.inspect`, `reference.findUsages` and copyable
+  typed-ID results across all domains.
+- [x] Add a bounded capability-gap response that explains the missing behavior,
+  usable fallback and request path without blocking unrelated work.
+- [x] Keep capability research, experimentation, approval and publication in the
+  detailed backend workflow.
+- [x] Update `AGENTS.md` and the game-creation guide to lead with high-level commands
+  and send engine contributors—not ordinary game-building agents—to the full
+  validated catalog.
+
+## 10. Language and visual-system cleanup
+
+- [x] Create a creator-language glossary and ban internal governance terms from
+  default UI copy.
+- [x] Use names as primary labels and typed IDs as secondary copyable identity.
+- [x] Establish a restrained hierarchy for page title, resource title, sections,
+  fields, help and status.
+- [x] Limit each view to one primary action and a small number of relevant secondary
+  actions.
+- [x] Standardize loading, empty, saved, changed, warning, error and success states.
+- [x] Replace persistent instructional paragraphs with concise labels, examples,
+  tooltips and learn-more help.
+- [x] Ensure advanced controls are discoverable without overwhelming first-time
+  creators.
+
+## 11. Creator and agent acceptance testing
+
+- [x] Add browser journeys for New Project, Open Project, edit each domain, Play,
+  Stop, Save, reopen and Build.
+- [x] Add an existing-game editing journey: rename a Game, modify a Scene, reimport
+  an Asset, edit Data, verify references, save and reopen.
+- [x] Test first-use comprehension with no documentation: users can identify the
+  next action and distinguish Game, Scene, Asset and Data.
+- [x] Verify inactive screens and collapsed Advanced sections contain no focusable or
+  accessibility-tree controls.
+- [x] Verify screen-reader landmarks, focus order, reflow, contrast, reduced motion,
+  captions, remapping, pseudo-locales and RTL in the simplified shell.
+- [x] Run the same representative game edits through creator UI and agent commands
+  and compare command IDs, affected documents and receipts.
+- [x] Have an agent create and revise a small game using only the high-level facade;
+  record every forced low-level escape as facade backlog.
+- [x] Verify existing `.axiom2` projects and Summit Rush remain editable and build to
+  standalone output.
+- [x] Measure time and interaction count for create, place Asset, add objective,
+  Play, save/reopen and Build; establish and meet usability budgets.
+- [x] Run catalog, governance, core, browser, standalone and golden-game gates after
+  the UX rewrite.
+
+## Phase 4 acceptance
+
+- [x] New Project succeeds from a fresh browser session with no console error or
+  exposed inactive editor controls.
+- [x] A first-time creator can build the reference loop without opening Developer
+  Tools or editing raw JSON/IDs.
+- [x] An existing Axiom game can be opened and meaningfully edited without source
+  code or engine terminology.
+- [x] Default Creator Mode never shows hashes, internal generations, memory budgets,
+  raw runtime rows or governance machinery.
+- [x] Asset ID and other stable typed IDs remain consistently visible, copyable and
+  accepted by agent commands.
+- [x] An agent can create, inspect, edit, Play and Build a game through the compact
+  facade, using the full catalog only for capability development.
+- [x] Creator and agent operations share validated commands and equivalent receipts.
+- [x] All Phase 4 browser journeys, accessibility checks, project round trips and
+  standalone builds pass on the exact release commit.

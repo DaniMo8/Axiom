@@ -16,7 +16,7 @@ test("UI exposes labelled native controls and a polite atomic status", async () 
     assert.match(html, /<label[^>]*for="animation-clip"/);
     assert.match(html, /<label[^>]*for="asset-import"/);
     assert.match(html, /<label[^>]*for="project-name"/);
-    assert.match(html, /<section class="project-tools" aria-label="Project files">/);
+    assert.match(html, /<section class="project-tools developer-only" aria-label="Project files">/);
     assert.match(html, /<aside class="editor-shell" aria-label="World inspector">/);
     assert.match(html, /id="scene-hierarchy"[^>]*role="tree"[^>]*aria-label="Scene hierarchy"/);
     assert.match(html, /id="editor-status"[^>]*role="status"[^>]*aria-live="polite"[^>]*aria-atomic="true"/);

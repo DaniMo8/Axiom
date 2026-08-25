@@ -8,10 +8,12 @@ setSceneOrbitCamera, setScenePointLightRig, setSceneViewportInteractionEnabled, 
 export interface FrontendHub {
     readonly closed: boolean;
     readonly visible: boolean;
+    readonly ready: boolean;
 }
 export type FrontendHubAssetViewerPublisher = () => void;
 interface FrontendHubState {
     root: HTMLElement | null;
+    workbench: HTMLElement | null;
     document: Document | null;
     status: HTMLElement | null;
     engine: SceneEngine | null;
@@ -23,6 +25,7 @@ interface FrontendHubState {
     ]>;
     closed: boolean;
     visible: boolean;
+    ready: boolean;
     animationFrame: number;
     animationStart: number;
     reducedMotion: boolean;
@@ -51,6 +54,8 @@ function dismissFrontendHub(state: FrontendHubState): void {
     state.visible = false;
     state.root?.setAttribute("hidden", "");
     state.root?.setAttribute("inert", "");
+    state.workbench?.removeAttribute("inert");
+    state.workbench?.removeAttribute("aria-hidden");
     state.document?.documentElement.classList.remove("axiom-hub-open");
     if (state.engine !== null) {
         cancelAnimationFrame(state.animationFrame);
@@ -137,7 +142,8 @@ export function initializeFrontendHub(documentValue: Document, assetUrl: string 
         || typeof documentValue.createElement !== "function" || assetUrl !== null
         && (typeof assetUrl !== "string" || assetUrl.length < 1 || assetUrl.length > 2048))
         throw new TypeError("frontend Hub inputs are invalid");
-    const root = hubElement<HTMLElement>(documentValue, "#axiom-hub"), status = hubElement<HTMLElement>(documentValue, "#axiom-hub-status");
+    const root = hubElement<HTMLElement>(documentValue, "#axiom-hub"), workbench = hubElement<HTMLElement>(documentValue, "#creator-workbench"),
+    status = hubElement<HTMLElement>(documentValue, "#axiom-hub-status");
     const newButton
     = hubElement<HTMLButtonElement>(documentValue, "#hub-new-project"), openButton = hubElement<HTMLButtonElement>(documentValue, "#hub-open-project"),
     viewerButton = hubElement<HTMLButtonElement>(documentValue, "#hub-asset-viewer"), projectNew = hubElement<HTMLButtonElement>(documentValue,
@@ -146,13 +152,14 @@ export function initializeFrontendHub(documentValue: Document, assetUrl: string 
     const controls = [newButton, openButton, viewerButton, projectNew, projectOpen, projectInput, assetInput];
     if (new Set(controls).size !== controls.length)
         throw new TypeError("frontend Hub controls are aliased");
-    const state: FrontendHubState = { root, document: documentValue, status, engine: null, pendingScene: null,
-        listeners: [], closed: false, visible: true, animationFrame: 0, animationStart: Number.NaN,
+    const state: FrontendHubState = { root, workbench, document: documentValue, status, engine: null, pendingScene: null,
+        listeners: [], closed: false, visible: true, ready: false, animationFrame: 0, animationStart: Number.NaN,
         reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, lightRig: new Float32Array(24),
         cameraBase: new Float64Array(6), cameraPose: new Float64Array(6), assetViewerPublisher: null };
-    const onNew = (() => { projectNew.click(); }) as EventListener;
-    const onOpen = (() => { projectOpen.click(); }) as EventListener;
+    const onNew = (() => { if (state.ready) projectNew.click(); }) as EventListener;
+    const onOpen = (() => { if (state.ready) projectOpen.click(); }) as EventListener;
     const onAssetViewer = (() => {
+        if (!state.ready) return;
         dismissFrontendHub(state);
         if (state.assetViewerPublisher === null)
             assetInput.click();
@@ -164,16 +171,30 @@ export function initializeFrontendHub(documentValue: Document, assetUrl: string 
         state.listeners.push(binding);
     }
     documentValue.documentElement.classList.add("axiom-hub-open");
+    workbench.setAttribute("inert", "");
+    workbench.setAttribute("aria-hidden", "true");
     root.removeAttribute("inert");
     root.removeAttribute("hidden");
     const facade = Object.freeze(Object.defineProperties({}, { closed: { enumerable: true, get: () => state.closed },
-        visible: { enumerable: true, get: () => state.visible } })) as FrontendHub;
+        visible: { enumerable: true, get: () => state.visible }, ready: { enumerable: true, get: () => state.ready } })) as FrontendHub;
     hubs.set(facade, state);
     if (assetUrl === null)
-        status.textContent = "Ready";
+        status.textContent = "Starting Axiom…";
     else
         void loadFrontendHubShowcase(state, assetUrl);
     return facade;
+}
+/** AX-APP-605 */
+export function setFrontendHubReady(hub: FrontendHub): void {
+    const state = hubs.get(hub);
+    if (state === undefined || state.closed || !Object.isFrozen(hub))
+        throw new TypeError("frontend Hub readiness owner is invalid");
+    if (state.ready)
+        return;
+    state.ready = true;
+    for (const selector of ["#hub-new-project", "#hub-open-project", "#hub-asset-viewer"])
+        hubElement<HTMLButtonElement>(state.document!, selector).disabled = false;
+    state.status!.textContent = "Ready";
 }
 /** AX-APP-201 */
 export function commitFrontendHubProjectRoute(hub: FrontendHub): void {
@@ -202,6 +223,7 @@ export function destroyFrontendHub(hub: FrontendHub): void {
         target.removeEventListener(type, listener);
     state.listeners.length = 0;
     state.root = null;
+    state.workbench = null;
     state.status = null;
     state.document = null;
     state.assetViewerPublisher = null;
