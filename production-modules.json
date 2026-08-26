@@ -154,6 +154,8 @@
     "src/assets/blender-roundtrip-jobs.ts",
     "src/assets/blender-compatibility.ts",
     "src/assets/blender-authoring-workflow.ts",
+    "src/assets/blender-authoring-queue.ts",
+    "src/assets/blender-candidate-review.ts",
     "src/assets/glb-container.ts",
     "src/assets/glb-loader.ts",
     "src/assets/glb-scene.ts",

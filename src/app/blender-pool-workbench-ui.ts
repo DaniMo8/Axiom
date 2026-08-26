@@ -50,6 +50,10 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
     const inspect = button(documentValue, "Review candidate"), load = button(documentValue,
     "Publish reviewed candidate"), reject = button(documentValue, "Reject candidate"), advance = button(documentValue, "Advance presentation"),
         exportProfile = button(documentValue, "Copy export profile");
+    const copyId = button(documentValue, "Copy Asset ID"), reviewRegion = documentValue.createElement("section"),
+        beforePreview = documentValue.createElement("output"), afterPreview = documentValue.createElement("output"),
+        problems = documentValue.createElement("ul"), performance = documentValue.createElement("output"), technical = documentValue.createElement("details"),
+        technicalSummary = documentValue.createElement("summary");
     const record = documentValue.createElement("pre");
     record.className = "blender-pool-inspector";
     const compatibilityOutput = documentValue.createElement("output"), assetIds = documentValue.createElement("textarea"),
@@ -59,12 +63,18 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
     inspect.id = "blender-inspect-candidate"; load.id = "blender-publish-candidate"; reject.id = "blender-reject-candidate";
     queueJobs.id = "blender-queue-tasks";
     assetIds.setAttribute("aria-label", "Stable Asset IDs for Blender batch"); history.setAttribute("aria-label", "Blender task history");
+    reviewRegion.setAttribute("aria-label", "Blender candidate comparison"); reviewRegion.className = "blender-candidate-comparison";
+    beforePreview.setAttribute("aria-label", "Published Asset preview"); beforePreview.textContent = "Published preview appears after selecting an Asset.";
+    afterPreview.setAttribute("aria-label", "Candidate Asset preview"); afterPreview.textContent = "Candidate preview appears after verification.";
+    problems.setAttribute("aria-label", "Blender candidate Problems"); performance.setAttribute("aria-label", "Blender candidate performance changes");
+    performance.textContent = "Performance changes unavailable until a candidate is verified."; technicalSummary.textContent = "Technical details";
+    technical.append(technicalSummary); reviewRegion.append(beforePreview, afterPreview, problems, performance, technical);
     for (const value of ["export-mesh", "assemble-scene", "rig", "skin", "animate", "collision", "lod", "bake"] as const) {
         const option = documentValue.createElement("option"); option.value = value; option.textContent = value; operation.append(option);
     }
     const demo = documentValue.createElement("details"), demoSummary = documentValue.createElement("summary");
     demoSummary.textContent = "Pool reference demo"; demo.append(demoSummary, actor, advance, exportProfile, record);
-    root.append(status, compatibilityOutput, assetIds, operation, queueJobs, inspect, load, reject, history, demo);
+    root.append(status, compatibilityOutput, assetIds, copyId, operation, queueJobs, reviewRegion, inspect, load, reject, history, demo);
     host.append(root);
     let race: PoolRaceSnapshot = createPoolRace(1), destroyed = false;
     function showRace(): void {
@@ -125,6 +135,11 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
     function rejectCandidate(): void {
         status.textContent = "Candidate rejected. The published Asset was not changed.";
     }
+    async function copyAssetId(): Promise<void> {
+        const id = assetIds.value.split(/\s+/u).find(Boolean);
+        if (id === undefined) { status.textContent = "Enter or select an Asset ID first."; return; }
+        await navigator.clipboard?.writeText(id); status.textContent = `Copied Asset ID ${id}.`;
+    }
     function showHistory(): void {
         const value = states.get(facade); if (value === undefined) return;
         history.replaceChildren(...copyBlenderRoundtripHistory(value.queue).map(job => {
@@ -150,6 +165,7 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
     advance.addEventListener("click", advanceRace);
     exportProfile.addEventListener("click", copyProfile);
     reject.addEventListener("click", rejectCandidate);
+    copyId.addEventListener("click", copyAssetId);
     queueJobs.addEventListener("click", enqueue);
     showRace();
     void inspectAsset();
@@ -163,6 +179,7 @@ export function initializeBlenderPoolWorkbenchUi(documentValue: Document): Blend
             advance.removeEventListener("click", advanceRace);
             exportProfile.removeEventListener("click", copyProfile);
             reject.removeEventListener("click", rejectCandidate);
+            copyId.removeEventListener("click", copyAssetId);
             queueJobs.removeEventListener("click", enqueue);
             const value = states.get(facade); if (value !== undefined) destroyBlenderRoundtripQueue(value.queue);
             states.delete(facade);

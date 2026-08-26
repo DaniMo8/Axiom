@@ -2479,6 +2479,21 @@ Application UI and pointer composition passed the Phase 7 browser verification.
 | AX-AST-169 | `verifyBlenderAuthoringResult` | APPROVED | Authenticated result, digest, inventory and traceback verification before candidate review. |
 | AX-AST-170 | `createPortableVfxRecipe` | APPROVED | Portable mesh-based lightning and energy-projectile authoring recipes with explicit runtime boundaries. |
 | AX-AST-171 | `createBlenderClipContract` | APPROVED | Explicit clip range, semantic role, loop, root motion and event metadata. |
+| AX-AST-172 | `negotiateBlenderAuthoringBridge` | APPROVED | Exact protocol, Extension version/digest, supported-operation and output-ceiling negotiation. |
+| AX-AST-173 | `diffBlenderCandidateIdentities` | APPROVED | Stable-ID semantic candidate diff across model, material, rig, animation, collision, LOD and bake products. |
+| AX-AST-174 | `createDurableBlenderQueue` | APPROVED | Restorable bounded Blender task queue with immutable public ownership. |
+| AX-AST-175 | `enqueueDurableBlenderTask` | APPROVED | Revision-fenced unique Blender task enqueue. |
+| AX-AST-176 | `leaseDurableBlenderTask` | APPROVED | Bounded worker lease acquisition without duplicate execution. |
+| AX-AST-177 | `requestDurableBlenderCancellation` | APPROVED | Explicit queued or leased task cancellation request. |
+| AX-AST-178 | `settleDurableBlenderTask` | APPROVED | Worker-bound terminal settlement and cancellation acknowledgement. |
+| AX-AST-179 | `recoverDurableBlenderQueue` | APPROVED | Deterministic expired-lease restart recovery to reviewed timeout. |
+| AX-AST-180 | `retryDurableBlenderTask` | APPROVED | Explicit reviewed retry with monotonic attempt count. |
+| AX-AST-181 | `copyDurableBlenderQueue` | APPROVED | Immutable persistence and UI projection of durable Blender tasks. |
+| AX-AST-182 | `createBlenderCandidateReview` | APPROVED | Owned candidate impact, preview, Problems and performance review authority. |
+| AX-AST-183 | `publishBlenderCandidate` | APPROVED | Explicit reviewed GLB publication through the ordinary atomic Asset transaction adapter. |
+| AX-AST-184 | `rejectBlenderCandidate` | APPROVED | Non-mutating explicit candidate rejection receipt. |
+| AX-AST-185 | `createReviewedHumanoidRigTemplate` | APPROVED | Semantic articulated-humanoid template and honestly limited presentation-root fallback. |
+| AX-AST-186 | `bindBlenderClipChannels` | APPROVED | Explicit action/target/path ownership for every exported clip channel. |
 | AX-APP-614 | `setBlenderWorkbenchInstallation` | APPROVED | Publish one verified Blender installation probe into the Asset workbench without granting task or publication authority. |
 | AX-APP-615 | `inspectBlenderWorkbenchCompatibility` | APPROVED | Independently owned read-only Blender qualification for creator and compact agent orientation. |
 | AX-TOOL-BLD-007 | `parseBlenderProbeOutput` | APPROVED | Parse one bounded marker-delimited Blender background probe without accepting ordinary process output as evidence. |

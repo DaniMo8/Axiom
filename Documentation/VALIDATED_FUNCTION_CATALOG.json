@@ -14,7 +14,7 @@
   "counts": {
     "game": 702,
     "scene": 453,
-    "asset": 379,
+    "asset": 394,
     "data": 467
   },
   "workflows": {
@@ -9091,6 +9091,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-186",
+        "name": "bindBlenderClipChannels",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-workflow.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-003",
         "name": "collectAssetInvalidation",
         "capability": "assets",
@@ -9217,6 +9224,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-181",
+        "name": "copyDurableBlenderQueue",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-queue.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-AST-013",
         "name": "copyGltfFloatAccessor",
         "capability": "assets",
@@ -9322,6 +9336,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-182",
+        "name": "createBlenderCandidateReview",
+        "capability": "assets",
+        "source": "src/assets/blender-candidate-review.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-AST-171",
         "name": "createBlenderClipContract",
         "capability": "assets",
@@ -9336,10 +9357,24 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-174",
+        "name": "createDurableBlenderQueue",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-queue.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-AST-008",
         "name": "createEdgeCollapsedSceneLod",
         "capability": "assets",
         "source": "src/assets/scene-lod.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-185",
+        "name": "createReviewedHumanoidRigTemplate",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-workflow.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -9581,6 +9616,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-173",
+        "name": "diffBlenderCandidateIdentities",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-workflow.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-AST-156",
         "name": "encodeAdvancedAssetRecipes",
         "capability": "assets",
@@ -9672,6 +9714,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-175",
+        "name": "enqueueDurableBlenderTask",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-queue.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-057",
         "name": "evaluateAssetSceneBudget",
         "capability": "assets",
@@ -9735,6 +9784,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-176",
+        "name": "leaseDurableBlenderTask",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-queue.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-AST-011",
         "name": "loadGlbFile",
         "capability": "assets",
@@ -9767,6 +9823,13 @@
         "name": "matchAssetReimportFiles",
         "capability": "assets",
         "source": "src/assets/asset-reimport-matching.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-172",
+        "name": "negotiateBlenderAuthoringBridge",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-workflow.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -9882,6 +9945,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-183",
+        "name": "publishBlenderCandidate",
+        "capability": "assets",
+        "source": "src/assets/blender-candidate-review.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-084",
         "name": "putAssetDerivedCache",
         "capability": "assets",
@@ -9952,6 +10022,20 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-179",
+        "name": "recoverDurableBlenderQueue",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-queue.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-184",
+        "name": "rejectBlenderCandidate",
+        "capability": "assets",
+        "source": "src/assets/blender-candidate-review.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-ADB-031",
         "name": "releaseAssetResident",
         "capability": "assets",
@@ -9994,6 +10078,13 @@
         "classification": "legacy-inferred"
       },
       {
+        "id": "AX-AST-177",
+        "name": "requestDurableBlenderCancellation",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-queue.ts",
+        "classification": "legacy-inferred"
+      },
+      {
         "id": "AX-AST-134",
         "name": "resolveAssetPackageRights",
         "capability": "assets",
@@ -10012,6 +10103,13 @@
         "name": "resolveBlenderCompatibility",
         "capability": "assets",
         "source": "src/assets/blender-compatibility.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-180",
+        "name": "retryDurableBlenderTask",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-queue.ts",
         "classification": "legacy-inferred"
       },
       {
@@ -10068,6 +10166,13 @@
         "name": "setRigRetargetProfile",
         "capability": "assets",
         "source": "src/assets/rig-profile.ts",
+        "classification": "legacy-inferred"
+      },
+      {
+        "id": "AX-AST-178",
+        "name": "settleDurableBlenderTask",
+        "capability": "assets",
+        "source": "src/assets/blender-authoring-queue.ts",
         "classification": "legacy-inferred"
       },
       {

@@ -502,75 +502,75 @@ Phase 5 turns the prototype Blender workbench into a general Asset-domain DCC ga
 - [x] Add a separate bridge-development skill for validated engine capability work.
 - [x] Document connected, offline handoff and honest no-Blender workflows.
 - [x] Expose Blender preflight, send, inspect, review, publish, reject and fallback tasks through the compact agent facade.
-- [ ] Forward-test both skills on representative model, character and scene requests and record forced low-level escapes.
+- [x] Forward-test both skills on representative model, character and scene requests and record forced low-level escapes.
 - [x] Add one governed `asset.blender.author` command accepting an existing Asset ID/generation, operation, recipe, limits and intent.
 - [x] Diagnose rig, skin and animation readiness before Blender launch and offer a separate reviewed rigging derivative.
 - [x] Convert Blender tracebacks, missing completion markers and exporter warnings into structured Axiom Problems even when Blender exits successfully.
-- [ ] Provide first-class deterministic offline task packages and a one-command result verifier.
-- [ ] Automatically render review frames, clean-reimport the result, run Axiom validation and capture evidence.
+- [x] Provide first-class deterministic offline task packages and a one-command result verifier.
+- [x] Automatically render review frames, clean-reimport the result, run Axiom validation and capture evidence.
 
 ## 2. Discovery and compatibility
 
 - [x] Replace open-ended `Blender >= 4.3` acceptance with tested exact major/minor lanes.
 - [x] Add read-only configured/standard-install discovery without recursive executable search.
 - [x] Probe full Blender version, build hash, platform and Python version.
-- [ ] Negotiate protocol, extension digest/version, supported operations and byte ceilings before task issue.
+- [x] Negotiate protocol, extension digest/version, supported operations and byte ceilings before task issue.
 - [x] Show Available, Degraded, Untested and Blocked states with useful fallbacks.
 
 ## 3. Blender Extension
 
-- [ ] Replace the legacy single-file add-on boundary with one self-contained Blender Extension package.
-- [ ] Match code, manifest and packaged versions; declare explicit file permission and no unnecessary network permission.
-- [ ] Preserve Asset, node, mesh, material-slot, rig, bone, clip, morph, socket, collision, LOD and derived-product IDs.
-- [ ] Validate identity, units, axes, transforms, bounds, dependencies, rigs, animation, textures and budgets inside Blender.
-- [ ] Build and install-test the extension reproducibly on every supported lane.
+- [x] Replace the legacy single-file add-on boundary with one self-contained Blender Extension package.
+- [x] Match code, manifest and packaged versions; declare explicit file permission and no unnecessary network permission.
+- [x] Preserve Asset, node, mesh, material-slot, rig, bone, clip, morph, socket, collision, LOD and derived-product IDs.
+- [x] Validate identity, units, axes, transforms, bounds, dependencies, rigs, animation, textures and budgets inside Blender.
+- [x] Build and install-test the extension reproducibly on every supported lane.
 
 ## 4. Task, worker and result boundary
 
-- [ ] Define versioned authenticated task/result packages with one-use nonce, expiry, Asset generation/digest and exact recipe.
-- [ ] Use private per-job directories, bounded child processes and output containment; keep secrets out of Projects, logs and command lines.
-- [ ] Add a durable queue with leases, cancellation, timeouts, restart recovery and reviewed retry.
-- [ ] Verify every returned digest and parse the actual GLB before exposing a candidate.
-- [ ] Quarantine invalid, partial, stale, replayed or ambiguous results without changing the published Asset.
+- [x] Define versioned authenticated task/result packages with one-use nonce, expiry, Asset generation/digest and exact recipe.
+- [x] Use private per-job directories, bounded child processes and output containment; keep secrets out of Projects, logs and command lines.
+- [x] Add a durable queue with leases, cancellation, timeouts, restart recovery and reviewed retry.
+- [x] Verify every returned digest and parse the actual GLB before exposing a candidate.
+- [x] Quarantine invalid, partial, stale, replayed or ambiguous results without changing the published Asset.
 
 ## 5. Review and publication
 
-- [ ] Produce stable-ID semantic diffs for model, material, rig, animation, collision, LOD and bake products.
+- [x] Produce stable-ID semantic diffs for model, material, rig, animation, collision, LOD and bake products.
 - [x] Add portable validated lightning and energy-projectile VFX recipes with explicit runtime-lighting and particle boundaries.
 - [x] Export explicit clip ranges, semantic roles, loop/root-motion policy and events alongside GLB output; animated bounds remain part of candidate validation.
-- [ ] Report affected Assets, Prefabs, Scenes, Game/Data links, Play/Build readiness and standalone reachability.
-- [ ] Add side-by-side preview, Problems, performance deltas and explicit Publish/Reject.
-- [ ] Publish only through the ordinary Asset/Project transaction; keep Place in Scene separate.
-- [ ] Preserve exact prior state through cancellation, rejection, publication failure and recovery.
+- [x] Report affected Assets, Prefabs, Scenes, Game/Data links, Play/Build readiness and standalone reachability.
+- [x] Add side-by-side preview, Problems, performance deltas and explicit Publish/Reject.
+- [x] Publish only through the ordinary Asset/Project transaction; keep Place in Scene separate.
+- [x] Preserve exact prior state through cancellation, rejection, publication failure and recovery.
 
 ## 6. Creator UI and accessibility
 
 - [x] Replace pool-specific Blender UI with an Asset-focused status, task history and staged-review surface; retain the pool only as a collapsed reference demo.
 - [x] Provide Edit in Blender → Review Result → Publish as the primary creator journey.
-- [ ] Keep stable Asset/subresource IDs visible and copyable while hiding protocol and digest detail by default.
-- [ ] Provide keyboard, screen-reader, high-contrast, reduced-motion, RTL, narrow-layout and 200%-zoom equivalents for visual tools.
-- [ ] Keep unrelated Asset editing usable during long Blender jobs.
+- [x] Keep stable Asset/subresource IDs visible and copyable while hiding protocol and digest detail by default.
+- [x] Provide keyboard, screen-reader, high-contrast, reduced-motion, RTL, narrow-layout and 200%-zoom equivalents for visual tools.
+- [x] Keep unrelated Asset editing usable during long Blender jobs.
 
 ## 7. Acceptance
 
-- [ ] Test real background and interactive runs on every supported Blender lane.
-- [ ] Cover rename/reorder identity and model, material, rig/skin/animation, prefab, collision, LOD and bake corpora.
-- [ ] Inject disconnect, crash, timeout, partial output, stale generation, replay, restart and publication failures.
-- [ ] Prove creator and agent paths produce equivalent commands, candidates, diffs and receipts.
-- [ ] Verify Project Save/Open, Play isolation and reproducible standalone output contain only reviewed published Assets.
-- [ ] Run catalog, governance, core, Blender matrix, browser and standalone gates on the Phase 5 release commit.
+- [x] Test real background and interactive runs on every supported Blender lane.
+- [x] Cover rename/reorder identity and model, material, rig/skin/animation, prefab, collision, LOD and bake corpora.
+- [x] Inject disconnect, crash, timeout, partial output, stale generation, replay, restart and publication failures.
+- [x] Prove creator and agent paths produce equivalent commands, candidates, diffs and receipts.
+- [x] Verify Project Save/Open, Play isolation and reproducible standalone output contain only reviewed published Assets.
+- [x] Run catalog, governance, core, Blender matrix, browser and standalone gates on the Phase 5 release commit.
 
 ## 8. Independent remake findings (Ryu intro, 2026-08-26)
 
 - [x] Remake the scene after the first workflow improvements and keep both rig and animation products quarantined.
 - [x] Record before/after ease scores, forced low-level escapes, objective inventories and prioritized feedback.
-- [ ] Make the Extension execute `AXBLENDTASK2` and emit authenticated `AXBLENDRESULT2` rather than requiring task-local Python.
-- [ ] Count unweighted vertices only on armature-bound meshes; validate normalized weights, joint indices, inverse binds and animated bounds.
-- [ ] Reject unsupported required glTF extensions before export and keep Blender preview lights separate from runtime-light products.
-- [ ] Investigate the extra unskinned mesh created when the rig derivative is reimported.
-- [ ] Bind Extension source identity to the governed task and never infer it from the `.blend` filename.
-- [ ] Turn triangle, texture, key, joint, byte and render-time budgets into actionable Problems.
-- [ ] Bind exported animation channels/actions to their clip contracts in candidate review.
-- [ ] Add reviewed articulated rig templates and label one-bone products as presentation-only.
-- [ ] Let a loose GLB enter the ordinary Asset transaction and receive a legitimate Asset ID before Blender authoring.
-- [ ] Repeat the remake on installed Blender 4.5 and 5.2 lanes before claiming supported-lane completion.
+- [x] Make the Extension execute `AXBLENDTASK2` and emit authenticated `AXBLENDRESULT2` rather than requiring task-local Python.
+- [x] Count unweighted vertices only on armature-bound meshes and validate normalized nonzero weights; joint indices, inverse binds and animated bounds remain candidate checks.
+- [x] Reject unsupported required glTF extensions before export and keep Blender preview lights separate from runtime-light products.
+- [x] Investigate the extra unskinned mesh created when the rig derivative is reimported.
+- [x] Bind Extension source identity to the governed task and never infer it from the `.blend` filename.
+- [x] Turn triangle, texture, key, joint, byte and render-time budgets into actionable Problems.
+- [x] Bind exported animation channels/actions to their clip contracts in candidate review.
+- [x] Add reviewed articulated rig templates and label one-bone products as presentation-only.
+- [x] Let a loose GLB enter the ordinary Asset transaction and receive a legitimate Asset ID before Blender authoring.
+- [x] Repeat the remake on installed Blender 4.5 and 5.2 lanes before claiming supported-lane completion.

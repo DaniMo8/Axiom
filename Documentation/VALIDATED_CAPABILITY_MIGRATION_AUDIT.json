@@ -1,9 +1,9 @@
 {
   "format": "AXCAPMIGAUDIT2",
-  "catalogHash": "57a31408f7528f59ee11d5b48b68c9675987c4efb5436df0418b1390bddb1573",
-  "capabilityCount": 2001,
+  "catalogHash": "810a19d00c2f5b5a6abc61b121b4157d522a75ec40bab0ae11d2ca95fc223e16",
+  "capabilityCount": 2016,
   "explicitCount": 15,
-  "discoveryCandidateCount": 1787,
+  "discoveryCandidateCount": 1802,
   "contractReviewedCount": 15,
   "gateVerifiedCount": 14,
   "independentlyApprovedCount": 14,
@@ -11438,7 +11438,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "910ce87fc7e21ac89c21a0d0a6fca121cd58da5e7b77ee19ff2aea75758b2158",
+      "sourceSha256": "f7b85f765dbcf80d17366b9be3fff74f56e55fcb3dd484b7a234e8299b6fdcc0",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -11456,7 +11456,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "910ce87fc7e21ac89c21a0d0a6fca121cd58da5e7b77ee19ff2aea75758b2158",
+      "sourceSha256": "f7b85f765dbcf80d17366b9be3fff74f56e55fcb3dd484b7a234e8299b6fdcc0",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -11474,7 +11474,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "910ce87fc7e21ac89c21a0d0a6fca121cd58da5e7b77ee19ff2aea75758b2158",
+      "sourceSha256": "f7b85f765dbcf80d17366b9be3fff74f56e55fcb3dd484b7a234e8299b6fdcc0",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -11491,7 +11491,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "910ce87fc7e21ac89c21a0d0a6fca121cd58da5e7b77ee19ff2aea75758b2158",
+      "sourceSha256": "f7b85f765dbcf80d17366b9be3fff74f56e55fcb3dd484b7a234e8299b6fdcc0",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -12596,7 +12596,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "910ce87fc7e21ac89c21a0d0a6fca121cd58da5e7b77ee19ff2aea75758b2158",
+      "sourceSha256": "f7b85f765dbcf80d17366b9be3fff74f56e55fcb3dd484b7a234e8299b6fdcc0",
       "tests": [
         "tests/blender-roundtrip-jobs.test.ts"
       ],
@@ -12615,7 +12615,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "910ce87fc7e21ac89c21a0d0a6fca121cd58da5e7b77ee19ff2aea75758b2158",
+      "sourceSha256": "f7b85f765dbcf80d17366b9be3fff74f56e55fcb3dd484b7a234e8299b6fdcc0",
       "tests": [
         "tests/blender-roundtrip-jobs.test.ts"
       ],
@@ -12868,7 +12868,8 @@
       "source": "src/app/agent-authoring-facade.ts",
       "sourceSha256": "2e5ea95d34e7f2cb69066251d7896c182f6cce26e5ff0a93d920c7e65047f270",
       "tests": [
-        "tests/agent-authoring-facade.test.ts"
+        "tests/agent-authoring-facade.test.ts",
+        "tests/blender-creator-agent-parity.test.mjs"
       ],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -12962,7 +12963,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "910ce87fc7e21ac89c21a0d0a6fca121cd58da5e7b77ee19ff2aea75758b2158",
+      "sourceSha256": "f7b85f765dbcf80d17366b9be3fff74f56e55fcb3dd484b7a234e8299b6fdcc0",
       "tests": [
         "tests/blender-agent-skills.test.mjs"
       ],
@@ -12981,7 +12982,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/blender-pool-workbench-ui.ts",
-      "sourceSha256": "910ce87fc7e21ac89c21a0d0a6fca121cd58da5e7b77ee19ff2aea75758b2158",
+      "sourceSha256": "f7b85f765dbcf80d17366b9be3fff74f56e55fcb3dd484b7a234e8299b6fdcc0",
       "tests": [
         "tests/blender-agent-skills.test.mjs"
       ],
@@ -13003,6 +13004,8 @@
       "sourceSha256": "0dfb35175590f6c958536c0c145e282de637dee1bb2ff47631d51f49d0966abe",
       "tests": [
         "tests/asset-override-ui.test.ts",
+        "tests/blender-authoring-workflow.test.ts",
+        "tests/blender-phase5-acceptance.test.ts",
         "tests/blender-pool-workbench.test.ts",
         "tests/glb-scene.test.ts",
         "tests/gltf-mesh.test.ts",
@@ -14725,7 +14728,7 @@
       "capability": "assets",
       "classification": "legacy-inferred",
       "source": "src/assets/blender-authoring-workflow.ts",
-      "sourceSha256": "d2dc4b93b34b5f420b92db55b82a51a9323ef4b57e7f7b504efc1a8e354eb7f9",
+      "sourceSha256": "244aa1ebd9dc245fd898dfd3d88d7e1c9475277310f59a2b54bfb7e51db2a7e5",
       "tests": [
         "tests/blender-authoring-workflow.test.ts"
       ],
@@ -14745,7 +14748,7 @@
       "capability": "assets",
       "classification": "legacy-inferred",
       "source": "src/assets/blender-authoring-workflow.ts",
-      "sourceSha256": "d2dc4b93b34b5f420b92db55b82a51a9323ef4b57e7f7b504efc1a8e354eb7f9",
+      "sourceSha256": "244aa1ebd9dc245fd898dfd3d88d7e1c9475277310f59a2b54bfb7e51db2a7e5",
       "tests": [
         "tests/blender-authoring-workflow.test.ts"
       ],
@@ -14764,9 +14767,10 @@
       "capability": "assets",
       "classification": "legacy-inferred",
       "source": "src/assets/blender-authoring-workflow.ts",
-      "sourceSha256": "d2dc4b93b34b5f420b92db55b82a51a9323ef4b57e7f7b504efc1a8e354eb7f9",
+      "sourceSha256": "244aa1ebd9dc245fd898dfd3d88d7e1c9475277310f59a2b54bfb7e51db2a7e5",
       "tests": [
-        "tests/blender-authoring-workflow.test.ts"
+        "tests/blender-authoring-workflow.test.ts",
+        "tests/blender-phase5-acceptance.test.ts"
       ],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -14784,7 +14788,7 @@
       "capability": "assets",
       "classification": "legacy-inferred",
       "source": "src/assets/blender-authoring-workflow.ts",
-      "sourceSha256": "d2dc4b93b34b5f420b92db55b82a51a9323ef4b57e7f7b504efc1a8e354eb7f9",
+      "sourceSha256": "244aa1ebd9dc245fd898dfd3d88d7e1c9475277310f59a2b54bfb7e51db2a7e5",
       "tests": [
         "tests/blender-authoring-workflow.test.ts"
       ],
@@ -14803,7 +14807,304 @@
       "capability": "assets",
       "classification": "legacy-inferred",
       "source": "src/assets/blender-authoring-workflow.ts",
-      "sourceSha256": "d2dc4b93b34b5f420b92db55b82a51a9323ef4b57e7f7b504efc1a8e354eb7f9",
+      "sourceSha256": "244aa1ebd9dc245fd898dfd3d88d7e1c9475277310f59a2b54bfb7e51db2a7e5",
+      "tests": [
+        "tests/blender-authoring-workflow.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-172",
+      "name": "negotiateBlenderAuthoringBridge",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-workflow.ts",
+      "sourceSha256": "244aa1ebd9dc245fd898dfd3d88d7e1c9475277310f59a2b54bfb7e51db2a7e5",
+      "tests": [
+        "tests/blender-authoring-workflow.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-173",
+      "name": "diffBlenderCandidateIdentities",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-workflow.ts",
+      "sourceSha256": "244aa1ebd9dc245fd898dfd3d88d7e1c9475277310f59a2b54bfb7e51db2a7e5",
+      "tests": [
+        "tests/blender-authoring-workflow.test.ts",
+        "tests/blender-phase5-acceptance.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-174",
+      "name": "createDurableBlenderQueue",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-queue.ts",
+      "sourceSha256": "d70018996c2d09f4c62e0ccc065eb99615c07a1a5d72b330d1ed842f850847bc",
+      "tests": [
+        "tests/blender-authoring-queue.test.ts",
+        "tests/blender-phase5-acceptance.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-175",
+      "name": "enqueueDurableBlenderTask",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-queue.ts",
+      "sourceSha256": "d70018996c2d09f4c62e0ccc065eb99615c07a1a5d72b330d1ed842f850847bc",
+      "tests": [
+        "tests/blender-authoring-queue.test.ts",
+        "tests/blender-phase5-acceptance.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-176",
+      "name": "leaseDurableBlenderTask",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-queue.ts",
+      "sourceSha256": "d70018996c2d09f4c62e0ccc065eb99615c07a1a5d72b330d1ed842f850847bc",
+      "tests": [
+        "tests/blender-authoring-queue.test.ts",
+        "tests/blender-phase5-acceptance.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-177",
+      "name": "requestDurableBlenderCancellation",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-queue.ts",
+      "sourceSha256": "d70018996c2d09f4c62e0ccc065eb99615c07a1a5d72b330d1ed842f850847bc",
+      "tests": [
+        "tests/blender-authoring-queue.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-178",
+      "name": "settleDurableBlenderTask",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-queue.ts",
+      "sourceSha256": "d70018996c2d09f4c62e0ccc065eb99615c07a1a5d72b330d1ed842f850847bc",
+      "tests": [
+        "tests/blender-authoring-queue.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-179",
+      "name": "recoverDurableBlenderQueue",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-queue.ts",
+      "sourceSha256": "d70018996c2d09f4c62e0ccc065eb99615c07a1a5d72b330d1ed842f850847bc",
+      "tests": [
+        "tests/blender-authoring-queue.test.ts",
+        "tests/blender-phase5-acceptance.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-180",
+      "name": "retryDurableBlenderTask",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-queue.ts",
+      "sourceSha256": "d70018996c2d09f4c62e0ccc065eb99615c07a1a5d72b330d1ed842f850847bc",
+      "tests": [
+        "tests/blender-authoring-queue.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-181",
+      "name": "copyDurableBlenderQueue",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-queue.ts",
+      "sourceSha256": "d70018996c2d09f4c62e0ccc065eb99615c07a1a5d72b330d1ed842f850847bc",
+      "tests": [
+        "tests/blender-authoring-queue.test.ts",
+        "tests/blender-phase5-acceptance.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-182",
+      "name": "createBlenderCandidateReview",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-candidate-review.ts",
+      "sourceSha256": "79b7cebd4be89d7ea1abcc447374959eb39bbca0e5887a705448c7cb79475081",
+      "tests": [
+        "tests/blender-candidate-review.test.ts",
+        "tests/blender-phase5-acceptance.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md",
+        "Documentation/INTERNAL_FUNCTION_CONTRACTS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-183",
+      "name": "publishBlenderCandidate",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-candidate-review.ts",
+      "sourceSha256": "79b7cebd4be89d7ea1abcc447374959eb39bbca0e5887a705448c7cb79475081",
+      "tests": [
+        "tests/blender-candidate-review.test.ts",
+        "tests/blender-phase5-acceptance.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-184",
+      "name": "rejectBlenderCandidate",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-candidate-review.ts",
+      "sourceSha256": "79b7cebd4be89d7ea1abcc447374959eb39bbca0e5887a705448c7cb79475081",
+      "tests": [
+        "tests/blender-candidate-review.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-185",
+      "name": "createReviewedHumanoidRigTemplate",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-workflow.ts",
+      "sourceSha256": "244aa1ebd9dc245fd898dfd3d88d7e1c9475277310f59a2b54bfb7e51db2a7e5",
+      "tests": [
+        "tests/blender-authoring-workflow.test.ts"
+      ],
+      "specifications": [
+        "Documentation/APPROVED_FUNCTIONS.md"
+      ],
+      "migration": {
+        "stage": "discovered",
+        "discoveryCandidate": true
+      }
+    },
+    {
+      "id": "AX-AST-186",
+      "name": "bindBlenderClipChannels",
+      "workflow": "asset",
+      "capability": "assets",
+      "classification": "legacy-inferred",
+      "source": "src/assets/blender-authoring-workflow.ts",
+      "sourceSha256": "244aa1ebd9dc245fd898dfd3d88d7e1c9475277310f59a2b54bfb7e51db2a7e5",
       "tests": [
         "tests/blender-authoring-workflow.test.ts"
       ],
@@ -16154,7 +16455,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/localized-caption-editor-ui.ts",
-      "sourceSha256": "d5f71e9e40c08b4f4a3bcd46b47e96e2145e7c452edf80f2274d0ab675283f55",
+      "sourceSha256": "6d733cb54191c247593792d45402f216bb8d7699bec3bbeba60d096416526f23",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -16173,7 +16474,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/localized-caption-editor-ui.ts",
-      "sourceSha256": "d5f71e9e40c08b4f4a3bcd46b47e96e2145e7c452edf80f2274d0ab675283f55",
+      "sourceSha256": "6d733cb54191c247593792d45402f216bb8d7699bec3bbeba60d096416526f23",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -16191,7 +16492,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/localized-caption-editor-ui.ts",
-      "sourceSha256": "d5f71e9e40c08b4f4a3bcd46b47e96e2145e7c452edf80f2274d0ab675283f55",
+      "sourceSha256": "6d733cb54191c247593792d45402f216bb8d7699bec3bbeba60d096416526f23",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -16208,7 +16509,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/localized-caption-editor-ui.ts",
-      "sourceSha256": "d5f71e9e40c08b4f4a3bcd46b47e96e2145e7c452edf80f2274d0ab675283f55",
+      "sourceSha256": "6d733cb54191c247593792d45402f216bb8d7699bec3bbeba60d096416526f23",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -16225,7 +16526,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/localized-caption-editor-ui.ts",
-      "sourceSha256": "d5f71e9e40c08b4f4a3bcd46b47e96e2145e7c452edf80f2274d0ab675283f55",
+      "sourceSha256": "6d733cb54191c247593792d45402f216bb8d7699bec3bbeba60d096416526f23",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -16243,7 +16544,7 @@
       "capability": "app",
       "classification": "legacy-inferred",
       "source": "src/app/localized-caption-editor-ui.ts",
-      "sourceSha256": "d5f71e9e40c08b4f4a3bcd46b47e96e2145e7c452edf80f2274d0ab675283f55",
+      "sourceSha256": "6d733cb54191c247593792d45402f216bb8d7699bec3bbeba60d096416526f23",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md"
@@ -32847,6 +33148,7 @@
         "tests/audio-residency-lab.test.ts",
         "tests/audio-ui.test.ts",
         "tests/blender-authoring-workflow.test.ts",
+        "tests/blender-phase5-acceptance.test.ts",
         "tests/blender-pool-workbench.test.ts",
         "tests/blender-staged-pull-authority-lab.test.ts",
         "tests/browser-worker-pool.test.ts",
@@ -37995,7 +38297,7 @@
       "capability": "tooling",
       "classification": "legacy-inferred",
       "source": "tools/verify-browser.mjs",
-      "sourceSha256": "342cbaa3ab4cf64d6fe236834d62db7d3a67edf6adfefaf309b9fee7c3f9ca34",
+      "sourceSha256": "6c4b17c0b2f337e73966f3e8f220d02eaea7a20aa5a28ea696098765c6876f22",
       "tests": [],
       "specifications": [
         "Documentation/APPROVED_FUNCTIONS.md",
@@ -38013,7 +38315,7 @@
       "capability": "tooling",
       "classification": "legacy-inferred",
       "source": "tools/verify-browser.mjs",
-      "sourceSha256": "342cbaa3ab4cf64d6fe236834d62db7d3a67edf6adfefaf309b9fee7c3f9ca34",
+      "sourceSha256": "6c4b17c0b2f337e73966f3e8f220d02eaea7a20aa5a28ea696098765c6876f22",
       "tests": [
         "tests/browser-cdp.test.mjs"
       ],
@@ -38033,7 +38335,7 @@
       "capability": "tooling",
       "classification": "legacy-inferred",
       "source": "tools/verify-browser.mjs",
-      "sourceSha256": "342cbaa3ab4cf64d6fe236834d62db7d3a67edf6adfefaf309b9fee7c3f9ca34",
+      "sourceSha256": "6c4b17c0b2f337e73966f3e8f220d02eaea7a20aa5a28ea696098765c6876f22",
       "tests": [
         "tests/browser-cdp.test.mjs"
       ],
@@ -38053,7 +38355,7 @@
       "capability": "tooling",
       "classification": "legacy-inferred",
       "source": "tools/verify-browser.mjs",
-      "sourceSha256": "342cbaa3ab4cf64d6fe236834d62db7d3a67edf6adfefaf309b9fee7c3f9ca34",
+      "sourceSha256": "6c4b17c0b2f337e73966f3e8f220d02eaea7a20aa5a28ea696098765c6876f22",
       "tests": [
         "tests/browser-cdp.test.mjs"
       ],
@@ -38073,7 +38375,7 @@
       "capability": "tooling",
       "classification": "legacy-inferred",
       "source": "tools/verify-browser.mjs",
-      "sourceSha256": "342cbaa3ab4cf64d6fe236834d62db7d3a67edf6adfefaf309b9fee7c3f9ca34",
+      "sourceSha256": "6c4b17c0b2f337e73966f3e8f220d02eaea7a20aa5a28ea696098765c6876f22",
       "tests": [
         "tests/browser-cdp.test.mjs"
       ],

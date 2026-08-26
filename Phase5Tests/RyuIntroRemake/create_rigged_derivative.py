@@ -2,10 +2,12 @@ import bpy
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = Path(__file__).resolve().parent
+OUT = Path(os.environ.get("AXIOM_TEST_OUTPUT", Path(__file__).resolve().parent)).resolve()
+OUT.mkdir(parents=True, exist_ok=True)
 SOURCE = ROOT / "assets" / "Ryu.glb"
 GLB = OUT / "Ryu_rigged_derivative.glb"
 BLEND = OUT / "Ryu_rigged_derivative.blend"
@@ -41,18 +43,18 @@ mesh.parent_type = "ARMATURE"
 mesh["axiom.derived_role"] = "rigged-candidate"
 armature["axiom.derived_role"] = "rigged-candidate"
 armature["axiom.rig_limit"] = "single-bone presentation rig; not articulated"
-for obj in bpy.context.scene.objects:
-    axiom.assign_id(obj)
+axiom.assign_identity_graph(bpy.context.scene)
 
 source_hash = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
 bpy.context.scene["axiom.source.sha256"] = source_hash
 bpy.context.scene["axiom.publication"] = "candidate-only"
-bpy.context.scene["axiom.blender_lane"] = "5.1.1-untested"
+bpy.context.scene["axiom.blender_lane"] = os.environ.get("AXIOM_BLENDER_LANE", "5.1.1-untested")
 validation = axiom.report(bpy.context.scene)
 blocking = validation["missingIds"] or validation["duplicateIds"] or validation["unweightedVertices"] or validation["joints"] != 1
 if blocking:
     raise RuntimeError(f"Rig derivative validation failed: {validation}")
 bpy.ops.wm.save_as_mainfile(filepath=str(BLEND))
+if GLB.exists(): GLB.unlink()
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.export_scene.gltf(filepath=str(GLB), export_format="GLB", export_extras=True, export_skins=True,
                           export_animations=True, export_yup=True)

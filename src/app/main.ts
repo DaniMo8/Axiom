@@ -157,8 +157,14 @@ initializeCapabilityRequestsUi, confirmCapabilityLifecycleAction, renderCapabili
 renderCapabilityLifecycleReceipt, renderCapabilityLifecycleSession, replaceCapabilityRequestsUi, setCapabilityRequestsUiPublisher,
 type CapabilityEvidenceComparisonUi, type CapabilityLifecycleSessionUi, type CapabilityRequestUiRecord } from "./capability-requests-ui.ts";
 import { composeCapabilityReadinessProblems } from "./readiness-problems.ts";
-import { createBlenderAuthoringTask, createBlenderClipContract, createPortableVfxRecipe,
+import { bindBlenderClipChannels, createBlenderAuthoringTask, createBlenderClipContract, createPortableVfxRecipe,
+createReviewedHumanoidRigTemplate, diffBlenderCandidateIdentities, negotiateBlenderAuthoringBridge,
 preflightBlenderAuthoring } from "../assets/blender-authoring-workflow.ts";
+import { copyDurableBlenderQueue, createDurableBlenderQueue, enqueueDurableBlenderTask, leaseDurableBlenderTask,
+recoverDurableBlenderQueue, requestDurableBlenderCancellation, retryDurableBlenderTask,
+settleDurableBlenderTask } from "../assets/blender-authoring-queue.ts";
+import { createBlenderCandidateReview, publishBlenderCandidate,
+rejectBlenderCandidate } from "../assets/blender-candidate-review.ts";
 import { composeNativePlayReadinessProblems } from "./native-play-readiness.ts";
 import { SUMMIT_RUSH_PROJECT_ID } from "./summit-rush-compiled-runtime.ts";
 import { destroyFirstUseChecklistUi, initializeFirstUseChecklistUi } from "./first-use-checklist.ts";
@@ -2049,14 +2055,8 @@ vehicleRollback.addEventListener("click", rollbackVehicle);
 const prefabPlacementUi
 = initializePrefabPlacementUi(document, worldSceneSession, Object.freeze(() => generateWorkspaceProjectId(projectUi.workspace, Date.now())));
 const blenderPoolWorkbenchUi = initializeBlenderPoolWorkbenchUi(document);
-setBlenderPoolWorkbenchPublisher(blenderPoolWorkbenchUi, async () => {
-    const response = await fetch("assets/workbench/axiom_pool_workbench.glb");
-    if (!response.ok)
-        throw new Error(`Pool asset request failed with HTTP ${response.status}`);
-    const file = new File([await response.arrayBuffer()], "axiom_pool_workbench.glb", { type: "model/gltf-binary" });
-    await importAssetLibraryFile(assetLibraryUi, file, false);
-    setSceneOrbitCamera(engine, .72, .32, 34, 0, 0, -.35);
-});
+const durableBlenderAuthoringQueue = createDurableBlenderQueue();
+setBlenderPoolWorkbenchPublisher(blenderPoolWorkbenchUi, null);
 setBlenderPoolRacePublisher(blenderPoolWorkbenchUi, value => {
     const suffix = `.${String(value.actor).padStart(3, "0")}`, name = `Quaternius_${value.clip}${suffix}`, index = engine.asset.animations.findIndex(clip => clip.name === name);
     if (index < 0)
@@ -3351,5 +3351,25 @@ installRuntimePageLifecycle(globalThis, () => {
     blenderTask: createBlenderAuthoringTask,
     blenderVfx: createPortableVfxRecipe,
     blenderClip: createBlenderClipContract,
+    blenderClipChannels: bindBlenderClipChannels,
+    blenderRigTemplate: createReviewedHumanoidRigTemplate,
+    blenderNegotiate: negotiateBlenderAuthoringBridge,
+    blenderDiff: diffBlenderCandidateIdentities,
+    blenderReview: createBlenderCandidateReview,
+    blenderPublish: publishBlenderCandidate,
+    blenderReject: rejectBlenderCandidate,
+    blenderQueue: Object.freeze({
+        copy: () => copyDurableBlenderQueue(durableBlenderAuthoringQueue),
+        enqueue: (revision: number, task: Readonly<{ taskId: string; assetId: string; generation: number }>) =>
+            enqueueDurableBlenderTask(durableBlenderAuthoringQueue, revision, task),
+        lease: (revision: number, workerId: string, now: number, duration: number) =>
+            leaseDurableBlenderTask(durableBlenderAuthoringQueue, revision, workerId, now, duration),
+        cancel: (revision: number, taskId: string) =>
+            requestDurableBlenderCancellation(durableBlenderAuthoringQueue, revision, taskId),
+        settle: (revision: number, taskId: string, workerId: string, outcome: "succeeded" | "failed", message: string) =>
+            settleDurableBlenderTask(durableBlenderAuthoringQueue, revision, taskId, workerId, outcome, message),
+        recover: (revision: number, now: number) => recoverDurableBlenderQueue(durableBlenderAuthoringQueue, revision, now),
+        retry: (revision: number, taskId: string) => retryDurableBlenderTask(durableBlenderAuthoringQueue, revision, taskId, true)
+    }),
     invoke: (id: string) => invokeAgentAuthoringCommand(agentAuthoringFacade, id)
 });

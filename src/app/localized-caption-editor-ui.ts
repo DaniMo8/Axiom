@@ -39,13 +39,17 @@ catalog: LocalizationCatalogDefinition, publish?: (cues: readonly LocalizedCapti
     editor = document.createElement("textarea"), locale = document.createElement("input"), time = document.createElement("input"), validate
     = document.createElement("button"), preview = document.createElement("button"), status = document.createElement("output"), state = {} as State;
     editor.value = new TextDecoder().decode(encodeLocalizedCaptionTrack(track));
+    editor.setAttribute("aria-label", "Subtitle cues");
+    locale.setAttribute("aria-label", "Subtitle preview locale");
     locale.value = catalog.defaultLocale;
     time.type = "number";
     time.min = "0";
     time.step = "0.01";
     time.value = "0";
+    time.setAttribute("aria-label", "Subtitle preview time");
     validate.textContent = "Validate subtitles";
     preview.textContent = "Preview at time";
+    status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite");
     root.replaceChildren(editor, locale, time, validate, preview, status);
     const validateListener = () => {
         try {

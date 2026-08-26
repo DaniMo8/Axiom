@@ -3,11 +3,13 @@ import hashlib
 import importlib.util
 import json
 import math
+import os
 from pathlib import Path
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = Path(__file__).resolve().parent
+OUT = Path(os.environ.get("AXIOM_TEST_OUTPUT", Path(__file__).resolve().parent)).resolve()
+OUT.mkdir(parents=True, exist_ok=True)
 SOURCE = OUT / "Ryu_rigged_derivative.glb"
 GLB = OUT / "RyuIntroRemake_candidate.glb"
 BLEND = OUT / "RyuIntroRemake_candidate.blend"
@@ -81,25 +83,20 @@ camera.location = (3.7, -6, 2); aim(camera, Vector((1, -.3, 1.1))); camera.keyfr
 
 scene = bpy.context.scene; scene.camera = camera; scene.frame_start = 1; scene.frame_end = 96; scene.render.fps = 24
 scene.world = bpy.data.worlds.new("AXIOM_ReviewWorld"); scene.world.color = (.002, .004, .012)
-scene.render.engine = "BLENDER_EEVEE"; scene.render.resolution_x = 640; scene.render.resolution_y = 360; scene.render.resolution_percentage = 100
+scene.render.engine = "BLENDER_EEVEE_NEXT" if bpy.app.version < (5, 0, 0) else "BLENDER_EEVEE"
+scene.render.resolution_x = 640; scene.render.resolution_y = 360; scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
-scene["axiom.clip.contract"] = (OUT / "workflow_contracts.json").read_text(encoding="utf-8")
-scene["axiom.publication"] = "candidate-only"; scene["axiom.blender_lane"] = "5.1.1-untested"
+scene["axiom.clip.contract"] = (Path(__file__).resolve().parent / "workflow_contracts.json").read_text(encoding="utf-8")
+scene["axiom.publication"] = "candidate-only"; scene["axiom.blender_lane"] = os.environ.get("AXIOM_BLENDER_LANE", "5.1.1-untested")
 rig["axiom.clip.contract"] = scene["axiom.clip.contract"]
 rig["axiom.publication"] = "candidate-only"
-for obj in scene.objects:
-    if axiom.stable_id(obj) is None: axiom.assign_id(obj)
-# Extension v2 currently counts every ungrouped presentation/VFX vertex as an
-# unweighted skin vertex. Add an explicitly non-deforming marker group so the
-# actual skinned mesh can pass while preserving this workaround as test evidence.
-for obj in [o for o in scene.objects if o.type == "MESH" and len(o.vertex_groups) == 0]:
-    marker = obj.vertex_groups.new(name="AXIOM_NON_SKINNED")
-    marker.add(list(range(len(obj.data.vertices))), 1.0, "REPLACE")
+axiom.assign_identity_graph(scene)
 validation = axiom.report(scene)
 if validation["missingIds"] or validation["duplicateIds"] or validation["unweightedVertices"]: raise RuntimeError(str(validation))
 for frame in FRAMES:
     scene.frame_set(frame); scene.render.filepath = str(OUT / f"preview_{frame:03d}.png"); bpy.ops.render.render(write_still=True)
 bpy.ops.wm.save_as_mainfile(filepath=str(BLEND)); scene.frame_set(1)
+if GLB.exists(): GLB.unlink()
 bpy.ops.export_scene.gltf(filepath=str(GLB), export_format="GLB", export_extras=True, export_skins=True, export_animations=True,
                           export_yup=True, export_cameras=True, export_lights=False)
 evidence = {"schema": "axiom.phase5-remake-blender/1", "candidateOnly": True,
